@@ -57,4 +57,9 @@ public class MiWatchColorSportCoordinator extends XiaomiCoordinator {
     public Size getScreenSize() {
         return new Size(454, 454);
     }
+
+    @Override
+    public boolean supportsBodyEnergy(@NonNull GBDevice device) {
+        return true;
+    }
 }
