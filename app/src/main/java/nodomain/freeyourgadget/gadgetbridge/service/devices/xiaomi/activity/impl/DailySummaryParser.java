@@ -145,8 +145,8 @@ public class DailySummaryParser extends XiaomiActivityParser {
 
     /**
      * Pure decode of the raw bytes. Returns null when the file version is unsupported.
-     * v3 and v5 share the same {@link #SLOTS} table; they differ only in the number
-     * of slots present and the header (validity bitmap) size, mirroring how
+     * All supported versions share the same {@link #SLOTS} table; they differ only in
+     * the number of slots present and the header (validity bitmap) size, mirroring how
      * {@code WorkoutSummaryParser} sizes its per-version header to match the field
      * count it adds via the simple-parser builder.
      */
@@ -157,7 +157,7 @@ public class DailySummaryParser extends XiaomiActivityParser {
             LOG.warn("Unable to parse daily summary version {}", version);
             return null;
         }
-        final int slotCount = version == 5 ? 32 : 21;
+        final int slotCount = version == 2 ? 15 : version == 5 ? 32 : 21;
 
         final ByteBuffer buf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
         buf.get(new byte[7]); // skip fileId bytes
@@ -185,6 +185,8 @@ public class DailySummaryParser extends XiaomiActivityParser {
      *  unsupported version. */
     private static int headerSize(final int version) {
         switch (version) {
+            case 2:   // Mi Watch Color Sport
+                return 2;
             case 3:   // Smart Band 8 Active
             case 4:   // Mi Band 9 Active
                 return 3;
