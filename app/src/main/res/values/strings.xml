@@ -6552,6 +6552,9 @@ The result is the average of all the measurements.</string>
     <string name="prefs_online_fitness_trackers_summary">Configure how to reach and use online fitness trackers</string>
     <string name="warning_network_required_title">Network required</string>
     <string name="warning_network_required_summary">These integrations require network connectivity. Please install and enable the Internet Helper add-on app.</string>
+    <string name="activity_detail_upload_to">Upload to…</string>
+    <string name="activity_detail_upload_to_all">All services</string>
+    <string name="workout_upload_status_track_change_declined">The track changed, but replacing the activity on %1$s is turned off</string>
     <!-- %1$s in the pref_service_* strings is the name of an online fitness tracker -->
     <string name="pref_service_status_title">%1$s status</string>
     <string name="pref_service_log_in_title">Log in to %1$s</string>
@@ -7103,4 +7106,9 @@ The result is the average of all the measurements.</string>
     <string name="magic_touch_head_init_title">Massage head init</string>
     <string name="magic_touch_unplug_charger">Unplug the charger to control the massager</string>
     <string name="magic_touch_turn_on_first">Turn the massager on first</string>
+    <string name="activity_detail_upload_to_service">Upload to %1$s</string>
+    <string name="service_upload_succeeded">Successfully uploaded to %1$s</string>
+    <string name="service_upload_failed_generic">Error while uploading to %1$s</string>
+    <string name="service_upload_failed">%1$s upload error: %2$s</string>
+    <string name="service_remote_edited">The workout changed, but the activity on %1$s was edited there and was left untouched</string>
 </resources>
