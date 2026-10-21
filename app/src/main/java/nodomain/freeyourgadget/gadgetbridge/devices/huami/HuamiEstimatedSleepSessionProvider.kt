@@ -8,42 +8,25 @@ import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample
 import nodomain.freeyourgadget.gadgetbridge.model.SleepSession
-import nodomain.freeyourgadget.gadgetbridge.model.SleepStage
-import nodomain.freeyourgadget.gadgetbridge.util.sleep.EstimatedStage
 import nodomain.freeyourgadget.gadgetbridge.util.sleep.SleepMinute
 import nodomain.freeyourgadget.gadgetbridge.util.sleep.SleepMinuteKind
-import nodomain.freeyourgadget.gadgetbridge.util.sleep.SleepStageEstimator
+import nodomain.freeyourgadget.gadgetbridge.util.sleep.SleepSessionEstimator
 import java.time.Instant
 
 class HuamiEstimatedSleepSessionProvider(
     private val device: GBDevice,
     private val session: DaoSession,
 ) : SleepSessionProvider {
-    override fun getSleepSessions(tsFrom: Int, tsTo: Int): List<SleepSession> {
-        val samples = MiBand2SampleProvider(device, session).getDeviceSamples(
-            tsFrom - LOOK_BACK_SECONDS,
-            tsTo + LOOK_AHEAD_SECONDS
-        )
-
-        // Realtime heart rate samples are stored between the minute samples, without intensity.
-        // The estimator keeps one sample a minute, so they would hide the movement of the minute.
-        val minutes = samples
-            .filter { it.rawIntensity != ActivitySample.NOT_MEASURED }
-            .map(::toMinute)
-
-        return SleepStageEstimator.estimateAll(minutes)
-            .filter { it.onset.epochSecond in tsFrom..<tsTo }
-            .map { estimate ->
-                SleepSession(estimate.stages.map {
-                    SleepStage(toActivityKind(it.stage), it.start.toEpochMilli(), it.end.toEpochMilli())
-                })
-            }
-    }
+    override fun getSleepSessions(tsFrom: Int, tsTo: Int): List<SleepSession> =
+        SleepSessionEstimator.estimate(tsFrom, tsTo, ActivityKind.SLEEP_ANY) { from, to ->
+            // Realtime heart rate samples are stored between the minute samples, without intensity.
+            // The estimator keeps one sample a minute, so they would hide the movement of the minute.
+            MiBand2SampleProvider(device, session).getDeviceSamples(from, to)
+                .filter { it.rawIntensity != ActivitySample.NOT_MEASURED }
+                .map(::toMinute)
+        }
 
     companion object {
-        private const val LOOK_BACK_SECONDS: Int = 12 * 60 * 60
-        private const val LOOK_AHEAD_SECONDS: Int = 24 * 60 * 60
-
         /**
          * Divisor to convert intensity to movement, matched against 3 nights from Amazfit Bip samples.
          */
@@ -60,14 +43,6 @@ class HuamiEstimatedSleepSessionProvider(
                     sample.heartRate.takeIf { it in 1..254 }?.toFloat()
                 )
             }
-        }
-
-        private fun toActivityKind(stage: EstimatedStage): ActivityKind = when (stage) {
-            EstimatedStage.AWAKE -> ActivityKind.AWAKE_SLEEP
-            EstimatedStage.LIGHT -> ActivityKind.LIGHT_SLEEP
-            EstimatedStage.DEEP -> ActivityKind.DEEP_SLEEP
-            EstimatedStage.REM -> ActivityKind.REM_SLEEP
-            EstimatedStage.UNKNOWN -> ActivityKind.SLEEP_ANY
         }
     }
 }

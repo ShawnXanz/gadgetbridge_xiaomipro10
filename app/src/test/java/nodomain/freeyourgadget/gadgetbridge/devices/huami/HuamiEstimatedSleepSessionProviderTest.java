@@ -9,9 +9,11 @@ import java.util.List;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
 import nodomain.freeyourgadget.gadgetbridge.entities.MiBandActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.model.DeviceType;
 import nodomain.freeyourgadget.gadgetbridge.model.SleepSession;
+import nodomain.freeyourgadget.gadgetbridge.model.SleepStage;
 import nodomain.freeyourgadget.gadgetbridge.test.TestBase;
 
 import static org.junit.Assert.assertEquals;
@@ -73,6 +75,30 @@ public class HuamiEstimatedSleepSessionProviderTest extends TestBase {
         realtimeHeartRate(12, 17, 82);
 
         assertEquals(0, sessions().size());
+    }
+
+    @Test
+    public void takenOffForAWhileAtNight_isSleepOfNoKnownStage() {
+        minutes(1, 9, 0, 55);
+        minutes(9, 14, AWAKE, 80);
+        final int off = DAY + 4 * 3600;
+        for (int ts = off; ts < off + 20 * 60; ts += 60) {
+            daoSession.getMiBandActivitySampleDao().insertOrReplace(new MiBandActivitySample(
+                    ts, deviceId, userId, 0, 0, HuamiConst.TYPE_NONWEAR, 255));
+        }
+
+        assertEquals(1, sessions().size());
+        final List<SleepStage> stages = sessions().get(0).getStages();
+        long unknown = 0;
+        for (int i = 0; i < stages.size(); i++) {
+            if (i > 0) {
+                assertEquals(stages.get(i - 1).getEndTime(), stages.get(i).getStartTime());
+            }
+            if (stages.get(i).getKind() == ActivityKind.SLEEP_ANY) {
+                unknown += stages.get(i).getEndTime() - stages.get(i).getStartTime();
+            }
+        }
+        assertEquals(20 * 60_000L, unknown);
     }
 
     @Test
