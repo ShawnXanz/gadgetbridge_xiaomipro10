@@ -238,6 +238,7 @@
     <string name="device_card_items_reset_confirmation">Reset the order of the device card items, and restore the removed items?</string>
     <string name="device_card_quick_controls_reset_confirmation">Reset the order of the quick controls, and restore the removed quick controls?</string>
     <string name="pref_header_display">Display</string>
+    <string name="pref_header_watch_apps">Watch Apps</string>
     <string name="pref_header_generic">Generic</string>
     <string name="pref_header_health">Health</string>
     <string name="pref_header_sound_vibration">Sound &amp; Vibration</string>
