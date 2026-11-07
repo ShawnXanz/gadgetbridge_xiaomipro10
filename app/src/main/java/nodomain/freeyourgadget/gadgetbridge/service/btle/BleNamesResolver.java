@@ -571,6 +571,7 @@ public class BleNamesResolver {
         mServices.put("00000000-deca-fade-deca-deafdecacafe", "(Propr: Apple MFi iAP2 Host)");
         mServices.put("82ff3820-8411-400c-b85a-55bdb32cf060", "(Propr: Huawei SDP)");
         mServices.put("c9770a18-4c3d-453a-8aaf-d7ec7bbd2785", "(Propr: Honor SDP)");
+        mServices.put("0000b610-0000-1000-8000-00805f9b34fb", "(Propr: Tozo Request)");
 
         // common characteristics
         for (GattCharacteristic characteristic : GattCharacteristic.values()) {
@@ -681,6 +682,8 @@ public class BleNamesResolver {
         mCharacteristics.put("6597ed8d-4bda-4c1e-af4b-551c4cf74769", "(Propr: Victron Voltage)");
         mCharacteristics.put("6597ed8c-4bda-4c1e-af4b-551c4cf74769", "(Propr: Victron Current)");
         mCharacteristics.put("65970fff-4bda-4c1e-af4b-551c4cf74769", "(Propr: Victron Charge)");
+        mCharacteristics.put("0000b611-0000-1000-8000-00805f9b34fb", "(Propr: Tozo Command)");
+        mCharacteristics.put("0000b612-0000-1000-8000-00805f9b34fb", "(Propr: Tozo Response)");
 
         mValueFormats.put(52, "32bit float");
         mValueFormats.put(50, "16bit float");
