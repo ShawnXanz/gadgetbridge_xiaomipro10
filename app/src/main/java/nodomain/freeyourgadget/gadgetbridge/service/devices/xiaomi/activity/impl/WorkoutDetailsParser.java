@@ -515,6 +515,10 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                 && (version == 5 || version == 8)) {
             return parseRunWalkRecords(fileId, bytes);
         }
+        // Pool swimming uses a lap-based binary layout, not the standard segment+record format.
+        if (fileId.getSubtype() == XiaomiActivityFileId.Subtype.SPORTS_POOL_SWIMMING) {
+            return parsePoolSwimmingRecords(fileId, bytes);
+        }
         // Layout code keys the segment-header + record-read switches. Defaults to `version`,
         // but signature-keyed sub-dispatch (e.g. v3 FFBB, v5 DFCFFB) can override it
         // to a synthetic code (>= 100) so the record loop can read the variant layout.
@@ -1146,5 +1150,165 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
     private static float addHeightChange(final float altitude, final byte heightChange) {
         final float change = (heightChange & 0x3F) / 10f;
         return (heightChange & 0x40) != 0 ? altitude + change : altitude - change;
+    }
+
+    /**
+     * Parse a pool-swimming DETAILS file ({@code _01_09_00_v3.bin}).
+     *
+     * <p>Binary layout (little-endian):
+     * <pre>
+     *   bytes  0- 6  fileId   (7 bytes; bytes 0-3 = workout start timestamp)
+     *   byte   7     padding  (0x00)
+     *   bytes  8-14  pool-specific header (7 bytes; bytes 8-10 = signature 0xFF 0xFE 0x1F)
+     *   bytes 15-18  first lap start timestamp
+     *   byte  19     0x00 separator
+     *   bytes 20..   alternating swim-lap blocks (variable size) and rest blocks (10 bytes)
+     *   last 4 bytes CRC32
+     * </pre>
+     *
+     * <p>Each <b>swim-lap block</b> starts with a LE uint32 lap-end timestamp, followed by
+     * per-lap metadata (swim style at +4, stroke count at +7, other fields), a contiguous
+     * HR array (uint8 bpm values in [60, 220]), and a flag byte (0x00 = no rest follows,
+     * 0x01 = a 10-byte rest block follows).
+     *
+     * <p>Each <b>rest block</b> (exactly 10 bytes) carries the same start timestamp as the
+     * preceding swim block and marks a wall-rest between laps.
+     */
+    @Nullable
+    private static List<WorkoutDetailRecord> parsePoolSwimmingRecords(
+            final XiaomiActivityFileId fileId, final byte[] bytes) {
+
+        if (bytes.length < 24) {
+            LOG.warn("Pool swimming DETAILS too short: {} bytes", bytes.length);
+            return null;
+        }
+
+        final ByteBuffer buf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
+        final int dataEnd = bytes.length - 4; // strip CRC32
+
+        // bytes 0-3: workout start timestamp (also the first lap start)
+        final long startTs = buf.getInt(0) & 0xFFFFFFFFL;
+        final long maxTs = startTs + 7200L; // 2-hour upper bound for timestamp scan
+
+        // Phase 1: collect block-start offsets by scanning for in-workout timestamps.
+        // The first lap-start record is always at offset 15; swim/rest blocks follow from 20.
+        final List<Integer> blockOffsets = new ArrayList<>();
+        blockOffsets.add(15);
+        for (int i = 20; i <= dataEnd - 4; i++) {
+            final long val = buf.getInt(i) & 0xFFFFFFFFL;
+            if (val >= startTs && val <= maxTs) {
+                if (i - blockOffsets.get(blockOffsets.size() - 1) >= 4) {
+                    blockOffsets.add(i);
+                }
+            }
+        }
+
+        if (blockOffsets.size() < 2) {
+            LOG.warn("Pool swimming DETAILS: no lap blocks found");
+            return null;
+        }
+
+        // Phase 2: decode each block.
+        final List<WorkoutDetailRecord> records = new ArrayList<>();
+        // Tracks the start of the lap currently being decoded.
+        long currentLapStartTs = startTs;
+
+        for (int bi = 1; bi < blockOffsets.size(); bi++) {
+            final int offset = blockOffsets.get(bi);
+            final int nextOffset = (bi + 1 < blockOffsets.size())
+                    ? blockOffsets.get(bi + 1) : dataEnd;
+            final int blockSize = nextOffset - offset;
+
+            if (blockSize < 5) {
+                LOG.warn("Pool swimming DETAILS: block at {} too small ({} bytes), skipping",
+                        offset, blockSize);
+                continue;
+            }
+
+            final long blockTs = buf.getInt(offset) & 0xFFFFFFFFL;
+
+            if (blockSize == 10) {
+                // Rest block: marks a wall-rest after the preceding swim lap.
+                // Emit a REST segment starting at the current lap-start (= swim-lap end).
+                // currentLapStartTs is left unchanged so the next swim block correctly
+                // measures its lap duration from the rest-block timestamp.
+                final WorkoutDetailRecord restRec = new WorkoutDetailRecord();
+                restRec.ts = (int) currentLapStartTs;
+                restRec.segmentStart = true;
+                restRec.segmentIntensity = ActivityTrack.SegmentIntensity.REST;
+                records.add(restRec);
+            } else {
+                // Swim-lap block.
+                // Per-block layout (relative to block start):
+                //   +0-3: lap end timestamp (LE uint32) — also the next lap start
+                //   +4:   swim style (uint8: 1=freestyle, 2=backstroke, 3=breaststroke, 4=butterfly)
+                //   +5-6: uint16 LE — not yet decoded
+                //   +7:   stroke count for this lap (uint8)
+                //   +8..: remaining metadata (variable; mostly zeroed)
+                //   ..  : HR array — contiguous bytes in [60, 220] bpm
+                //   N-1:  flag (0x00 = no rest follows, 0x01 = rest block follows)
+                final long lapEndTs = blockTs;
+                final int lapDurationSec = (int) (lapEndTs - currentLapStartTs);
+
+                if (lapDurationSec <= 0) {
+                    LOG.warn("Pool swimming DETAILS: non-positive lap duration at offset {}: {}s",
+                            offset, lapDurationSec);
+                    currentLapStartTs = lapEndTs;
+                    continue;
+                }
+
+                final int strokeCount = (offset + 7 < bytes.length)
+                        ? bytes[offset + 7] & 0xFF : 0;
+
+                // Locate HR data: first run of >= 10 consecutive bytes in [60, 220].
+                int hrStart = -1;
+                int runStart = -1;
+                int runLen = 0;
+                final int flagByteOffset = offset + blockSize - 1;
+                for (int j = offset + 4; j < flagByteOffset; j++) {
+                    final int b = bytes[j] & 0xFF;
+                    if (b >= 60 && b <= 220) {
+                        if (runStart < 0) runStart = j;
+                        if (++runLen >= 10 && hrStart < 0) {
+                            hrStart = runStart;
+                        }
+                    } else {
+                        runStart = -1;
+                        runLen = 0;
+                    }
+                }
+
+                // Segment-start record for this lap.
+                final WorkoutDetailRecord segStart = new WorkoutDetailRecord();
+                segStart.ts = (int) currentLapStartTs;
+                segStart.segmentStart = true;
+                segStart.segmentIntensity = ActivityTrack.SegmentIntensity.ACTIVE;
+                segStart.segmentStrokes = strokeCount > 0 ? strokeCount : null;
+                records.add(segStart);
+
+                // HR records: timestamps distributed evenly across the lap duration.
+                if (hrStart >= 0) {
+                    final int hrCount = flagByteOffset - hrStart;
+                    for (int i = 0; i < hrCount; i++) {
+                        final int hr = bytes[hrStart + i] & 0xFF;
+                        if (hr < 30 || hr > 220) {
+                            continue;
+                        }
+                        final int hrTs = (int) (currentLapStartTs
+                                + (long) i * lapDurationSec / hrCount);
+                        final WorkoutDetailRecord hrRec = new WorkoutDetailRecord();
+                        hrRec.ts = hrTs;
+                        hrRec.hr = hr;
+                        records.add(hrRec);
+                    }
+                } else {
+                    LOG.debug("Pool swimming DETAILS: no HR data in lap block at offset {}", offset);
+                }
+
+                currentLapStartTs = lapEndTs;
+            }
+        }
+
+        return records.isEmpty() ? null : records;
     }
 }

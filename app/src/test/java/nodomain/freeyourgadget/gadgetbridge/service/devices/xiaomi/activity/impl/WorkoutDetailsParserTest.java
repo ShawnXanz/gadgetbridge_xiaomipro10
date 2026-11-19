@@ -1627,4 +1627,218 @@ public class WorkoutDetailsParserTest {
         assertEquals(ActivityTrack.SegmentIntensity.REST, track.getSegmentInfos().get(1).getIntensity());
     }
 
+    // ---- pool swimming v3 (subtype 0x09, new format with lap/rest blocks) ----
+
+    /**
+     * Build a pool swimming binary payload.
+     * Structure:
+     * - bytes 0-6: fileId (uint32 LE timestamp + 3 bytes sport encoding)
+     * - byte 7: 0x00 padding
+     * - bytes 8-14: pool header (0xFF 0xFE 0x1F + 4 zeros)
+     * - bytes 15-18: first lap start timestamp (LE uint32, same as workout start)
+     * - byte 19: 0x00
+     * - swim-lap and rest blocks (variable)
+     * - last 4 bytes: CRC32
+     *
+     * Lap block (72 bytes): lap_end_ts(4) + swim_style(1) + uint16_zeros(2) +
+     *                       stroke_count(1) + metadata_zeros(48) + hr_bytes(15) + flag(1)
+     * Rest block (10 bytes): rest_ts(4) + 0x01 + 5_zeros(5)
+     */
+    private static byte[] buildPoolSwimmingBytes(final int startTs, final PoolSwimmingSegment... segments) {
+        int dataSize = 7 + 1 + 7 + 4 + 1 + 4; // header + CRC
+        for (final PoolSwimmingSegment seg : segments) {
+            for (final PoolSwimmingBlock block : seg.blocks) {
+                dataSize += block.isRest ? 10 : 72;
+            }
+        }
+
+        final ByteBuffer buf = ByteBuffer.allocate(dataSize).order(ByteOrder.LITTLE_ENDIAN);
+
+        // FileId: uint32 LE start_ts + 3 bytes sport encoding
+        buf.putInt(startTs);
+        buf.put(new byte[3]); // sport encoding (zeros for test)
+
+        // Padding
+        buf.put((byte) 0);
+
+        // Pool header: 0xFF 0xFE 0x1F + 4 zeros
+        buf.put((byte) 0xFF);
+        buf.put((byte) 0xFE);
+        buf.put((byte) 0x1F);
+        buf.put(new byte[4]);
+
+        // First lap start timestamp
+        buf.putInt(startTs);
+
+        // Separator
+        buf.put((byte) 0);
+
+        // Blocks
+        for (final PoolSwimmingSegment seg : segments) {
+            for (final PoolSwimmingBlock block : seg.blocks) {
+                if (block.isRest) {
+                    // Rest block: ts(4) + 0x01 + 5 zeros
+                    buf.putInt(block.ts);
+                    buf.put((byte) 0x01);
+                    buf.put(new byte[5]);
+                } else {
+                    // Lap block: ts(4) + swim_style(1) + uint16(2) + stroke_count(1) +
+                    //           metadata(48) + hr_bytes(15) + flag(1)
+                    buf.putInt(block.ts);
+                    buf.put((byte) 0x01); // swim style
+                    buf.put(new byte[2]); // uint16 zeros
+                    buf.put((byte) block.strokeCount);
+                    buf.put(new byte[48]); // metadata zeros
+                    for (int i = 0; i < 15; i++) {
+                        buf.put((byte) block.hrValue);
+                    }
+                    buf.put((byte) 0); // flag
+                }
+            }
+        }
+
+        final byte[] arr = buf.array();
+        buf.putInt(CheckSums.getCRC32(arr, 0, arr.length - 4));
+
+        return buf.array();
+    }
+
+    private static final class PoolSwimmingSegment {
+        final PoolSwimmingBlock[] blocks;
+
+        PoolSwimmingSegment(final PoolSwimmingBlock... blocks) {
+            this.blocks = blocks;
+        }
+    }
+
+    private static final class PoolSwimmingBlock {
+        final int ts;              // block end timestamp
+        final int strokeCount;     // for lap blocks
+        final int hrValue;         // for lap blocks: HR bpm value (e.g., 100, 110)
+        final boolean isRest;      // true for rest, false for swim
+
+        PoolSwimmingBlock(final int ts, final int strokeCount, final int hrValue) {
+            this.ts = ts;
+            this.strokeCount = strokeCount;
+            this.hrValue = hrValue;
+            this.isRest = false;
+        }
+
+        PoolSwimmingBlock(final int ts) {
+            this.ts = ts;
+            this.strokeCount = 0;
+            this.hrValue = 0;
+            this.isRest = true;
+        }
+    }
+
+    private static XiaomiActivityFileId makePoolSwimmingFileId(final int startTs) {
+        return new XiaomiActivityFileId(
+                new Date((long) startTs * 1000),
+                0,
+                TYPE_SPORTS,
+                0x09, // SPORTS_POOL_SWIMMING
+                DETAIL_TYPE_DETAILS,
+                3     // version 3
+        );
+    }
+
+    @Test
+    public void testPoolSwimming() {
+        // Pool swimming with 2 swim laps, no rest between them
+        final int startTs = 1000000;
+        final int lap1EndTs = startTs + 48;  // 48 seconds
+        final int lap2EndTs = lap1EndTs + 36; // +36 seconds
+
+        final byte[] bytes = buildPoolSwimmingBytes(startTs,
+                new PoolSwimmingSegment(
+                        new PoolSwimmingBlock(lap1EndTs, 50, 100),  // 50 strokes, HR=100 bpm
+                        new PoolSwimmingBlock(lap2EndTs, 45, 110)   // 45 strokes, HR=110 bpm
+                ));
+
+        final List<WorkoutDetailRecord> records =
+                WorkoutDetailsParser.parseBytes(makePoolSwimmingFileId(startTs), bytes);
+
+        assertNotNull(records);
+        assertFalse(records.isEmpty());
+
+        // Should have 2 segmentStart records (one per lap)
+        long activeCount = records.stream()
+                .filter(r -> ActivityTrack.SegmentIntensity.ACTIVE.equals(r.segmentIntensity))
+                .count();
+        assertEquals(2, activeCount);
+
+        // Verify stroke counts
+        final WorkoutDetailRecord rec1 = records.stream()
+                .filter(r -> r.segmentIntensity == ActivityTrack.SegmentIntensity.ACTIVE)
+                .findFirst().orElse(null);
+        assertNotNull(rec1);
+        assertEquals(Integer.valueOf(50), rec1.segmentStrokes);
+
+        // Verify HR records are present and within valid range [60, 220]
+        long hrRecordsInRange = records.stream()
+                .filter(r -> r.hr >= 60 && r.hr <= 220)
+                .count();
+        assertTrue("At least some HR records should be in range [60,220]", hrRecordsInRange > 0);
+
+        // Verify HR values match what we put in the blocks
+        final List<Integer> hrValues = records.stream()
+                .map(r -> r.hr)
+                .distinct()
+                .sorted()
+                .toList();
+        assertTrue("HR values should include 100 and 110", hrValues.contains(100) && hrValues.contains(110));
+
+        // Verify HR timestamps are within the correct lap boundaries
+        assertTrue("Lap 1 HR should precede lap 1 end",
+                records.stream().filter(r -> r.hr == 100).allMatch(r -> r.ts < lap1EndTs));
+        assertTrue("Lap 2 HR should start at or after lap 1 end",
+                records.stream().filter(r -> r.hr == 110).allMatch(r -> r.ts >= lap1EndTs));
+    }
+
+    @Test
+    public void testPoolSwimmingWithRest() {
+        // Pool swimming: 1 swim lap + 1 rest block + 1 swim lap.
+        // Real data shows rest blocks carry the same timestamp as the preceding swim block.
+        final int startTs = 1000000;
+        final int lap1EndTs = startTs + 45;
+        final int lap2EndTs = lap1EndTs + 70;  // includes ~30s rest + ~40s swim
+
+        final byte[] bytes = buildPoolSwimmingBytes(startTs,
+                new PoolSwimmingSegment(
+                        new PoolSwimmingBlock(lap1EndTs, 48, 95),    // Lap 1: 48 strokes, HR=95
+                        new PoolSwimmingBlock(lap1EndTs),             // Rest block (same ts as preceding swim)
+                        new PoolSwimmingBlock(lap2EndTs, 52, 105)    // Lap 2: 52 strokes, HR=105
+                ));
+
+        final List<WorkoutDetailRecord> records =
+                WorkoutDetailsParser.parseBytes(makePoolSwimmingFileId(startTs), bytes);
+
+        assertNotNull(records);
+        assertFalse(records.isEmpty());
+
+        // Should have 2 active and 1 rest segment
+        long activeCount = records.stream()
+                .filter(r -> ActivityTrack.SegmentIntensity.ACTIVE.equals(r.segmentIntensity))
+                .count();
+        long restCount = records.stream()
+                .filter(r -> ActivityTrack.SegmentIntensity.REST.equals(r.segmentIntensity))
+                .count();
+        assertEquals(2, activeCount);
+        assertEquals(1, restCount);
+
+        // Verify stroke counts for active segments
+        final List<Integer> strokeCounts = records.stream()
+                .filter(r -> r.segmentIntensity == ActivityTrack.SegmentIntensity.ACTIVE)
+                .map(r -> r.segmentStrokes)
+                .toList();
+        assertTrue("Should have 2 stroke counts", strokeCounts.size() >= 2);
+        assertTrue("Stroke counts should include 48 and 52", strokeCounts.contains(48) && strokeCounts.contains(52));
+
+        // Verify HR timestamps are within the correct lap boundaries
+        assertTrue("Lap 1 HR should precede lap 1 end",
+                records.stream().filter(r -> r.hr == 95).allMatch(r -> r.ts < lap1EndTs));
+        assertTrue("Lap 2 HR should start at or after lap 1 end",
+                records.stream().filter(r -> r.hr == 105).allMatch(r -> r.ts >= lap1EndTs));
+    }
 }
