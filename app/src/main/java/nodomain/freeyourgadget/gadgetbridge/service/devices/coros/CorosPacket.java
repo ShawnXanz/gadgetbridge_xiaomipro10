@@ -16,36 +16,90 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.service.devices.coros;
 
-import java.util.Arrays;
+import java.io.ByteArrayOutputStream;
 
 /** A complete incoming control packet, with its checksum removed from the payload. */
 final class CorosPacket {
+    private static final int MAX_PAYLOAD = 4096;
+    private static final int MAX_FRAMES = 32;
     private final int opcode;
     private final byte[] payload;
 
-    private CorosPacket(final byte[] frame) {
-        opcode = frame[0] & 0xff;
-        payload = Arrays.copyOfRange(frame, 2, frame.length - 1);
+    private CorosPacket(final int opcode, final byte[] payload) {
+        this.opcode = opcode;
+        this.payload = payload;
     }
 
-    static CorosPacket parse(final byte[] frame) {
-        // Incoming packets need a header and checksum. Header-only outgoing requests
-        // such as find-device use a different format and must not enter this parser.
-        if (frame.length < 3) {
-            throw new IllegalArgumentException("Packet is too short");
+    static final class Assembler {
+        private int expectedOpcode = -1;
+        private int remaining = -1;
+        private final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+
+        /**
+         * @return the complete packet, or null if more frames are needed.
+         * @throws IllegalArgumentException on protocol violations (desync, overflow,
+         *                                  opcode mismatch, bad checksum); the assembler resets itself.
+         */
+        CorosPacket offer(final byte[] frame) {
+            try {
+                if (frame == null) {
+                    throw new IllegalArgumentException("Frame is empty");
+                }
+                if (frame.length < 3) {
+                    throw new IllegalArgumentException("Packet is too short");
+                }
+                final int opcode = frame[0] & 0xff;
+                final int remaining = frame[1] & 0xff;
+
+                if (this.remaining == -1) {
+                    if (remaining >= MAX_FRAMES) {
+                        throw new IllegalArgumentException("Too many frames");
+                    }
+                    expectedOpcode = opcode;
+                } else {
+                    validateContinuity(opcode, remaining);
+                }
+
+                final boolean last = remaining == 0;
+                final int end = last ? frame.length - 1 : frame.length;
+                buffer.write(frame, 2, end - 2);
+
+                if (buffer.size() > MAX_PAYLOAD) {
+                    throw new IllegalArgumentException("Packet is too large");
+                }
+
+                if (!last) {
+                    this.remaining = remaining;
+                    return null;
+                }
+
+                final byte[] assembled = buffer.toByteArray();
+                final int checksum = frame[frame.length - 1] & 0xff;
+                reset();
+                if (CorosProtocol.checksumOf(assembled) != checksum) {
+                    throw new IllegalArgumentException("Invalid checksum");
+                }
+                return new CorosPacket(opcode, assembled);
+            } catch (final IllegalArgumentException e) {
+                reset();
+                throw e;
+            }
         }
-        if (frame[1] != 0) {
-            throw new IllegalArgumentException("Fragmented packets are not supported");
+
+        private void validateContinuity(final int opcode, final int remaining) {
+            if (opcode != expectedOpcode) {
+                throw new IllegalArgumentException("Opcode changed mid-message");
+            }
+            if (remaining != this.remaining - 1) {
+                throw new IllegalArgumentException("Frame sequence desync");
+            }
         }
-        int checksum = 0;
-        // Opcode and the second header byte are excluded from the body checksum.
-        for (int i = 2; i < frame.length - 1; i++) {
-            checksum += frame[i] & 0xff;
+
+        void reset() {
+            expectedOpcode = -1;
+            remaining = -1;
+            buffer.reset();
         }
-        if ((checksum & 0xff) != (frame[frame.length - 1] & 0xff)) {
-            throw new IllegalArgumentException("Invalid checksum");
-        }
-        return new CorosPacket(frame);
     }
 
     int getOpcode() {
@@ -54,5 +108,9 @@ final class CorosPacket {
 
     byte[] getPayload() {
         return payload.clone();
+    }
+
+    int getPayloadLength() {
+        return payload.length;
     }
 }

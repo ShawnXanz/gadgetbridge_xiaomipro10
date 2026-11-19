@@ -104,6 +104,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.cycling_sensor.coordinator.C
 import nodomain.freeyourgadget.gadgetbridge.devices.divoom.PixooCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.dji.cameras.DjiOsmoAction4Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.concept2.Concept2PM5Coordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.coros.CorosNomadCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.coros.CorosPace3Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.domyos.DomyosT540Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.earfun.EarFunAirPro4Coordinator;
@@ -1486,6 +1487,7 @@ public enum DeviceType {
     OLLEE_WATCH_ONE(OlleeDeviceCoordinator::new),
     UNA_WATCH(UnaDeviceCoordinator::new),
     COROS_PACE_3(CorosPace3Coordinator::new),
+    COROS_NOMAD(CorosNomadCoordinator::new),
     ZEBLAZE_BEYOND_3_PRO(Beyond3ProCoordinator::new),
     ZEBLAZE_STRATOS_4_PRO(Stratos4ProCoordinator::new),
     QN_SCALE(QnScaleCoordinator::new),

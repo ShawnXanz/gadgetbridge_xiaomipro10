@@ -25,7 +25,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.AbstractBLEDeviceCoordinator
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.service.DeviceSupport
-import nodomain.freeyourgadget.gadgetbridge.service.devices.coros.CorosPace3Support
+import nodomain.freeyourgadget.gadgetbridge.service.devices.coros.CorosSupport
 import java.util.regex.Pattern
 
 class CorosPace3Coordinator : AbstractBLEDeviceCoordinator() {
@@ -41,7 +41,7 @@ class CorosPace3Coordinator : AbstractBLEDeviceCoordinator() {
         DeviceCoordinator.DeviceKind.WATCH
 
     override fun createDeviceSupport(device: GBDevice): DeviceSupport =
-        CorosPace3Support()
+        CorosSupport()
 
     override fun getBondingStyle(): Int = BONDING_STYLE_NONE
 
