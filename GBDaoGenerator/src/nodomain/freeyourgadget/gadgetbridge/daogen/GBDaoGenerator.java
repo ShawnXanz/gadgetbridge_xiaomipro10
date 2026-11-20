@@ -1984,7 +1984,9 @@ public class GBDaoGenerator {
         upload.addStringProperty("photoHash");
         // Id of the media entry the header photo was uploaded as, so it can be deleted when the
         // photo is replaced or removed without touching media the user attached on the server.
-        upload.addIntProperty("photoMediaId");
+        // A string because Endurain ids are UUIDs from 0.21; it replaces the integer
+        // PHOTO_MEDIA_ID column, see GadgetbridgeUpdate_164.
+        upload.addStringProperty("remotePhotoMediaId");
         // Fingerprint of everything about the summary that a later edit or a reprocess can
         // change. Compared on every sync to decide whether the workout is worth re-exporting.
         upload.addStringProperty("sourceHash");
