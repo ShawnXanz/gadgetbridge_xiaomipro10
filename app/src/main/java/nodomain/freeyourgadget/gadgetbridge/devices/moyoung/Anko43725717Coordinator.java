@@ -27,7 +27,7 @@ import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 public class Anko43725717Coordinator extends AbstractMoyoungDeviceCoordinator {
     @Override
     protected Pattern getSupportedDeviceName() {
-        return Pattern.compile("^A|anko((43725717)|(72495698))$");
+        return Pattern.compile("^[Aa]nko(43725717|72495698)$");
     }
 
     @Override

@@ -45,6 +45,6 @@ public class Anko43721177Coordinator extends C60DeviceCoordinator  {
 
     @Override
     protected Pattern getSupportedDeviceName() {
-        return Pattern.compile("^A|anko((43721177)|(72466568))");
+        return Pattern.compile("^[Aa]nko(43721177|72466568)");
     }
 }
