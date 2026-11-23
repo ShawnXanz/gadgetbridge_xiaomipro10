@@ -6218,4 +6218,25 @@
     <string name="withings_scanwatch_pref_hr_alert_low_summary">Alarmuj, gdy tętno spoczynkowe spadnie poniżej tej wartości (bpm)</string>
     <string name="withings_scanwatch_pref_hr_alert_high_title">Próg wysokiego tętna</string>
     <string name="withings_scanwatch_pref_hr_alert_high_summary">Alarmuj, gdy tętno spoczynkowe przekroczy tę wartość (bpm)</string>
+    <string name="dbmanagementactivity_vacuum_database_title">Opróżnić bazę danych?</string>
+    <string name="dbmanagementactivity_vacuum_database_confirmation">Dzięki temu zwolnisz miejsce, ale może to chwilę potrwać.</string>
+    <string name="dbmanagementactivity_vacuum_successfully_completed">Operacja czyszczenia bazy danych została zakończona.</string>
+    <string name="dbmanagementactivity_vacuum_failed">Wystąpił błąd podczas oczyszczania: %1$s</string>
+    <string name="shokz_equalizer_privacy">Prywatność</string>
+    <string name="shokz_head_tracking">Śledzenie ruchu głowy</string>
+    <string name="shokz_head_tracking_summary">Utrzymuje scenę dźwiękową Dolby Atmos na miejscu, nawet gdy obracasz głowę</string>
+    <string name="shokz_wearing_detection">Wykrywanie noszenia</string>
+    <string name="sennheiser_momentum_3_equalizer_movie">Film</string>
+    <string name="sennheiser_momentum_3_high_end_title">Zaawansowane dostrajanie dźwięku</string>
+    <string name="sennheiser_momentum_3_high_end_summary">Brzmienie referencyjne firmy Sennheiser, stosowane zamiast korektora</string>
+    <string name="sennheiser_momentum_3_noise_control_maximum">Maksimum</string>
+    <string name="sennheiser_momentum_3_noise_control_anti_wind">Ochrona przed wiatrem</string>
+    <string name="sennheiser_momentum_3_noise_control_anti_pressure">Przeciwdziałanie ciśnieniu</string>
+    <string name="sennheiser_momentum_3_noise_control_transparent_hearing">Transparentne słuchanie</string>
+    <string name="sennheiser_momentum_3_noise_control_maximum_short">Maksimum</string>
+    <string name="sennheiser_momentum_3_noise_control_anti_pressure_short">Ciśnienie</string>
+    <string name="sennheiser_momentum_3_transparent_pause_title">Automatyczne wstrzymywanie odtwarzania muzyki</string>
+    <string name="sennheiser_momentum_3_transparent_pause_summary">Automatycznie wstrzymuje odtwarzanie muzyki po włączeniu funkcji transparentnego słuchania</string>
+    <string name="baseus_eq_hifi_live">Hi-Fi na żywo</string>
+    <string name="baseus_eq_rock_classic">Klasyczny Rock</string>
 </resources>
