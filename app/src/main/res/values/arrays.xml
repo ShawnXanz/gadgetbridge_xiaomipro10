@@ -1131,6 +1131,15 @@
         <item>@string/zepp_os_watchface_digital_wraith</item>
         <item>@string/zepp_os_watchface_vital_orange</item>
         <item>@string/zepp_os_watchface_vital</item>
+        <!-- Amazfit Band 7 -->
+        <item>@string/zepp_os_watchface_band7_big_digits</item>
+        <item>@string/zepp_os_watchface_band7_outline</item>
+        <item>@string/zepp_os_watchface_band7_italic_digits</item>
+        <item>@string/zepp_os_watchface_band7_shimmer</item>
+        <item>@string/zepp_os_watchface_band7_colorful_analog</item>
+        <item>@string/zepp_os_watchface_band7_sport_big_digits</item>
+        <item>@string/zepp_os_watchface_band7_color_bars</item>
+        <item>@string/zepp_os_watchface_band7_graphene</item>
 
     </string-array>
 
@@ -1163,6 +1172,15 @@
         <item>digital_wraith</item>
         <item>vital_orange</item>
         <item>vital</item>
+        <!-- Amazfit Band 7 -->
+        <item>band7_big_digits</item>
+        <item>band7_outline</item>
+        <item>band7_italic</item>
+        <item>band7_shimmer</item>
+        <item>band7_colorful</item>
+        <item>band7_sport</item>
+        <item>band7_color_bars</item>
+        <item>band7_graphene</item>
     </string-array>
 
     <string-array name="pref_zepp_os_apps">

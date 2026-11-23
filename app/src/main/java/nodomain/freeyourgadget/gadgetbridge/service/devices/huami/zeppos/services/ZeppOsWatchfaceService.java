@@ -90,7 +90,7 @@ public class ZeppOsWatchfaceService extends AbstractZeppOsService {
         VITAL(0x00002DEA, R.string.zepp_os_watchface_vital),
 
         // Codes are from Amazfit Band 7
-        BAND7_BUILTIN_1(0x00002CF1, R.string.zepp_os_watchface_band7_big_digits),
+        BAND7_BIG_DIGITS(0x00002CF1, R.string.zepp_os_watchface_band7_big_digits),
         BAND7_OUTLINE(0x00002CF2, R.string.zepp_os_watchface_band7_outline),
         BAND7_ITALIC(0x00002CF3, R.string.zepp_os_watchface_band7_italic_digits),
         BAND7_SHIMMER(0x00002CF4, R.string.zepp_os_watchface_band7_shimmer),
