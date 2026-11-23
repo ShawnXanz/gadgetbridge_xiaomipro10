@@ -5178,7 +5178,7 @@
     <string name="workout_power_zone_6">区域 6</string>
     <string name="workout_power_zone_7">区域 7</string>
     <string name="workout_weight_body_weight">体重</string>
-    <string name="workout_weight_percent_1rm">1RM 百分比</string>
+    <string name="workout_weight_percent_1rm">1RM 的 %%</string>
     <string name="workout_weight_rm">最大重复值(RM)</string>
     <string name="workout_swim_stroke_choice">选择</string>
     <string name="workout_swim_stroke_individual_medley">个人混合泳 (IM)</string>
