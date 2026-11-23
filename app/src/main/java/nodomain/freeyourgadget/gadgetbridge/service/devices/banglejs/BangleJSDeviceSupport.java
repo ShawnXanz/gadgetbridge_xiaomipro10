@@ -110,12 +110,14 @@ import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventNotificati
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventScreenshot;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventUpdatePreferences;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventVersionInfo;
+import nodomain.freeyourgadget.gadgetbridge.devices.GenericHrvValueSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.banglejs.BangleJSConstants;
 import nodomain.freeyourgadget.gadgetbridge.devices.banglejs.BangleJSSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.entities.BangleJSActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.entities.CalendarSyncState;
 import nodomain.freeyourgadget.gadgetbridge.entities.CalendarSyncStateDao;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
+import nodomain.freeyourgadget.gadgetbridge.entities.GenericHrvValueSample;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.CalendarReceiver;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.IntentApiReceiver;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationProviderType;
@@ -596,6 +598,9 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
             case "act":
                 handleActivity(json);
                 break;
+            case "hrv":
+                handleHrv(json);
+                break;
             case "actTrksList": {
                 JSONObject requestTrackObj = BangleJSActivityTrack.handleActTrksList(json, getDevice(), getContext());
                 if (requestTrackObj!=null) uartTxJSON("requestActivityTrackLog", requestTrackObj);
@@ -903,6 +908,29 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
                     .putExtra(GBDevice.EXTRA_DEVICE, getDevice())
                     .putExtra(DeviceService.EXTRA_REALTIME_SAMPLE, sample);
             LocalBroadcastManager.getInstance(getContext()).sendBroadcast(intent);
+        }
+    }
+
+    /**
+     * Handle "hrv" packet, one HRV (RMSSD, ms) reading from the "hrvtracking" app: {t:"hrv", ts:long, hrv:int}
+     */
+    private void handleHrv(final JSONObject json) {
+        final long timestamp = json.optLong("ts", 0);
+        final int hrv = json.optInt("hrv", 0);
+        if (timestamp <= 0 || hrv <= 0) {
+            LOG.warn("Ignoring invalid HRV reading {}", json);
+            return;
+        }
+        try (DBHandler dbHandler = GBApplication.acquireDB()) {
+            final DaoSession session = dbHandler.getDaoSession();
+            final GenericHrvValueSample sample = new GenericHrvValueSample();
+            sample.setTimestamp(timestamp);
+            sample.setUserId(getUser(session).getId());
+            sample.setDeviceId(DBHelper.getDevice(getDevice(), session).getId());
+            sample.setValue(hrv);
+            new GenericHrvValueSampleProvider(getDevice(), session).addSample(sample);
+        } catch (final Exception e) {
+            LOG.warn("Error saving HRV reading", e);
         }
     }
 
