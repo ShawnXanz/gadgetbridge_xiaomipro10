@@ -2966,6 +2966,14 @@
     <string name="zepp_os_watchface_digital_wraith">Digital Wraith</string>
     <string name="zepp_os_watchface_vital_orange">Vital Orange</string>
     <string name="zepp_os_watchface_vital">Vital</string>
+    <string name="zepp_os_watchface_band7_big_digits">Big digits</string>
+    <string name="zepp_os_watchface_band7_outline">Outline</string>
+    <string name="zepp_os_watchface_band7_italic_digits">Italic digits</string>
+    <string name="zepp_os_watchface_band7_shimmer">Shimmer</string>
+    <string name="zepp_os_watchface_band7_colorful_analog">Colorful analog</string>
+    <string name="zepp_os_watchface_band7_sport_big_digits">Sport big digits</string>
+    <string name="zepp_os_watchface_band7_color_bars">Color bars</string>
+    <string name="zepp_os_watchface_band7_graphene">Graphene</string>
     <string name="zepp_os_sun_moon_utc_title">Send sun/moon times in UTC</string>
     <string name="zepp_os_sun_moon_utc_summary">Enable this if your watch is displaying wrong values for sun and moon times</string>
     <string name="yesterdays_activity">Yesterday\'s Activity</string>
