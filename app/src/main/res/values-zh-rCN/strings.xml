@@ -6162,4 +6162,8 @@
     <string name="sennheiser_momentum_3_transparent_pause_title">自动暂停音乐</string>
     <string name="sennheiser_momentum_3_transparent_pause_summary">透明聆听激活时自动暂停音乐</string>
     <string name="magic_touch_head_init_title">按摩头初始化</string>
+    <string name="dbmanagementactivity_vacuum_database_title">清空数据库？</string>
+    <string name="dbmanagementactivity_vacuum_database_confirmation">这可以恢复空间但可能需要一会儿。</string>
+    <string name="dbmanagementactivity_vacuum_successfully_completed">完成了数据库清理。</string>
+    <string name="dbmanagementactivity_vacuum_failed">清理失败：%1$s</string>
 </resources>
