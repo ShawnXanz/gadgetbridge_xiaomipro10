@@ -21,6 +21,7 @@ import org.junit.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.time.Instant;
@@ -109,7 +110,7 @@ public class GPXParserTest extends TestBase {
             actual = GpxParser.transformGpx(gpx);
         }
         byte[] expected = readBinaryResource("/TestGpxImport.xml");
-        Assert.assertArrayEquals(expected, actual);
+        Assert.assertEquals(normalizeLineEndings(expected), normalizeLineEndings(actual));
 
         final GpxFile file1;
         try (final InputStream gpx = getClass().getResourceAsStream("/TestGpxImport.gpx")) {
@@ -176,6 +177,10 @@ public class GPXParserTest extends TestBase {
         Assert.assertEquals(trkpt0, file2.getTracks().get(0).getTrackSegments().get(0).getTrackPoints().get(0));
     }
 
+    public static String normalizeLineEndings(byte[] xml) {
+        return new String(xml, StandardCharsets.UTF_8).replace("\r\n", "\n").replace("\r", "\n");
+    }
+
     @Test
     public void TestToActivityPoint() throws Exception {
         final GpxFile file;
@@ -237,7 +242,7 @@ public class GPXParserTest extends TestBase {
         }
 
         byte[] expected = readBinaryResource("/TestGpxImportOld.xml");
-        Assert.assertArrayEquals(expected, actual);
+        Assert.assertEquals(normalizeLineEndings(expected), normalizeLineEndings(actual));
 
         final GpxFile file1;
         try (final InputStream gpx = getClass().getResourceAsStream("/TestGpxImportOld.gpx")) {
