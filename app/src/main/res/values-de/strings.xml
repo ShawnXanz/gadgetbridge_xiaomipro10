@@ -4227,7 +4227,7 @@
     <string name="route_upload_failed">Hochladen der Route fehlgeschlagen</string>
     <string name="pref_log_level_trace_summary">Loglevel auf TRACE erhöhen</string>
     <string name="battery_level_start">Anfänglicher Akkustand</string>
-    <string name="hr_user_max">Maximale Herzrate des Benutzers</string>
+    <string name="hr_user_max">Maximale Herzfrequenz des Benutzers</string>
     <string name="hr_user_resting">Ruhepuls</string>
     <string name="unit_bar">bar</string>
     <string name="unit_liter">L</string>
@@ -4418,4 +4418,24 @@
     <string name="pref_header_device_card">Gerätekarte</string>
     <string name="navigation_distance_left">%1$s übrig</string>
     <string name="navigation_eta">vor. Ankunft: %1$s</string>
+    <string name="controlcenter_snackbar_discovering_services">Services entdecken…</string>
+    <string name="duration_short_three_months">3m</string>
+    <string name="appmanager_watchapps_watchfaces_updates">Updates</string>
+    <string name="pref_device_card_show_items_title">Kartenelemente anzeigen</string>
+    <string name="pref_device_card_items_title">Kartenelemente</string>
+    <string name="pref_device_card_items_summary">Passe die Elemente auf der Gerätekarte an</string>
+    <string name="pref_device_card_show_quick_controls_title">Schnellsteuerungen anzeigen</string>
+    <string name="pref_device_card_quick_controls_title">Schnellsteuerungen</string>
+    <string name="pref_device_card_quick_controls_summary">Passe die Schnellsteuerungen auf der Gerätekarte an</string>
+    <string name="device_card_add_item">Element hinzufügen</string>
+    <string name="device_card_more_summary">Die Elemente unter diesem Element werden in einem Popup angezeigt</string>
+    <string name="device_card_items_reset_confirmation">Reihenfolge der Gerätekartenelemente zurücksetzen und die entfernten Elemente wiederherstellen?</string>
+    <string name="device_card_quick_controls_reset_confirmation">Reihenfolge der Schnellsteuerungen zurücksetzen und die entfernten Schnellsteuerungen wiederherstellen?</string>
+    <string name="pref_title_allow_unsupported_devices">Nicht unterstützte Geräte erlauben</string>
+    <string name="pref_summary_navigation_allow_unsupported_devices">Navigationshinweise als Benachrichtigungen an Geräte senden, die die Navigation nicht unterstützen</string>
+    <string name="pref_title_navigation_right_hand_driving">Rechtsverkehr</string>
+    <string name="pref_description_navigation_right_hand_driving">Steuert, welches Navigationssymbol für Kreisverkehr angezeigt wird.</string>
+    <string name="pref_title_navigation_symbols">Pfeile anzeigen</string>
+    <string name="pref_description_navigation_symbols">Füge einen unicode Pfeil für das nächste Manöver zum Benachrichtigungstitel hinzu. Deaktivieren, wenn das Gadget stattdessen leere Boxen zeigt.</string>
+    <string name="pref_title_navigation_continuous_updates">Kontinuierliche Updates senden</string>
 </resources>
