@@ -3,6 +3,7 @@ import tasks.BaseGeneratorTask
 plugins {
     id("gadgetbridge.jvm.common")
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
     application
 }
 
@@ -11,8 +12,7 @@ application {
 }
 
 dependencies {
-    implementation(libs.json)
-    implementation(libs.gson)
+    implementation(libs.kotlinx.serialization.json)
 }
 
 val genFit = tasks.register<BaseGeneratorTask>("genFit") {

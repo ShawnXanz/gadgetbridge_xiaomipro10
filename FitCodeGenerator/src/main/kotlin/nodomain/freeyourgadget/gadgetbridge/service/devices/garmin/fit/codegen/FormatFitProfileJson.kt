@@ -17,43 +17,47 @@
 
 package nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen
 
-import java.io.File
-import java.io.FileReader
-import java.io.FileWriter
+import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen.model.FitDevice
+import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen.model.FitEnum
+import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen.model.FitMessage
+import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen.parser.FitProfileSerializer
 import java.nio.charset.StandardCharsets
 import java.util.SortedSet
 import java.util.TreeSet
+import kotlin.io.path.Path
+import kotlin.io.path.bufferedReader
+import kotlin.io.path.bufferedWriter
 
 object FormatFitProfileJson {
     @JvmStatic
     fun main(args: Array<String>) {
         val pathToJson = if (args.isNotEmpty()) args[0] else FitCodeGen.DEFAULT_INPUT_PATH
 
-        val jsonFile = File(pathToJson).absoluteFile
+        val jsonPath = Path(pathToJson).toAbsolutePath()
 
-        val messages: SortedSet<FitCodeGen.FitMessage> = TreeSet()
-        val enumerations: SortedSet<FitCodeGen.FitEnum> = TreeSet()
-        val devices: SortedSet<FitCodeGen.FitDevice> = TreeSet()
+        val messages: SortedSet<FitMessage> = TreeSet()
+        val enumerations: SortedSet<FitEnum> = TreeSet()
+        val devices: SortedSet<FitDevice> = TreeSet()
 
-        println("Reading " + jsonFile.absolutePath)
-        FileReader(jsonFile, StandardCharsets.UTF_8).use { reader ->
-            FitCodeGen.readJson(reader, messages, enumerations, devices)
+        println("Reading $jsonPath")
+        jsonPath.bufferedReader(StandardCharsets.UTF_8).use { reader ->
+            FitProfileSerializer.readJson(reader, messages, enumerations, devices)
         }
 
         edit(messages, enumerations, devices)
 
-        println("Writing " + jsonFile.absolutePath)
-        FileWriter(jsonFile, StandardCharsets.UTF_8).use { writer ->
-            FitCodeGen.writeJSon(writer, messages, enumerations, devices)
+        println("Writing $jsonPath")
+        jsonPath.bufferedWriter(StandardCharsets.UTF_8).use { writer ->
+            FitProfileSerializer.writeProfile(writer, messages, enumerations, devices)
         }
 
         println("Done")
     }
 
     private fun edit(
-        messages: SortedSet<FitCodeGen.FitMessage>,
-        enumerations: SortedSet<FitCodeGen.FitEnum>,
-        devices: SortedSet<FitCodeGen.FitDevice>
+        messages: SortedSet<FitMessage>,
+        enumerations: SortedSet<FitEnum>,
+        devices: SortedSet<FitDevice>
     ) {
         // optionally: add modification logic here
     }

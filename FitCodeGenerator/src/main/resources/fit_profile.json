@@ -2485,7 +2485,7 @@
         {"num":4,"name":"weight","base":"UINT16","scale":16,"UOM":"KILOGRAM"},
         {"num":5,"name":"set_type","base":"UINT8"},
         {"num":6,"name":"start_time","base":"UINT32","type":"DateTime","UOM":"SECONDS"},
-        {"num":7,"name":"category","base":"UINT16","type":"ExerciseCategory"},
+        {"num":7,"name":"category","base":"UINT16","type":"ExerciseCategory","arrayLen":0},
         {"num":8,"name":"category_subtype","base":"UINT16","arrayLen":0},
         {"num":9,"name":"weight_display_unit","base":"UINT16"},
         {"num":10,"name":"message_index","base":"UINT16"},
@@ -3997,7 +3997,7 @@
   ],
   "enumerations": [
     {
-      "name": "ActivitiyType",
+      "name": "ActivityType",
       "entries": [
         {"num":0,"name":"GENERIC"},
         {"num":1,"name":"RUNNING"},
