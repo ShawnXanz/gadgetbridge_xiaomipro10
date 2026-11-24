@@ -15,46 +15,46 @@
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 
-package nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen;
+package nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.codegen
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.Writer;
-import java.nio.charset.StandardCharsets;
-import java.util.SortedSet;
-import java.util.TreeSet;
+import java.io.File
+import java.io.FileReader
+import java.io.FileWriter
+import java.nio.charset.StandardCharsets
+import java.util.SortedSet
+import java.util.TreeSet
 
-public enum FormatFitProfileJson {
-    ;
+object FormatFitProfileJson {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        val pathToJson = if (args.isNotEmpty()) args[0] else FitCodeGen.DEFAULT_INPUT_PATH
 
-    public static void main(final String[] args) throws Exception {
-        final String pathToJson = (args.length > 0) ? args[0] : FitCodeGen.DEFAULT_INPUT_PATH;
+        val jsonFile = File(pathToJson).absoluteFile
 
-        final File jsonFile = new File(pathToJson).getAbsoluteFile();
+        val messages: SortedSet<FitCodeGen.FitMessage> = TreeSet()
+        val enumerations: SortedSet<FitCodeGen.FitEnum> = TreeSet()
+        val devices: SortedSet<FitCodeGen.FitDevice> = TreeSet()
 
-        final SortedSet<FitCodeGen.FitMessage> messages = new TreeSet<>();
-        final SortedSet<FitCodeGen.FitEnum> enumerations = new TreeSet<>();
-        final SortedSet<FitCodeGen.FitDevice> devices = new TreeSet<>();
-
-        System.out.println("Reading " + jsonFile.getAbsolutePath());
-        try (final FileReader reader = new FileReader(jsonFile, StandardCharsets.UTF_8)) {
-            FitCodeGen.readJson(reader, messages, enumerations, devices);
+        println("Reading " + jsonFile.absolutePath)
+        FileReader(jsonFile, StandardCharsets.UTF_8).use { reader ->
+            FitCodeGen.readJson(reader, messages, enumerations, devices)
         }
 
-        edit(messages, enumerations, devices);
+        edit(messages, enumerations, devices)
 
-        System.out.println("Writing " + jsonFile.getAbsolutePath());
-        try (final Writer writer = new FileWriter(jsonFile, StandardCharsets.UTF_8)) {
-            FitCodeGen.writeJSon(writer, messages, enumerations, devices);
+        println("Writing " + jsonFile.absolutePath)
+        FileWriter(jsonFile, StandardCharsets.UTF_8).use { writer ->
+            FitCodeGen.writeJSon(writer, messages, enumerations, devices)
         }
 
-        System.out.println( "Done");
+        println("Done")
     }
 
-    private static void edit(final SortedSet<FitCodeGen.FitMessage> messages,
-                             final SortedSet<FitCodeGen.FitEnum> enumerations,
-                             final SortedSet<FitCodeGen.FitDevice> devices) throws Exception {
+    private fun edit(
+        messages: SortedSet<FitCodeGen.FitMessage>,
+        enumerations: SortedSet<FitCodeGen.FitEnum>,
+        devices: SortedSet<FitCodeGen.FitDevice>
+    ) {
         // optionally: add modification logic here
     }
 }
