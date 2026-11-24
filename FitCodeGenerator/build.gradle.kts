@@ -2,6 +2,7 @@ import tasks.BaseGeneratorTask
 
 plugins {
     id("gadgetbridge.jvm.common")
+    alias(libs.plugins.kotlin.jvm)
     application
 }
 
