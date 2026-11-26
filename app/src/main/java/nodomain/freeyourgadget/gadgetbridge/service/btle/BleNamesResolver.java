@@ -571,6 +571,7 @@ public class BleNamesResolver {
         mServices.put("00000000-deca-fade-deca-deafdecacafe", "(Propr: Apple MFi iAP2 Host)");
         mServices.put("82ff3820-8411-400c-b85a-55bdb32cf060", "(Propr: Huawei SDP)");
         mServices.put("c9770a18-4c3d-453a-8aaf-d7ec7bbd2785", "(Propr: Honor SDP)");
+        mServices.put("fb005c80-02e7-f387-1cad-8acd2d8df0c8", "(Propr: Polar Measurement Data)");
         mServices.put("0000b610-0000-1000-8000-00805f9b34fb", "(Propr: Tozo Request)");
 
         // common characteristics
@@ -684,6 +685,8 @@ public class BleNamesResolver {
         mCharacteristics.put("65970fff-4bda-4c1e-af4b-551c4cf74769", "(Propr: Victron Charge)");
         mCharacteristics.put("0000b611-0000-1000-8000-00805f9b34fb", "(Propr: Tozo Command)");
         mCharacteristics.put("0000b612-0000-1000-8000-00805f9b34fb", "(Propr: Tozo Response)");
+        mCharacteristics.put("fb005c81-02e7-f387-1cad-8acd2d8df0c8", "(Propr: Polar PMD Control Point)");
+        mCharacteristics.put("fb005c82-02e7-f387-1cad-8acd2d8df0c8", "(Propr: Polar PMD Data)");
 
         mValueFormats.put(52, "32bit float");
         mValueFormats.put(50, "16bit float");
