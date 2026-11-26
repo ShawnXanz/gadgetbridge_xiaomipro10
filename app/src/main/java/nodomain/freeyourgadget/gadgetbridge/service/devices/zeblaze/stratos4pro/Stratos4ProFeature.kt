@@ -29,7 +29,7 @@ internal abstract class Stratos4ProFeature(protected val support: Stratos4ProSup
     protected val device: GBDevice get() = support.device
     protected val context: Context get() = support.context
     protected val devicePrefs: DevicePrefs get() = support.devicePrefs
-    protected val bluetoothAdapter: BluetoothAdapter get() = support.bluetoothAdapter
+    protected val bluetoothAdapter: BluetoothAdapter get() = support.bluetoothAdapter!!
 
     /** Main looper handler, shared so dispose clears every helper's callbacks. */
     protected val handler: Handler get() = support.handler

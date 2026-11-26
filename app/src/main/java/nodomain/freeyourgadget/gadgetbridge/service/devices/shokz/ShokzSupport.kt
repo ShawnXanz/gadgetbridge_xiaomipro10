@@ -62,7 +62,7 @@ class ShokzSupport : AbstractHeadphoneBTBRDeviceSupport(LOG, MAX_MTU) {
         return true
     }
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         setupMultipointBroadcastReceiver()
     }

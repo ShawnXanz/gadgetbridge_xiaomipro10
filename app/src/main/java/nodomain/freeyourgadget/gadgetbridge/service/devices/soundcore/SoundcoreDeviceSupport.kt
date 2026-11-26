@@ -151,7 +151,7 @@ open class SoundcoreDeviceSupport : AbstractHeadphoneSerialDeviceSupportV2<Sound
         builder.queue()
     }
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
 
         val coordinator = gbDevice.deviceCoordinator as? SoundcoreEarbudsCoordinator

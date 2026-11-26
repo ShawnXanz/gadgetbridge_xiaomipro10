@@ -252,9 +252,9 @@ class Stratos4ProLights(
             return false
         }
         // Longest command is 32 bytes; at the default MTU it would be cut and the rest run.
-        val max = AbstractBTLEDeviceSupport.calcMaxWriteChunk(support.mtu)
+        val max = AbstractBTLEDeviceSupport.calcMaxWriteChunk(support.MTU)
         if (max < MAX_FRAME_SIZE) {
-            LOG.warn("lights: MTU {} too small for a {} byte command", support.mtu, MAX_FRAME_SIZE)
+            LOG.warn("lights: MTU {} too small for a {} byte command", support.MTU, MAX_FRAME_SIZE)
             return false
         }
         return true

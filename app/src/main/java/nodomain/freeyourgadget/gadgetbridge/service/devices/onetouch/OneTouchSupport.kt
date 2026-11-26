@@ -72,7 +72,7 @@ class OneTouchSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
     override fun setContext(
         gbDevice: GBDevice,
-        btAdapter: BluetoothAdapter,
+        btAdapter: BluetoothAdapter?,
         context: Context
     ) {
         super.setContext(gbDevice, btAdapter, context)

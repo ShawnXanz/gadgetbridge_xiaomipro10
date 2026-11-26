@@ -82,7 +82,8 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     @Volatile
     private var measurementHasResult = false
     private var fetchAfterHistory = false
-    override fun getCoordinator(): NxWearB8Coordinator = super.getCoordinator() as NxWearB8Coordinator
+    override val coordinator: NxWearB8Coordinator
+        get() = super.coordinator as NxWearB8Coordinator
 
     init {
         addSupportedService(SERVICE_CHARACTERISTIC)
@@ -104,19 +105,19 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         // subscribe to all discovered services. B8 uses only F618/B001 notifications.
         // This bypasses the API's read/write lookup, but preserves notification forwarding.
         characteristics = gatt.services
-            .filter { it.uuid in getSupportedServices() }
+            .filter { it.uuid in supportedServices }
             .flatMap { it.characteristics }
             .associateBy { it.uuid }
         if (getCharacteristic(RESPONSE_CHARACTERISTIC) == null || getCharacteristic(WRITE_CHARACTERISTIC) == null) {
             LOG.error("Nx Wear B8 measurement service is missing its notification/write characteristics")
             return
         }
-        if (getDevice().state.compareTo(GBDevice.State.INITIALIZING) >= 0) return
+        if (device.state.compareTo(GBDevice.State.INITIALIZING) >= 0) return
         val builder = createTransactionBuilder("Initialize Nx Wear B8")
         initializeDevice(builder)
-        if (getCoordinator().supportsConnectionPriority()) {
+        if (coordinator.supportsConnectionPriority()) {
             builder.requestConnectionPriority(
-                if (getDevicePrefs().getConnectionPriorityLowPower()) BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER
+                if (devicePrefs.getConnectionPriorityLowPower()) BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER
                 else BluetoothGatt.CONNECTION_PRIORITY_BALANCED,
             )
         }
@@ -134,7 +135,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         activeMeasurement = null
         measurementTimeoutHandler.removeCallbacks(measurementTimeout)
         builder.setDeviceState(GBDevice.State.INITIALIZING)
-        builder.requestMtu(getCoordinator().getMtu())
+        builder.requestMtu(coordinator.getMtu())
         builder.notify(RESPONSE_CHARACTERISTIC, true)
         getCharacteristic(WRITE_CHARACTERISTIC)?.writeType = BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
         builder.write(WRITE_CHARACTERISTIC, *NxWearProtocol.encodeInitializationBootstrap(buildBootstrap()))
@@ -161,8 +162,8 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         if (config in HEALTH_CONFIG_KEYS) writeDetectionSettings(builder)
         if (config in WRIST_WAKE_CONFIG_KEYS) {
             if (config == NxWearB8Coordinator.PREF_LIFT_ENABLED) {
-                val enabled = getDevicePrefs().getBoolean(NxWearB8Coordinator.PREF_LIFT_ENABLED, false)
-                getDevicePrefs().preferences.edit()
+                val enabled = devicePrefs.getBoolean(NxWearB8Coordinator.PREF_LIFT_ENABLED, false)
+                devicePrefs.preferences.edit()
                     .putString(DeviceSettingsPreferenceConst.PREF_ACTIVATE_DISPLAY_ON_LIFT, if (enabled) "scheduled" else "off")
                     .apply()
             }
@@ -176,12 +177,12 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
 
     @Synchronized
     private fun setExerciseRunning(starting: Boolean) {
-        if (!isConnected()) return
+        if (!isConnected) return
         try {
-            val store = NxWearWorkoutStore(getDevice())
+            val store = NxWearWorkoutStore(device)
             val now = System.currentTimeMillis()
             val workout = if (starting) {
-                val type = getDevicePrefs()
+                val type = devicePrefs
                     .getString(NxWearB8Coordinator.PREF_EXERCISE_SPORT, NxWearSportSession.OUTDOOR_RUNNING.toString())
                     ?.toIntOrNull()
                     ?.takeIf { selected -> NxWearSportSession.SPORTS.any { it.type == selected } }
@@ -194,7 +195,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                 restoreExerciseState()
                 return
             }
-            getDevicePrefs().preferences.edit()
+            devicePrefs.preferences.edit()
                 .putBoolean(NxWearB8Coordinator.PREF_EXERCISE_RUNNING, starting).apply()
             // Persist the immutable session before sending a command: support recreation must not
             // replace its type with a later settings selection or lose its original start time.
@@ -205,7 +206,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                         if (starting) NxWearSportSession.START else NxWearSportSession.STOP,
                         workout.durationSeconds?.coerceAtMost(0xffff_ffffL) ?: 0L),
                 ).queue()
-            GB.signalActivityDataFinish(getDevice())
+            GB.signalActivityDataFinish(device)
             if (!starting) {
                 enrichWorkouts()
                 if (historyFetchActive) fetchAfterHistory = true
@@ -218,8 +219,8 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun restoreExerciseState() {
         try {
-            val running = NxWearWorkoutStore(getDevice()).active() != null
-            getDevicePrefs().preferences.edit()
+            val running = NxWearWorkoutStore(device).active() != null
+            devicePrefs.preferences.edit()
                 .putBoolean(NxWearB8Coordinator.PREF_EXERCISE_RUNNING, running).apply()
         } catch (e: Exception) {
             LOG.error("Unable to recover Nx Wear B8 workout session", e)
@@ -233,24 +234,24 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                     ?: NxWearHeartRateReading.parse(it)?.map { reading -> reading.timestampMillis }
             }
             if (packet != null && timestamps.isNullOrEmpty()) return
-            NxWearWorkoutStore(getDevice()).enrich(timestamps?.minOrNull() ?: 0,
+            NxWearWorkoutStore(device).enrich(timestamps?.minOrNull() ?: 0,
                 timestamps?.maxOrNull() ?: Long.MAX_VALUE)
-            GB.signalActivityDataFinish(getDevice())
+            GB.signalActivityDataFinish(device)
         } catch (e: Exception) {
             LOG.error("Unable to enrich Nx Wear B8 workouts", e)
         }
     }
 
     private fun writeShakeCameraSettings() {
-        if (!isConnected()) return
-        val enabled = getDevicePrefs().getBoolean(NxWearB8Coordinator.PREF_SHAKE_TO_TAKE_PICTURE, false)
+        if (!isConnected) return
+        val enabled = devicePrefs.getBoolean(NxWearB8Coordinator.PREF_SHAKE_TO_TAKE_PICTURE, false)
         createTransactionBuilder("${if (enabled) "Enable" else "Disable"} Nx Wear B8 shake camera")
             .write(WRITE_CHARACTERISTIC, *NxWearProtocol.encodeShakeCamera(enabled))
             .queue()
     }
 
     override fun onFetchRecordedData(dataTypes: Int) {
-        if (!isConnected() || dataTypes and RecordedDataTypes.TYPE_ACTIVITY == 0 ||
+        if (!isConnected || dataTypes and RecordedDataTypes.TYPE_ACTIVITY == 0 ||
             !historySync.isComplete || historyFetchActive) return
         liveActivityPacket = null
         historySync.beginFetch()
@@ -262,7 +263,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     override fun onFactoryReset() {
-        if (!isConnected()) return
+        if (!isConnected) return
         createTransactionBuilder("Factory reset Nx Wear B8")
             .write(WRITE_CHARACTERISTIC, *NxWearProtocol.encodeFactoryReset())
             .queue()
@@ -270,8 +271,8 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun startHistoryFetch() {
         historyFetchActive = true
-        getDevice().setBusyTask(R.string.busy_task_fetch_activity_data, getContext())
-        getDevice().sendDeviceUpdateIntent(getContext())
+        device.setBusyTask(R.string.busy_task_fetch_activity_data, context)
+        device.sendDeviceUpdateIntent(context)
         historyTimeoutHandler.postDelayed(historyTimeout, HISTORY_TIMEOUT_MS)
     }
 
@@ -282,25 +283,25 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         historyFetchActive = false
         historySync.finish()
         liveActivityPacket = null
-        getDevice().unsetBusyTask()
-        getDevice().sendDeviceUpdateIntent(getContext())
-        GB.signalActivityDataFinish(getDevice())
+        device.unsetBusyTask()
+        device.sendDeviceUpdateIntent(context)
+        GB.signalActivityDataFinish(device)
         enrichWorkouts()
         if (synchronizeCallStateAfterInitialization) {
             synchronizeCallStateAfterInitialization = false
             synchronizeIdleCallState()
         }
-        if (fetchAfterHistory && isConnected()) {
+        if (fetchAfterHistory && isConnected) {
             fetchAfterHistory = false
             onFetchRecordedData(RecordedDataTypes.TYPE_ACTIVITY)
         }
     }
 
     private fun synchronizeIdleCallState() {
-        if (!isConnected()) return
-        val audio = getContext().getSystemService(AudioManager::class.java) ?: return
+        if (!isConnected) return
+        val audio = context.getSystemService(AudioManager::class.java) ?: return
         if (audio.mode != AudioManager.MODE_NORMAL) return
-        val telecom = getContext().getSystemService(TelecomManager::class.java) ?: return
+        val telecom = context.getSystemService(TelecomManager::class.java) ?: return
         val isInCall = try {
             telecom.isInCall
         } catch (e: SecurityException) {
@@ -333,7 +334,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     override fun onSetTime() {
-        if (!GBApplication.getPrefs().syncTime() || !isConnected()) return
+        if (!GBApplication.getPrefs().syncTime() || !isConnected) return
 
         createTransactionBuilder("Synchronize Nx Wear B8 clock")
             .also { writeClockSettings(it) }
@@ -347,7 +348,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     override fun onSetCallState(callSpec: CallSpec) {
-        if (!isConnected()) return
+        if (!isConnected) return
         val packet = when (callSpec.command) {
             CallSpec.CALL_INCOMING -> NxWearProtocol.encodeIncomingCall(System.currentTimeMillis(), callSpec.name, callSpec.number)
             CallSpec.CALL_REJECT, CallSpec.CALL_END -> NxWearProtocol.encodeCallEnded()
@@ -381,7 +382,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
 
     @Synchronized
     private fun startMeasurement(dataType: Int): Boolean {
-        if (!isConnected()) {
+        if (!isConnected) {
             reportMeasurementFailure()
             return false
         }
@@ -402,7 +403,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     @Synchronized
     private fun cancelMeasurement(dataType: Int) {
         if (activeMeasurement == dataType) clearActiveMeasurement()
-        if (!isConnected()) return
+        if (!isConnected) return
         createTransactionBuilder("Cancel Nx Wear B8 measurement")
             .write(WRITE_CHARACTERISTIC, *NxWearProtocol.encodeMeasurement(dataType, false))
             .queue()
@@ -415,9 +416,9 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun reportMeasurementFailure() {
-        val error = getContext().getString(R.string.nx_wear_b8_measurement_failed)
+        val error = context.getString(R.string.nx_wear_b8_measurement_failed)
         publishMeasurementResult(error)
-        GB.toast(getContext(), error, Toast.LENGTH_LONG, GB.WARN)
+        GB.toast(context, error, Toast.LENGTH_LONG, GB.WARN)
     }
 
     override fun onCharacteristicChanged(
@@ -446,7 +447,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                 }
                 NxWearProtocol.isShakeCameraEvent(packet) -> {
                     acknowledgeMeasurementPacket(requireNotNull(packet.sequence), NxWearDataType.SHAKE_CAMERA)
-                    if (!getDevicePrefs().getBoolean(NxWearB8Coordinator.PREF_SHAKE_TO_TAKE_PICTURE, false)) {
+                    if (!devicePrefs.getBoolean(NxWearB8Coordinator.PREF_SHAKE_TO_TAKE_PICTURE, false)) {
                         LOG.debug("Ignoring Nx Wear B8 shake-to-camera event while disabled")
                         return true
                     }
@@ -510,14 +511,14 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         if (valid.isEmpty()) return
         if (activeMeasurement == NxWearDataType.STRESS) {
             clearActiveMeasurement()
-            publishMeasurementResult(getContext().getString(R.string.nx_wear_b8_stress_result, valid.last().stress))
+            publishMeasurementResult(context.getString(R.string.nx_wear_b8_stress_result, valid.last().stress))
         }
         try {
             withSampleIdentity { session, deviceId, userId ->
                 val samples = valid.map { GenericStressSample(it.timestampMillis, deviceId, userId, it.stress) }
-                GenericStressSampleProvider(getDevice(), session).addSamples(samples)
+                GenericStressSampleProvider(device, session).addSamples(samples)
             }
-            GB.signalActivityDataFinish(getDevice())
+            GB.signalActivityDataFinish(device)
         } catch (e: Exception) {
             LOG.error("Unable to save Nx Wear B8 stress reading", e)
         }
@@ -532,21 +533,21 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         if (valid.isEmpty()) return
         if (notifyResult && activeMeasurement == NxWearDataType.SPO2) {
             clearActiveMeasurement()
-            publishMeasurementResult(getContext().getString(R.string.nx_wear_b8_spo2_result, valid.last().value))
+            publishMeasurementResult(context.getString(R.string.nx_wear_b8_spo2_result, valid.last().value))
         }
         try {
             withSampleIdentity { session, deviceId, userId ->
                 val samples = valid.map { GenericSpo2Sample(it.timestampMillis, deviceId, userId, it.value) }
-                GenericSpo2SampleProvider(getDevice(), session).addSamples(samples)
+                GenericSpo2SampleProvider(device, session).addSamples(samples)
             }
-            GB.signalActivityDataFinish(getDevice())
+            GB.signalActivityDataFinish(device)
         } catch (e: Exception) {
             LOG.error("Unable to save Nx Wear B8 blood oxygen reading", e)
         }
     }
 
     private fun publishMeasurementResult(value: String) {
-        val prefs = getDevicePrefs().preferences
+        val prefs = devicePrefs.preferences
         prefs.edit()
             .putString(NxWearB8Coordinator.PREF_MEASUREMENT_RESULT, value)
             .apply()
@@ -581,9 +582,9 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
             try {
                 withSampleIdentity { session, deviceId, userId ->
                     val samples = valid.map { GenericHeartRateSample(it.timestampMillis, deviceId, userId, it.bpm) }
-                    GenericHeartRateSampleProvider(getDevice(), session).addSamples(samples)
+                    GenericHeartRateSampleProvider(device, session).addSamples(samples)
                 }
-                GB.signalActivityDataFinish(getDevice())
+                GB.signalActivityDataFinish(device)
             } catch (e: Exception) {
                 LOG.error("Unable to save Nx Wear B8 heart rate reading", e)
             }
@@ -596,10 +597,10 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
         // Keep the sensor running until the one-shot timeout or an explicit realtime stop.
         for (reading in valid) {
             val intent = Intent(DeviceService.ACTION_REALTIME_SAMPLES)
-                .putExtra(GBDevice.EXTRA_DEVICE, getDevice())
+                .putExtra(GBDevice.EXTRA_DEVICE, device)
                 .putExtra(DeviceService.EXTRA_REALTIME_SAMPLE, reading as java.io.Serializable)
                 .putExtra(DeviceService.EXTRA_TIMESTAMP, reading.timestampMillis)
-            LocalBroadcastManager.getInstance(getContext()).sendBroadcast(intent)
+            LocalBroadcastManager.getInstance(context).sendBroadcast(intent)
         }
     }
 
@@ -642,7 +643,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     private fun withSampleIdentity(block: (DaoSession, Long, Long) -> Unit) {
         GBApplication.acquireDB().use { db ->
             val session = db.daoSession
-            val deviceId = requireNotNull(DBHelper.getDevice(getDevice(), session).id)
+            val deviceId = requireNotNull(DBHelper.getDevice(device, session).id)
             val userId = requireNotNull(DBHelper.getUser(session).id)
             block(session, deviceId, userId)
         }
@@ -660,7 +661,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                     ))
                 }
             }
-            GB.signalActivityDataFinish(getDevice())
+            GB.signalActivityDataFinish(device)
         } catch (e: Exception) {
             LOG.error("Failed to persist Nx Wear B8 walking activity", e)
         }
@@ -674,7 +675,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                 val samples = readings.map {
                     GenericSleepStageSample(it.timestampMillis, deviceId, userId, it.durationMinutes, it.kind.code)
                 }
-                GenericSleepStageSampleProvider(getDevice(), session).addSamples(samples)
+                GenericSleepStageSampleProvider(device, session).addSamples(samples)
             }
         } catch (e: Exception) {
             LOG.error("Unable to save Nx Wear B8 sleep history", e)
@@ -714,8 +715,8 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun applyDeviceSync(sync: NxWearDeviceSync) {
         sync.firmwareVersion?.let {
-            getDevice().setFirmwareVersion(it)
-            getDevice().sendDeviceUpdateIntent(getContext())
+            device.setFirmwareVersion(it)
+            device.sendDeviceUpdateIntent(context)
         }
         if (sync.batteryLevel != null && sync.batteryStatus != null) {
             evaluateGBDeviceEvent(GBDeviceEventBatteryInfo().apply {
@@ -723,7 +724,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
                 state = NxWearProtocol.batteryStateForStatus(sync.batteryStatus)
             })
         }
-        val editor = getDevicePrefs().getPreferences().edit()
+        val editor = devicePrefs.getPreferences().edit()
         sync.heartRateEnabled?.let { editor.putBoolean(DeviceSettingsPreferenceConst.PREF_HEARTRATE_AUTOMATIC_ENABLE, it) }
         sync.heartRateIntervalMinutes?.let { editor.putString(DeviceSettingsPreferenceConst.PREF_HEARTRATE_MEASUREMENT_INTERVAL, (it * 60).toString()) }
         sync.spo2Enabled?.let { editor.putBoolean(DeviceSettingsPreferenceConst.PREF_SPO2_ALL_DAY_MONITORING, it) }
@@ -750,7 +751,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun writeDetectionSettings(builder: TransactionBuilder) {
-        val prefs = getDevicePrefs()
+        val prefs = devicePrefs
         val heartRateEnabled = prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_HEARTRATE_AUTOMATIC_ENABLE, false)
         val spo2Enabled = prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_SPO2_ALL_DAY_MONITORING, false)
         val intervalSeconds = prefs.getString(
@@ -776,7 +777,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun is24Hour(): Boolean {
-        val timeFormat = getDevicePrefs().getString(
+        val timeFormat = devicePrefs.getString(
             DeviceSettingsPreferenceConst.PREF_TIMEFORMAT,
             DeviceSettingsPreferenceConst.PREF_TIMEFORMAT_AUTO,
         )
@@ -808,7 +809,7 @@ class NxWearB8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun writeWristWakeSettings(builder: TransactionBuilder) {
-        val prefs = getDevicePrefs()
+        val prefs = devicePrefs
         val enabled = prefs.getBoolean(NxWearB8Coordinator.PREF_LIFT_ENABLED, false)
         val start = prefs.getString(
             DeviceSettingsPreferenceConst.PREF_DISPLAY_ON_LIFT_START, "09:00",

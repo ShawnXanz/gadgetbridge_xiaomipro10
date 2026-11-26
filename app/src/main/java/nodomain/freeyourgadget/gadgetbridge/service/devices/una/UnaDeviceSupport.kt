@@ -401,7 +401,7 @@ class UnaDeviceSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun sendCansResponse(payload: ByteArray) {
         val builder = createTransactionBuilder("cans response")
-        for (fragment in UnaCansProtocol.fragment(payload, mtu - ATT_WRITE_OVERHEAD)) {
+        for (fragment in UnaCansProtocol.fragment(payload, MTU - ATT_WRITE_OVERHEAD)) {
             builder.write(UnaConstants.UUID_CHARACTERISTIC_CANS_COMMAND, *fragment)
         }
         builder.queue()

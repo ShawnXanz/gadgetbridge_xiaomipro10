@@ -144,7 +144,7 @@ open class F8Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     override fun onCharacteristicChanged(
-        gatt: BluetoothGatt?,
+        gatt: BluetoothGatt,
         characteristic: BluetoothGattCharacteristic,
         value: ByteArray
     ): Boolean {

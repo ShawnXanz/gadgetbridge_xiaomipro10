@@ -302,16 +302,15 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
 
     override fun useAutoConnect(): Boolean = true
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         if (coordinator.supportsMultipointPairing()) {
             registerMultipointReceiver()
         }
     }
 
-    override fun getCoordinator(): JabraEvolve255Coordinator {
-        return device.deviceCoordinator as JabraEvolve255Coordinator
-    }
+    override val coordinator: JabraEvolve255Coordinator
+        get() = device.deviceCoordinator as JabraEvolve255Coordinator
 
     // ── Connection lifecycle ──────────────────────────────────────────────────
 

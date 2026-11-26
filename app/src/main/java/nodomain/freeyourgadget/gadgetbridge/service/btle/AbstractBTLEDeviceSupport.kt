@@ -15,23 +15,37 @@
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 
-package nodomain.freeyourgadget.gadgetbridge.service.btle;
+package nodomain.freeyourgadget.gadgetbridge.service.btle
 
-import android.bluetooth.BluetoothGatt;
-import android.bluetooth.BluetoothGattCharacteristic;
-import android.bluetooth.BluetoothProfile;
-import android.os.Build;
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothProfile
+import android.os.Build
 
-import androidx.annotation.IntRange;
-import androidx.annotation.Nullable;
+import androidx.annotation.IntRange
+import androidx.annotation.Nullable
 
-import java.util.UUID;
+import java.util.UUID
 
-import nodomain.freeyourgadget.gadgetbridge.service.AbstractBluetoothDeviceSupport;
+import nodomain.freeyourgadget.gadgetbridge.service.AbstractBluetoothDeviceSupport
 
-public abstract class AbstractBTLEDeviceSupport extends AbstractBluetoothDeviceSupport
-        implements GattCallback, GattServerCallback {
-    public static final String BASE_UUID = "0000%s-0000-1000-8000-00805f9b34fb";
+abstract class AbstractBTLEDeviceSupport : AbstractBluetoothDeviceSupport(), GattCallback, GattServerCallback {
+    companion object {
+        const val BASE_UUID = "0000%s-0000-1000-8000-00805f9b34fb"
+
+        /// the maximum payload length supported for one write action
+        @JvmStatic
+        @IntRange(from = 20L, to = 512L)
+        fun calcMaxWriteChunk(mtu: Int): Int {
+            // the minimum MTU is 23 (Bluetooth spec)
+            val safeMtu = Math.max(23, mtu)
+
+            // GATT_MAX_ATTR_LEN: no larger than 512 (Bluetooth spec)
+            // MTU: overhead of simple write must be supported. Some other operations like
+            //      ATT_PREPARE_WRITE_REQ have even larger overhead so the max BLE MTU is larger than 512+3
+            return Math.min(512, safeMtu - 3)
+        }
+    }
 
     /**
      * Returns whether the gatt callback should be implicitly set to the one on the transaction,
@@ -41,9 +55,7 @@ public abstract class AbstractBTLEDeviceSupport extends AbstractBluetoothDeviceS
      * more information. This is false by default, but we are making it configurable to avoid breaking
      * older devices that rely on this behavior, so all older devices got this overridden to true.
      */
-    public boolean getImplicitCallbackModify() {
-        return false;
-    }
+    open fun getImplicitCallbackModify(): Boolean = false
 
     /**
      * Whether to send a write request response to the device, if requested. The standard actually
@@ -54,48 +66,34 @@ public abstract class AbstractBTLEDeviceSupport extends AbstractBluetoothDeviceS
      *
      * @return whether to send write request responses, if a response is requested
      */
-    public boolean getSendWriteRequestResponse() {
-        return true;
-    }
+    open fun getSendWriteRequestResponse(): Boolean = true
 
     /**
-     * {@link BluetoothProfile#STATE_CONNECTED} is posted after the connection has been opened but
+     * [BluetoothProfile.STATE_CONNECTED] is posted after the connection has been opened but
      * BEFORE encryption was established and Service Changed Indication processed.
      * Android will NOT notify the application when that is completed. GB has to wait before calling
-     * {@link BluetoothGatt#getServices} and {@link BluetoothGatt#discoverServices} or risk
+     * [BluetoothGatt.getServices] and [BluetoothGatt.discoverServices] or risk
      * outdated services from Android or connection termination due to concurrent GATT requests.
-     * <p>
+     *
      * The general Android implementation changed significantly at least in Android 8 and 15.
      * Some vendors also heavily customize Bluetooth so use a longer, conservative delay.
      *
      * @return milliseconds
      */
-    public long getServiceDiscoveryDelay(boolean bonded) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return bonded ? 1600L : 300L;
+    open fun getServiceDiscoveryDelay(bonded: Boolean): Long {
+        return if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            if (bonded) 1600L else 300L
         } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            return 300L;
+            300L
         } else {
-            return bonded ? 1000L : 300L;
+            if (bonded) 1000L else 300L
         }
     }
 
-    abstract BtLEQueue getQueue(int deviceIdx);
+    protected abstract fun getQueue(deviceIdx: Int): BtLEQueue?
 
     @Nullable
-    abstract BluetoothGattCharacteristic getCharacteristic(@Nullable UUID uuid, int deviceIdx);
+    protected abstract fun getCharacteristic(@Nullable uuid: UUID?, deviceIdx: Int): BluetoothGattCharacteristic?
 
-    public abstract int getMTU(int deviceIdx);
-
-    /// the maximum payload length supported for one write action
-    @IntRange(from = 20L, to = 512L)
-    public static int calcMaxWriteChunk(int mtu) {
-        // the minimum MTU is 23 (Bluetooth spec)
-        int safeMtu = Math.max(23, mtu);
-
-        // GATT_MAX_ATTR_LEN: no larger than 512 (Bluetooth spec)
-        // MTU: overhead of simple write must be supported. Some other operations like
-        //      ATT_PREPARE_WRITE_REQ have even larger overhead so the max BLE MTU is larger than 512+3
-        return Math.min(512, safeMtu - 3);
-    }
+    abstract fun getMTU(deviceIdx: Int): Int
 }

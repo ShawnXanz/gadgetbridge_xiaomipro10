@@ -50,7 +50,7 @@ class DjiBleSupport : AbstractBTLESingleDeviceSupport(LOG) {
         addSupportedService(UUID_SERVICE_DJI)
     }
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         if (!coordinator.supportsGallery(gbDevice)) {
             return
@@ -84,9 +84,8 @@ class DjiBleSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
     override fun useAutoConnect(): Boolean = true
 
-    override fun getDevicePrefs(): DjiPrefs {
-        return DjiPrefs(GBApplication.getDeviceSpecificSharedPrefs(device.address), device)
-    }
+    override val devicePrefs: DjiPrefs
+        get() = DjiPrefs(GBApplication.getDeviceSpecificSharedPrefs(device.address), device)
 
     override fun initializeDevice(builder: TransactionBuilder): TransactionBuilder {
         reassembler.reset()

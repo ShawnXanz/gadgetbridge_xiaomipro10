@@ -16,118 +16,103 @@
 
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
-package nodomain.freeyourgadget.gadgetbridge.service.btle;
+package nodomain.freeyourgadget.gadgetbridge.service.btle
 
-import static nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst.PREFS_DEVICE_GATT_SYNCHRONOUS_WRITES;
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothGattDescriptor
+import android.bluetooth.BluetoothGattService
+import android.content.Context
 
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
-import android.bluetooth.BluetoothGatt;
-import android.bluetooth.BluetoothGattCharacteristic;
-import android.bluetooth.BluetoothGattDescriptor;
-import android.bluetooth.BluetoothGattService;
-import android.content.Context;
+import androidx.annotation.CallSuper
+import androidx.annotation.NonNull
+import androidx.annotation.Nullable
 
-import androidx.annotation.CallSuper;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+import org.slf4j.Logger
 
-import org.slf4j.Logger;
+import java.io.IOException
+import java.util.ArrayList
+import java.util.HashMap
+import java.util.HashSet
+import java.util.UUID
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-
-import nodomain.freeyourgadget.gadgetbridge.GBApplication;
-import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
-import nodomain.freeyourgadget.gadgetbridge.service.btle.actions.CheckInitializedAction;
-import nodomain.freeyourgadget.gadgetbridge.service.btle.profiles.AbstractBleProfile;
-import nodomain.freeyourgadget.gadgetbridge.util.GB;
-import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
+import nodomain.freeyourgadget.gadgetbridge.GBApplication
+import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst.PREFS_DEVICE_GATT_SYNCHRONOUS_WRITES
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
+import nodomain.freeyourgadget.gadgetbridge.service.btle.actions.CheckInitializedAction
+import nodomain.freeyourgadget.gadgetbridge.service.btle.profiles.AbstractBleProfile
+import nodomain.freeyourgadget.gadgetbridge.util.GB
+import nodomain.freeyourgadget.gadgetbridge.util.Prefs
 
 /**
  * Abstract base class for all devices connected through Bluetooth Low Energy (LE) aka
  * Bluetooth Smart.
- * <p/>
- * The connection to the device and all communication is made with a generic {@link BtLEQueue}.
- * Messages to the device are encoded as {@link BtLEAction actions} or {@link BtLEServerAction actions}
- * that are grouped with a {@link Transaction} or {@link ServerTransaction} and sent via {@link BtLEQueue}.
+ *
+ * The connection to the device and all communication is made with a generic [BtLEQueue].
+ * Messages to the device are encoded as [BtLEAction] or [BtLEServerAction] actions
+ * that are grouped with a [Transaction] or [ServerTransaction] and sent via [BtLEQueue].
  *
  * @see TransactionBuilder
  * @see BtLEQueue
  */
-public abstract class AbstractBTLESingleDeviceSupport extends AbstractBTLEDeviceSupport {
-    private int mMTU = 23;
-    private BtLEQueue mQueue;
-    private Map<UUID, BluetoothGattCharacteristic> mAvailableCharacteristics;
-    private final Set<UUID> mSupportedServices = new HashSet<>(4);
-    private final Set<BluetoothGattService> mSupportedServerServices = new HashSet<>(4);
-    private final Logger logger;
+abstract class AbstractBTLESingleDeviceSupport(logger: Logger?) : AbstractBTLEDeviceSupport() {
+    private var mMTU = 23
+    private var mQueue: BtLEQueue? = null
+    private var mAvailableCharacteristics: MutableMap<UUID, BluetoothGattCharacteristic>? = null
+    private val mSupportedServices: MutableSet<UUID> = HashSet(4)
+    private val mSupportedServerServices: MutableSet<BluetoothGattService> = HashSet(4)
+    private val logger: Logger = logger ?: throw IllegalArgumentException("logger must not be null")
 
-    private final List<AbstractBleProfile<?>> mSupportedProfiles = new ArrayList<>();
-    private final Object characteristicsMonitor = new Object();
+    private val mSupportedProfiles: MutableList<AbstractBleProfile<*>> = ArrayList()
+    private val characteristicsMonitor: Any = Any()
 
-    /// used to guard {@link #connect()}, {@link #disconnect()} and {@link #dispose()}
-    protected final Object ConnectionMonitor = new Object();
+    /// used to guard [connect], [disconnect] and [dispose]
+    @JvmField
+    protected val ConnectionMonitor: Any = Any()
 
-    private BleIntentApi bleApi = null;
+    private var bleApi: BleIntentApi? = null
 
-    public AbstractBTLESingleDeviceSupport(Logger logger) {
-        this.logger = logger;
-        if (logger == null) {
-            throw new IllegalArgumentException("logger must not be null");
-        }
-    }
-
-    /// Device specific code usually should {@code synchronize()} on {@link #ConnectionMonitor}.
-    /// @see AbstractBTLEDeviceSupport#connect()
+    /// Device specific code usually should synchronize on [ConnectionMonitor].
+    /// @see AbstractBTLEDeviceSupport.connect
     @CallSuper
-    @Override
-    public boolean connect() {
-        synchronized (ConnectionMonitor) {
+    override fun connect(): Boolean {
+        synchronized(ConnectionMonitor) {
             if (mQueue == null) {
-                mQueue = new BtLEQueue(getDevice(), mSupportedServerServices, this);
+                mQueue = BtLEQueue(getDevice(), mSupportedServerServices, this)
             }
 
-            return mQueue.connect();
+            return mQueue!!.connect()
         }
     }
 
     /// Disconnects, but doesn't dispose.
-    /// <p>
-    /// Device specific code usually should {@code synchronize()} on {@link #ConnectionMonitor}.
-    /// </p>
+    ///
+    /// Device specific code usually should synchronize on [ConnectionMonitor].
     @CallSuper
-    public void disconnect() {
-        synchronized (ConnectionMonitor) {
-            if (mQueue != null) {
-                mQueue.disconnect();
+    open fun disconnect() {
+        synchronized(ConnectionMonitor) {
+            val queue = mQueue
+            if (queue != null) {
+                queue.disconnect()
             }
         }
     }
 
-    @Override
-    public void onSendConfiguration(String config) {
-        super.onSendConfiguration(config);
+    override fun onSendConfiguration(config: String) {
+        super.onSendConfiguration(config)
 
-        if (bleApi != null) {
-            bleApi.onSendConfiguration(config);
-        }
+        bleApi?.onSendConfiguration(config)
     }
 
     @CallSuper
-    @Override
-    public void setContext(GBDevice gbDevice, BluetoothAdapter btAdapter, Context context) {
-        super.setContext(gbDevice, btAdapter, context);
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
+        super.setContext(gbDevice, btAdapter, context)
 
-        if(BleIntentApi.isEnabled(gbDevice)) {
-            bleApi = new BleIntentApi(this, 0);
-            bleApi.handleBLEApiPrefs();
+        if (BleIntentApi.isEnabled(gbDevice)) {
+            bleApi = BleIntentApi(this, 0)
+            bleApi!!.handleBLEApiPrefs()
         }
     }
 
@@ -138,97 +123,86 @@ public abstract class AbstractBTLESingleDeviceSupport extends AbstractBTLEDevice
      *
      * @return the same builder as passed as the argument
      */
-    @NonNull
-    protected TransactionBuilder initializeDevice(@NonNull TransactionBuilder builder) {
-        return builder;
-    }
+    protected open fun initializeDevice(builder: TransactionBuilder): TransactionBuilder = builder
 
-    /// Device specific code usually should {@code synchronize()} on {@link #ConnectionMonitor}.
-    /// @see AbstractBTLEDeviceSupport#dispose()
+    /// Device specific code usually should synchronize on [ConnectionMonitor].
+    /// @see AbstractBTLEDeviceSupport.dispose
     @CallSuper
-    @Override
-    public void dispose() {
-        synchronized (ConnectionMonitor) {
-            if (mQueue != null) {
-                mQueue.dispose();
-                mQueue = null;
+    override fun dispose() {
+        synchronized(ConnectionMonitor) {
+            val queue = mQueue
+            if (queue != null) {
+                queue.dispose()
+                mQueue = null
             }
 
-            if (bleApi != null) {
-                bleApi.dispose();
-            }
+            bleApi?.dispose()
         }
     }
 
-    @NonNull
-    public TransactionBuilder createTransactionBuilder(@NonNull String taskName) {
-        return new TransactionBuilder(taskName, this, 0);
+    open fun createTransactionBuilder(taskName: String): TransactionBuilder {
+        return TransactionBuilder(taskName, this, 0)
     }
 
-    @Override
-    public boolean isConnected(){
+    override fun isConnected(): Boolean {
         // in a multithreaded environment the queue knows
         // best about the up-to-date connection status
-        return (mQueue != null) && mQueue.isConnected();
+        return mQueue?.isConnected() == true
     }
 
     /**
      * Send commands like this to the device:
-     * <p>
-     * <code>performInitialized("sms notification").write(someCharacteristic, someByteArray).queue();</code>
-     * </p>
-     * This will asynchronously
-     * <ul>
-     * <li>connect to the device (if necessary)</li>
-     * <li>initialize the device (if necessary)</li>
-     * <li>execute the commands collected with the returned transaction builder</li>
-     * </ul>
      *
-     * @see TransactionBuilder#queueConnected()
-     * @see #initializeDevice(TransactionBuilder)
+     * `performInitialized("sms notification").write(someCharacteristic, someByteArray).queue();`
+     *
+     * This will asynchronously
+     * - connect to the device (if necessary)
+     * - initialize the device (if necessary)
+     * - execute the commands collected with the returned transaction builder
+     *
+     * @see TransactionBuilder.queueConnected
+     * @see initializeDevice
      */
-    @NonNull
-    public TransactionBuilder performInitialized(@NonNull String taskName) throws IOException {
+    @Throws(IOException::class)
+    open fun performInitialized(taskName: String): TransactionBuilder {
         if (!isConnected()) {
-            logger.debug("Connecting to device for {}", taskName);
+            logger.debug("Connecting to device for {}", taskName)
             if (!connect()) {
-                throw new IOException("1: Unable to connect to device: " + getDevice());
+                throw IOException("1: Unable to connect to device: ${getDevice()}")
             }
         }
         if (!isInitialized()) {
-            logger.debug("Initializing device for {}", taskName);
+            logger.debug("Initializing device for {}", taskName)
             // first, add a transaction that performs device initialization
-            TransactionBuilder builder = createTransactionBuilder("performInitialized");
-            builder.add(new CheckInitializedAction(getDevice()));
-            initializeDevice(builder);
-            builder.queue();
+            val builder = createTransactionBuilder("performInitialized")
+            builder.add(CheckInitializedAction(getDevice()))
+            initializeDevice(builder)
+            builder.queue()
         }
-        return createTransactionBuilder(taskName);
+        return createTransactionBuilder(taskName)
     }
 
-    public ServerTransactionBuilder createServerTransactionBuilder(String taskName) {
-        return new ServerTransactionBuilder(taskName);
+    open fun createServerTransactionBuilder(taskName: String): ServerTransactionBuilder {
+        return ServerTransactionBuilder(taskName)
     }
 
-    public ServerTransactionBuilder performServer(String taskName) throws IOException {
+    @Throws(IOException::class)
+    open fun performServer(taskName: String): ServerTransactionBuilder {
         if (!isConnected()) {
-            if(!connect()) {
-                throw new IOException("1: Unable to connect to device: " + getDevice());
+            if (!connect()) {
+                throw IOException("1: Unable to connect to device: ${getDevice()}")
             }
         }
-        return createServerTransactionBuilder(taskName);
+        return createServerTransactionBuilder(taskName)
     }
 
-    public BtLEQueue getQueue() {
-        return mQueue;
-    }
+    open fun getQueue(): BtLEQueue? = mQueue
 
-    @Override
-    BtLEQueue getQueue(int deviceIdx){
-        if(deviceIdx != 0){
-            throw new IllegalArgumentException("deviceIdx is " + deviceIdx);
+    protected override fun getQueue(deviceIdx: Int): BtLEQueue? {
+        if (deviceIdx != 0) {
+            throw IllegalArgumentException("deviceIdx is $deviceIdx")
         }
-        return getQueue();
+        return getQueue()
     }
 
     /**
@@ -236,24 +210,24 @@ public abstract class AbstractBTLESingleDeviceSupport extends AbstractBTLEDevice
      * Only supported services will be queried for characteristics.
      *
      * @param aSupportedService supported service uuid
-     * @see #getCharacteristic(UUID)
+     * @see getCharacteristic
      */
-    protected final void addSupportedService(UUID aSupportedService) {
+    final protected fun addSupportedService(aSupportedService: UUID) {
         // called in constructors -> make it final
-        mSupportedServices.add(aSupportedService);
+        mSupportedServices.add(aSupportedService)
     }
 
-    protected final void addSupportedProfile(AbstractBleProfile<?> profile) {
+    final protected fun addSupportedProfile(profile: AbstractBleProfile<*>) {
         //called in constructors -> make it final
-        mSupportedProfiles.add(profile);
+        mSupportedProfiles.add(profile)
     }
 
     /**
      * Subclasses should call this method to add server services they support.
      */
-    protected final void addSupportedServerService(BluetoothGattService service) {
+    final protected fun addSupportedServerService(service: BluetoothGattService) {
         // called in constructors -> make it final
-        mSupportedServerServices.add(service);
+        mSupportedServerServices.add(service)
     }
 
     /**
@@ -261,112 +235,105 @@ public abstract class AbstractBTLESingleDeviceSupport extends AbstractBTLEDevice
      * are returned whose service is marked as supported.
      *
      * @param uuid characteristic uuid
-     * @return the characteristic for the given UUID or <code>null</code>
-     * @see #addSupportedService(UUID)
+     * @return the characteristic for the given UUID or `null`
+     * @see addSupportedService
      */
-    @Nullable
-    public BluetoothGattCharacteristic getCharacteristic(@Nullable UUID uuid) {
-        synchronized (characteristicsMonitor) {
-            if (mAvailableCharacteristics == null) {
-                return null;
+    open fun getCharacteristic(uuid: UUID?): BluetoothGattCharacteristic? {
+        synchronized(characteristicsMonitor) {
+            val availableCharacteristics = mAvailableCharacteristics ?: return null
+            if (uuid == null) {
+                return null
             }
-            return mAvailableCharacteristics.get(uuid);
+            return availableCharacteristics[uuid]
         }
     }
 
-    @Nullable
-    @Override
-    BluetoothGattCharacteristic getCharacteristic(@Nullable UUID uuid, int deviceIdx){
-        if(deviceIdx != 0){
-            throw new IllegalArgumentException("deviceIdx is " + deviceIdx);
+    protected override fun getCharacteristic(uuid: UUID?, deviceIdx: Int): BluetoothGattCharacteristic? {
+        if (deviceIdx != 0) {
+            throw IllegalArgumentException("deviceIdx is $deviceIdx")
         }
-        return getCharacteristic(uuid);
+        return getCharacteristic(uuid)
     }
 
-    private void gattServicesDiscovered(List<BluetoothGattService> discoveredGattServices) {
+    private fun gattServicesDiscovered(discoveredGattServices: MutableList<BluetoothGattService>?) {
         if (discoveredGattServices == null) {
-            logger.warn("No gatt services discovered: null!");
-            return;
+            logger.warn("No gatt services discovered: null!")
+            return
         }
-        Set<UUID> supportedServices = getSupportedServices();
-        Map<UUID, BluetoothGattCharacteristic> newCharacteristics = new HashMap<>();
+        val supportedServices = supportedServices
+        val newCharacteristics: MutableMap<UUID, BluetoothGattCharacteristic> = HashMap()
 
-        final Prefs devicePrefs = GBApplication.getDevicePrefs(getDevice());
-        final boolean prefs_device_gatt_synchronous_writes = devicePrefs.getBoolean(PREFS_DEVICE_GATT_SYNCHRONOUS_WRITES, false);
+        val devicePrefs: Prefs = GBApplication.getDevicePrefs(getDevice())
+        val prefs_device_gatt_synchronous_writes = devicePrefs.getBoolean(PREFS_DEVICE_GATT_SYNCHRONOUS_WRITES, false)
 
-        for (BluetoothGattService service : discoveredGattServices) {
-            if(bleApi != null) {
-                bleApi.addService(service);
-            }
+        for (service in discoveredGattServices) {
+            bleApi?.addService(service)
 
-            if (supportedServices.contains(service.getUuid())) {
-                logger.debug("discovered supported service: {}: {}", BleNamesResolver.resolveServiceName(service), service.getUuid());
-                List<BluetoothGattCharacteristic> characteristics = service.getCharacteristics();
+            if (supportedServices.contains(service.uuid)) {
+                logger.debug("discovered supported service: {}: {}", BleNamesResolver.resolveServiceName(service), service.uuid)
+                val characteristics: MutableList<BluetoothGattCharacteristic>? = service.characteristics
                 if (characteristics == null || characteristics.isEmpty()) {
-                    logger.warn("Supported LE service {} did not return any characteristics", service.getUuid());
-                    continue;
+                    logger.warn("Supported LE service {} did not return any characteristics", service.uuid)
+                    continue
                 }
-                HashMap<UUID, BluetoothGattCharacteristic> intmAvailableCharacteristics = new HashMap<>(characteristics.size());
-                for (BluetoothGattCharacteristic characteristic : characteristics) {
-                    intmAvailableCharacteristics.put(characteristic.getUuid(), characteristic);
-                    logger.info("    characteristic: {}: {} ({})", BleNamesResolver.resolveCharacteristicName(characteristic), characteristic.getUuid(), BleNamesResolver.getCharacteristicPropertyString(characteristic.getProperties()));
+                val intmAvailableCharacteristics = HashMap<UUID, BluetoothGattCharacteristic>(characteristics.size)
+                for (characteristic in characteristics) {
+                    intmAvailableCharacteristics[characteristic.uuid] = characteristic
+                    logger.info("    characteristic: {}: {} ({})", BleNamesResolver.resolveCharacteristicName(characteristic), characteristic.uuid, BleNamesResolver.getCharacteristicPropertyString(characteristic.properties))
 
-                    if (prefs_device_gatt_synchronous_writes && characteristic.getWriteType() == BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE) {
-                        if (0 != (characteristic.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE)) {
+                    if (prefs_device_gatt_synchronous_writes && characteristic.writeType == BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE) {
+                        if (0 != (characteristic.properties and BluetoothGattCharacteristic.PROPERTY_WRITE)) {
                             // if both PROPERTY_WRITE and PROPERTY_WRITE_NO_RESPONSE are set Android
                             // defaults to WRITE_TYPE_NO_RESPONSE and then calls onCharacteristicWrite
                             // when the write has been queued on the mobile but potentially not yet
                             // actually completely reached the gadget
-                            characteristic.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
-                            logger.debug("changed WriteType of characteristic {} to synchronous", characteristic.getUuid());
+                            characteristic.writeType = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+                            logger.debug("changed WriteType of characteristic {} to synchronous", characteristic.uuid)
                         }
                     }
                 }
-                newCharacteristics.putAll(intmAvailableCharacteristics);
+                newCharacteristics.putAll(intmAvailableCharacteristics)
 
-                synchronized (characteristicsMonitor) {
-                    mAvailableCharacteristics = newCharacteristics;
+                synchronized(characteristicsMonitor) {
+                    mAvailableCharacteristics = newCharacteristics
                 }
             } else {
-                logger.debug("discovered unsupported service: {}: {}", BleNamesResolver.resolveServiceName(service), service.getUuid());
+                logger.debug("discovered unsupported service: {}: {}", BleNamesResolver.resolveServiceName(service), service.uuid)
             }
         }
     }
 
-    protected Set<UUID> getSupportedServices() {
-        return mSupportedServices;
-    }
+    open protected val supportedServices: MutableSet<UUID>
+        get() = mSupportedServices
 
     /**
      * Utility method that may be used to log incoming messages when we don't know how to deal with them yet.
      */
-    public void logMessageContent(byte[] value) {
+    open fun logMessageContent(value: ByteArray?) {
         if (value != null) {
-            logger.debug("RECEIVED DATA WITH LENGTH: {}: {}", value.length, GB.lazyHexdump(value));
+            logger.debug("RECEIVED DATA WITH LENGTH: {}: {}", value.size, GB.lazyHexdump(value))
         } else {
-            logger.warn("RECEIVED DATA: (null)");
+            logger.warn("RECEIVED DATA: (null)")
         }
     }
 
     // default implementations of event handler methods (gatt callbacks)
-    @Override
-    public void onConnectionStateChange(BluetoothGatt gatt, int status, int newState) {
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
-            profile.onConnectionStateChange(gatt, status, newState);
+    override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+        for (profile in mSupportedProfiles) {
+            profile.onConnectionStateChange(gatt, status, newState)
         }
     }
 
-    @Override
-    public void onServicesDiscovered(BluetoothGatt gatt) {
-        gattServicesDiscovered(gatt.getServices());
+    override fun onServicesDiscovered(gatt: BluetoothGatt) {
+        gattServicesDiscovered(gatt.services)
 
-        if (getDevice().getState().compareTo(GBDevice.State.INITIALIZING) >= 0) {
-            logger.warn("Services discovered, but device state is already " + getDevice().getState() + " for device: " + getDevice() + ", so ignoring");
-            return;
+        if (getDevice().state.compareTo(GBDevice.State.INITIALIZING) >= 0) {
+            logger.warn("Services discovered, but device state is already " + getDevice().state + " for device: " + getDevice() + ", so ignoring")
+            return
         }
-        TransactionBuilder builder = createTransactionBuilder("initializeDevice");
+        val builder = createTransactionBuilder("initializeDevice")
 
-        initializeDevice(builder);
+        initializeDevice(builder)
 
         // The BLE Intent API subscriptions run AFTER the device-specific init.
         // A failed GATT action aborts the remaining transaction (see
@@ -376,156 +343,157 @@ public abstract class AbstractBTLESingleDeviceSupport extends AbstractBTLEDevice
         // INITIALIZING forever ("connecting" in the UI while the watch shows
         // the link as up). In this order a failed subscription costs only that
         // characteristic's notifications, never the whole connection.
-        if(bleApi != null) {
-            bleApi.initializeDevice(builder);
-        }
+        bleApi?.initializeDevice(builder)
 
-        if (getDevice().getDeviceCoordinator().supportsConnectionPriority()) {
-            final boolean lowPower = getDevicePrefs().getConnectionPriorityLowPower();
+        if (getDevice().deviceCoordinator.supportsConnectionPriority()) {
+            val lowPower = devicePrefs.connectionPriorityLowPower
             // have to explicitly request normal ("balanced") as some Android devices remember the last
             // request. Else low power would become a set once option.
             // #5054 / #5956 - However, on some devices requesting it altogether can make the connection fail
-            builder.requestConnectionPriority(lowPower ? BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER : BluetoothGatt.CONNECTION_PRIORITY_BALANCED);
+            builder.requestConnectionPriority(if (lowPower) BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER else BluetoothGatt.CONNECTION_PRIORITY_BALANCED)
         }
 
-        builder.queue();
+        builder.queue()
     }
 
-    @Override
-    public boolean onCharacteristicRead(BluetoothGatt gatt,
-                                        BluetoothGattCharacteristic characteristic, byte[] value,
-                                        int status) {
-        if(bleApi != null && status == BluetoothGatt.GATT_SUCCESS) {
-            bleApi.onCharacteristicChanged(characteristic, value);
+    override fun onCharacteristicRead(
+        gatt: BluetoothGatt,
+        characteristic: BluetoothGattCharacteristic,
+        value: ByteArray,
+        status: Int,
+    ): Boolean {
+        if (status == BluetoothGatt.GATT_SUCCESS) {
+            bleApi?.onCharacteristicChanged(characteristic, value)
         }
 
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
+        for (profile in mSupportedProfiles) {
             if (profile.onCharacteristicRead(gatt, characteristic, value, status)) {
-                return true;
+                return true
             }
         }
-        return false;
+        return false
     }
 
-    @Override
-    public boolean onCharacteristicWrite(BluetoothGatt gatt,
-                                         BluetoothGattCharacteristic characteristic, int status) {
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
+    override fun onCharacteristicWrite(
+        gatt: BluetoothGatt,
+        characteristic: BluetoothGattCharacteristic,
+        status: Int,
+    ): Boolean {
+        for (profile in mSupportedProfiles) {
             if (profile.onCharacteristicWrite(gatt, characteristic, status)) {
-                return true;
+                return true
             }
         }
-        return false;
+        return false
     }
 
-    @Override
-    public boolean onDescriptorRead(BluetoothGatt gatt, BluetoothGattDescriptor descriptor, int status, byte[] value) {
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
+    override fun onDescriptorRead(
+        gatt: BluetoothGatt,
+        descriptor: BluetoothGattDescriptor,
+        status: Int,
+        value: ByteArray,
+    ): Boolean {
+        for (profile in mSupportedProfiles) {
             if (profile.onDescriptorRead(gatt, descriptor, status, value)) {
-                return true;
+                return true
             }
         }
-        return false;
+        return false
     }
 
-    @Override
-    public boolean onDescriptorWrite(BluetoothGatt gatt, BluetoothGattDescriptor descriptor, int status) {
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
+    override fun onDescriptorWrite(gatt: BluetoothGatt, descriptor: BluetoothGattDescriptor, status: Int): Boolean {
+        for (profile in mSupportedProfiles) {
             if (profile.onDescriptorWrite(gatt, descriptor, status)) {
-                return true;
+                return true
             }
         }
-        return false;
+        return false
     }
 
-    @Override
-    public boolean onCharacteristicChanged(BluetoothGatt gatt,
-                                           BluetoothGattCharacteristic characteristic, byte[] value) {
-        if(bleApi != null) {
-            bleApi.onCharacteristicChanged(characteristic, value);
-        }
+    override fun onCharacteristicChanged(
+        gatt: BluetoothGatt,
+        characteristic: BluetoothGattCharacteristic,
+        value: ByteArray,
+    ): Boolean {
+        bleApi?.onCharacteristicChanged(characteristic, value)
 
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
+        for (profile in mSupportedProfiles) {
             if (profile.onCharacteristicChanged(gatt, characteristic, value)) {
-                return true;
+                return true
             }
         }
-        return false;
+        return false
     }
 
-    @Override
-    public void onReadRemoteRssi(BluetoothGatt gatt, int rssi, int status) {
-        for (AbstractBleProfile<?> profile : mSupportedProfiles) {
-            profile.onReadRemoteRssi(gatt, rssi, status);
+    override fun onReadRemoteRssi(gatt: BluetoothGatt, rssi: Int, status: Int) {
+        for (profile in mSupportedProfiles) {
+            profile.onReadRemoteRssi(gatt, rssi, status)
         }
     }
 
     @CallSuper
-    @Override
-    public void onMtuChanged(BluetoothGatt gatt, int mtu, int status) {
+    override fun onMtuChanged(gatt: BluetoothGatt, mtu: Int, status: Int) {
         if (status == BluetoothGatt.GATT_SUCCESS) {
-            this.mMTU = mtu;
+            this.mMTU = mtu
         }
     }
 
-    @Override
-    public void onConnectionStateChange(BluetoothDevice device, int status, int newState) {
+    override fun onConnectionStateChange(device: BluetoothDevice, status: Int, newState: Int) {}
 
-    }
+    override fun onCharacteristicReadRequest(
+        device: BluetoothDevice,
+        requestId: Int,
+        offset: Int,
+        characteristic: BluetoothGattCharacteristic,
+    ): Boolean = false
 
-    @Override
-    public boolean onCharacteristicReadRequest(BluetoothDevice device, int requestId, int offset, BluetoothGattCharacteristic characteristic) {
-        return false;
-    }
+    override fun onCharacteristicWriteRequest(
+        device: BluetoothDevice,
+        requestId: Int,
+        characteristic: BluetoothGattCharacteristic,
+        preparedWrite: Boolean,
+        responseNeeded: Boolean,
+        offset: Int,
+        value: ByteArray,
+    ): Boolean = false
 
-    @Override
-    public boolean onCharacteristicWriteRequest(BluetoothDevice device, int requestId, BluetoothGattCharacteristic characteristic, boolean preparedWrite, boolean responseNeeded, int offset, byte[] value) {
-        return false;
-    }
+    override fun onDescriptorReadRequest(
+        device: BluetoothDevice,
+        requestId: Int,
+        offset: Int,
+        descriptor: BluetoothGattDescriptor,
+    ): Boolean = false
 
-    @Override
-    public boolean onDescriptorReadRequest(BluetoothDevice device, int requestId, int offset, BluetoothGattDescriptor descriptor) {
-        return false;
-    }
+    override fun onDescriptorWriteRequest(
+        device: BluetoothDevice,
+        requestId: Int,
+        descriptor: BluetoothGattDescriptor,
+        preparedWrite: Boolean,
+        responseNeeded: Boolean,
+        offset: Int,
+        value: ByteArray,
+    ): Boolean = false
 
-    @Override
-    public boolean onDescriptorWriteRequest(BluetoothDevice device, int requestId, BluetoothGattDescriptor descriptor, boolean preparedWrite, boolean responseNeeded, int offset, byte[] value) {
-        return false;
-    }
+    override fun onReliableWriteCompleted(gatt: BluetoothGatt, status: Int) {}
 
+    override fun onPhyRead(gatt: BluetoothGatt, txPhy: Int, rxPhy: Int, status: Int) {}
 
-    @Override
-    public void onReliableWriteCompleted(BluetoothGatt gatt, int status) {
+    override fun onPhyUpdate(gatt: BluetoothGatt, txPhy: Int, rxPhy: Int, status: Int) {}
 
-    }
-
-    @Override
-    public void onPhyRead(BluetoothGatt gatt, int txPhy, int rxPhy, int status){
-
-    }
-
-    @Override
-    public void onPhyUpdate(BluetoothGatt gatt, int txPhy, int rxPhy, int status){
-
-    }
-
-    @Override
-    public void onServiceChanged(@NonNull BluetoothGatt gatt){
-        logger.warn("onServiceChanged is NOT supported by AbstractBTLESingleDeviceSupport");
+    override fun onServiceChanged(gatt: BluetoothGatt) {
+        logger.warn("onServiceChanged is NOT supported by AbstractBTLESingleDeviceSupport")
     }
 
     /**
      * Get the current MTU, or the minimum 23 if unknown
      */
-    public int getMTU() {
-        return mMTU;
-    }
+    open val MTU: Int
+        get()= mMTU
 
-    @Override
-    public int getMTU(int deviceIdx) {
-        if(deviceIdx != 0){
-            throw new IllegalArgumentException("deviceIdx is " + deviceIdx);
+    override fun getMTU(deviceIdx: Int): Int {
+        if (deviceIdx != 0) {
+            throw IllegalArgumentException("deviceIdx is $deviceIdx")
         }
-        return getMTU();
+        return MTU
     }
 }

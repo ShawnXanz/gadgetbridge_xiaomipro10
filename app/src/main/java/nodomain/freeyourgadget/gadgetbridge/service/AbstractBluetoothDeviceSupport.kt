@@ -1,32 +1,26 @@
-package nodomain.freeyourgadget.gadgetbridge.service;
+package nodomain.freeyourgadget.gadgetbridge.service
 
-import android.bluetooth.BluetoothAdapter;
-import android.content.Context;
-import android.hardware.usb.UsbAccessory;
+import android.bluetooth.BluetoothAdapter
+import android.content.Context
+import android.hardware.usb.UsbAccessory
 
-import androidx.annotation.NonNull;
+import androidx.annotation.NonNull
+import androidx.annotation.Nullable
 
-import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 
-public abstract class AbstractBluetoothDeviceSupport extends AbstractDeviceSupport {
-    private BluetoothAdapter btAdapter;
+abstract class AbstractBluetoothDeviceSupport : AbstractDeviceSupport() {
+    private var btAdapter: BluetoothAdapter? = null
 
-    @Override
-    public void setContext(@NonNull final GBDevice gbDevice,
-                           @NonNull final BluetoothAdapter btAdapter,
-                           @NonNull final Context context) {
-        super.setContext(gbDevice, btAdapter, context);
-        this.btAdapter = btAdapter;
+    override fun setContext(@NonNull gbDevice: GBDevice, @Nullable btAdapter: BluetoothAdapter?, @NonNull context: Context) {
+        super.setContext(gbDevice, btAdapter, context)
+        this.btAdapter = btAdapter
     }
 
-    @Override
-    public void setContext(@NonNull final GBDevice gbDevice,
-                           @NonNull final UsbAccessory usbAccessory,
-                           @NonNull final Context context) {
-        throw new IllegalStateException("This is a Bluetooth support class");
+    override fun setContext(@NonNull gbDevice: GBDevice, @NonNull usbAccessory: UsbAccessory, @NonNull context: Context) {
+        throw IllegalStateException("This is a Bluetooth support class")
     }
 
-    public BluetoothAdapter getBluetoothAdapter() {
-        return btAdapter;
-    }
+    open val bluetoothAdapter: BluetoothAdapter?
+        get() = btAdapter
 }

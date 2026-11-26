@@ -22,6 +22,7 @@ import android.hardware.usb.UsbAccessory;
 
 import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import nodomain.freeyourgadget.gadgetbridge.devices.EventHandler;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
@@ -49,7 +50,7 @@ public interface DeviceSupport extends EventHandler {
      * @param context   the android context, e.g. to look up resources
      */
     void setContext(@NonNull GBDevice gbDevice,
-                    @NonNull BluetoothAdapter btAdapter,
+                    @Nullable BluetoothAdapter btAdapter,
                     @NonNull Context context);
 
     /**

@@ -149,7 +149,7 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         return builder
     }
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         restartSearch()
     }

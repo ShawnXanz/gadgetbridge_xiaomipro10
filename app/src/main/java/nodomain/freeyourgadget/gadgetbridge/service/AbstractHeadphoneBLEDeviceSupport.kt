@@ -29,7 +29,7 @@ abstract class AbstractHeadphoneBLEDeviceSupport(logger: Logger) :
 
     private lateinit var headphoneHelper: HeadphoneHelper
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         headphoneHelper = HeadphoneHelper(this.context, device, this)
     }
