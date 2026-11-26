@@ -106,10 +106,10 @@ public class SonySWR12DeviceSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void initialize() {
-        if (gbDevice.getState() != GBDevice.State.INITIALIZED) {
-            gbDevice.setFirmwareVersion("N/A");
-            gbDevice.setFirmwareVersion2("N/A");
-            gbDevice.setUpdateState(GBDevice.State.INITIALIZED, getContext());
+        if (getDevice().getState() != GBDevice.State.INITIALIZED) {
+            getDevice().setFirmwareVersion("N/A");
+            getDevice().setFirmwareVersion2("N/A");
+            getDevice().setUpdateState(GBDevice.State.INITIALIZED, getContext());
         }
     }
 
@@ -137,7 +137,7 @@ public class SonySWR12DeviceSupport extends AbstractBTLESingleDeviceSupport {
     public void onSetAlarms(ArrayList<? extends Alarm> alarms) {
         try {
             TransactionBuilder builder = performInitialized("alarm");
-            int prefInterval = Integer.valueOf(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress())
+            int prefInterval = Integer.valueOf(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress())
                     .getString(DeviceSettingsPreferenceConst.PREF_SONYSWR12_SMART_INTERVAL, "0"));
             ArrayList<BandAlarm> bandAlarmList = new ArrayList<>();
             for (Alarm alarm : alarms) {
@@ -207,7 +207,7 @@ public class SonySWR12DeviceSupport extends AbstractBTLESingleDeviceSupport {
                 case DeviceSettingsPreferenceConst.PREF_SONYSWR12_STAMINA: {
                     //stamina can be:
                     //disabled = 0, enabled = 1 or todo auto on low battery = 2
-                    int status = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(config, false) ? 1 : 0;
+                    int status = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(config, false) ? 1 : 0;
                     TransactionBuilder builder = performInitialized(config);
                     ControlPointWithValue vibrationControl = new ControlPointWithValue(CommandCode.STAMINA_MODE, status);
                     builder.write(SonySWR12Constants.UUID_CHARACTERISTIC_CONTROL_POINT, vibrationControl.toByteArray());
@@ -215,7 +215,7 @@ public class SonySWR12DeviceSupport extends AbstractBTLESingleDeviceSupport {
                     break;
                 }
                 case DeviceSettingsPreferenceConst.PREF_SONYSWR12_LOW_VIBRATION: {
-                    boolean isEnabled = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(config, false);
+                    boolean isEnabled = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(config, false);
                     TransactionBuilder builder = performInitialized(config);
                     ControlPointLowVibration vibrationControl = new ControlPointLowVibration(isEnabled);
                     builder.write(SonySWR12Constants.UUID_CHARACTERISTIC_CONTROL_POINT, vibrationControl.toByteArray());
@@ -223,7 +223,7 @@ public class SonySWR12DeviceSupport extends AbstractBTLESingleDeviceSupport {
                     break;
                 }
                 case DeviceSettingsPreferenceConst.PREF_SONYSWR12_SMART_INTERVAL: {
-                    onSetAlarms(new ArrayList(DBHelper.getAlarms(gbDevice)));
+                    onSetAlarms(new ArrayList(DBHelper.getAlarms(getDevice())));
                 }
             }
         } catch (Exception exc) {

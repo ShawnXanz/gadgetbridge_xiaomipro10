@@ -75,7 +75,7 @@ public class AmazfitNeoSupport extends MiBand5Support {
 
     private void setNeoFitnessGoal(TransactionBuilder builder) {
         int fitnessGoal = GBApplication.getPrefs().getInt(ActivityUser.PREF_USER_STEPS_GOAL, ActivityUser.defaultUserStepsGoal);
-        boolean fitnessGoalNotification = HuamiCoordinator.getGoalNotification(gbDevice.getAddress());
+        boolean fitnessGoalNotification = HuamiCoordinator.getGoalNotification(getDevice().getAddress());
         LOG.info("Setting Amazfit Neo fitness goal to: " + fitnessGoal + ", notification: " + fitnessGoalNotification);
         byte[] bytes = ArrayUtils.addAll(
                 new byte[] { 0x3a, 1, 0, 0, 0, (byte) (fitnessGoalNotification ? 1 : 0 ) },
@@ -95,7 +95,7 @@ public class AmazfitNeoSupport extends MiBand5Support {
 
     @Override
     protected void setHeartrateSleepSupport(TransactionBuilder builder) {
-        final boolean enableHrSleepSupport = MiBandCoordinator.getHeartrateSleepSupport(gbDevice.getAddress());
+        final boolean enableHrSleepSupport = MiBandCoordinator.getHeartrateSleepSupport(getDevice().getAddress());
         LOG.info("Setting Amazfit Neo heartrate sleep support to " + enableHrSleepSupport);
         writeToConfiguration(builder, new byte[] {0x06, 0x3c, 0x00, (byte) (enableHrSleepSupport ? 1 : 0 )});
     }

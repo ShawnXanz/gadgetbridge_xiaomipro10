@@ -55,8 +55,8 @@ public class AmazfitGTRLiteSupport extends AmazfitGTSSupport {
     @Override
     protected void handleDeviceInfo(nodomain.freeyourgadget.gadgetbridge.service.btle.profiles.deviceinfo.DeviceInfo info) {
         super.handleDeviceInfo(info);
-        if (gbDevice.getFirmwareVersion() != null) {
-            Version version = new Version(gbDevice.getFirmwareVersion());
+        if (getDevice().getFirmwareVersion() != null) {
+            Version version = new Version(getDevice().getFirmwareVersion());
             if (version.compareTo(new Version("1.0.0.33")) >= 0) {
                 mActivitySampleSize = 8;
             }

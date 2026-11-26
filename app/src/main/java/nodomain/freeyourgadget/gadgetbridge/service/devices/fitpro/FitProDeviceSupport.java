@@ -404,7 +404,7 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
         System.arraycopy(value, start + 1, gsensor, 0, data_len);
         String sGsensor = new String(gsensor, StandardCharsets.UTF_8);
 
-        gbDevice.setFirmwareVersion2(sGsensor + " " + sLED);
+        getDevice().setFirmwareVersion2(sGsensor + " " + sLED);
 
         //the band does not like to answer when asked together for both hw info, so ask now,
         // after data is already received
@@ -656,7 +656,7 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setLanguage(TransactionBuilder builder) {
         LOG.debug("FitPro set language");
-        String localeString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("language", "auto");
+        String localeString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("language", "auto");
         if (localeString == null || localeString.equals("auto")) {
             String language = Locale.getDefault().getLanguage();
             String country = Locale.getDefault().getCountry();
@@ -820,7 +820,7 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setVibrations(TransactionBuilder builder) {
         LOG.debug("FitPro set enable vibrations");
-        boolean vibrations = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_VIBRATION_ENABLE, false);
+        boolean vibrations = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_VIBRATION_ENABLE, false);
         byte[] enable = VALUE_SET_DEVICE_VIBRATIONS_ENABLE;
         if (!vibrations) {
             enable = VALUE_SET_DEVICE_VIBRATIONS_DISABLE;
@@ -837,7 +837,7 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setNotifications(TransactionBuilder builder) {
         LOG.debug("FitPro set enable notifications");
-        boolean notifications = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_NOTIFICATION_ENABLE, false);
+        boolean notifications = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_NOTIFICATION_ENABLE, false);
         byte[] enable = VALUE_SET_NOTIFICATIONS_ENABLE_ON;
         if (!notifications) {
             enable = VALUE_SET_NOTIFICATIONS_ENABLE_OFF;
@@ -919,7 +919,7 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
         if (alarms.size() == 1 && alarms.get(0).getRepetition() == 0) { //single shot?
             Alarm oneshot = alarms.get(0);
-            alarms = (ArrayList<? extends Alarm>) AlarmUtils.mergeOneshotToDeviceAlarms(gbDevice, (nodomain.freeyourgadget.gadgetbridge.entities.Alarm) oneshot, 7);
+            alarms = (ArrayList<? extends Alarm>) AlarmUtils.mergeOneshotToDeviceAlarms(getDevice(), (nodomain.freeyourgadget.gadgetbridge.entities.Alarm) oneshot, 7);
         }
 
         try {
@@ -1000,13 +1000,13 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setAutoHeartRate(TransactionBuilder builder) {
         LOG.debug("FitPro set automatic heartrate measurements");
-        boolean prefAutoheartrateSwitch = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean("pref_autoheartrate_switch", false);
+        boolean prefAutoheartrateSwitch = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean("pref_autoheartrate_switch", false);
         LOG.info("Setting autoheartrate to " + prefAutoheartrateSwitch);
 
-        boolean sleep = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean("pref_autoheartrate_sleep", false);
-        String start = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("pref_autoheartrate_start", "06:00");
-        String end = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("pref_autoheartrate_end", "23:00");
-        String interval = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("pref_autoheartrate_interval", "2");
+        boolean sleep = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean("pref_autoheartrate_sleep", false);
+        String start = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("pref_autoheartrate_start", "06:00");
+        String end = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("pref_autoheartrate_end", "23:00");
+        String interval = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("pref_autoheartrate_interval", "2");
 
         int intervalInt = Integer.parseInt(interval);
         int sleepInt = sleep ? 1 : 0;
@@ -1044,14 +1044,14 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setLongSitReminder(TransactionBuilder builder) {
         LOG.debug("FitPro set inactivity warning");
-        boolean prefLongsitSwitch = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_INACTIVITY_ENABLE, false);
+        boolean prefLongsitSwitch = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_INACTIVITY_ENABLE, false);
         LOG.info("Setting long sit warning to " + prefLongsitSwitch);
 
         if (prefLongsitSwitch) {
 
-            String inactivity = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_THRESHOLD_EXTENDED, "4");
-            String start = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_START, "08:00");
-            String end = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_END, "16:00");
+            String inactivity = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_THRESHOLD_EXTENDED, "4");
+            String start = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_START, "08:00");
+            String end = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_END, "16:00");
             Calendar startCalendar = GregorianCalendar.getInstance();
             Calendar endCalendar = GregorianCalendar.getInstance();
             DateFormat df = new SimpleDateFormat("HH:mm");
@@ -1087,12 +1087,12 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setDoNotDisturb(TransactionBuilder builder) {
         LOG.debug("FitPro set DND");
-        String dnd = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("do_not_disturb_no_auto", "off");
+        String dnd = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("do_not_disturb_no_auto", "off");
         LOG.info("Setting DND to " + dnd);
         int dndInt = dnd.equals("scheduled") ? 1 : 0;
 
-        String start = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("do_not_disturb_no_auto_start", "22:00");
-        String end = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("do_not_disturb_no_auto_end", "06:00");
+        String start = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("do_not_disturb_no_auto_start", "22:00");
+        String end = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("do_not_disturb_no_auto_end", "06:00");
 
         Calendar startCalendar = GregorianCalendar.getInstance();
         Calendar endCalendar = GregorianCalendar.getInstance();
@@ -1127,12 +1127,12 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setSleepTime(TransactionBuilder builder) {
         LOG.debug("FitPro set sleep times");
-        String sleepTime = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("prefs_enable_sleep_time", "off");
+        String sleepTime = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("prefs_enable_sleep_time", "off");
         LOG.info("Setting sleep times to " + sleepTime);
         int sleepTimeInt = sleepTime.equals("scheduled") ? 1 : 0;
 
-        String start = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("prefs_sleep_time_start", "22:00");
-        String end = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("prefs_sleep_time_end", "06:00");
+        String start = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("prefs_sleep_time_start", "22:00");
+        String end = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("prefs_sleep_time_end", "06:00");
 
         Calendar startCalendar = GregorianCalendar.getInstance();
         Calendar endCalendar = GregorianCalendar.getInstance();
@@ -1165,7 +1165,7 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
     public FitProDeviceSupport setWearLocation(TransactionBuilder builder) {
         LOG.debug("FitPro set wearing location");
         byte location = VALUE_SET_ARM_LEFT;
-        String setLocation = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION, "left");
+        String setLocation = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION, "left");
         if ("right".equals(setLocation)) {
             location = VALUE_SET_ARM_RIGHT;
         }
@@ -1175,14 +1175,14 @@ public class FitProDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public FitProDeviceSupport setDisplayOnLift(TransactionBuilder builder) {
         LOG.debug("FitPro set display on lift");
-        String displayLift = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("activate_display_on_lift_wrist", "off");
+        String displayLift = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("activate_display_on_lift_wrist", "off");
 
         int displayLiftInt = displayLift.equals("scheduled") ? 1 : 0;
 
         LOG.info("Setting activate display on lift wrist to:" + displayLift + ": " + displayLiftInt);
 
-        String start = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("display_on_lift_start", "08:00");
-        String end = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString("display_on_lift_end", "16:00");
+        String start = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("display_on_lift_start", "08:00");
+        String end = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString("display_on_lift_end", "16:00");
 
         Calendar startCalendar = GregorianCalendar.getInstance();
         Calendar endCalendar = GregorianCalendar.getInstance();

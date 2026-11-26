@@ -75,16 +75,16 @@ public class HuaweiFreebudsSupport extends HuaweiBRSupport implements HeadphoneH
 
     protected void initializeDeviceConfigure() {
         try {
-            HuaweiFreebudsCoordinator coordinator = (HuaweiFreebudsCoordinator) this.gbDevice.getDeviceCoordinator();
-            if (coordinator.supports(this.gbDevice, HuaweiHeadphonesCapabilities.BetterAudioQuality)) {
+            HuaweiFreebudsCoordinator coordinator = (HuaweiFreebudsCoordinator) getDevice().getDeviceCoordinator();
+            if (coordinator.supports(getDevice(), HuaweiHeadphonesCapabilities.BetterAudioQuality)) {
                 GetBetterAudioQualityRequest req = new GetBetterAudioQualityRequest(super.getSupportProvider());
                 req.doPerform();
             }
-            if (coordinator.supports(this.gbDevice, HuaweiHeadphonesCapabilities.AdaptiveVolume)) {
+            if (coordinator.supports(getDevice(), HuaweiHeadphonesCapabilities.AdaptiveVolume)) {
                 GetAdaptiveVolumeRequest req = new GetAdaptiveVolumeRequest(super.getSupportProvider());
                 req.doPerform();
             }
-            if (coordinator.supports(this.gbDevice, HuaweiHeadphonesCapabilities.ExtraMediaVolume)) {
+            if (coordinator.supports(getDevice(), HuaweiHeadphonesCapabilities.ExtraMediaVolume)) {
                 new GetExtraMediaVolumeRequest(super.getSupportProvider()).doPerform();
             }
         } catch (IOException e) {
@@ -194,7 +194,7 @@ public class HuaweiFreebudsSupport extends HuaweiBRSupport implements HeadphoneH
                     new SetLowLatencyRequest(getSupportProvider()).doPerform();
                     break;
                 case DeviceSettingsPreferenceConst.PREF_BATTERY_POLLING_ENABLE:
-                    if (!GBApplication.getDevicePrefs(gbDevice).getBatteryPollingEnabled()) {
+                    if (!GBApplication.getDevicePrefs(getDevice()).getBatteryPollingEnabled()) {
                         getSupportProvider().stopBatteryRunnerDelayed();
                         break;
                     }

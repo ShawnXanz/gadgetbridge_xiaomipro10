@@ -800,7 +800,7 @@ public class LefunDeviceSupport extends AbstractBTLESingleDeviceSupport {
      * Callback when device info has been obtained
      */
     public void completeInitialization() {
-        gbDevice.setUpdateState(GBDevice.State.INITIALIZED, getContext());
+        getDevice().setUpdateState(GBDevice.State.INITIALIZED, getContext());
         onReadConfiguration("");
     }
 

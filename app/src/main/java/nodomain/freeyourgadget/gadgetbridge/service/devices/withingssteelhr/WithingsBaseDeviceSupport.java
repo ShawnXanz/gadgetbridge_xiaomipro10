@@ -392,14 +392,14 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
                 logger.debug("Doing full sync... trigger={}", triggerSource);
                 storedMeasureDeleteRequestId = 0;
                 storedMeasureDeleteAttempts = 0;
-                GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+                GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit()
                         .remove(LEGACY_PREF_WITHINGS_SPO2_SKIP_CURSOR)
                         .apply();
                 final User user = getUser();
                 // Store the userId we're about to send to the watch so that all subsequent
                 // commands built in addExtraSyncCommands() (ScreenSettings, FeatureTagsUserId, etc.)
                 // can read a consistent, non-zero userId from prefs.
-                GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+                GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit()
                         .putInt(PREF_WITHINGS_USER_ID, user.getUserID())
                         .apply();
                 WithingsMessage message = new WithingsMessage(WithingsMessageType.SET_USER);
@@ -476,11 +476,11 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
                 if (supportsStoredMeasureSync()) {
                     message = new WithingsMessage(WithingsMessageType.GET_STORED_MEASURE_SIGNAL, ExpectedResponse.EOT);
                     message.addDataStructure(new StoredSignalMeta(0x0004, 0));
-                    addSimpleConversationToQueue(message, new StoredMeasureSignalHandler(this, gbDevice, 0x0004));
+                    addSimpleConversationToQueue(message, new StoredMeasureSignalHandler(this, getDevice(), 0x0004));
 
                     message = new WithingsMessage(WithingsMessageType.GET_STORED_MEASURE_SIGNAL, ExpectedResponse.EOT);
                     message.addDataStructure(new StoredSignalMeta(0x0005, 0));
-                    addSimpleConversationToQueue(message, new StoredMeasureSignalHandler(this, gbDevice, 0x0005));
+                    addSimpleConversationToQueue(message, new StoredMeasureSignalHandler(this, getDevice(), 0x0005));
 
                     if (withingsEcgHandler != null) {
                         withingsEcgHandler.start();
@@ -746,7 +746,7 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
     }
 
     protected boolean isNotificationEnabledPreferenceOn() {
-        return GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress())
+        return GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress())
                 .getBoolean(PREF_NOTIFICATION_ENABLE, false);
     }
 
@@ -1048,7 +1048,7 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
 
         if (alarm.getSmartWakeup()) {
             final Integer interval = alarm.getSmartWakeupInterval();
-            final int maxInterval = gbDevice.getDeviceCoordinator().getSmartWakeupMaxInterval(gbDevice);
+            final int maxInterval = getDevice().getDeviceCoordinator().getSmartWakeupMaxInterval(getDevice());
             alarmSettings.setSmartWakeupMinutes(clampSmartWakeupInterval(interval, maxInterval));
         }
 
@@ -1321,7 +1321,7 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
     }
 
     public void queueGetStoredMeasureSignal(final int signalType, final int cursor) {
-        queueGetStoredMeasureSignal(signalType, 0, cursor, new StoredMeasureSignalHandler(this, gbDevice, signalType));
+        queueGetStoredMeasureSignal(signalType, 0, cursor, new StoredMeasureSignalHandler(this, getDevice(), signalType));
     }
 
     public void queueGetStoredMeasureSignal(final int signalType,
@@ -1496,7 +1496,7 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
     }
 
     private void setWorkoutActivityTypes() {
-        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
 
         final List<String> defaultActivityTypes = Arrays.asList(getContext().getResources().getStringArray(R.array.pref_withings_steel_activity_types_default));
         final String activityTypesPref = prefs.getString("workout_activity_types_sortable", null);
@@ -1627,7 +1627,7 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
     }
 
     private Locale getLocale() {
-        String localeString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress())
+        String localeString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress())
                 .getString(PREF_LANGUAGE, PREF_LANGUAGE_AUTO);
 
         if (localeString.equals(PREF_LANGUAGE_AUTO)) {

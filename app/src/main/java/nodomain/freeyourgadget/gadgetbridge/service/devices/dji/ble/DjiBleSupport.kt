@@ -72,10 +72,10 @@ class DjiBleSupport : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     override fun dispose() {
-        gallerySource?.let { GallerySourceRegistry.unregister(gbDevice.address, it) }
+        gallerySource?.let { GallerySourceRegistry.unregister(device.address, it) }
         gallerySource = null
         wifiSession?.let {
-            WifiSessionRegistry.unregister(gbDevice.address, it)
+            WifiSessionRegistry.unregister(device.address, it)
             it.dispose()
         }
         wifiSession = null
@@ -85,7 +85,7 @@ class DjiBleSupport : AbstractBTLESingleDeviceSupport(LOG) {
     override fun useAutoConnect(): Boolean = true
 
     override fun getDevicePrefs(): DjiPrefs {
-        return DjiPrefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address), gbDevice)
+        return DjiPrefs(GBApplication.getDeviceSpecificSharedPrefs(device.address), device)
     }
 
     override fun initializeDevice(builder: TransactionBuilder): TransactionBuilder {
@@ -205,7 +205,7 @@ class DjiBleSupport : AbstractBTLESingleDeviceSupport(LOG) {
     private fun persistBatteryCurrentAndTemperature(timestamp: Long, current: Float, temperature: Float) {
         try {
             GBApplication.acquireDB().use { db ->
-                BatteryCurrentSampleProvider(gbDevice, db.daoSession).persistSamples(
+                BatteryCurrentSampleProvider(device, db.daoSession).persistSamples(
                     BatteryCurrentSample().apply {
                         this.timestamp = timestamp
                         batteryIndex = 0
@@ -213,7 +213,7 @@ class DjiBleSupport : AbstractBTLESingleDeviceSupport(LOG) {
                     },
                     context
                 )
-                BatteryTemperatureSampleProvider(gbDevice, db.daoSession).persistSamples(
+                BatteryTemperatureSampleProvider(device, db.daoSession).persistSamples(
                     BatteryTemperatureSample().apply {
                         this.timestamp = timestamp
                         batteryIndex = 0

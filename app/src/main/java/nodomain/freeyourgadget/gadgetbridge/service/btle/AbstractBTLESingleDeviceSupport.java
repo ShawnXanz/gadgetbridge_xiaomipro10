@@ -199,7 +199,7 @@ public abstract class AbstractBTLESingleDeviceSupport extends AbstractBTLEDevice
             logger.debug("Initializing device for {}", taskName);
             // first, add a transaction that performs device initialization
             TransactionBuilder builder = createTransactionBuilder("performInitialized");
-            builder.add(new CheckInitializedAction(gbDevice));
+            builder.add(new CheckInitializedAction(getDevice()));
             initializeDevice(builder);
             builder.queue();
         }

@@ -95,7 +95,7 @@ public class OppoHeadphonesSupport extends AbstractHeadphoneBTBRDeviceSupport {
             }
 
             GBDevice device = intent.getParcelableExtra(GBDevice.EXTRA_DEVICE);
-            if (device == null || !device.getAddress().equals(gbDevice.getAddress())) {
+            if (device == null || !device.getAddress().equals(getDevice().getAddress())) {
                 return;
             }
 

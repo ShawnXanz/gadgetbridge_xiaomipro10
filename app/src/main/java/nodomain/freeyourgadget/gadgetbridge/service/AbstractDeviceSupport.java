@@ -78,7 +78,7 @@ import nodomain.freeyourgadget.gadgetbridge.util.preferences.DevicePrefs;
 public abstract class AbstractDeviceSupport implements DeviceSupport {
     private static final Logger LOG = LoggerFactory.getLogger(AbstractDeviceSupport.class);
 
-    protected GBDevice gbDevice;
+    private GBDevice gbDevice;
     private Context context;
     private boolean autoReconnect, scanReconnect;
     private NavigationNotificationSender navigationNotificationSender;

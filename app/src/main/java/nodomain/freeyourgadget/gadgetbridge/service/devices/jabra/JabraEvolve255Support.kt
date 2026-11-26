@@ -932,56 +932,56 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
         LOG.debug("onSendConfiguration: key='{}'" , config)
         when (config) {
             PREF_ACTIVE_NOISE_CANCELLING_TOGGLE -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(device.address)
                     .getBoolean(PREF_ACTIVE_NOISE_CANCELLING_TOGGLE, false)
                 sendAncCommand(enable)
             }
             PREF_BUSYLIGHT_ON_CALL -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(device.address)
                     .getBoolean(PREF_BUSYLIGHT_ON_CALL, false)
                 sendBusylightOnCallCommand(enable)
             }
             PREF_BUSYLIGHT -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(device.address)
                     .getBoolean(PREF_BUSYLIGHT, false)
                 sendBusylightCommand(enable)
             }
             PREF_JABRA_ANSWER_CALL_BOOM_ARM -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_ANSWER_CALL_BOOM_ARM, false)
                 sendAnswerCallBoomArmCommand(enable)
             }
             PREF_JABRA_MUTE_MIC_BOOM_ARM -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_MUTE_MIC_BOOM_ARM, false)
                 sendMuteMicBoomArmCommand(enable)
             }
             PREF_JABRA_AUTO_REJECT_CALL -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_AUTO_REJECT_CALL, false)
                 sendAutoRejectCallCommand(enable)
             }
             PREF_JABRA_MUTE_REMINDER -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_MUTE_REMINDER, false)
                 sendMuteReminderCommand(enable)
             }
             PREF_JABRA_SIDETONE -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_SIDETONE, false)
-                val volume = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val volume = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getInt(PREF_JABRA_SIDETONE_VOLUME, 3)
                 sendSidetoneCommand(enable, volume)
             }
             PREF_JABRA_SIDETONE_VOLUME -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_SIDETONE, false)
-                val volume = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val volume = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getInt(PREF_JABRA_SIDETONE_VOLUME, 3)
                 sendSidetoneCommand(enable, volume)
             }
             PREF_JABRA_CALL_AUDIO_EQ -> {
-                val value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getString(PREF_JABRA_CALL_AUDIO_EQ, CALL_AUDIO_EQ_NEUTRAL) ?: CALL_AUDIO_EQ_NEUTRAL
                 sendCallAudioEqCommand(value)
             }
@@ -992,34 +992,34 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
             PREF_JABRA_EQUALIZER_BAND4,
             PREF_JABRA_EQUALIZER_BAND5 -> sendEqualizerCommand()
             PREF_JABRA_SLEEP_MODE -> {
-                val value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getString(PREF_JABRA_SLEEP_MODE, "15") ?: "15"
                 sendSleepModeCommand(value)
             }
             PREF_JABRA_HEADSET_GUIDANCE -> {
-                val value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getString(PREF_JABRA_HEADSET_GUIDANCE, GUIDANCE_VOICE) ?: GUIDANCE_VOICE
                 sendHeadsetGuidanceCommand(value)
             }
             PREF_JABRA_BOOM_ARM_GUIDANCE -> {
-                val value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getString(PREF_JABRA_BOOM_ARM_GUIDANCE, GUIDANCE_TONE) ?: GUIDANCE_TONE
                 sendBoomArmGuidanceCommand(value)
             }
             PREF_JABRA_BUTTON_SOUNDS -> {
-                val enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getBoolean(PREF_JABRA_BUTTON_SOUNDS, false)
                 sendButtonSoundsCommand(enable)
             }
             PREF_JABRA_VOICE_ASSISTANT -> {
-                val value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+                val value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
                     .getString(PREF_JABRA_VOICE_ASSISTANT, VOICE_ASSISTANT_MOBILE) ?: VOICE_ASSISTANT_MOBILE
                 sendVoiceAssistantCommand(value)
             }
             DeviceSettingsPreferenceConst.PREF_DEVICE_NAME -> {
-                val name = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
-                    .getString(DeviceSettingsPreferenceConst.PREF_DEVICE_NAME, gbDevice.name)
-                    ?: gbDevice.name
+                val name = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
+                    .getString(DeviceSettingsPreferenceConst.PREF_DEVICE_NAME, getDevice().name)
+                    ?: getDevice().name
                 sendDeviceNameCommand(name)
             }
             else -> super.onSendConfiguration(config)
@@ -1084,7 +1084,7 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
      * its own persisted preference so the resulting byte reflects both switches' current state.
      */
     private fun sendAnswerCallBoomArmCommand(enable: Boolean) {
-        val muteMicEnabled = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+        val muteMicEnabled = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
             .getBoolean(PREF_JABRA_MUTE_MIC_BOOM_ARM, false)
         sendBoomArmActionsCommand(answerCallEnabled = enable, muteMicEnabled = muteMicEnabled)
     }
@@ -1098,7 +1098,7 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
      * state.
      */
     private fun sendMuteMicBoomArmCommand(enable: Boolean) {
-        val answerCallEnabled = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+        val answerCallEnabled = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
             .getBoolean(PREF_JABRA_ANSWER_CALL_BOOM_ARM, false)
         sendBoomArmActionsCommand(answerCallEnabled = answerCallEnabled, muteMicEnabled = enable)
     }
@@ -1216,7 +1216,7 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
      * In every non-off case the curve is preceded by enabling custom-curve mode (0x137E = 0x01).
      */
     private fun sendEqualizerCommand() {
-        val prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+        val prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
         val mode = prefs.getString(PREF_JABRA_EQUALIZER, EQ_NEUTRAL) ?: EQ_NEUTRAL
         val gains = when {
             mode == EQ_CUSTOM -> IntArray(5) { band ->
@@ -1436,7 +1436,7 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
     private val multipointReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val device = intent?.getParcelableCompat<GBDevice>(GBDevice.EXTRA_DEVICE)
-            if (device?.address != gbDevice.address) return // not for this device
+            if (device?.address != getDevice().address) return // not for this device
 
             when (intent.action) {
                 MultipointPairingActivity.ACTION_MULTIPOINT_GET_DEVICES -> requestMultipointDevices()
@@ -1473,7 +1473,7 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
         })
         LOG.info("Broadcasting {} multipoint devices", devices.size)
         val intent = Intent(MultipointPairingActivity.ACTION_MULTIPOINT_DEVICE_LIST).apply {
-            putExtra(GBDevice.EXTRA_DEVICE, gbDevice)
+            putExtra(GBDevice.EXTRA_DEVICE, getDevice())
             putParcelableArrayListExtra(MultipointPairingActivity.EXTRA_DEVICE_LIST, devices)
         }
         LocalBroadcastManager.getInstance(context).sendBroadcast(intent)
@@ -1487,7 +1487,7 @@ class JabraEvolve255Support : AbstractHeadphoneBTBRDeviceSupport(LOG) {
      */
     private val keepaliveRunnable = object : Runnable {
         override fun run() {
-            if (!gbDevice.isConnected) return
+            if (!device.isConnected) return
             LOG.trace("Sending keepalive")
             try {
                 createTransactionBuilder("jabra-keepalive")

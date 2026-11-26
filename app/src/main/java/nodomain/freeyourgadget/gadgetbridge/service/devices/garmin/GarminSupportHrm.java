@@ -143,7 +143,7 @@ public class GarminSupportHrm extends GarminSupport {
                     final DaoSession session = handler.getDaoSession();
                     final GarminActivitySampleProvider provider = new GarminActivitySampleProvider(getDevice(), session);
 
-                    final Device device = DBHelper.getDevice(gbDevice, session);
+                    final Device device = DBHelper.getDevice(getDevice(), session);
                     final User user = DBHelper.getUser(session);
                     sample = provider.createActivitySample();
 

@@ -357,7 +357,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
 
     @Override
     public GarminPrefs getDevicePrefs() {
-        return new GarminPrefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()), gbDevice);
+        return new GarminPrefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()), getDevice());
     }
 
     @NonNull
@@ -631,7 +631,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
                     try (DBHandler handler = GBApplication.acquireDB()) {
                         final DaoSession session = handler.getDaoSession();
 
-                        final PendingFileProvider pendingFileProvider = new PendingFileProvider(gbDevice, session);
+                        final PendingFileProvider pendingFileProvider = new PendingFileProvider(getDevice(), session);
                         pendingFileProvider.addPendingFile(fileDownloadedDeviceEvent.localPath);
                     } catch (final Exception e) {
                         GB.toast(getContext(), "Error saving pending file", Toast.LENGTH_LONG, GB.ERROR, e);
@@ -644,14 +644,14 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
             } else if (fileDownloadedDeviceEvent.localPath != null) {
                 LOG.debug("ZIP DOWNLOAD COMPLETE {}", fileDownloadedDeviceEvent.localPath);
                 final File zipFile = new File(fileDownloadedDeviceEvent.localPath);
-                if (gbDevice.isBusy()) {
+                if (getDevice().isBusy()) {
                     transferNotification.incrementTotalProgress(zipFile.length());
                 }
 
                 try (DBHandler handler = GBApplication.acquireDB()) {
                     final DaoSession session = handler.getDaoSession();
 
-                    final PendingFileProvider pendingFileProvider = new PendingFileProvider(gbDevice, session);
+                    final PendingFileProvider pendingFileProvider = new PendingFileProvider(getDevice(), session);
                     pendingFileProvider.addPendingFile(fileDownloadedDeviceEvent.localPath);
                 } catch (final Exception e) {
                     GB.toast(getContext(), "Error saving pending file", Toast.LENGTH_LONG, GB.ERROR, e);
@@ -676,7 +676,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
         LOG.debug("Got pushed file {}", file);
 
         try (DBHandler handler = GBApplication.acquireDB()) {
-            final PendingFileProvider pendingFileProvider = new PendingFileProvider(gbDevice, handler.getDaoSession());
+            final PendingFileProvider pendingFileProvider = new PendingFileProvider(getDevice(), handler.getDaoSession());
             pendingFileProvider.addPendingFile(file.getAbsolutePath());
         } catch (final Exception e) {
             GB.toast(getContext(), "Error saving pending file", Toast.LENGTH_LONG, GB.ERROR, e);
@@ -1103,7 +1103,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
             return;
         }
         LOG.info("Directory lists no FIT files, falling back to RFCOMM file transfer");
-        GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+        GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit()
                 .putBoolean(GarminPreferences.PREF_GARMIN_RFCOMM_FILE_TRANSFER, true)
                 .apply();
         rfcommListener = new GarminRfcommListener(this, classicAddress);
@@ -1119,7 +1119,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
     }
 
     private void completeInitialization() {
-        if (gbDevice.getState() == GBDevice.State.INITIALIZED) {
+        if (getDevice().getState() == GBDevice.State.INITIALIZED) {
             LOG.error("completeInitialization() was called, but the device is already initialized. This should never happen! Please report this to the project.");
             LOG.warn("preventing double initialization");
             return;
@@ -1137,7 +1137,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
         onAppInfoReq(GdiInstalledApps.AppType.WATCH_APP);
 
 
-        gbDevice.setUpdateState(GBDevice.State.INITIALIZED, getContext());
+        getDevice().setUpdateState(GBDevice.State.INITIALIZED, getContext());
 
 
         if (mFirstConnect) {
@@ -1299,7 +1299,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
             try (DBHandler handler = GBApplication.acquireDbReadOnly()) {
                 final DaoSession session = handler.getDaoSession();
 
-                final PendingFileProvider pendingFileProvider = new PendingFileProvider(gbDevice, session);
+                final PendingFileProvider pendingFileProvider = new PendingFileProvider(getDevice(), session);
 
                 filesToProcess = pendingFileProvider.getAllPendingFiles()
                         .stream()
@@ -1390,7 +1390,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
 
     @Override
     public void onFindDevice(boolean start) {
-        if (!getCoordinator().supportsFindDevice(gbDevice)){
+        if (!getCoordinator().supportsFindDevice(getDevice())){
             LOG.warn("onFindDevice: supportsFindDevice=false");
             return;
         }
@@ -1416,7 +1416,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
             LOG.warn("SaA sender not initialized, dropping {}", action);
             return;
         }
-        if (!gbDevice.isInitialized()) {
+        if (!getDevice().isInitialized()) {
             LOG.warn("Device not initialized, dropping SaA action {}", action);
             return;
         }
@@ -2141,7 +2141,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
                     LOG.debug("Dumped inflated bytes to {}", file.getAbsolutePath());
 
                     try {
-                        final FitImporter fitImporter = new FitImporter(getContext(), gbDevice);
+                        final FitImporter fitImporter = new FitImporter(getContext(), getDevice());
                         fitImporter.importFile(file, false);
                     } catch (final Exception e) {
                         LOG.error("Failed to parse file as fit", e);

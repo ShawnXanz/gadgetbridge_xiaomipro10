@@ -69,10 +69,10 @@ public class SonyHeadphonesSupport extends AbstractHeadphoneSerialDeviceSupportV
                 LOG.error("Failed to start headphones init after {} tries", initRetries);
                 if (GBApplication.getPrefs().getAutoReconnect(getDevice())) {
                     LOG.debug("will wait for reconnect");
-                    gbDevice.setUpdateState(GBDevice.State.WAITING_FOR_RECONNECT, getContext());
+                    getDevice().setUpdateState(GBDevice.State.WAITING_FOR_RECONNECT, getContext());
                 } else {
                     LOG.debug("disconnecting");
-                    gbDevice.setUpdateState(GBDevice.State.NOT_CONNECTED, getContext());
+                    getDevice().setUpdateState(GBDevice.State.NOT_CONNECTED, getContext());
                 }
             }
         }

@@ -552,7 +552,7 @@ public class ZeTimeDeviceSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void sendUpcomingCalendarEvents(TransactionBuilder builder) {
-        boolean syncCalendar = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(PREF_SYNC_CALENDAR, false);
+        boolean syncCalendar = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(PREF_SYNC_CALENDAR, false);
         if (!syncCalendar) {
             return;
         }
@@ -1440,7 +1440,7 @@ public class ZeTimeDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     // function serving the settings
     private void setWrist(TransactionBuilder builder) {
-        String value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION, "left");
+        String value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION, "left");
 
         byte[] wrist = {ZeTimeConstants.CMD_PREAMBLE,
                 ZeTimeConstants.CMD_USAGE_HABITS,
@@ -2061,7 +2061,7 @@ public class ZeTimeDeviceSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void getWrist(byte[] msg) {
-        SharedPreferences.Editor prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit();
+        SharedPreferences.Editor prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit();
 
         if (ZeTimeConstants.WEAR_ON_LEFT_WRIST == msg[5]) {
             prefs.putString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION, "left");
@@ -2162,7 +2162,7 @@ public class ZeTimeDeviceSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void setLanguage(TransactionBuilder builder) {
-        String localeString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_LANGUAGE, "auto");
+        String localeString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_LANGUAGE, "auto");
 
         byte[] languageMsg = {
                 ZeTimeConstants.CMD_PREAMBLE,

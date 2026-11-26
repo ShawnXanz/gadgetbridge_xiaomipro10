@@ -57,7 +57,7 @@ public class AmazfitBipSSupport extends AmazfitBipSupport {
 
     @Override
     public boolean supportsSunriseSunsetWindHumidity() {
-        Version version = new Version(gbDevice.getFirmwareVersion());
+        Version version = new Version(getDevice().getFirmwareVersion());
         return (!isDTH(version) && (version.compareTo(new Version("2.1.1.50")) >= 0) || (version.compareTo(new Version("4.1.5.55")) >= 0));
     }
 
@@ -78,7 +78,7 @@ public class AmazfitBipSSupport extends AmazfitBipSupport {
 
     @Override
     public UpdateFirmwareOperation createUpdateFirmwareOperation(Uri uri) {
-        Version version = new Version(gbDevice.getFirmwareVersion());
+        Version version = new Version(getDevice().getFirmwareVersion());
         if ((!isDTH(version) && (version.compareTo(new Version("2.1.1.50")) >= 0) || (version.compareTo(new Version("4.1.5.55")) >= 0))) {
             return new UpdateFirmwareOperation2020(uri, this);
         }

@@ -80,7 +80,7 @@ public abstract class AbstractBTBRDeviceSupport extends AbstractBluetoothDeviceS
                 // Before throwing the exception, list the available UUIDs
                 final ParcelUuid[] uuids = getBluetoothDeviceUuids();
                 if (uuids == null || uuids.length == 0) {
-                    logger.warn("Device provided no UUIDs to connect to: {}", gbDevice);
+                    logger.warn("Device provided no UUIDs to connect to: {}", getDevice());
                 } else {
                     for (ParcelUuid uuid : uuids) {
                         logger.debug(
@@ -112,7 +112,7 @@ public abstract class AbstractBTBRDeviceSupport extends AbstractBluetoothDeviceS
 
     @SuppressLint("MissingPermission")
     protected ParcelUuid[] getBluetoothDeviceUuids() {
-        final BluetoothDevice btDevice = getBluetoothAdapter().getRemoteDevice(gbDevice.getAddress());
+        final BluetoothDevice btDevice = getBluetoothAdapter().getRemoteDevice(getDevice().getAddress());
         return btDevice.getUuids();
     }
 

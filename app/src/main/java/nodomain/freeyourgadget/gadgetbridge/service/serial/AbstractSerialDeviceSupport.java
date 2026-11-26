@@ -116,7 +116,7 @@ public abstract class AbstractSerialDeviceSupport extends AbstractBluetoothDevic
      */
     public synchronized GBDeviceIoThread getDeviceIOThread() {
         if (gbDeviceIOThread == null || !gbDeviceIOThread.isAlive()) {
-            LOG.debug("Creating new IO thread for {}", gbDevice.getAddress());
+            LOG.debug("Creating new IO thread for {}", getDevice().getAddress());
             final Thread thread = (gbDeviceIOThread = createDeviceIOThread());
             LOG.debug("New IO thread: {}", thread.getName());
         }

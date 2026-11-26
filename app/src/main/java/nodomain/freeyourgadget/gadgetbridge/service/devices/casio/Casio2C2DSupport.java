@@ -466,7 +466,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
         // can not be done on initialization, since the SharedPreferences are not yet available
         void load() {
             values = new HashMap();
-            Set<String> serialized = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getStringSet("casio_features_current_values", new HashSet());
+            Set<String> serialized = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getStringSet("casio_features_current_values", new HashSet());
             if (serialized == null)
                 return;
 
@@ -586,7 +586,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
         requestFeatures(builder, deviceSettingFeatures, responses -> {
             LinkedHashSet<FeatureRequest> override = new LinkedHashSet();
 
-            SharedPreferences.Editor editor = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit();
+            SharedPreferences.Editor editor = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit();
             for (DeviceSetting ds: deviceSettings) {
                 FeatureRequest[] requests = ds.getFeatureRequests();
                 byte[][] data = responses.get(requests);
@@ -632,7 +632,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
             }
             updateValues(currentValues, items);
 
-            SharedPreferences.Editor editor = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit();
+            SharedPreferences.Editor editor = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit();
             featureCache.save(editor);
             editor.apply();
 
@@ -647,7 +647,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
 
         @Override
         public FeatureRequest[] getFeatureRequests() {
-            final int maxAlarms = gbDevice.getDeviceCoordinator().getAlarmSlotCount(gbDevice);
+            final int maxAlarms = getDevice().getDeviceCoordinator().getAlarmSlotCount(getDevice());
 
             if (maxAlarms == 0) {
                 return new FeatureRequest[] {};
@@ -691,17 +691,17 @@ public abstract class Casio2C2DSupport extends CasioSupport {
             boolean changed = false;
 
             LinkedHashSet<Integer> foundAlarms = new LinkedHashSet();
-            for (nodomain.freeyourgadget.gadgetbridge.entities.Alarm alarm: DBHelper.getAlarms(gbDevice)) {
+            for (nodomain.freeyourgadget.gadgetbridge.entities.Alarm alarm: DBHelper.getAlarms(getDevice())) {
                 foundAlarms.add(alarm.getPosition());
                 if (mergeValues(data, previous, uData -> updateValues(uData, alarm), rData -> readValues(rData, alarm, false))) {
                     changed = true;
                 }
             }
 
-            final int maxAlarms = gbDevice.getDeviceCoordinator().getAlarmSlotCount(gbDevice);
+            final int maxAlarms = getDevice().getDeviceCoordinator().getAlarmSlotCount(getDevice());
             for (int i = 0; i < maxAlarms; i++) {
                 if (!foundAlarms.contains(i)) {
-                    nodomain.freeyourgadget.gadgetbridge.entities.Alarm alarm = AlarmUtils.createDefaultAlarm(gbDevice, i);
+                    nodomain.freeyourgadget.gadgetbridge.entities.Alarm alarm = AlarmUtils.createDefaultAlarm(getDevice(), i);
                     if (alarm == null) {
                         continue;
                     }
@@ -748,7 +748,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
 
         @Override
         public FeatureRequest[] getFeatureRequests() {
-            final int maxReminders = gbDevice.getDeviceCoordinator().getReminderSlotCount(gbDevice);
+            final int maxReminders = getDevice().getDeviceCoordinator().getReminderSlotCount(getDevice());
 
             FeatureRequest[] requests = new FeatureRequest[maxReminders*2];
             for (int i = 0; i < maxReminders; i++) {
@@ -760,7 +760,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
 
         @Override
         public void updateValues(byte[][] data, List<? extends Reminder> reminders) {
-            final int maxReminders = gbDevice.getDeviceCoordinator().getReminderSlotCount(gbDevice);
+            final int maxReminders = getDevice().getDeviceCoordinator().getReminderSlotCount(getDevice());
             for (int i = 0; i < maxReminders; i++) {
                 if (i < reminders.size()) {
                     updateValues(data, i, reminders.get(i));
@@ -832,7 +832,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
 
         @Override
         public final boolean mergeValues(byte[][] data, byte[][] previous, SharedPreferences.Editor editor) {
-            List<? extends Reminder> reminders = DBHelper.getReminders(gbDevice);
+            List<? extends Reminder> reminders = DBHelper.getReminders(getDevice());
             // always overwrite watch values
             return mergeValues(data, previous, uData -> updateValues(uData, reminders), rData -> false);
         }
@@ -889,7 +889,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
         }
         pref.updateValue(currentValue);
 
-        SharedPreferences.Editor editor = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit();
+        SharedPreferences.Editor editor = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit();
         featureCache.save(editor);
         editor.apply();
 

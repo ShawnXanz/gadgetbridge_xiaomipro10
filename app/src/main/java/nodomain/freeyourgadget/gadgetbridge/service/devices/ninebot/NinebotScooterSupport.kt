@@ -88,10 +88,10 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         override fun run() {
             synchronized(lock) {
                 if (!searchEnabled()) return
-                val state = gbDevice.state
+                val state = getDevice().state
                 if (state == GBDevice.State.NOT_CONNECTED || state == GBDevice.State.WAITING_FOR_RECONNECT || state == GBDevice.State.WAITING_FOR_SCAN) {
                     LOG.debug("Searching for the scooter")
-                    GBApplication.deviceService(gbDevice).connect()
+                    GBApplication.deviceService(getDevice()).connect()
                 }
             }
             handler.postDelayed(this, SEARCH_INTERVAL_MS)
@@ -135,7 +135,7 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
             attempts = 0
             autoUnlockDone = false
             powerOnRetries = 0
-            crypto.setName(gbDevice.name.toByteArray())
+            crypto.setName(getDevice().name.toByteArray())
             crypto.reset()
             step = Step.INIT
 
@@ -287,7 +287,7 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         // First, otherwise the reads that the switched off scooter does not answer delay it by several timeouts
         powerOnIfRequested()
         requestInitial()
-        gbDevice.setUpdateState(GBDevice.State.INITIALIZED, context)
+        getDevice().setUpdateState(GBDevice.State.INITIALIZED, context)
         handler.postDelayed(poll, POLL_INTERVAL_MS)
         handler.postDelayed(fastPoll, FAST_POLL_INTERVAL_MS)
     }
@@ -310,7 +310,7 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         synchronized(lock) {
             if (step == Step.READY || step == Step.IDLE) return
             LOG.warn("Pairing timed out in step {} (attempt {})", step, attempts)
-            if (!gbDevice.isConnected) {
+            if (!getDevice().isConnected) {
                 // The scooter was switched off or went out of range: keep the key and leave the reconnect to the queue
                 LOG.info("Connection lost while pairing, giving up this attempt")
                 queue.clear()
@@ -338,7 +338,7 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
             }
             step = Step.IDLE
             GB.toast(context, R.string.ninebot_pairing_failed, Toast.LENGTH_LONG, GB.WARN)
-            GBApplication.deviceService(gbDevice).disconnect()
+            GBApplication.deviceService(getDevice()).disconnect()
         }
     }
 
@@ -354,7 +354,7 @@ class NinebotScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         return runCatching { GB.hexStringToByteArray(hex) }.getOrNull()
     }
 
-    private fun sharedPrefs() = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+    private fun sharedPrefs() = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
 
     // =======================================================================
     // Requests

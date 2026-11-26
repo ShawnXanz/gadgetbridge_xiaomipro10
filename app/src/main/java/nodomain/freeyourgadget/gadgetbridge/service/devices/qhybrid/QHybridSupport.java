@@ -179,7 +179,7 @@ public class QHybridSupport extends QHybridBaseSupport {
                     logger.warn("Received command Intent without device extra. Command will not be sent to any device.");
                     return;
                 }
-                if (!intentDevice.getAddress().equals(gbDevice.getAddress())) {
+                if (!intentDevice.getAddress().equals(getDevice().getAddress())) {
                     // Abort, the command is targeted at another device
                     return;
                 }
@@ -427,7 +427,7 @@ public class QHybridSupport extends QHybridBaseSupport {
     }
 
     private boolean dangerousIntentsAllowed(){
-        return GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_HYBRID_HR_DANGEROUS_EXTERNAL_INTENTS, true);
+        return GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_HYBRID_HR_DANGEROUS_EXTERNAL_INTENTS, true);
     }
 
     private void handleFileUploadIntent(Intent intent){
@@ -498,9 +498,9 @@ public class QHybridSupport extends QHybridBaseSupport {
     protected TransactionBuilder initializeDevice(TransactionBuilder builder) {
         builder.setDeviceState(GBDevice.State.INITIALIZING);
 
-        this.useActivityHand = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean("use_activity_hand_as_notification_counter", false);
+        this.useActivityHand = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean("use_activity_hand_as_notification_counter", false);
 
-        if (GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_USE_CUSTOM_DEVICEICON, true)) {
+        if (GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_USE_CUSTOM_DEVICEICON, true)) {
             getDevice().setNotificationIconConnected(R.drawable.ic_notification_qhybrid);
             getDevice().setNotificationIconDisconnected(R.drawable.ic_notification_disconnected_qhybrid);
         }
@@ -749,13 +749,13 @@ public class QHybridSupport extends QHybridBaseSupport {
         switch (characteristic.getUuid().toString()) {
             case "00002a26-0000-1000-8000-00805f9b34fb": {
                 String firmwareVersion = BLETypeConversions.getStringValue(value, 0);
-                gbDevice.setFirmwareVersion(firmwareVersion);
+                getDevice().setFirmwareVersion(firmwareVersion);
 
                 Matcher matcher = Pattern
                         .compile("(?<=[A-Z]{2}[0-9]\\.[0-9]\\.)[0-9]+\\.[0-9]+")
                         .matcher(firmwareVersion);
                 if (matcher.find()){
-                    gbDevice.setFirmwareVersion2(matcher.group());
+                    getDevice().setFirmwareVersion2(matcher.group());
                 }
 
                 this.watchAdapter = new WatchAdapterFactory().createWatchAdapter(firmwareVersion, this);
@@ -765,23 +765,23 @@ public class QHybridSupport extends QHybridBaseSupport {
             }
             case "00002a24-0000-1000-8000-00805f9b34fb": {
                 String modelNumber = BLETypeConversions.getStringValue(value, 0);
-                gbDevice.setModel(modelNumber);
-                gbDevice.setName(watchAdapter.getModelName());
+                getDevice().setModel(modelNumber);
+                getDevice().setName(watchAdapter.getModelName());
                 try {
-                    gbDevice.addDeviceInfo(new GenericItem(ITEM_EXTENDED_VIBRATION_SUPPORT, String.valueOf(watchAdapter.supportsExtendedVibration())));
-                    gbDevice.addDeviceInfo(new GenericItem(ITEM_HAS_ACTIVITY_HAND, String.valueOf(watchAdapter.supportsActivityHand())));
+                    getDevice().addDeviceInfo(new GenericItem(ITEM_EXTENDED_VIBRATION_SUPPORT, String.valueOf(watchAdapter.supportsExtendedVibration())));
+                    getDevice().addDeviceInfo(new GenericItem(ITEM_HAS_ACTIVITY_HAND, String.valueOf(watchAdapter.supportsActivityHand())));
                 } catch (UnsupportedOperationException e) {
                     logger.error("error", e);
-                    gbDevice.addDeviceInfo(new GenericItem(ITEM_EXTENDED_VIBRATION_SUPPORT, "false"));
+                    getDevice().addDeviceInfo(new GenericItem(ITEM_EXTENDED_VIBRATION_SUPPORT, "false"));
                 }
                 break;
             }
             case "00002a19-0000-1000-8000-00805f9b34fb": {
                 short level = value[0];
-                gbDevice.setBatteryLevel(level, 0);
+                getDevice().setBatteryLevel(level, 0);
 
                 GBDeviceEventBatteryInfo batteryInfo = new GBDeviceEventBatteryInfo();
-                batteryInfo.level = gbDevice.getBatteryLevel(0);
+                batteryInfo.level = getDevice().getBatteryLevel(0);
                 batteryInfo.state = BatteryState.BATTERY_NORMAL;
                 handleGBDeviceEvent(batteryInfo);
                 break;

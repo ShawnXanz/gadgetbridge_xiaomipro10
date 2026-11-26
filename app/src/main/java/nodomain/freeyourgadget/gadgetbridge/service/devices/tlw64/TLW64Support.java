@@ -341,7 +341,7 @@ public class TLW64Support extends AbstractBTLESingleDeviceSupport {
             displayBytes[1] = 2;
         }
 
-        String timeformat = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_TIMEFORMAT, "auto");
+        String timeformat = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_TIMEFORMAT, "auto");
         switch (timeformat) {
             case "24h":
                 displayBytes[2] = 1;
@@ -387,7 +387,7 @@ public class TLW64Support extends AbstractBTLESingleDeviceSupport {
                 (byte) 0x02   // unknown
         };
 
-        if (GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_LIFTWRIST_NOSHED, false)) {
+        if (GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_LIFTWRIST_NOSHED, false)) {
             userBytes[10] = (byte) 0x01;
         }
 
@@ -419,7 +419,7 @@ public class TLW64Support extends AbstractBTLESingleDeviceSupport {
                 (byte) 0x00    // unknown, sniffed by original app
         };
 
-        if (GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_INACTIVITY_ENABLE_NOSHED, false)) {
+        if (GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_INACTIVITY_ENABLE_NOSHED, false)) {
             deviceBytes[1] = (byte) 0x01;
         }
 

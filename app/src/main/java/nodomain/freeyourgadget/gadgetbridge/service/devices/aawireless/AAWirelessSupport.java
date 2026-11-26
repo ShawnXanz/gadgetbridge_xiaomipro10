@@ -81,7 +81,7 @@ public class AAWirelessSupport extends AbstractBTBRDeviceSupport {
 
     @Override
     public AAWirelessPrefs getDevicePrefs() {
-        return new AAWirelessPrefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()), gbDevice);
+        return new AAWirelessPrefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()), getDevice());
     }
 
     @Override

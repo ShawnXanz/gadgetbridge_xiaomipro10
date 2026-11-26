@@ -475,7 +475,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
             LOG.info(" Time diff is too big ");
             GB.toast("Manual time calibration needed!", Toast.LENGTH_LONG, GB.WARN);
             sendNotification(WatchXPlusConstants.NOTIFICATION_CHANNEL_DEFAULT, "Calibrate time");
-            boolean forceTime = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(WatchXPlusConstants.PREF_FORCE_TIME, false);
+            boolean forceTime = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(WatchXPlusConstants.PREF_FORCE_TIME, false);
             if (forceTime) {
                 LOG.info(" Force set time ");
                 enableCalibration(true);
@@ -627,10 +627,10 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
         // set settings for missed call
         //int repeatCount = WatchXPlusDeviceCoordinator.getRepeatOnCall();
 
-        final boolean continuousRing = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(WatchXPlusConstants.PREF_CONTINIOUS_RING, false);
-        int repeatCount = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getInt(WatchXPlusConstants.PREF_REPEAT_RING, 0);
-        final boolean enableMissedCall = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(WatchXPlusConstants.PREF_MISSED_CALL_ENABLE, false);
-        int repeatCountMissed = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getInt(WatchXPlusConstants.PREF_MISSED_CALL_REPEAT, 0);
+        final boolean continuousRing = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(WatchXPlusConstants.PREF_CONTINIOUS_RING, false);
+        int repeatCount = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getInt(WatchXPlusConstants.PREF_REPEAT_RING, 0);
+        final boolean enableMissedCall = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(WatchXPlusConstants.PREF_MISSED_CALL_ENABLE, false);
+        int repeatCountMissed = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getInt(WatchXPlusConstants.PREF_MISSED_CALL_REPEAT, 0);
 
         switch (callSpec.getCommand()) {
             case CallSpec.CALL_INCOMING:
@@ -747,7 +747,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
     private void handleButtonWhenRing() {
         GBDeviceEventCallControl callCmd = new GBDeviceEventCallControl();
         // get saved settings if true - reject call, otherwise ignore call
-        boolean buttonReject = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(WatchXPlusConstants.PREF_BUTTON_REJECT, false);
+        boolean buttonReject = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(WatchXPlusConstants.PREF_BUTTON_REJECT, false);
         if (buttonReject) {
             LOG.info(" call rejected ");
             isRinging = false;
@@ -955,9 +955,9 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
     private void setLongSitHours(TransactionBuilder builder) {
         Calendar start = new GregorianCalendar();
         Calendar end = new GregorianCalendar();
-        boolean enable = WatchXPlusDeviceCoordinator.getLongSitHours(gbDevice.getAddress(), start, end);
+        boolean enable = WatchXPlusDeviceCoordinator.getLongSitHours(getDevice().getAddress(), start, end);
         if (enable) {
-            String periodString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_THRESHOLD, "60");
+            String periodString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_INACTIVITY_THRESHOLD, "60");
             int period = Integer.parseInt(periodString);
 
             this.setLongSitHours(builder, enable,
@@ -1027,7 +1027,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
     private void setDNDHours(TransactionBuilder builder) {
         Calendar start = new GregorianCalendar();
         Calendar end = new GregorianCalendar();
-        boolean enable = WatchXPlusDeviceCoordinator.getDNDHours(gbDevice.getAddress(), start, end);
+        boolean enable = WatchXPlusDeviceCoordinator.getDNDHours(getDevice().getAddress(), start, end);
         if (enable) {
             this.setDNDHours(builder, enable,
                     start.get(Calendar.HOUR_OF_DAY), start.get(Calendar.MINUTE),
@@ -1045,7 +1045,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
      */
     private void setPowerMode() {
         byte setWatchPowerMode = 0x00;
-        String powermodeStr = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_POWER_MODE, "0");
+        String powermodeStr = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_POWER_MODE, "0");
         if (powermodeStr.equals("0")) {
             setWatchPowerMode = 0x00;
         } else if (powermodeStr.equals("1")) {
@@ -1133,14 +1133,14 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
      */
     private void sendBloodPressureCalibration() {
         try {
-            String beginCalibration = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_BUTTON_BP_CALIBRATE, "0");
+            String beginCalibration = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_BUTTON_BP_CALIBRATE, "0");
             if (beginCalibration.equals("1")) {
                 LOG.info(" Calibrating BP - cancel " + beginCalibration);
                 return;
             }
-            String mLowPString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(WatchXPlusConstants.PREF_BP_CAL_LOW, "80");
+            String mLowPString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(WatchXPlusConstants.PREF_BP_CAL_LOW, "80");
             int mLowP = Integer.parseInt(mLowPString);
-            String mHighPString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(WatchXPlusConstants.PREF_BP_CAL_HIGH, "130");
+            String mHighPString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(WatchXPlusConstants.PREF_BP_CAL_HIGH, "130");
             int mHighP = Integer.parseInt(mHighPString);
             LOG.warn(" Calibrating BP ... LowP=" + mLowP + " HighP="+mHighP);
             GB.toast("Calibrating BP...", Toast.LENGTH_LONG, GB.INFO);
@@ -1981,8 +1981,8 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     // Command to toggle Lift Wrist to Light Screen, and shake to ignore/reject call
     private void setHeadsUpScreen(TransactionBuilder transactionBuilder) {
-        boolean enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_LIFTWRIST_NOSHED, false);
-        boolean shakeReject = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(WatchXPlusConstants.PREF_SHAKE_REJECT, false);
+        boolean enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_LIFTWRIST_NOSHED, false);
+        boolean shakeReject = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(WatchXPlusConstants.PREF_SHAKE_REJECT, false);
         byte refuseCall = 0x00; // force shake wrist to ignore/reject call to OFF
                                 // returned characteristic is equal with button press while ringing
         if (shakeReject) refuseCall = 0x01;
@@ -2004,7 +2004,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     // command to set disconnect reminder
     private void setDisconnectReminder(TransactionBuilder transactionBuilder) {
-        boolean enable = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_DISCONNECTNOTIF_NOSHED, false);
+        boolean enable = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_DISCONNECTNOTIF_NOSHED, false);
         transactionBuilder.write(WatchXPlusConstants.UUID_CHARACTERISTIC_WRITE,
                 buildCommand(WatchXPlusConstants.CMD_DISCONNECT_REMIND,
                         WatchXPlusConstants.WRITE_VALUE,
@@ -2020,7 +2020,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
 // calibrate altitude
     private void setAltitude(TransactionBuilder transactionBuilder) {
-        String altitudeString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_ALTITUDE_CALIBRATE, "200");
+        String altitudeString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_ALTITUDE_CALIBRATE, "200");
         int mAltitude = Integer.parseInt(altitudeString);
         if (mAltitude < 0) {
             mAltitude = (Math.abs(mAltitude) ^ 65535) + 1;
@@ -2041,7 +2041,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
     // set time format
     private void setLanguageAndTimeFormat(TransactionBuilder transactionBuilder) {
         byte setLanguage, setTimeMode;
-        String languageString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_LANGUAGE, "en_US");
+        String languageString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_LANGUAGE, "en_US");
         switch (languageString) {
             case "zh_CN":
                 setLanguage = 0x00;
@@ -2051,7 +2051,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
                 setLanguage = 0x01;
         }
 
-        String timeformatString = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_TIMEFORMAT, "1");
+        String timeformatString = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_TIMEFORMAT, "1");
         if (timeformatString.equals(getContext().getString(R.string.p_timeformat_24h))) {
             setTimeMode = WatchXPlusConstants.ARG_SET_TIMEMODE_24H;
         } else {

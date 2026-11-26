@@ -104,7 +104,7 @@ public class XiaomiSupport extends AbstractBluetoothDeviceSupport {
 
         @Override
         public void wake() {
-            if (gbDevice != null && gbDevice.getState().equalsOrHigherThan(GBDevice.State.INITIALIZED)) {
+            if (getDevice() != null && getDevice().getState().equalsOrHigherThan(GBDevice.State.INITIALIZED)) {
                 systemService.wakeLink();
             }
         }
@@ -452,7 +452,7 @@ public class XiaomiSupport extends AbstractBluetoothDeviceSupport {
     }
 
     public XiaomiCoordinator getCoordinator() {
-        return (XiaomiCoordinator) gbDevice.getDeviceCoordinator();
+        return (XiaomiCoordinator) getDevice().getDeviceCoordinator();
     }
 
     protected void onAuthSuccess() {
@@ -511,7 +511,7 @@ public class XiaomiSupport extends AbstractBluetoothDeviceSupport {
         }
         // Not isInitialized(), which also accepts SCANNED: a device sits in that state for seconds
         // at a time while it is being scanned for, with no link to send anything over.
-        if (gbDevice == null || !gbDevice.getState().equalsOrHigherThan(GBDevice.State.INITIALIZED)) {
+        if (getDevice() == null || !getDevice().getState().equalsOrHigherThan(GBDevice.State.INITIALIZED)) {
             LOG.warn("Device not initialized, dropping SaA action {}", action);
             return;
         }
@@ -591,7 +591,7 @@ public class XiaomiSupport extends AbstractBluetoothDeviceSupport {
      * authentication, can disturb the handshake.
      */
     private void setFindWatchIfInitialized(final boolean on) {
-        if (gbDevice == null || !gbDevice.getState().equalsOrHigherThan(GBDevice.State.INITIALIZED)) {
+        if (getDevice() == null || !getDevice().getState().equalsOrHigherThan(GBDevice.State.INITIALIZED)) {
             LOG.debug("Skipping find watch {}, device is not initialized", on);
             return;
         }

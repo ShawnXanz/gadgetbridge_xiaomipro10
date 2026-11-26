@@ -293,14 +293,14 @@ public class ZeppOsSupport extends AbstractBluetoothDeviceSupport
 
     @Override
     public HuamiDevicePrefs getDevicePrefs() {
-        return new HuamiDevicePrefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()), gbDevice);
+        return new HuamiDevicePrefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()), getDevice());
     }
 
     @Override
     public void dispose() {
         sleepAsAndroidSender.stopTracking();
         if (wifiFtpSession != null) {
-            WifiSessionRegistry.unregister(gbDevice.getAddress(), wifiFtpSession);
+            WifiSessionRegistry.unregister(getDevice().getAddress(), wifiFtpSession);
             voiceMemosService.setFtpSession(null, null);
             ftpExecutor.shutdownNow();
             wifiFtpSession.dispose();
@@ -704,7 +704,7 @@ public class ZeppOsSupport extends AbstractBluetoothDeviceSupport
     @Override
     public void onEnableHeartRateSleepSupport(boolean enable) {
         final ZeppOsTransactionBuilder builder = createZeppOsTransactionBuilder("enable heart rate sleep support: " + enable);
-        final boolean enableHrSleepSupport = MiBandCoordinator.getHeartrateSleepSupport(gbDevice.getAddress());
+        final boolean enableHrSleepSupport = MiBandCoordinator.getHeartrateSleepSupport(getDevice().getAddress());
 
         configService.newSetter()
                 .setBoolean(SLEEP_HIGH_ACCURACY_MONITORING, enableHrSleepSupport)
@@ -889,7 +889,7 @@ public class ZeppOsSupport extends AbstractBluetoothDeviceSupport
         ArrayList<Alarm> alarms = new ArrayList<>(1);
         alarms.add(alarm);
 
-        GBApplication.deviceService(gbDevice).onSetAlarms(alarms);
+        GBApplication.deviceService(getDevice()).onSetAlarms(alarms);
     }
 
     private void stopRawSensors() {
@@ -1028,7 +1028,7 @@ public class ZeppOsSupport extends AbstractBluetoothDeviceSupport
 
     @Override
     public ZeppOsCoordinator getCoordinator() {
-        return (ZeppOsCoordinator) gbDevice.getDeviceCoordinator();
+        return (ZeppOsCoordinator) getDevice().getDeviceCoordinator();
     }
 
     @Override

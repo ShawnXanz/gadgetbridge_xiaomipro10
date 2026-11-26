@@ -1001,7 +1001,7 @@ public class MakibesHR3DeviceSupport extends AbstractBTLESingleDeviceSupport imp
     }
 
     public byte getTimeMode(SharedPreferences sharedPrefs) {
-        String timeMode = new DevicePrefs(sharedPrefs, gbDevice).getTimeFormat();
+        String timeMode = new DevicePrefs(sharedPrefs, getDevice()).getTimeFormat();
 
         if (timeMode.equals(getContext().getString(R.string.p_timeformat_24h))) {
             return MakibesHR3Constants.ARG_SET_TIMEMODE_24H;

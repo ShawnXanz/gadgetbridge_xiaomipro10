@@ -216,7 +216,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
             handler = null;
             controller = null;
             DfuServiceListenerHelper.unregisterProgressListener(getContext(), progressListener);
-            gbDevice.unsetBusyTask();
+            getDevice().unsetBusyTask();
             // TODO: Request reconnection
         }
 
@@ -229,13 +229,13 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
         @Override
         public void onDfuAborted(final String mac) {
             this.setProgressText(getContext().getString(R.string.devicestatus_upload_aborted));
-            gbDevice.unsetBusyTask();
+            getDevice().unsetBusyTask();
         }
 
         @Override
         public void onError(final String mac, int error, int errorType, final String message) {
             this.setProgressText(getContext().getString(R.string.devicestatus_upload_failed));
-            gbDevice.unsetBusyTask();
+            getDevice().unsetBusyTask();
         }
 
         @Override
@@ -288,14 +288,14 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
                 manager.sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_BAR).putExtra(GB.PROGRESS_BAR_INDETERMINATE, false));
                 manager.sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_BAR).putExtra(GB.PROGRESS_BAR_PROGRESS, 100));
                 GB.updateInstallNotification(progressText, false, 0, getContext());
-                gbDevice.unsetBusyTask();
+                getDevice().unsetBusyTask();
             } else if (PineTimeJFConstants.ACTION_UPLOAD_ERROR.equals(action)) {
                 String errorMsg = intent.getStringExtra("errorMsg");
                 manager.sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_TEXT).putExtra(GB.DISPLAY_MESSAGE_MESSAGE, errorMsg));
                 manager.sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_BAR).putExtra(GB.PROGRESS_BAR_INDETERMINATE, false));
                 manager.sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_BAR).putExtra(GB.PROGRESS_BAR_PROGRESS, 0));
                 GB.updateInstallNotification(getContext().getString(R.string.devicestatus_upload_failed), false, 0, getContext());
-                gbDevice.unsetBusyTask();
+                getDevice().unsetBusyTask();
             }
         };
 
@@ -341,7 +341,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
 
         if (bodyOrSubject.length() > 0){
             if (isFirmwareAtLeastVersion0_15()) {
-                if (!GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_PREFIX_NOTIFICATION_WITH_APP, true)) {
+                if (!GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(DeviceSettingsPreferenceConst.PREF_PREFIX_NOTIFICATION_WITH_APP, true)) {
                     source = null;
                 }
                 int cutLength = Math.max(CutNotificationTitleMinAt, MaxNotificationLength - 3 - bodyOrSubject.length() - (source != null ? source.length() + 2 : 0));
@@ -495,7 +495,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
 
     public void installResource(Uri uri) {
         try {
-            gbDevice.setBusyTask(R.string.uploading_resources, getContext());
+            getDevice().setBusyTask(R.string.uploading_resources, getContext());
             adaBleFsProfile.loadResources(uri, getContext(), getQueue());
 
             LocalBroadcastManager.getInstance(getContext()).sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_BAR)
@@ -506,8 +506,8 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
             );
         } catch (Exception ex) {
             GB.toast(getContext(), getContext().getString(R.string.updatefirmwareoperation_write_failed) + ":" + ex.getMessage(), Toast.LENGTH_LONG, GB.ERROR, ex);
-            if (gbDevice.isBusy() && gbDevice.getBusyTask().equals(getContext().getString(R.string.uploading_resources))) {
-                gbDevice.unsetBusyTask();
+            if (getDevice().isBusy() && getDevice().getBusyTask().equals(getContext().getString(R.string.uploading_resources))) {
+                getDevice().unsetBusyTask();
             }
         }
 
@@ -517,7 +517,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
         handler = new PineTimeInstallHandler(uri, getContext());
         try {
             if (handler.isValid()) {
-                gbDevice.setBusyTask(R.string.updating_firmware, getContext());
+                getDevice().setBusyTask(R.string.updating_firmware, getContext());
                 DfuServiceInitiator starter = new DfuServiceInitiator(getDevice().getAddress())
                         .setDeviceName(getDevice().getName())
                         .setKeepBond(true)
@@ -542,8 +542,8 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
             }
         } catch (Exception ex) {
             GB.toast(getContext(), getContext().getString(R.string.updatefirmwareoperation_write_failed) + ":" + ex.getLocalizedMessage(), Toast.LENGTH_LONG, GB.ERROR, ex);
-            if (gbDevice.isBusy() && gbDevice.getBusyTask().equals("firmware upgrade")) {
-                gbDevice.unsetBusyTask();
+            if (getDevice().isBusy() && getDevice().getBusyTask().equals("firmware upgrade")) {
+                getDevice().unsetBusyTask();
             }
         }
     }
@@ -676,7 +676,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
     }
 
     private void sendWorldClocks(List<? extends WorldClock> clocks) {
-        final DeviceCoordinator coordinator = gbDevice.getDeviceCoordinator();
+        final DeviceCoordinator coordinator = getDevice().getDeviceCoordinator();
         if (coordinator.getWorldClocksSlotCount() == 0) {
             return;
         }
@@ -713,7 +713,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
     }
 
     private void setWorldClocks() {
-        final List<? extends WorldClock> clocks = DBHelper.getWorldClocks(gbDevice);
+        final List<? extends WorldClock> clocks = DBHelper.getWorldClocks(getDevice());
         sendWorldClocks(clocks);
     }
 

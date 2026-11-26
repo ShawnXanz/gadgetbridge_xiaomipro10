@@ -307,7 +307,7 @@ class MagicTouchJj02Support : AbstractBTLESingleDeviceSupport(LOG),
     }
 
     private fun devicePrefs(): SharedPreferences {
-        return GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+        return GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
     }
 
     override fun onCharacteristicChanged(
@@ -618,7 +618,7 @@ class MagicTouchJj02Support : AbstractBTLESingleDeviceSupport(LOG),
     private fun onLoginOk() {
         LOG.warn("Login successful, session established")
         authStep = AuthStep.DONE
-        gbDevice.setUpdateState(GBDevice.State.INITIALIZED, context)
+        getDevice().setUpdateState(GBDevice.State.INITIALIZED, context)
         // Read-only refresh so live state shows up immediately (capability,
         // full property set, then standalone battery level -- the vendor app
         // does the same on every connect). Battery arrives as a
@@ -820,7 +820,7 @@ class MagicTouchJj02Support : AbstractBTLESingleDeviceSupport(LOG),
             LOG.debug("REPORT ctr={} {}", counter, decodeMiotReport(pt))
             syncPrefsFromTelemetry(pt)
             try {
-                gbDevice.sendDeviceUpdateIntent(context)
+                getDevice().sendDeviceUpdateIntent(context)
             } catch (e: Exception) {
                 LOG.debug("sendDeviceUpdateIntent failed: {}", e.message)
             }
@@ -1101,7 +1101,7 @@ class MagicTouchJj02Support : AbstractBTLESingleDeviceSupport(LOG),
      * 16-byte BLE bind key -- only the token derives the session key.
      */
     private fun getToken(): ByteArray? {
-        val prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+        val prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
         val authKey = prefs?.getString(DeviceSettingsPreferenceConst.PREF_AUTH_KEY, "") ?: ""
         val token = parseCloudToken(authKey)
         if (token == null) {

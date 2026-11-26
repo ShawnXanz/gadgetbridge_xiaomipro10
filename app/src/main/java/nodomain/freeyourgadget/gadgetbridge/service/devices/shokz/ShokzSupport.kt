@@ -44,7 +44,7 @@ class ShokzSupport : AbstractHeadphoneBTBRDeviceSupport(LOG, MAX_MTU) {
     private val timeoutHandler = Handler(Looper.getMainLooper())
 
     private val shokzCoordinator: ShokzCoordinator?
-        get() = gbDevice.deviceCoordinator as? ShokzCoordinator
+        get() = getDevice().deviceCoordinator as? ShokzCoordinator
 
     private var lastMultipointDevices: List<MultipointDevice> = emptyList()
 
@@ -507,7 +507,7 @@ class ShokzSupport : AbstractHeadphoneBTBRDeviceSupport(LOG, MAX_MTU) {
                 versionInfoEvent.fwVersion = firmware
                 evaluateGBDeviceEvent(versionInfoEvent)
 
-                gbDevice.setUpdateState(GBDevice.State.INITIALIZED, context)
+                getDevice().setUpdateState(GBDevice.State.INITIALIZED, context)
             }
 
             ShokzCommand.MEDIA_SOURCE_RET -> {
@@ -1024,7 +1024,7 @@ class ShokzSupport : AbstractHeadphoneBTBRDeviceSupport(LOG, MAX_MTU) {
         @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
         override fun onReceive(context: Context?, intent: Intent?) {
             val device = intent?.getParcelableCompat<GBDevice>(GBDevice.EXTRA_DEVICE)
-            if (device?.address != gbDevice.address) {
+            if (device?.address != getDevice().address) {
                 return // not for this device
             }
 
