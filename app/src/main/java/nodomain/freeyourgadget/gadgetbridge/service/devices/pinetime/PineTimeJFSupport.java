@@ -139,7 +139,7 @@ public class PineTimeJFSupport extends AbstractBTLESingleDeviceSupport implement
     DfuServiceController controller;
 
     private final DfuProgressListener progressListener = new DfuProgressListenerAdapter() {
-        private final LocalBroadcastManager manager = LocalBroadcastManager.getInstance(getContext());
+        private final LocalBroadcastManager manager = LocalBroadcastManager.getInstance(GBApplication.getContext());
 
         /**
          * Sets the progress bar to indeterminate or not, also makes it visible

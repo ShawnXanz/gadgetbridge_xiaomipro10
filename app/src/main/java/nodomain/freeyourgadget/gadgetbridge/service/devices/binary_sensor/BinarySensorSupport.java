@@ -26,7 +26,7 @@ import android.content.IntentFilter;
 import android.widget.Toast;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-
+import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -63,7 +63,7 @@ public class BinarySensorSupport extends BinarySensorBaseSupport {
         super(logger);
         addSupportedService(UUID.fromString(BINARY_SENSOR_SERVICE_UUID));
 
-        LocalBroadcastManager.getInstance(getContext())
+        LocalBroadcastManager.getInstance(GBApplication.getContext())
                 .registerReceiver(
                         stateRequestReceiver,
                         new IntentFilter(ACTION_SENSOR_STATE_REQUEST)

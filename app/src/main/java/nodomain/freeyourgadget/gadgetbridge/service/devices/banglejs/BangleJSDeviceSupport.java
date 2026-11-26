@@ -202,15 +202,16 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
     public BangleJSDeviceSupport() {
         super(LOG);
         addSupportedService(BangleJSConstants.UUID_SERVICE_NORDIC_UART);
-
-        registerLocalIntents();
-        registerGlobalIntents();
     }
 
     @Override
     public void setContext(final GBDevice gbDevice, final BluetoothAdapter btAdapter, final Context context) {
         super.setContext(gbDevice, btAdapter, context);
         this.mediaManager = new MediaManager(context);
+        // Register only after the device is set. The receiver handles ACTION_DEVICE_CHANGED,
+        // which can arrive immediately, and getDevice() throws if called before setContext().
+        registerLocalIntents();
+        registerGlobalIntents();
     }
 
     @Override

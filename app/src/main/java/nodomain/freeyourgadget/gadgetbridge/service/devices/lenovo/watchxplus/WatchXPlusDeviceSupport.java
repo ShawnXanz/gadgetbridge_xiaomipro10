@@ -135,7 +135,7 @@ public class WatchXPlusDeviceSupport extends AbstractBTLESingleDeviceSupport {
         addSupportedService(GattService.SERVICE_GATT.uuid);
         addSupportedService(WatchXPlusConstants.UUID_SERVICE_WATCHXPLUS);
 
-        LocalBroadcastManager broadcastManager = LocalBroadcastManager.getInstance(getContext());
+        LocalBroadcastManager broadcastManager = LocalBroadcastManager.getInstance(GBApplication.getContext());
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(WatchXPlusConstants.ACTION_CALIBRATION);
         intentFilter.addAction(WatchXPlusConstants.ACTION_CALIBRATION_SEND);
