@@ -182,12 +182,16 @@ class CardoSupportTest : TestBase() {
 
     private fun testConfigMessage(message: ByteArray, expectedOutput: String) {
         val response = CardoResponse(message)
-        assertEquals(expectedOutput, configDecodedFieldsToString(response.configDecodedFields!!))
+        val actual = configDecodedFieldsToString(response.configDecodedFields!!).replace("\r\n", "\n")
+        val expected = expectedOutput.replace("\r\n", "\n")
+        assertEquals(expected, actual)
     }
 
     private fun testDeviceStateMessage(message: ByteArray, expectedOutput: String) {
         val response = CardoResponse(message)
-        assertEquals(expectedOutput, deviceStateToString(response.deviceState!!))
+        val actual = deviceStateToString(response.deviceState!!).replace("\r\n", "\n")
+        val expected = expectedOutput.replace("\r\n", "\n")
+        assertEquals(expected, actual)
     }
 
     private fun testDeviceAliasMessage(message: ByteArray, expectedFriendlyName: String) {
