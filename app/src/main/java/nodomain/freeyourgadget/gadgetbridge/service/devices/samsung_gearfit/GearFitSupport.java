@@ -1120,7 +1120,6 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     public void onSetCallState(final CallSpec callSpec) {
         switch (callSpec.getCommand()) {
             case CallSpec.CALL_INCOMING:
-            case CallSpec.CALL_START:
                 activeCallNumber = callSpec.getNumber();
                 send(GearFitProtocol.incomingCall(
                         TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()),
@@ -1128,6 +1127,10 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
                         firstNonEmpty(callSpec.getNumber()),
                         System.currentTimeMillis()));
                 break;
+            case CallSpec.CALL_ACCEPT:
+            case CallSpec.CALL_START:
+                // The watch has no in-call screen; once the call is picked up, clear the ringing
+                // screen, as OpenFit does when the phone goes off hook.
             case CallSpec.CALL_END:
             case CallSpec.CALL_REJECT:
                 activeCallNumber = null;
