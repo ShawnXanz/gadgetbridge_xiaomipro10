@@ -60,6 +60,16 @@ public class GearFitCoordinator extends AbstractBLClassicDeviceCoordinator {
     }
 
     @Override
+    public boolean supportsActiveCalories(@NonNull final GBDevice device) {
+        return true;
+    }
+
+    @Override
+    public boolean supportsActivityDistance(@NonNull final GBDevice device) {
+        return true;
+    }
+
+    @Override
     public boolean supportsRecordedActivities(@NonNull final GBDevice device) {
         return true;
     }

@@ -592,7 +592,8 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
             sample.setSteps(steps);
             sample.setRawIntensity(Math.min(100, steps));
             sample.setDistanceCm(Math.round(record.distanceMeters * 100f));
-            sample.setActiveCalories(Math.round(record.calories));
+            // The watch reports kcal, samples store calories.
+            sample.setActiveCalories(Math.round(record.calories * 1000f));
         }
 
         for (final GearFitFitnessParser.HeartRateRecord record : result.heartRate) {
