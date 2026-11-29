@@ -1539,6 +1539,35 @@ public class WorkoutDetailsParserTest {
         assertNull(WorkoutDetailsParser.parseBytes(makeFileId(1), bytes));
     }
 
+    /// Smart Band 10 Pro weightlifting, 14 Nov 2026 (#7333): each set is an 0xa1 segment and a
+    /// short 0x20 tail that ends in a pause, then nothing is recorded during the rest. Headers
+    /// from the capture, records shortened to two and one.
+    @Test
+    public void testFreestyleV4Sets() {
+        final byte[] bytes = buildRaw("FF BB",
+                "02 00 00 00 5C 26 17 6B A1 02 00 00 00", "6E 01 00 00", "70 00 00 00",
+                "01 00 00 00 5F 26 17 6B 20 01 00 00 00", "72 01 00 00",
+                "02 00 00 00 CB 26 17 6B A1 02 00 00 00", "68 00 00 00", "6A 01 00 00",
+                "01 00 00 00 CE 26 17 6B 20 01 00 00 00", "6C 00 00 00",
+                "00 00 00 00 D0 26 17 6B A1 00 00 00 00");
+        final XiaomiActivityFileId fileId = makeFileId(0x08, 4);
+
+        final List<WorkoutDetailRecord> records = WorkoutDetailsParser.parseBytes(fileId, bytes);
+        assertNotNull(records);
+        assertEquals(6, records.size());
+        assertEquals(110, records.get(0).hr);
+        assertEquals(1, records.get(0).calories.intValue());
+
+        final ActivityTrack track = new WorkoutDetailsParser().getActivityTrack(fileId, bytes);
+        assertNotNull(track);
+        assertEquals(2, track.getSegments().size());
+        assertEquals(3, track.getSegments().get(0).size());
+        assertEquals(3, track.getSegments().get(1).size());
+        for (final ActivityTrack.SegmentInfo info : track.getSegmentInfos()) {
+            assertEquals(ActivityTrack.SegmentIntensity.ACTIVE, info.getIntensity());
+        }
+    }
+
     /// Smart Band 10 Pro treadmill: four records from the 18 Nov 2026 run in #7333.
     @Test
     public void testTreadmillV9() {

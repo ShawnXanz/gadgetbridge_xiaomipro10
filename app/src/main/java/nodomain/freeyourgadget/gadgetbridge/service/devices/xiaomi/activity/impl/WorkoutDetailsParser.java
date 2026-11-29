@@ -135,8 +135,8 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
         boolean firstSegment = true;
         for (final WorkoutDetailRecord r : records) {
             if (r.segmentStart) {
-                // Parsers that expose confirmed interval phases (rowing v4) mark the first
-                // record of each segment. The first marked segment sets the metadata of the
+                // Parsers that expose confirmed intervals (rowing v4, jump rope v6, freestyle v4
+                // sets) mark the first record of each one. The first marked segment sets the metadata of the
                 // implicit initial segment; later ones open new segments → one FIT lap each.
                 final ActivityTrack.SegmentInfo info = new ActivityTrack.SegmentInfo(
                         r.segmentIntensity, null, r.segmentStrokes);
@@ -834,6 +834,8 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
         buf.get(new byte[expectedSignature.length]); // skip signature
 
         final List<WorkoutDetailRecord> records = new ArrayList<>();
+        // Freestyle v4: whether the next record opens a new set, see the segment header below
+        boolean setPending = true;
 
         while (buf.position() < buf.limit()) {
             // Read segment header
@@ -861,10 +863,22 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
             // rowing has the strokes at offset 9-12.
             // Stamped onto the first record of the segment so getActivityTrack can open one
             // ActivityTrack segment (→ FIT lap) per interval.
-            final boolean segmentedLayout = layoutCode == 4 || layoutCode == 114;
+            // Freestyle v4: header offset 8 has bit 7 clear when the workout was paused at the end
+            // of the segment. The band records nothing while paused, so the next segment opens a
+            // new set and the rest between sets is the gap in time. One set usually spans an 0xa1
+            // segment and a short 0x20 tail.
+            final boolean freestyleSets = layoutCode == 103 && version == 4;
+            final boolean opensSet = freestyleSets && setPending;
+            if (freestyleSets) {
+                final boolean pausedAtEnd = (segHdr.get(8) & 0x80) == 0;
+                setPending = pausedAtEnd || (setPending && nr == 0);
+            }
+            final boolean segmentedLayout = layoutCode == 4 || layoutCode == 114 || opensSet;
             ActivityTrack.SegmentIntensity segmentIntensity = null;
             Integer segmentStrokes = null;
-            if (segmentedLayout) {
+            if (opensSet) {
+                segmentIntensity = ActivityTrack.SegmentIntensity.ACTIVE;
+            } else if (segmentedLayout) {
                 final byte phase = segHdr.get(8);
                 segmentIntensity = phase == (byte) 0x81 ? ActivityTrack.SegmentIntensity.ACTIVE
                         : phase == (byte) 0x82 ? ActivityTrack.SegmentIntensity.REST
