@@ -60,6 +60,11 @@ public class GearFitCoordinator extends AbstractBLClassicDeviceCoordinator {
     }
 
     @Override
+    public boolean supportsRecordedActivities(@NonNull final GBDevice device) {
+        return true;
+    }
+
+    @Override
     public boolean supportsSleepMeasurement(@NonNull final GBDevice device) {
         return true;
     }

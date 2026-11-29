@@ -19,6 +19,23 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.service.devices.samsung_gearfit;
 
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.ACTIVE_SECONDS;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.ALTITUDE_MAX;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.ALTITUDE_MIN;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.ASCENT_DISTANCE;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.CALORIES_BURNT;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.DESCENT_DISTANCE;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.DISTANCE_METERS;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.HR_AVG;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.HR_MAX;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.SPEED_AVG;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.SPEED_MAX;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.UNIT_BPM;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.UNIT_KCAL;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.UNIT_METERS;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.UNIT_METERS_PER_SECOND;
+import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.UNIT_SECONDS;
+
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
@@ -65,6 +82,7 @@ import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationProvide
 import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationService;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.AlarmClockReceiver;
 import nodomain.freeyourgadget.gadgetbridge.entities.BaseActivitySummary;
+import nodomain.freeyourgadget.gadgetbridge.entities.BaseActivitySummaryDao;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
 import nodomain.freeyourgadget.gadgetbridge.entities.Device;
 import nodomain.freeyourgadget.gadgetbridge.entities.GearFitActivitySample;
@@ -73,6 +91,7 @@ import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityPoint;
+import nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryData;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityTrack;
 import nodomain.freeyourgadget.gadgetbridge.model.Alarm;
 import nodomain.freeyourgadget.gadgetbridge.model.BatteryState;
@@ -545,7 +564,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         final List<BaseActivitySummary> summaries = new ArrayList<>();
         for (final GearFitFitnessParser.ExerciseRecord record : result.exercises) {
             final ActivityKind kind = exerciseKind(record.type);
-            summaries.add(createSummary(record, kind, payload));
+            summaries.add(createSummary(record, kind));
         }
 
         dbExecutor.execute(() -> {
@@ -606,15 +625,41 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
             boolean success = new GearFitActivitySampleProvider(getDevice(), session)
                     .persistSamples(samples, getContext());
 
-            if (!summaries.isEmpty()) {
+            final List<BaseActivitySummary> newSummaries = withoutStoredSummaries(session, summaries);
+            if (!newSummaries.isEmpty()) {
                 success &= new BaseActivitySummaryProvider(getDevice(), session)
-                        .persistSamples(summaries, getContext());
+                        .persistSamples(newSummaries, getContext());
             }
             return success;
         } catch (final Exception e) {
             LOG.error("Failed to persist Gear Fit fitness data", e);
             return false;
         }
+    }
+
+    /**
+     * Summaries have an autoincrement id, so an exercise the watch sends again would be stored
+     * twice. Skip exercises whose start time is already stored for this device.
+     */
+    private List<BaseActivitySummary> withoutStoredSummaries(final DaoSession session,
+                                                             final List<BaseActivitySummary> summaries) {
+        final Device device = DBHelper.findDevice(getDevice(), session);
+        if (device == null || summaries.isEmpty()) {
+            return summaries;
+        }
+        final List<BaseActivitySummary> result = new ArrayList<>();
+        for (final BaseActivitySummary summary : summaries) {
+            final long stored = session.getBaseActivitySummaryDao().queryBuilder()
+                    .where(BaseActivitySummaryDao.Properties.DeviceId.eq(device.getId()),
+                            BaseActivitySummaryDao.Properties.StartTime.eq(summary.getStartTime()))
+                    .count();
+            if (stored == 0) {
+                result.add(summary);
+            } else {
+                LOG.debug("Gear Fit exercise at {} is already stored", summary.getStartTime());
+            }
+        }
+        return result;
     }
 
     /**
@@ -688,14 +733,29 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     }
 
     private BaseActivitySummary createSummary(final GearFitFitnessParser.ExerciseRecord record,
-                                              final ActivityKind kind, final byte[] payload) {
+                                              final ActivityKind kind) {
         final BaseActivitySummary summary = new BaseActivitySummary();
         summary.setName(getContext().getString(kind.getLabel()));
         summary.setStartTime(new Date(record.timestampMillis));
         summary.setEndTime(new Date(record.timestampMillis
                 + TimeUnit.SECONDS.toMillis(record.durationSeconds)));
         summary.setActivityKind(kind.getCode());
-        summary.setRawSummaryData(payload);
+
+        final ActivitySummaryData data = new ActivitySummaryData();
+        data.add(ACTIVE_SECONDS, record.durationSeconds, UNIT_SECONDS);
+        data.add(DISTANCE_METERS, record.distanceMeters, UNIT_METERS);
+        data.add(CALORIES_BURNT, record.calories, UNIT_KCAL);
+        data.add(HR_AVG, record.averageHeartRate, UNIT_BPM);
+        data.add(HR_MAX, record.maxHeartRate, UNIT_BPM);
+        data.add(SPEED_AVG, record.averageSpeed, UNIT_METERS_PER_SECOND);
+        data.add(SPEED_MAX, record.maxSpeed, UNIT_METERS_PER_SECOND);
+        if (record.maxAltitude != record.minAltitude) {
+            data.add(ALTITUDE_MAX, record.maxAltitude, UNIT_METERS);
+            data.add(ALTITUDE_MIN, record.minAltitude, UNIT_METERS);
+        }
+        data.add(ASCENT_DISTANCE, record.inclineDistance, UNIT_METERS);
+        data.add(DESCENT_DISTANCE, record.declineDistance, UNIT_METERS);
+        summary.setSummaryData(data.toString());
         final GpsTrack gpsTrack = findGpsTrack(record.timestampMillis);
         if (gpsTrack != null) {
             summary.setGpxTrack(gpsTrack.path);
