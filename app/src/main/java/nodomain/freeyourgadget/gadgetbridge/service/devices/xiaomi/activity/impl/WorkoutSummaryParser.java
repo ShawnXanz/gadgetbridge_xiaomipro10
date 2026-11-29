@@ -579,8 +579,8 @@ public class WorkoutSummaryParser extends XiaomiActivityParser implements Activi
             builder.addUnknown(7);
             builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_5KM, UNIT_SECONDS);
             builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_10KM, UNIT_SECONDS);
-            builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_MARATHON, UNIT_SECONDS);
             builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_HALF_MARATHON, UNIT_SECONDS);
+            builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_MARATHON, UNIT_SECONDS);
             builder.addByte(VITALITY_GAIN, UNIT_NONE);
             builder.addUnknown(18);
             builder.addShort(AVG_GROUND_CONTACT_TIME, UNIT_MILLISECONDS);
@@ -1070,8 +1070,8 @@ public class WorkoutSummaryParser extends XiaomiActivityParser implements Activi
             builder.addUnknown(7);
             builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_5KM, UNIT_SECONDS);
             builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_10KM, UNIT_SECONDS);
-            builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_MARATHON, UNIT_SECONDS);
             builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_HALF_MARATHON, UNIT_SECONDS);
+            builder.addShort(ActivitySummaryEntries.PROJECTED_TIME_MARATHON, UNIT_SECONDS);
             builder.addByte(VITALITY_GAIN, UNIT_NONE);
             builder.addUnknown(18);
             builder.addShort(AVG_GROUND_CONTACT_TIME, UNIT_MILLISECONDS);
