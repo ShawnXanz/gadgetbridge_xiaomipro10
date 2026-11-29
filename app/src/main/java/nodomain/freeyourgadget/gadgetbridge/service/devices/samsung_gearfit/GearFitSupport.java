@@ -40,6 +40,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -51,6 +52,7 @@ import lineageos.weather.util.TemperatureUtils;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.activities.SettingsActivity;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
+import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
 import nodomain.freeyourgadget.gadgetbridge.devices.BaseActivitySummaryProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.samsung_gearfit.GearFitActivitySampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCallControl;
@@ -64,7 +66,9 @@ import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationService
 import nodomain.freeyourgadget.gadgetbridge.externalevents.AlarmClockReceiver;
 import nodomain.freeyourgadget.gadgetbridge.entities.BaseActivitySummary;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
+import nodomain.freeyourgadget.gadgetbridge.entities.Device;
 import nodomain.freeyourgadget.gadgetbridge.entities.GearFitActivitySample;
+import nodomain.freeyourgadget.gadgetbridge.entities.GearFitActivitySampleDao;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
@@ -575,18 +579,14 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         for (final GearFitFitnessParser.HeartRateRecord record : result.heartRate) {
             final GearFitActivitySample sample = getOrCreate(samples, record.timestampMillis);
             sample.setHeartRate(record.heartRate);
-            if (sample.getRawKind() == ActivitySample.NOT_MEASURED) {
-                sample.setRawKind(ActivityKind.UNKNOWN.getCode());
-            }
-            if (sample.getSteps() == ActivitySample.NOT_MEASURED) {
-                sample.setSteps(0);
-            }
         }
 
         for (final GearFitFitnessParser.SleepInfoRecord record : result.sleepInfo) {
             final GearFitActivitySample sample = getOrCreate(samples, record.timestampMillis);
             sample.setRawKind(sleepKind(record.status).getCode());
-            sample.setSteps(0);
+            if (sample.getSteps() == ActivitySample.NOT_MEASURED) {
+                sample.setSteps(0);
+            }
         }
 
         if (result.sleepInfo.isEmpty()) {
@@ -602,6 +602,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
                                        final List<BaseActivitySummary> summaries) {
         try (DBHandler dbHandler = GBApplication.acquireDB()) {
             final DaoSession session = dbHandler.getDaoSession();
+            mergeWithStoredSamples(session, samples);
             boolean success = new GearFitActivitySampleProvider(getDevice(), session)
                     .persistSamples(samples, getContext());
 
@@ -613,6 +614,40 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         } catch (final Exception e) {
             LOG.error("Failed to persist Gear Fit fitness data", e);
             return false;
+        }
+    }
+
+    /**
+     * Records for a minute that is already stored only carry part of its values, so fill in the
+     * rest from the stored sample instead of replacing it.
+     */
+    private void mergeWithStoredSamples(final DaoSession session,
+                                        final List<GearFitActivitySample> samples) {
+        if (samples.isEmpty()) {
+            return;
+        }
+        final Device device = DBHelper.findDevice(getDevice(), session);
+        if (device != null) {
+            final int start = samples.get(0).getTimestamp();
+            final int end = samples.get(samples.size() - 1).getTimestamp();
+            final List<GearFitActivitySample> stored = session.getGearFitActivitySampleDao()
+                    .queryBuilder()
+                    .where(GearFitActivitySampleDao.Properties.DeviceId.eq(device.getId()),
+                            GearFitActivitySampleDao.Properties.Timestamp.between(start, end))
+                    .list();
+            final Map<Integer, GearFitActivitySample> storedByTimestamp = new HashMap<>();
+            for (final GearFitActivitySample sample : stored) {
+                storedByTimestamp.put(sample.getTimestamp(), sample);
+            }
+            for (final GearFitActivitySample sample : samples) {
+                final GearFitActivitySample existing = storedByTimestamp.get(sample.getTimestamp());
+                if (existing != null) {
+                    GearFitSampleMerger.merge(sample, existing);
+                }
+            }
+        }
+        for (final GearFitActivitySample sample : samples) {
+            GearFitSampleMerger.applyDefaults(sample);
         }
     }
 
@@ -646,7 +681,9 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
              timestamp += GearFitConstants.SLEEP_SAMPLE_INTERVAL_MILLIS) {
             final GearFitActivitySample sample = getOrCreate(samples, timestamp);
             sample.setRawKind(ActivityKind.LIGHT_SLEEP.getCode());
-            sample.setSteps(0);
+            if (sample.getSteps() == ActivitySample.NOT_MEASURED) {
+                sample.setSteps(0);
+            }
         }
     }
 
