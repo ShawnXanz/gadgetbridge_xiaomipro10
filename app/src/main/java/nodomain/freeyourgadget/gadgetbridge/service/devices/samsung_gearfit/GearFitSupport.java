@@ -32,7 +32,6 @@ import androidx.core.content.ContextCompat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -90,13 +89,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     private final GearFitFrameAssembler frameAssembler = new GearFitFrameAssembler();
 
-    /**
-     * The watch may spread a fitness sync over several frames. Chunks are collected here until the
-     * link has been quiet long enough to consider the sync complete.
-     */
-    private final ByteArrayOutputStream fitnessStream = new ByteArrayOutputStream();
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable fitnessFlush = this::flushFitness;
     private final Runnable batteryRefresh = this::refreshBattery;
 
     private void refreshBattery() {
@@ -106,7 +99,6 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     }
 
     private boolean handshakeDone = false;
-    private boolean fitnessPending = false;
     private String lastTrack = "";
     private int lastVolume = GearFitConstants.DEFAULT_MEDIA_VOLUME;
     private int activeAlarmNotificationId = GearFitConstants.NO_ACTIVE_ALARM_NOTIFICATION_ID;
@@ -158,7 +150,6 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     @Override
     public void dispose() {
-        handler.removeCallbacks(fitnessFlush);
         handler.removeCallbacks(batteryRefresh);
         stopGpsTracking(false);
         super.dispose();
@@ -300,7 +291,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     private void handleHealth(final byte[] payload) {
         if (isFitnessPayload(payload)) {
-            handleFitnessChunk(payload);
+            handleFitnessSync(payload);
             return;
         }
 
@@ -518,30 +509,11 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         }
     }
 
-    private void handleFitnessChunk(final byte[] payload) {
-        synchronized (fitnessStream) {
-            // A new envelope always starts a new sync, anything else continues the current one.
-            if (fitnessPending) {
-                fitnessStream.write(payload, 0, payload.length);
-            } else {
-                fitnessStream.reset();
-                fitnessStream.write(payload, 0, payload.length);
-                fitnessPending = true;
-            }
-        }
-
-        handler.removeCallbacks(fitnessFlush);
-        handler.postDelayed(fitnessFlush, GearFitConstants.FITNESS_SYNC_SETTLE_MILLIS);
-    }
-
-    private void flushFitness() {
-        final byte[] payload;
-        synchronized (fitnessStream) {
-            payload = fitnessStream.toByteArray();
-            fitnessStream.reset();
-            fitnessPending = false;
-        }
-
+    /**
+     * The whole sync arrives as one frame, its length covering every record. The watch only gets
+     * the sync done acknowledgement once everything has been stored.
+     */
+    private void handleFitnessSync(final byte[] payload) {
         final GearFitFitnessParser.Result result = GearFitFitnessParser.parse(payload);
         if (result.isEmpty()) {
             LOG.debug("Fitness payload contained no usable records");
@@ -552,11 +524,14 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
                 result.pedometer.size(), result.heartRate.size(), result.sleepInfo.size(),
                 result.exercises.size());
 
-        persistFitnessData(result, payload);
-        send(GearFitProtocol.syncDone());
+        if (persistFitnessData(result, payload)) {
+            send(GearFitProtocol.syncDone());
+        } else {
+            LOG.warn("Not acknowledging Gear Fit fitness sync, persisting failed");
+        }
     }
 
-    private void persistFitnessData(final GearFitFitnessParser.Result result, final byte[] payload) {
+    private boolean persistFitnessData(final GearFitFitnessParser.Result result, final byte[] payload) {
         final Map<Integer, GearFitActivitySample> samples = new TreeMap<>();
 
         for (final GearFitFitnessParser.PedometerRecord record : result.pedometer) {
@@ -602,15 +577,17 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
         try (DBHandler dbHandler = GBApplication.acquireDB()) {
             final DaoSession session = dbHandler.getDaoSession();
-            new GearFitActivitySampleProvider(getDevice(), session)
+            boolean success = new GearFitActivitySampleProvider(getDevice(), session)
                     .persistSamples(list, getContext());
 
             if (!summaries.isEmpty()) {
-                new BaseActivitySummaryProvider(getDevice(), session)
+                success &= new BaseActivitySummaryProvider(getDevice(), session)
                         .persistSamples(summaries, getContext());
             }
+            return success;
         } catch (final Exception e) {
             LOG.error("Failed to persist Gear Fit fitness data", e);
+            return false;
         }
     }
 

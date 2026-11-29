@@ -182,8 +182,6 @@ public final class GearFitConstants {
     public static final int HEALTH_GPS_EXERCISE_START = 19;
     public static final int HEALTH_GPS_RESULT = 22;
 
-    /** Quiet time after the last fitness frame before the sync is considered complete. */
-    public static final long FITNESS_SYNC_SETTLE_MILLIS = 1500;
     public static final long BATTERY_REFRESH_INTERVAL_MILLIS = TimeUnit.MINUTES.toMillis(1);
     public static final int HEALTH_MENU_RESPONSE = 28;
     public static final int HEALTH_MENU = 27;
