@@ -43,6 +43,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import lineageos.weather.util.TemperatureUtils;
@@ -89,7 +91,10 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     private final GearFitFrameAssembler frameAssembler = new GearFitFrameAssembler();
 
+    /** All protocol state lives on the main thread; incoming frames are posted here. */
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final ExecutorService dbExecutor = Executors.newSingleThreadExecutor();
+    private volatile boolean disposed = false;
     private final Runnable batteryRefresh = this::refreshBattery;
 
     private void refreshBattery() {
@@ -150,20 +155,27 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     @Override
     public void dispose() {
-        handler.removeCallbacks(batteryRefresh);
+        disposed = true;
+        handler.removeCallbacksAndMessages(null);
         stopGpsTracking(false);
+        dbExecutor.shutdown();
         super.dispose();
     }
 
     @Override
     public void onSocketRead(final byte[] data) {
-        frameAssembler.feed(data, (port, payload) -> {
+        // Runs on the socket read thread. Frames are handled on the main thread, where the GPS
+        // location updates and all other callbacks arrive, so the driver state is single threaded.
+        frameAssembler.feed(data, (port, payload) -> handler.post(() -> {
+            if (disposed) {
+                return;
+            }
             try {
                 handleMessage(port, payload);
             } catch (final Exception e) {
                 LOG.error("Failed to handle Gear Fit message on port {}", port, e);
             }
-        });
+        }));
     }
 
     private void handleMessage(final int port, final byte[] payload) {
@@ -510,7 +522,8 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     }
 
     /**
-     * The whole sync arrives as one frame, its length covering every record. The watch only gets
+     * The whole sync arrives as one frame, its length covering every record. Samples and summaries
+     * are built here, on the main thread, and stored on the database executor. The watch only gets
      * the sync done acknowledgement once everything has been stored.
      */
     private void handleFitnessSync(final byte[] payload) {
@@ -524,14 +537,29 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
                 result.pedometer.size(), result.heartRate.size(), result.sleepInfo.size(),
                 result.exercises.size());
 
-        if (persistFitnessData(result, payload)) {
-            send(GearFitProtocol.syncDone());
-        } else {
-            LOG.warn("Not acknowledging Gear Fit fitness sync, persisting failed");
+        final List<GearFitActivitySample> samples = buildSamples(result);
+        final List<BaseActivitySummary> summaries = new ArrayList<>();
+        for (final GearFitFitnessParser.ExerciseRecord record : result.exercises) {
+            final ActivityKind kind = exerciseKind(record.type);
+            summaries.add(createSummary(record, kind, payload));
         }
+
+        dbExecutor.execute(() -> {
+            final boolean success = persistFitnessData(samples, summaries);
+            handler.post(() -> {
+                if (disposed) {
+                    return;
+                }
+                if (success) {
+                    send(GearFitProtocol.syncDone());
+                } else {
+                    LOG.warn("Not acknowledging Gear Fit fitness sync, persisting failed");
+                }
+            });
+        });
     }
 
-    private boolean persistFitnessData(final GearFitFitnessParser.Result result, final byte[] payload) {
+    private List<GearFitActivitySample> buildSamples(final GearFitFitnessParser.Result result) {
         final Map<Integer, GearFitActivitySample> samples = new TreeMap<>();
 
         for (final GearFitFitnessParser.PedometerRecord record : result.pedometer) {
@@ -567,18 +595,15 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
             }
         }
 
-        final List<GearFitActivitySample> list = new ArrayList<>(samples.values());
-        final List<BaseActivitySummary> summaries = new ArrayList<>();
+        return new ArrayList<>(samples.values());
+    }
 
-        for (final GearFitFitnessParser.ExerciseRecord record : result.exercises) {
-            final ActivityKind kind = exerciseKind(record.type);
-            summaries.add(createSummary(record, kind, payload));
-        }
-
+    private boolean persistFitnessData(final List<GearFitActivitySample> samples,
+                                       final List<BaseActivitySummary> summaries) {
         try (DBHandler dbHandler = GBApplication.acquireDB()) {
             final DaoSession session = dbHandler.getDaoSession();
             boolean success = new GearFitActivitySampleProvider(getDevice(), session)
-                    .persistSamples(list, getContext());
+                    .persistSamples(samples, getContext());
 
             if (!summaries.isEmpty()) {
                 success &= new BaseActivitySummaryProvider(getDevice(), session)
