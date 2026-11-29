@@ -182,7 +182,7 @@ public final class GearFitConstants {
     public static final int HEALTH_GPS_EXERCISE_START = 19;
     public static final int HEALTH_GPS_RESULT = 22;
 
-    public static final long BATTERY_REFRESH_INTERVAL_MILLIS = TimeUnit.MINUTES.toMillis(1);
+    public static final long BATTERY_REFRESH_INTERVAL_MILLIS = TimeUnit.MINUTES.toMillis(5);
     public static final int HEALTH_MENU_RESPONSE = 28;
     public static final int HEALTH_MENU = 27;
     public static final int HEALTH_CANCEL = 10;

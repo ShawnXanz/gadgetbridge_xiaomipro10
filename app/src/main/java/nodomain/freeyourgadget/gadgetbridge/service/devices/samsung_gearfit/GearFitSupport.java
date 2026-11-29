@@ -310,7 +310,6 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
             info.hwVersion = model;
         }
         handleGBDeviceEvent(info);
-        getDevice().setFirmwareVersion(firmware);
     }
 
     private void handleGesture(final byte[] payload) {
@@ -1152,7 +1151,8 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         final int count = Math.min(messages.length, GearFitConstants.MAX_CANNED_REPLY_MESSAGES);
         if (spec.getType() == CannedMessagesSpec.TYPE_REJECTEDCALLS) {
             rejectedCallReplies = copyMessages(messages, count);
-            sendCannedMessages(GearFitConstants.PORT_CALL, 4, rejectedCallReplies);
+            sendCannedMessages(GearFitConstants.PORT_CALL, GearFitConstants.CALL_REJECT_MESSAGES,
+                    rejectedCallReplies);
         } else if (spec.getType() == CannedMessagesSpec.TYPE_GENERIC) {
             genericReplies = copyMessages(messages, count);
             sendCannedMessages(GearFitConstants.PORT_NOTIFICATION,
