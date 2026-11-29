@@ -673,12 +673,11 @@ public class WorkoutDetailsParserTest {
      * Build a treadmill-v5 DETAILS payload. Distinct signature on the same version 5 as the
      * cycling layout, so it needs its own builder. Single segment, no record-count field in
      * the 115-byte header (parser falls back to consuming the whole buffer); start ts lives at
-     * header offset 2. Each record is 8 bytes: [reserved][hr][reserved][speed][4×reserved],
-     * where speed is in units of 0.1 km/h.
+     * header offset 2.
      *
-     * @param records each element is {hr, speed01kmh}
+     * @param records 8-byte records as hex
      */
-    private static byte[] buildTreadmillV5Bytes(final int startTs, final int[][] records) {
+    private static byte[] buildTreadmillV5Bytes(final int startTs, final String... records) {
         final byte[] signature = {(byte) 0xEC, (byte) 0xCC, (byte) 0x80, (byte) 0x28, (byte) 0x06};
         final int segmentHeaderSize = 115;
         final int recordSize = 8;
@@ -695,12 +694,8 @@ public class WorkoutDetailsParserTest {
         ByteBuffer.wrap(hdr).order(ByteOrder.LITTLE_ENDIAN).putInt(2, startTs);
         buf.put(hdr);
 
-        for (final int[] rec : records) {
-            buf.put((byte) 0);          // reserved
-            buf.put((byte) rec[0]);     // hr
-            buf.put((byte) 0);          // reserved
-            buf.put((byte) rec[1]);     // speed (0.1 km/h)
-            buf.putInt(0);              // reserved
+        for (final String rec : records) {
+            buf.put(hex(rec));
         }
 
         final byte[] arr = buf.array();
@@ -708,51 +703,61 @@ public class WorkoutDetailsParserTest {
         return buf.array();
     }
 
+    /// Mi Band 8 treadmill run, 21 Jun 2026 (#6335): six consecutive records.
+    private static final String[] TREADMILL_V5_RECORDS = {
+            "03 73 1B 59 00 00 00 00",
+            "03 74 1B 59 00 00 00 00",
+            "02 75 0F 4E 00 00 00 00",
+            "03 76 1D 5E 00 00 00 00",
+            "02 76 0F 4E 00 00 00 00",
+            "03 76 1B 59 00 00 00 00",
+    };
+
     @Test
     public void testV5TreadmillSingleSegment() {
         final int startTs = 1782063192;
-        final byte[] bytes = buildTreadmillV5Bytes(startTs, new int[][]{
-                {100, 50}, // 5.0 km/h
-                {135, 78}, // 7.8 km/h
-                {165, 94}, // 9.4 km/h
-        });
+        final byte[] bytes = buildTreadmillV5Bytes(startTs, TREADMILL_V5_RECORDS);
 
         final List<WorkoutDetailRecord> records =
-                WorkoutDetailsParser.parseBytes(makeFileId(5), bytes);
+                WorkoutDetailsParser.parseBytes(makeFileId(SUBTYPE_TREADMILL, 5), bytes);
 
         assertNotNull(records);
-        assertEquals(3, records.size());
-        assertEquals(100, records.get(0).hr);
-        assertEquals(135, records.get(1).hr);
-        assertEquals(165, records.get(2).hr);
-        // speed stored raw in 0.1 km/h units
-        assertEquals(Integer.valueOf(50), records.get(0).speedRaw);
-        assertEquals(Integer.valueOf(94), records.get(2).speedRaw);
+        assertEquals(6, records.size());
+        assertEquals(115, records.get(0).hr);
+        assertEquals(3, records.get(0).steps.intValue());
+        assertEquals(0, records.get(0).calories.intValue());
+        assertEquals(27, records.get(0).distanceDm.intValue());
+        assertEquals(89, records.get(0).stepLengthCm.intValue());
+        assertEquals(2, records.get(2).steps.intValue());
+        assertEquals(15, records.get(2).distanceDm.intValue());
         // timestamps increment per second from the segment start
         assertEquals(startTs, records.get(0).ts);
-        assertEquals(startTs + 2, records.get(2).ts);
+        assertEquals(startTs + 5, records.get(5).ts);
+        // no cadence in the records: steps over the seconds so far, x 60
+        assertEquals(180, records.get(0).cadence.intValue());
+        assertEquals(16 * 60 / 6, records.get(5).cadence.intValue());
     }
 
     @Test
     public void testGetActivityTrackV5Treadmill() {
-        final int startTs = 1782063192;
-        final byte[] bytes = buildTreadmillV5Bytes(startTs, new int[][]{
-                {120, 0},  // belt stopped → speed 0
-                {140, 90}, // 9.0 km/h → 2.5 m/s
-        });
+        final byte[] bytes = buildTreadmillV5Bytes(1782063192, TREADMILL_V5_RECORDS);
 
         final ActivityTrack track =
-                new WorkoutDetailsParser().getActivityTrack(makeFileId(5), bytes);
+                new WorkoutDetailsParser().getActivityTrack(makeFileId(SUBTYPE_TREADMILL, 5), bytes);
 
         assertNotNull(track);
         final List<ActivityPoint> points = track.getAllPoints();
-        assertEquals(2, points.size());
-        assertEquals(120, points.get(0).getHeartRate());
-        // a measured 0, not the unset default of -1
-        assertEquals(0f, points.get(0).getSpeed(), 0.001f);
-        assertEquals(140, points.get(1).getHeartRate());
-        // speed: raw 90 (0.1 km/h) / 36 = 2.5 m/s
-        assertEquals(2.5f, points.get(1).getSpeed(), 0.001f);
+        assertEquals(6, points.size());
+        assertEquals(115, points.get(0).getHeartRate());
+        // speed from the per-second distance, averaged over the records around each one:
+        // 27 + 27 + 15 dm over the first three seconds
+        assertEquals(6.9f / 3, points.get(0).getSpeed(), 0.001f);
+        // the records cover 14.0 m
+        float metres = 0;
+        for (final ActivityPoint point : points) {
+            metres += point.getSpeed();
+        }
+        assertEquals(14.0f, metres, 0.3f);
     }
 
     // ---- HR-only layouts: outdoor cycling v3 (DF CF FB), elliptical v3 (FF FF),

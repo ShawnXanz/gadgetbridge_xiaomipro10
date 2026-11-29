@@ -60,6 +60,8 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
     /** Records averaged, centred on each record, to turn the per-second distance into speed
      *  where no pace is available. */
     private static final int SPEED_WINDOW = 5;
+    /** Seconds of steps a derived cadence is averaged over, see setCadenceFromSteps. */
+    private static final int CADENCE_WINDOW = 10;
 
     private static final byte[] FREESTYLE_V3_BITMAP = {(byte) 0xFF, (byte) 0xBB};
     private static final byte[] OUTDOOR_CYCLING_BITMAP = {(byte) 0xDF, (byte) 0xCF, (byte) 0xFB};
@@ -222,10 +224,8 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
 
     /**
      * Speed in m/s for the record's {@link ActivityPoint}, or null when it carries none or an
-     * implausible one. Treadmill v5 stores the belt speed in 0.1 km/h, m/s = speedRaw / 36. A
-     * raw 0 is a stopped belt (the rest intervals, where the cadence is 0 as well), so it is a
-     * speed of 0, not a missing sample. Treadmills cap around 25 km/h (~7 m/s); anything above
-     * 20 m/s is noise.
+     * implausible one. The v5 cycling / running layout's {@link WorkoutDetailRecord#speedRaw} is
+     * read as 0.1 km/h, m/s = speedRaw / 36; anything above 20 m/s is noise.
      */
     @Nullable
     private static Float pointSpeedMps(final int version, final WorkoutDetailRecord r) {
@@ -1038,14 +1038,24 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                         break;
                     }
                     case 205:
-                        // SPORTS_TREADMILL v5: 8-byte record.
-                        buf.get();                       // reserved (1 byte)
+                        // SPORTS_TREADMILL v5: 8-byte record. Checked against the paired summary:
+                        // the step and calorie nibbles sum to its steps and calories, and
+                        // steps x stride matches the distance byte.
+                        //   byte 0:    calories in the high nibble, steps in the low nibble
+                        //   byte 1:    HR (bpm)
+                        //   byte 2:    distance covered in that second (uint8, dm)
+                        //   byte 3:    stride (cm)
+                        //   bytes 4-7: reserved
+                    {
+                        final int caloriesAndSteps = buf.get() & 0xFF;
+                        r.calories = caloriesAndSteps >> 4;
+                        r.steps = caloriesAndSteps & 0x0F;
                         r.hr = buf.get() & 0xFF;
-                        buf.get();                       // reserved (1 byte)
-                        // Belt speed shown on the treadmill display, in units of 0.1 km/h.
-                        r.speedRaw = buf.get() & 0xFF;
-                        buf.getInt();                    // reserved (4 bytes)
+                        r.distanceDm = buf.get() & 0xFF;
+                        r.stepLengthCm = buf.get() & 0xFF;
+                        buf.getInt();
                         break;
+                    }
                     case 111:
                         // SPORTS_ELLIPTICAL v3: 3-byte record. Checked against the paired summary:
                         // the step nibbles sum to its steps and the cadence peak equals its max.
@@ -1103,9 +1113,29 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                 ts++;
             }
             setSpeedFromDistance(records, segmentFirstRecord);
+            if (layoutCode == 205) {
+                setCadenceFromSteps(records, segmentFirstRecord);
+            }
         }
 
         return records;
+    }
+
+    /// Sets {@link WorkoutDetailRecord#cadence} from the steps of the {@link #CADENCE_WINDOW}
+    /// records up to each one, for layouts that record steps but no cadence (treadmill v5). The
+    /// peak over a 10 s window equals the summary max cadence on the captured run.
+    private static void setCadenceFromSteps(final List<WorkoutDetailRecord> records, final int first) {
+        int windowSteps = 0;
+        for (int i = first; i < records.size(); i++) {
+            final Integer steps = records.get(i).steps;
+            windowSteps += steps != null ? steps : 0;
+            if (i - CADENCE_WINDOW >= first) {
+                final Integer dropped = records.get(i - CADENCE_WINDOW).steps;
+                windowSteps -= dropped != null ? dropped : 0;
+            }
+            final int seconds = Math.min(CADENCE_WINDOW, i - first + 1);
+            records.get(i).cadence = windowSteps * 60 / seconds;
+        }
     }
 
     /**

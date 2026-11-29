@@ -54,6 +54,10 @@ public class WorkoutDetailsSummaryConsistencyTest {
      *  seconds the DETAILS file does not record. */
     private static final double TOTAL_TOLERANCE = 0.03;
 
+    /** Treadmill v5 records the distance of each second in whole dm, and on the captured run
+     *  (#6335, Mi Band 8) they sum to 4.3% under the summary distance. */
+    private static final double TREADMILL_V5_DISTANCE_TOLERANCE = 0.05;
+
     /** Heart rate the per-second records may miss the summary extremes by, in bpm. The summary
      *  covers seconds the DETAILS file does not record. */
     private static final int HR_TOLERANCE = 5;
@@ -328,11 +332,14 @@ public class WorkoutDetailsSummaryConsistencyTest {
         }
 
         final Number summarySteps = data.getNumber("steps", null);
-        if (hasSteps && summarySteps != null && !within(steps, summarySteps.doubleValue())) {
+        if (hasSteps && summarySteps != null && !within(steps, summarySteps.doubleValue(), TOTAL_TOLERANCE)) {
             failures.add(label + ": steps " + steps + " vs summary " + summarySteps);
         }
         final Number summaryDistance = data.getNumber("distanceMeters", null);
-        if (hasDistanceSpeed && summaryDistance != null && !within(speedDistance, summaryDistance.doubleValue())) {
+        final double distanceTolerance = fileId.getSubtype() == XiaomiActivityFileId.Subtype.SPORTS_TREADMILL
+                && fileId.getVersion() == 5 ? TREADMILL_V5_DISTANCE_TOLERANCE : TOTAL_TOLERANCE;
+        if (hasDistanceSpeed && summaryDistance != null
+                && !within(speedDistance, summaryDistance.doubleValue(), distanceTolerance)) {
             failures.add(String.format("%s: distance from speed %.0f m vs summary %s m",
                     label, speedDistance, summaryDistance));
         }
@@ -359,8 +366,8 @@ public class WorkoutDetailsSummaryConsistencyTest {
         return failures;
     }
 
-    private static boolean within(final double actual, final double expected) {
-        return Math.abs(actual - expected) <= Math.max(2, expected * TOTAL_TOLERANCE);
+    private static boolean within(final double actual, final double expected, final double tolerance) {
+        return Math.abs(actual - expected) <= Math.max(2, expected * tolerance);
     }
 
     private static byte[] hex(final String s) {
