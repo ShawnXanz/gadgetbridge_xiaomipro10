@@ -256,8 +256,8 @@
     <string name="dbmanagementactivity_overwrite_database_confirmation">Czy naprawdę nadpisać bieżące dane? Wszystkie Twoje dane dotyczące aktywności (jeśli istnieją), urządzenia i preferencje zostaną nadpisane.</string>
     <string name="dbmanagementactivity_error_importing_db">Błąd importu bazy: %1$s</string>
     <string name="dbmanagementactivity_overwrite">Nadpisz</string>
-    <string name="cancel">Anuluj</string>
-    <string name="delete">Usuń</string>
+    <string name="cancel">anuluj</string>
+    <string name="delete">usuń</string>
     <!--Strings related to Vibration Activity-->
     <string name="title_activity_vibration">Wibracje</string>
     <!--Strings related to Pebble Pairing Activity-->
@@ -885,9 +885,9 @@
     <string name="meters_second">m/s</string>
     <string name="cm">cm</string>
     <string name="steps_unit">kroki</string>
-    <string name="laps">Okrążenia</string>
+    <string name="laps">okrążenia</string>
     <string name="caloriesBurnt">Całkowita liczba kalorii</string>
-    <string name="steps">Kroki</string>
+    <string name="steps">kroki</string>
     <string name="activity_type_yoga">Joga</string>
     <string name="activity_summary_yesterday">Wczoraj</string>
     <string name="activity_summary_today">Dzisiaj</string>
@@ -2995,8 +2995,8 @@
     <string name="agps_status_current">Aktualny</string>
     <string name="hr_resting">Spoczynkowe</string>
     <string name="hr_maximum">Maksymalne</string>
-    <string name="hr_minimum">Minimum</string>
-    <string name="hr_average">Średnia</string>
+    <string name="hr_minimum">Minimalne</string>
+    <string name="hr_average">Średnie</string>
     <string name="activity_type_shot">Strzelectwo</string>
     <string name="activity_type_snowshoe">Bieg po śniegu</string>
     <string name="activity_type_plaza_dancing">Taniec na placu</string>
@@ -3029,7 +3029,7 @@
     <string name="label_distance_total">Całkowicie: %.1f km</string>
     <string name="label_distance_trip_mph">Podróż: %.1f mi</string>
     <string name="label_distance_total_mph">Całkowicie: %.1f mi</string>
-    <string name="none">Brak</string>
+    <string name="none">żaden</string>
     <string name="devicesetting_scannable_minimum_unseen_summary">Po zeskanowaniu, urządzenie nie może być kontaktowane przez tą określoną długość czasu przed ponownym zarejestrowaniem</string>
     <string name="pref_summary_cycling_persistence_interval">Interwał w sekundach, jak często obecne dane o jeździe powinny być zapisywane w bazy danych</string>
     <string name="pref_deprecated_media_control_summary">Wysyła polecenia kontroli mediów w postaci zdarzeń kluczowych, zamiast kontrolera mediów.</string>
@@ -5307,7 +5307,7 @@
     <string name="pref_title_navigation_right_hand_driving">Ruch prawostronny</string>
     <string name="pref_description_navigation_right_hand_driving">Określa, która ikona nawigacyjna jest wyświetlana w przypadku rond.</string>
     <string name="pref_title_navigation_continuous_updates">Przesyłaj na bieżąco aktualizacje</string>
-    <string name="pref_description_navigation_continuous_updates">Jeśli opcja jest włączona, aktualizacje są wysyłane do urządzenia w sposób ciągły. Jeśli jest wyłączona, aktualizacje są wysyłane przy każdej turze.</string>
+    <string name="pref_description_navigation_continuous_updates">Jeśli opcja jest włączona, aktualizacje są wysyłane do urządzenia w sposób ciągły. Jeśli jest wyłączona, aktualizacje są wysyłane przy każdym zakręcie.</string>
     <string name="pref_title_navigation_update_rate">Częstotliwość odświeżania w trybie ciągłym (w milisekundach)</string>
     <string name="navigation_destination_reached">Osiągnięto miejsce docelowe</string>
     <string name="navigation_eta">Przewidywany czas przybycia: %1$s</string>
@@ -6239,4 +6239,10 @@
     <string name="sennheiser_momentum_3_transparent_pause_summary">Automatycznie wstrzymuje odtwarzanie muzyki po włączeniu funkcji transparentnego słuchania</string>
     <string name="baseus_eq_hifi_live">Hi-Fi na żywo</string>
     <string name="baseus_eq_rock_classic">Klasyczny Rock</string>
+    <string name="shokz_equalizer_band_6">Pasmo 6</string>
+    <string name="shokz_equalizer_band_7">Pasmo 7</string>
+    <string name="shokz_equalizer_band_8">Pasmo 8</string>
+    <string name="shokz_equalizer_band_9">Pasmo 9</string>
+    <string name="shokz_equalizer_band_10">Pasmo 10</string>
+    <string name="sennheiser_momentum_3_equalizer_mid">Średnie</string>
 </resources>
