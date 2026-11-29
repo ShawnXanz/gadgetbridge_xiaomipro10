@@ -1498,8 +1498,9 @@ public class WorkoutDetailsParserTest {
         assertEquals(92, gpsPoint.getHeartRate());
     }
 
-    // ---- Smart Band 10 Pro layouts, real records ----
+    // ---- Smart Band 10 Pro and Redmi Watch 2 Lite layouts, real records ----
 
+    private static final int SUBTYPE_OUTDOOR_WALKING_V1 = 0x02;
     private static final int SUBTYPE_TREADMILL = 0x03;
     private static final int SUBTYPE_JUMP_ROPING = 0x0E;
 
@@ -1516,6 +1517,26 @@ public class WorkoutDetailsParserTest {
         final byte[] arr = java.util.Arrays.copyOf(buf.array(), size);
         ByteBuffer.wrap(arr).order(ByteOrder.LITTLE_ENDIAN).putInt(size - 4, CheckSums.getCRC32(arr, 0, size - 4));
         return arr;
+    }
+
+    /// Redmi Watch 2 Lite walk: bitmap EC CC flags the same four groups as EC FC, with fewer of
+    /// them marked valid. Records taken from the walk in #7422.
+    @Test
+    public void testV1OutdoorWalkingFewerValidValues() {
+        final byte[] bytes = buildV1Bytes(new byte[]{(byte) 0xEC, (byte) 0xCC}, 4,
+                new Segment(1795414992, new int[][]{{0x02, 0x6f, 0x00, 0x0d}, {0x02, 0x70, 0x00, 0x0d}}));
+
+        final List<WorkoutDetailRecord> records = WorkoutDetailsParser.parseBytes(
+                makeFileId(SUBTYPE_OUTDOOR_WALKING_V1, 1), bytes);
+
+        assertNotNull(records);
+        assertEquals(2, records.size());
+        assertEquals(111, records.get(0).hr);
+        assertEquals(112, records.get(1).hr);
+        assertEquals(2, records.get(1).steps.intValue());
+
+        // the field groups only identify the layout for the sport they were seen on
+        assertNull(WorkoutDetailsParser.parseBytes(makeFileId(1), bytes));
     }
 
     /// Smart Band 10 Pro treadmill: four records from the 18 Nov 2026 run in #7333.

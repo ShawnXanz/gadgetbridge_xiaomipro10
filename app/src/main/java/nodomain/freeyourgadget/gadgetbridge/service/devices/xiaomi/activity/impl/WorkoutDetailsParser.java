@@ -69,6 +69,7 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
     private static final byte[] TREADMILL_V9_BITMAP = {
             (byte) 0xFF, (byte) 0xFF, (byte) 0x8B, (byte) 0xFF, (byte) 0xBB, (byte) 0xBF};
     private static final byte[] JUMP_ROPE_V6_BITMAP = {(byte) 0xFF, (byte) 0xFB, (byte) 0xFF};
+    private static final byte[] OUTDOOR_WALKING_V1_BITMAP = {(byte) 0xEC, (byte) 0xFC};
     private static final byte[] INDOOR_CYCLING_V6_BITMAP = {(byte) 0xDF, (byte) 0xBB, (byte) 0xBB, (byte) 0xBF};
 
     /** Per-record output of {@link #parseBytes}. Fields are nullable when the version
@@ -536,9 +537,9 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                 //     offset 8-11: int32 ts         — segment start, unix seconds
                 //   A pause starts a new segment. The file ends with a truncated 8-byte header
                 //   (initHeight + nr = 0), which the loop below skips.
-                if (bytes.length >= 10 && bytes[8] == (byte) 0xEC && bytes[9] == (byte) 0xFC) {
+                if (matchesBitmap(fileId, bytes, XiaomiActivityFileId.Subtype.SPORTS_OUTDOOR_WALKING_V1, OUTDOOR_WALKING_V1_BITMAP)) {
                     // SPORTS_OUTDOOR_WALKING_V1: 4-byte records, decoded in case 102.
-                    expectedSignature = new byte[]{(byte) 0xEC, (byte) 0xFC};
+                    expectedSignature = Arrays.copyOfRange(bytes, 8, 8 + OUTDOOR_WALKING_V1_BITMAP.length);
                     recordSize = 4;
                     layoutCode = 102;
                 } else if (bytes.length >= 10 && bytes[8] == (byte) 0xCC && bytes[9] == (byte) 0xF0) {
