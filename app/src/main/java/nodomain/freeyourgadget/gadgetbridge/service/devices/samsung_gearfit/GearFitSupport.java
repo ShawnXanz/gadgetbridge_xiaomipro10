@@ -88,8 +88,7 @@ import nodomain.freeyourgadget.gadgetbridge.service.btbr.TransactionBuilder;
 public class GearFitSupport extends AbstractBTBRDeviceSupport {
     private static final Logger LOG = LoggerFactory.getLogger(GearFitSupport.class);
 
-    private final ByteBuffer packetBuffer = ByteBuffer.allocate(GearFitConstants.BUFFER_SIZE)
-            .order(ByteOrder.LITTLE_ENDIAN);
+    private final GearFitFrameAssembler frameAssembler = new GearFitFrameAssembler();
 
     /**
      * The watch may spread a fitness sync over several frames. Chunks are collected here until the
@@ -151,7 +150,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     @Override
     protected TransactionBuilder initializeDevice(final TransactionBuilder builder) {
-        packetBuffer.clear();
+        frameAssembler.reset();
         handshakeDone = false;
         builder.setDeviceState(GBDevice.State.INITIALIZED);
         return builder;
@@ -167,42 +166,13 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
 
     @Override
     public void onSocketRead(final byte[] data) {
-        packetBuffer.put(data);
-        packetBuffer.flip();
-
-        while (packetBuffer.hasRemaining()) {
-            packetBuffer.mark();
-
-            if (packetBuffer.remaining() < GearFitConstants.FRAME_HEADER_SIZE) {
-                packetBuffer.reset();
-                break;
-            }
-
-            final int port = packetBuffer.get() & 0xFF;
-            final int length = packetBuffer.getInt();
-
-            if (length < 0 || length > GearFitConstants.MAX_PAYLOAD_SIZE) {
-                LOG.warn("Invalid Gear Fit payload length {}, dropping buffer", length);
-                packetBuffer.position(packetBuffer.limit());
-                break;
-            }
-
-            if (packetBuffer.remaining() < length) {
-                packetBuffer.reset();
-                break;
-            }
-
-            final byte[] payload = new byte[length];
-            packetBuffer.get(payload);
-
+        frameAssembler.feed(data, (port, payload) -> {
             try {
                 handleMessage(port, payload);
             } catch (final Exception e) {
                 LOG.error("Failed to handle Gear Fit message on port {}", port, e);
             }
-        }
-
-        packetBuffer.compact();
+        });
     }
 
     private void handleMessage(final int port, final byte[] payload) {

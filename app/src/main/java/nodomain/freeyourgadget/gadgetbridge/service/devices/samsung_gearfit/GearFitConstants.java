@@ -35,7 +35,7 @@ public final class GearFitConstants {
     public static final UUID UUID_SERVICE = UUID.fromString("9c86c750-870d-11e3-baa7-0800200c9a66");
 
     public static final int BUFFER_SIZE = 8192;
-    public static final int MAX_PAYLOAD_SIZE = 4096;
+    public static final int MAX_PAYLOAD_SIZE = 1024 * 1024;
     public static final int FRAME_HEADER_SIZE = 5;
     public static final int MAX_STRING8_BYTES = 254;
     public static final int UTF16_BOM_SIZE = 2;
