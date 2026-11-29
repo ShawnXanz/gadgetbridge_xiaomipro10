@@ -705,7 +705,12 @@ public class DeviceConfig {
         }
 
         public static class Response extends HuaweiPacket {
-            public byte level;
+            /**
+             * Battery level in percent, or {@code null} when the device does not report a single
+             * level. Some devices omit tag 0x01 entirely and only send the per-battery levels in
+             * {@link #multi_level} (tag 0x02), so its absence must not be treated as an error.
+             */
+            public Byte level;
 
             public byte[] multi_level;
             public byte[] status; // TODO: enum
@@ -719,7 +724,7 @@ public class DeviceConfig {
 
             @Override
             public void parseTlv() throws ParseException {
-                this.level = this.tlv.getByte(0x01);
+                this.level = this.tlv.getByte(0x01, null);
                 this.multi_level = this.tlv.getBytes(0x02, null);
                 this.status = this.tlv.getBytes(0x03, null);
             }

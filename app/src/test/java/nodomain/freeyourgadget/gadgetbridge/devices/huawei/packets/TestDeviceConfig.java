@@ -486,4 +486,48 @@ public class TestDeviceConfig {
         Assert.assertEquals(1, out.size());
         Assert.assertArrayEquals(serialized, out.get(0));
     }
+
+    @Test
+    public void testBatteryLevelResponseSingleLevel() throws HuaweiPacket.ParseException {
+        // Single battery level reported in tag 0x01 (80%).
+        byte[] rawBatteryLevel = new byte[] {(byte) 0x5a, (byte) 0x00, (byte) 0x06, (byte) 0x00, (byte) 0x01, (byte) 0x08, (byte) 0x01, (byte) 0x01, (byte) 0x50, (byte) 0x33, (byte) 0xfc};
+
+        HuaweiPacket packet = new HuaweiPacket(secretsProvider).parse(rawBatteryLevel);
+        packet.parseTlv();
+
+        Assert.assertTrue(packet instanceof DeviceConfig.BatteryLevel.Response);
+        DeviceConfig.BatteryLevel.Response response = (DeviceConfig.BatteryLevel.Response) packet;
+        Assert.assertNotNull(response.level);
+        Assert.assertEquals(0x50, response.level.intValue());
+        Assert.assertNull(response.multi_level);
+    }
+
+    @Test
+    public void testBatteryLevelResponseMultiLevelOnly() throws HuaweiPacket.ParseException {
+        // Some devices report per-battery levels only: tag 0x01 is absent and must not throw.
+        byte[] rawBatteryLevel = new byte[] {(byte) 0x5a, (byte) 0x00, (byte) 0x07, (byte) 0x00, (byte) 0x01, (byte) 0x08, (byte) 0x02, (byte) 0x02, (byte) 0x64, (byte) 0x63, (byte) 0xea, (byte) 0xfb};
+
+        HuaweiPacket packet = new HuaweiPacket(secretsProvider).parse(rawBatteryLevel);
+        packet.parseTlv();
+
+        Assert.assertTrue(packet instanceof DeviceConfig.BatteryLevel.Response);
+        DeviceConfig.BatteryLevel.Response response = (DeviceConfig.BatteryLevel.Response) packet;
+        Assert.assertNull(response.level);
+        Assert.assertArrayEquals(new byte[] {0x64, 0x63}, response.multi_level);
+    }
+
+    @Test
+    public void testBatteryLevelResponseNotReported() throws HuaweiPacket.ParseException {
+        // Neither a single level nor per-battery levels are present: parsing must not fail.
+        byte[] rawBatteryLevel = new byte[] {(byte) 0x5a, (byte) 0x00, (byte) 0x05, (byte) 0x00, (byte) 0x01, (byte) 0x08, (byte) 0x7f, (byte) 0x00, (byte) 0xde, (byte) 0x6b};
+
+        HuaweiPacket packet = new HuaweiPacket(secretsProvider).parse(rawBatteryLevel);
+        packet.parseTlv();
+
+        Assert.assertTrue(packet instanceof DeviceConfig.BatteryLevel.Response);
+        DeviceConfig.BatteryLevel.Response response = (DeviceConfig.BatteryLevel.Response) packet;
+        Assert.assertNull(response.level);
+        Assert.assertNull(response.multi_level);
+        Assert.assertNull(response.status);
+    }
 }

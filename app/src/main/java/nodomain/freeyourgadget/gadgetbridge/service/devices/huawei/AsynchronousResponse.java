@@ -738,13 +738,18 @@ public class AsynchronousResponse {
             DeviceConfig.BatteryLevel.Response resp = (DeviceConfig.BatteryLevel.Response) response;
 
             if (resp.multi_level == null) {
-                byte batteryLevel = resp.level;
-                this.support.getDevice().setBatteryLevel(batteryLevel, 0);
+                if (resp.level == null) {
+                    // Neither a single level (0x01) nor per-battery levels (0x02) were reported.
+                    LOG.debug("Battery level not reported by device");
+                } else {
+                    byte batteryLevel = resp.level;
+                    this.support.getDevice().setBatteryLevel(batteryLevel, 0);
 
-                GBDeviceEventBatteryInfo batteryInfo = new GBDeviceEventBatteryInfo();
-                batteryInfo.state = BatteryState.BATTERY_NORMAL;
-                batteryInfo.level = (int) batteryLevel & 0xff;
-                this.support.evaluateGBDeviceEvent(batteryInfo);
+                    GBDeviceEventBatteryInfo batteryInfo = new GBDeviceEventBatteryInfo();
+                    batteryInfo.state = BatteryState.BATTERY_NORMAL;
+                    batteryInfo.level = (int) batteryLevel & 0xff;
+                    this.support.evaluateGBDeviceEvent(batteryInfo);
+                }
             } else {
                 // Handle multiple batteries
                 for (int i = 0; i < resp.multi_level.length; i++) {

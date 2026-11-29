@@ -66,13 +66,18 @@ public class GetBatteryLevelRequest extends Request {
         DeviceConfig.BatteryLevel.Response response = (DeviceConfig.BatteryLevel.Response) receivedPacket;
 
         if (response.multi_level == null) {
-            byte batteryLevel = response.level;
-            getDevice().setBatteryLevel(batteryLevel, 0);
+            if (response.level == null) {
+                // Neither a single level (0x01) nor per-battery levels (0x02) were reported.
+                LOG.debug("Battery level not reported by device");
+            } else {
+                byte batteryLevel = response.level;
+                getDevice().setBatteryLevel(batteryLevel, 0);
 
-            GBDeviceEventBatteryInfo batteryInfo = new GBDeviceEventBatteryInfo();
-            batteryInfo.state = BatteryState.BATTERY_NORMAL;
-            batteryInfo.level = (int) batteryLevel & 0xff;
-            this.supportProvider.evaluateGBDeviceEvent(batteryInfo);
+                GBDeviceEventBatteryInfo batteryInfo = new GBDeviceEventBatteryInfo();
+                batteryInfo.state = BatteryState.BATTERY_NORMAL;
+                batteryInfo.level = (int) batteryLevel & 0xff;
+                this.supportProvider.evaluateGBDeviceEvent(batteryInfo);
+            }
         } else {
             // Handle multiple batteries
             for (int i = 0; i < response.multi_level.length; i++) {
