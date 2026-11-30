@@ -292,6 +292,9 @@ public final class GBScanEventProcessor implements Runnable {
                 candidate.getDevice().fetchUuidsWithSdp();
             } catch (final SecurityException e) {
                 LOG.error("SecurityException on candidate.getDevice().fetchUuidsWithSdp()");
+            } catch (final NullPointerException e) {
+                // Else, we crash on buggy Amazon Fire tablets.
+                LOG.error("NullPointerException on candidate.getDevice().fetchUuidsWithSdp()");
             }
         }
 
