@@ -53,6 +53,7 @@ public class HuaweiState {
     byte[] expandCapabilities = null;
     byte notificationCapabilities = -0x01;
     ByteBuffer notificationConstraints = null;
+    private boolean notificationConstraintsReported = false;
 
     private boolean supportsTruSleepNewSync = false;
     private boolean supportsRriNewSync = false;
@@ -83,11 +84,14 @@ public class HuaweiState {
         // Set non-numeric capabilities
         this.expandCapabilities = GB.hexStringToByteArray(getCapabilitiesSharedPreferences().getString("expandCapabilities", "00"));
         this.notificationCapabilities = (byte) getCapabilitiesSharedPreferences().getInt("notificationCapabilities", -0x01);
+        final String storedConstraints = getCapabilitiesSharedPreferences().getString("notificationConstraints", null);
+        // Only devices which actually reported their notification constraints have
+        // this preference set; for the others, the default constraints are a guess
+        // and their tiny content length would truncate notification bodies.
+        this.notificationConstraintsReported = storedConstraints != null;
         this.notificationConstraints = ByteBuffer.wrap(GB.hexStringToByteArray(
-                getCapabilitiesSharedPreferences().getString(
-                        "notificationConstraints",
-                        GB.hexdump(Notifications.defaultConstraints)
-                )));
+                storedConstraints != null ? storedConstraints : GB.hexdump(Notifications.defaultConstraints)
+        ));
         this.maxContactsCount = getCapabilitiesSharedPreferences().getInt("maxContactsCount", 0);
 
         for (String key : getCapabilitiesSharedPreferences().getAll().keySet()) {
@@ -135,6 +139,7 @@ public class HuaweiState {
 
     public void saveNotificationConstraints(ByteBuffer constraints) {
         notificationConstraints = constraints;
+        notificationConstraintsReported = true;
         getCapabilitiesSharedPreferences().edit().putString("notificationConstraints", GB.hexdump(constraints.array())).apply();
     }
 
@@ -917,6 +922,15 @@ public class HuaweiState {
     }
 
     public int getContentLength() {
+        if (!notificationConstraintsReported) {
+            // The device never reported its notification constraints: the default
+            // content length (15 bytes) is a placeholder and would truncate
+            // notification bodies to 2 characters (see issue #4998). Use a
+            // conservative fallback instead: long enough for any real-world
+            // notification text, but bounded, since devices which do not report
+            // constraints cannot be assumed to accept arbitrarily long content.
+            return 0xFF;
+        }
         return getNotificationConstraint(NotificationConstraintsType.contentLength);
     }
 
