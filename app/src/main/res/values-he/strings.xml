@@ -3067,4 +3067,5 @@
     <string name="navigation_distance_left">נותרו %1$s</string>
     <string name="map_theme_indigo">אינדיגו</string>
     <string name="map_theme_dark_low_contrast">כהה (ניגודיות נמוכה)</string>
+    <string name="pref_title_navigation_continuous_updates">שליחת עדכונים רציפה</string>
 </resources>
