@@ -13,7 +13,14 @@ else
     base_ref="$(git merge-base HEAD "${UPSTREAM_REF}")"
 fi
 
-if [[ "$(git rev-parse "${base_ref}")" == "$(git rev-parse "${UPSTREAM_REF}")" ]]; then
+base_sha="$(git rev-parse "${base_ref}")"
+head_sha="$(git rev-parse "${UPSTREAM_REF}")"
+{
+    echo "base_sha=${base_sha}"
+    echo "head_sha=${head_sha}"
+} >> "${GITHUB_OUTPUT}"
+
+if [[ "${base_sha}" == "${head_sha}" ]]; then
     {
         echo "relevant=false"
         echo "report=${REPORT_FILE}"

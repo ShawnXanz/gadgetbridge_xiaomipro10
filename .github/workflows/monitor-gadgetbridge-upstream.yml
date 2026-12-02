@@ -24,10 +24,17 @@ jobs:
           fetch-depth: 0
 
       - name: Fetch authoritative Codeberg upstream
+        id: fetch
         run: |
           git remote add upstream https://codeberg.org/Freeyourgadget/Gadgetbridge.git
           git fetch --no-tags upstream master
-          git fetch --no-tags origin upstream-snapshot:refs/remotes/origin/upstream-snapshot || true
+          snapshot_ref=refs/heads/upstream-snapshot
+          snapshot="$(git ls-remote origin "$snapshot_ref")"
+          if [[ -n "$snapshot" ]]; then
+            git fetch --no-tags origin "$snapshot_ref:refs/remotes/origin/upstream-snapshot"
+            snapshot="$(git rev-parse refs/remotes/origin/upstream-snapshot)"
+          fi
+          echo "snapshot_sha=$snapshot" >> "$GITHUB_OUTPUT"
 
       - name: Classify upstream changes
         id: classify
@@ -36,24 +43,31 @@ jobs:
           UPSTREAM_BRANCH: master
         run: bash .github/scripts/monitor-upstream.sh
 
-      - name: Create review issue
+      - name: Upload full review report
+        id: report
+        if: steps.classify.outputs.relevant == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gadgetbridge-upstream-report-${{ github.run_attempt }}
+          path: ${{ steps.classify.outputs.report }}
+          if-no-files-found: error
+
+      - name: Publish review issue
         if: steps.classify.outputs.relevant == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          REPORT_FILE: ${{ steps.classify.outputs.report }}
+          BASE_SHA: ${{ steps.classify.outputs.base_sha }}
+          HEAD_SHA: ${{ steps.classify.outputs.head_sha }}
           DIRECT_COUNT: ${{ steps.classify.outputs.direct_count }}
           POSSIBLE_COUNT: ${{ steps.classify.outputs.possible_count }}
-        run: |
-          gh label create upstream-review \
-            --color 8250df \
-            --description "Upstream Gadgetbridge changes awaiting manual review" \
-            --force
-          gh issue create \
-            --title "[Upstream] Gadgetbridge updates: ${DIRECT_COUNT} direct, ${POSSIBLE_COUNT} possible" \
-            --body-file "${REPORT_FILE}" \
-            --label upstream-review
+          ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
+        run: bash .github/scripts/publish-upstream-review.sh
 
       - name: Record inspected upstream revision
+        env:
+          SNAPSHOT_SHA: ${{ steps.fetch.outputs.snapshot_sha }}
+          HEAD_SHA: ${{ steps.classify.outputs.head_sha }}
         run: |
-          git push --force origin upstream/master:refs/heads/upstream-snapshot
+          snapshot_ref=refs/heads/upstream-snapshot
+          git push --force-with-lease="$snapshot_ref:$SNAPSHOT_SHA" origin "$HEAD_SHA:$snapshot_ref"
