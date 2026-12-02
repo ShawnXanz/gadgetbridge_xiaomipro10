@@ -118,7 +118,12 @@ public class IntentApiReceiver extends BroadcastReceiver {
                         LOG.warn("Failed to parse dataTypesHex '{}' as hex", dataTypesHex);
                         return;
                     }
-                    dataTypes = Integer.parseInt(Objects.requireNonNull(matcher.group(1)), 16);
+                    try {
+                        dataTypes = Integer.parseInt(Objects.requireNonNull(matcher.group(1)), 16);
+                    } catch (NumberFormatException e) {
+                        LOG.warn("Failed to parse dataTypesHex '{}' as hex integer", dataTypesHex);
+                        return;
+                    }
                 } else {
                     dataTypes = RecordedDataTypes.TYPE_SYNC;
                 }
