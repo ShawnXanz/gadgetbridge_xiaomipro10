@@ -138,17 +138,23 @@ class HgtTile private constructor(
             return HgtTile(key, resolution, buffer.order(ByteOrder.BIG_ENDIAN))
         }
 
-        /** Memory-maps a tile read-only. The mapping outlives the closed channel. */
+        /** Opens a tile read-only, memory-mapping it except on Windows. */
         @JvmStatic
         fun open(key: HgtTileKey, file: File): HgtTile {
             val resolution = HgtResolution.forByteSize(file.length())
             require(resolution != null) { "${file.name}: ${file.length()} bytes is not an SRTM tile." }
-            val mapped = RandomAccessFile(file, "r").use { raf ->
-                raf.channel.use { channel ->
-                    channel.map(FileChannel.MapMode.READ_ONLY, 0L, resolution.byteSize)
+            val isWindows = System.getProperty("os.name")?.startsWith("Windows", ignoreCase = true) == true
+            val samples = if (isWindows) {
+                // Windows keeps mapped files locked, preventing tile replacement and deletion.
+                ByteBuffer.wrap(file.readBytes())
+            } else {
+                RandomAccessFile(file, "r").use { raf ->
+                    raf.channel.use { channel ->
+                        channel.map(FileChannel.MapMode.READ_ONLY, 0L, resolution.byteSize)
+                    }
                 }
             }
-            return HgtTile(key, resolution, mapped.order(ByteOrder.BIG_ENDIAN))
+            return HgtTile(key, resolution, samples.order(ByteOrder.BIG_ENDIAN))
         }
     }
 }
