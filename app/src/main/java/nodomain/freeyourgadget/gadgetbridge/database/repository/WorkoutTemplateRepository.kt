@@ -164,8 +164,14 @@ object WorkoutTemplateRepository {
         try {
             GBApplication.acquireDB().use { db ->
                 val session = db.daoSession
-                deleteSteps(session, id)
-                session.workoutTemplateDao.deleteByKey(id)
+                db.database.beginTransaction()
+                try {
+                    deleteSteps(session, id)
+                    session.workoutTemplateDao.deleteByKey(id)
+                    db.database.setTransactionSuccessful()
+                } finally {
+                    db.database.endTransaction()
+                }
             }
         } catch (e: Exception) {
             LOG.error("Failed to delete workout template {}", id, e)
