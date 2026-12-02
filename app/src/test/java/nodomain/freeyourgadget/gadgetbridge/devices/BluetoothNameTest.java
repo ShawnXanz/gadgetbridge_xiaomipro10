@@ -320,6 +320,7 @@ public class BluetoothNameTest extends TestBase {
             put("honor Watch-7EE", DeviceType.HONORMAGICWATCH); // #5816
             put("HONOR Band 10-DEO", DeviceType.HONORBAND10); // #6027
             put("HUAWEI Band 6-A47", DeviceType.HUAWEIBAND6); // #2569
+            put("HUAWEI Band 10-CF0", DeviceType.HUAWEIBAND10); // #7483
             put("WATCH Ultimate 2-D96", DeviceType.HUAWEIWATCHULTIMATE2); // matrix
             put("716", DeviceType.FITPRO);
             put("LH716", DeviceType.FITPRO);
@@ -368,6 +369,10 @@ public class BluetoothNameTest extends TestBase {
             put("Stratos 4 Pro", DeviceType.ZEBLAZE_STRATOS_4_PRO); // #6884
             put("Stratos 4 Pro 2", null); // #6884
             put("X9 UItra", DeviceType.WEARFIT_X9_ULTRA); // #3700
+            put("Anko43721177", DeviceType.ANKO_43721177); // #6571
+            put("Anko72466568", DeviceType.ANKO_43721177); // #6571 (unconfirmed)
+            put("Anko43725717", DeviceType.ANKO_43725717); // #6572
+            put("Anko72495698", DeviceType.ANKO_43725717); // #6572 (unconfirmed)
         }};
 
         for (Map.Entry<String, DeviceType> e : bluetoothNameToExpectedType.entrySet()) {

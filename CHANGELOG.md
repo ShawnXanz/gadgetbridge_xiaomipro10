@@ -4,6 +4,7 @@
 
 #### Next release (WIP)
 
+* Initial support for Anko 43721177 and 43725717
 * Initial support for Baseus Bowie MC1
 * Initial support for Coospo H808S
 * Initial support for Garmin Montana 700
@@ -19,7 +20,7 @@
 * Initial support for Soundpeats Q3 Pro
 * Initial support for Withings ScanWatch / ScanWatch Light / ScanWatch 2
 * Initial support for X9 Ultra (Wearfit)
-* Experimental support for Realme Buds Air 6
+* Experimental support for Realme Buds Air 6, T500 Pro
 * 1MORE SonoFlow (SE): Add noise control quick actions
 * Add automatic sync of loyalty cards
 * Avoid sending stale media state
@@ -27,12 +28,15 @@
 * Bangle.js: Send calendar reminders
 * Casio GBD-200: Migrate old paired devices to new implementation
 * Charts: Use material dropdown for generic metric selector
+* CMF Buds Pro 2: Enable low latency, ANC medium/adaptive
 * CMF Watch Pro 2/3: Fix auth key negotiation
 * Coospo: Expose live heart rate
 * Debug: Add database vacuum/defragmentation
 * Enable predictive back gesture
 * FIT export: Ensure activity summary data is populated
+* Fix BLE scan termination when closing Gadgetbridge
 * Fix companion pairing from device card for some devices
+* Fix crash on Amazon Fire
 * Fix first heart rate sample not being used for average
 * Fix occasional crash when pairing new device
 * Fix zip backup metadata in release builds
@@ -45,11 +49,13 @@
 * Garmin: Fix custom target pace
 * Garmin: Generate turns from points in GPX track
 * H59: Add button action support
+* H59: Fix connection getting stuck due to MTU change
 * Health Connect: Fix heart rate synced twice on sync boundaries
 * Health Connect: Fix recording mode for some data types
 * Health Connect: Fix syncing multiple sleep sessions on the same hour
 * Health Connect: Sync basal metabolic rate
 * Huami: Fix activity parsing crash when trace logs are enabled
+* Huawei Band 10: Fix battery level
 * Huawei FreeBuds 6: Enable noise cancelling and ANC levels
 * Huawei: Enable ECG charts
 * Huawei: Fix TruSleep PPG peak deltas decoding
