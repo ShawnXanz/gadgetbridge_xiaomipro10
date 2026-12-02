@@ -409,7 +409,7 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
             return;
         }
         final SharedPreferences.Editor editor =
-                GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit();
+                GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit();
         editor.putString(VeryFitCapabilities.PREF_FEATURES, GB.hexdump(features));
         editor.putString(VeryFitCapabilities.PREF_FEATURES_EXTRA, GB.hexdump(featuresExtra));
         if (limits != null) {
@@ -596,7 +596,7 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
 
         int updated = 0;
         for (final nodomain.freeyourgadget.gadgetbridge.entities.Alarm alarm
-                : DBHelper.getAlarms(gbDevice)) {
+                : DBHelper.getAlarms(getDevice())) {
             final int offset = 2 + alarm.getPosition() * VeryFitConstants.ALARM_RECORD_LEN;
             if (offset + VeryFitConstants.ALARM_RECORD_LEN > payload.length) {
                 continue;
@@ -649,11 +649,11 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void setInitialized() {
-        if (gbDevice.getState() == GBDevice.State.INITIALIZED) {
+        if (getDevice().getState() == GBDevice.State.INITIALIZED) {
             return;
         }
-        gbDevice.setState(GBDevice.State.INITIALIZED);
-        gbDevice.sendDeviceUpdateIntent(getContext());
+        getDevice().setState(GBDevice.State.INITIALIZED);
+        getDevice().sendDeviceUpdateIntent(getContext());
     }
 
     private void applyAllSettings() {
@@ -877,8 +877,8 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
             return;
         }
 
-        gbDevice.setBusyTask(R.string.uploading_watchface, getContext());
-        gbDevice.sendDeviceUpdateIntent(getContext());
+        getDevice().setBusyTask(R.string.uploading_watchface, getContext());
+        getDevice().sendDeviceUpdateIntent(getContext());
         fileUpload.start(file + VeryFitConstants.WATCHFACE_PACKED_SUFFIX, face.getPacked(),
                 face.getOriginalSize());
     }
@@ -905,9 +905,9 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
             LOG.error("Failed to close the upload", e);
         }
 
-        if (gbDevice.isBusy()) {
-            gbDevice.unsetBusyTask();
-            gbDevice.sendDeviceUpdateIntent(getContext());
+        if (getDevice().isBusy()) {
+            getDevice().unsetBusyTask();
+            getDevice().sendDeviceUpdateIntent(getContext());
         }
     }
 
@@ -1275,7 +1275,7 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private byte[] getStoredAuth() {
-        final String hex = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress())
+        final String hex = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress())
                 .getString(PREF_BIND_AUTH, "");
         if (StringUtils.isNullOrEmpty(hex)) {
             return null;
@@ -1288,13 +1288,13 @@ public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void storeAuth(final byte[] auth) {
-        GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+        GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit()
                 .putString(PREF_BIND_AUTH, GB.hexdump(auth))
                 .apply();
     }
 
     private void clearAuth() {
-        GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+        GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).edit()
                 .remove(PREF_BIND_AUTH)
                 .apply();
     }
