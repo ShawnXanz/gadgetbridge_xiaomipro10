@@ -483,7 +483,7 @@
     <string name="share">Partager</string>
     <string name="reset_index">Réinitialiser la date de récupération</string>
     <string name="menuitem_status">État</string>
-    <string name="menuitem_activity">Historique d\'activité</string>
+    <string name="menuitem_activity">Historique des séance d\'entraînement</string>
     <string name="menuitem_weather">Météo</string>
     <string name="menuitem_alarm">Alarme</string>
     <string name="menuitem_timer">Décompte</string>
@@ -752,7 +752,7 @@
     <string name="pref_summary_force_white_color_scheme">Utile si votre montre a les mains noires</string>
     <string name="hr_appname_commute">Trajet</string>
     <string name="hr_appname_stopwatch">Chronomètre</string>
-    <string name="hr_appname_workout">Entraînement</string>
+    <string name="hr_appname_workout">Séance d\'entraînement</string>
     <string name="hr_appname_wellness">Bien-être</string>
     <string name="notification_channel_high_priority_name">Haute priorité</string>
     <string name="find_my_phone_notification">Trouver mon téléphone</string>
@@ -767,7 +767,7 @@
     <string name="menuitem_hr">Fréquence cardiaque</string>
     <string name="menuitem_pai">PAI</string>
     <string name="menuitem_eventreminder">Rappel d\'évènement</string>
-    <string name="menuitem_workout">Entraînement</string>
+    <string name="menuitem_workout">Séance d\'entraînement</string>
     <string name="czesh">Tchèque</string>
     <string name="swedish">Suédois</string>
     <string name="hebrew">Hébreu</string>
@@ -1494,7 +1494,7 @@
     <string name="pref_world_clocks_summary">Configurer les horloges pour différents fuseaux horaires</string>
     <string name="prefs_activate_display_on_lift_sensitivity">Sensibilité</string>
     <string name="mi5_prefs_workout_activity_types">Types d\'activités physiques</string>
-    <string name="mi5_prefs_workout_activity_types_summary">Choisir les types d\'activité à afficher sur l\'écran d\'activité physique</string>
+    <string name="mi5_prefs_workout_activity_types_summary">Choisir les types d\'activité à afficher sur l\'écran des séances d\'entraînement</string>
     <string name="activity_type_outdoor_cycling">Vélo en extérieur</string>
     <string name="pref_title_banglejs_text_bitmap">Texte comme Images</string>
     <string name="pref_summary_banglejs_text_bitmap">Si un mot ne peut être affiché avec la police de la montre, en faire une image dans GadgetBridge et l\'afficher comme image dans la montre</string>
@@ -1503,8 +1503,8 @@
     <string name="pref_title_device_intents">Permettre les intentions</string>
     <string name="pref_workout_start_on_phone_title">App de suivi sportif</string>
     <string name="pref_workout_start_on_phone_summary">Démarre/arrête le suivi sportif sur le téléphone si une activité GPS est démarrée sur le bracelet</string>
-    <string name="pref_workout_send_gps_title">Envoyer le GPS durant l\'exercice</string>
-    <string name="pref_workout_send_gps_summary">Envoyer les données GPS en cours durant un exercice</string>
+    <string name="pref_workout_send_gps_title">Envoyer le GPS durant la séance d\'entraînement</string>
+    <string name="pref_workout_send_gps_summary">Envoyer les données GPS en cours durant une séance d\'entraînement</string>
     <string name="notification_gps_title">GPS Gadgebridge</string>
     <string name="notification_gps_text">Envoi des données GPS au(x) appareil(s) %1$d</string>
     <string name="notification_channel_gps">Suivi GPS</string>
@@ -1651,7 +1651,7 @@
     <string name="step_streaks_achievements_sharing_message">Mes résultats quotidiens de pas !</string>
     <string name="permission_display_over_other_apps">%1$s a besoin d\'une autorisation pour s\'afficher au-dessus des autres apps afin de pouvoir lancer des activités via la commande vocale lorsque %1$s est en arrière-plan. \n \nCela peut être utilisé pour démarrer une application de musique et jouer un morceau, et de nombreuses autres choses. \n \nMerci de choisir \'%2$s\' puis \'%1$s\' et activer \'Permettre l\'affichage au-dessus des autres apps\', puis faire \'Retour\' pour revenir à %1$s. \n \nPour empêcher %1$s de demander des permissions se rendre dans les \'Réglages\' et décocher \'Vérifier l\'état des permissions\'. \n \nAssurez-vous d\'accorder à %1$s les permissions nécessaires pour les fonctionnalités attendues.</string>
     <string name="pref_header_time">Heure</string>
-    <string name="pref_header_workout">Exercice</string>
+    <string name="pref_header_workout">Séance d\'entraînement</string>
     <string name="pref_summary_canned_replies">Réponse de la montre utilisant des messages préenregistrés</string>
     <string name="pref_title_screen_on_on_notifications">Allumer l\'écran pour les notifications</string>
     <string name="pref_summary_screen_on_on_notifications">Allumer l\'écran de l\'appareil quand une notification arrive</string>
@@ -1704,8 +1704,8 @@
     <string name="seconds_9">9 secondes</string>
     <string name="prefs_screen_timeout">Temps de passage en veille de l\'écran</string>
     <string name="mi2_dnd_always">Toujours</string>
-    <string name="menuitem_workout_history">Historique des entrainements</string>
-    <string name="menuitem_workout_status">État des entrainements</string>
+    <string name="menuitem_workout_history">Historique des séances d\'entraînement</string>
+    <string name="menuitem_workout_status">État des séances d\'entraînement</string>
     <string name="pref_header_heartrate_alerts">Alertes de fréquence cardiaque</string>
     <string name="pref_title_notifications_ignore_low_priority">Ignorer les notifications de faible priorité</string>
     <string name="pref_summary_notifications_ignore_low_priority">Ne pas envoyer les notifications de priorité minimum ou faible à la montre</string>
@@ -1760,7 +1760,7 @@
     <string name="hrZoneWarmUp">Mise en route</string>
     <string name="hrZoneFatBurn">Élimination matières grasses</string>
     <string name="anaerobicTrainingEffect">Effet anaérobique</string>
-    <string name="currentWorkoutLoad">Intensité de l\'exercice</string>
+    <string name="currentWorkoutLoad">Intensité de la séance d\'entraînement</string>
     <string name="maximumOxygenUptake">Oxygénation maximale</string>
     <string name="hrZoneAerobic">Aérobique</string>
     <string name="elevationGain">Gain d\'altitude</string>
@@ -1789,9 +1789,9 @@
     <string name="pref_agps_header">AGPS</string>
     <string name="pref_agps_expiry_reminder_enabled">Rappel d\'expiration AGPS</string>
     <string name="pref_agps_expiry_reminder_time">Rappel d\'alerte d\'expiration GPS</string>
-    <string name="pref_workout_detection_categories_summary">Détection automatique des catégories d\'exercices</string>
+    <string name="pref_workout_detection_categories_summary">Détection automatique des catégories de séance d\'entraînement</string>
     <string name="pref_workout_detection_alert_title">Alerte</string>
-    <string name="pref_workout_detection_alert_summary">Notifier lorsqu\'un exercice est détecté</string>
+    <string name="pref_workout_detection_alert_summary">Notifier lorsqu\'une séance d\'entraînement est détectée</string>
     <string name="pref_sleep_mode_sleep_screen_summary">Montrer l\'écran de veille lors du réveil de l\'écran en mode sommeil, pour réduire les distractions</string>
     <string name="buttons_on_left">Boutons de gauche</string>
     <string name="buttons_on_right">Boutons de droite</string>
@@ -1832,17 +1832,17 @@
 \n
 \nA VOS RISQUES ET PÉRILS !</string>
     <string name="pref_alert_tone">Tonalité d\'alerte</string>
-    <string name="pref_workout_detection_summary">Détecter les exercices automatiquement</string>
-    <string name="pref_workout_detection_categories_title">Catégories d\'exercices</string>
+    <string name="pref_workout_detection_summary">Détecter les séance d\'entraînement automatiquement</string>
+    <string name="pref_workout_detection_categories_title">Catégories de séances d\'entraînement</string>
     <string name="pref_gps_mode_preset">Mode GPS</string>
     <string name="pref_gps_band">Bande GPS</string>
     <string name="pref_gps_combination">Combinaison GPS</string>
     <string name="offline_voice_respond_screen_on">Répondre lorsque l\'écran est allumé</string>
     <string name="pref_sleep_mode_title">Mode Sommeil</string>
     <string name="pref_sleep_mode_sleep_screen_title">Veille écran</string>
-    <string name="pref_workout_detection_title">Détection d\'exercice</string>
+    <string name="pref_workout_detection_title">Détection de séance d\'entraînement</string>
     <string name="pref_workout_detection_sensitivity">Sensibilité</string>
-    <string name="pref_huami_truncate_fetch_operation_timestamps_summary">Tronquer les indicateurs de temps à la minute. Désactiver ce réglage pour garder les indicateurs de temps à la seconde, si vous rencontrez des problèmes à enregistrer les exercices très courts.</string>
+    <string name="pref_huami_truncate_fetch_operation_timestamps_summary">Tronquer les indicateurs de temps à la minute. Désactiver ce réglage pour garder les indicateurs de temps à la seconde, si vous rencontrez des problèmes à enregistrer les séance d\'entraînement très courtes.</string>
     <string name="menuitem_calendar">Calendrier</string>
     <string name="pref_sleep_mode_smart_enable_title">Mode Intelligent</string>
     <string name="activity_prefs_goal_fat_burn_time_minutes">Objectif quotidien : temps d\'élimination de calories en minutes</string>
@@ -1912,16 +1912,16 @@
 \n
 \nA VOS RISQUES ET PÉRILS !</string>
     <string name="pref_workout_detection_ask_first">Me demander d\'abord</string>
-    <string name="pref_workout_detection_ask_first_summary">Demander une confirmation sur le bracelet quand un exercice est détecté</string>
+    <string name="pref_workout_detection_ask_first_summary">Demander une confirmation sur le bracelet quand une séance d\'entraînement est détectée</string>
     <string name="pref_workout_detection_time">Minutes d\'activité avant la détection</string>
-    <string name="pref_workout_detection_enabled_summary">Permettre la détection automatique de cet exercice</string>
+    <string name="pref_workout_detection_enabled_summary">Permettre la détection automatique de cette séance d\'entraînement</string>
     <string name="pref_workout_detection_enabled">Détection activée</string>
-    <string name="pref_workout_detection_time_summary">Le nombre de minutes pendant lesquelles l\'exercice doit être en cours pour le détecter</string>
+    <string name="pref_workout_detection_time_summary">Le nombre de minutes pendant lesquelles la séance d\'entraînement doit être en cours pour la détecter</string>
     <string name="activity_type_rowing">Rameur</string>
     <string name="georgian">Georgien</string>
     <string name="pref_title_lock_unlock">Verrouiler</string>
-    <string name="pref_workout_keep_screen_on_summary">L\'écran restera allumé durant un exercice, et la luminosité sera ajustée en continu pour permettre l\'affichage des données en temps réel</string>
-    <string name="pref_workout_keep_screen_on_title">Garder l\'écran allumé durant un exercice</string>
+    <string name="pref_workout_keep_screen_on_summary">L\'écran restera allumé durant une séance d\'entraînement, et la luminosité sera ajustée en continu pour permettre l\'affichage des données en temps réel</string>
+    <string name="pref_workout_keep_screen_on_title">Garder l\'écran allumé durant une séance d\'entraînement</string>
     <string name="pref_camera_remote_title">Télécommande Photo</string>
     <string name="pref_camera_remote_summary">Permettre au bracelet de déclencher l\'appareil photo du téléphone</string>
     <string name="stop">Arrêt</string>
@@ -1988,8 +1988,8 @@
     <string name="zepp_os_watchface_superposition">superposition</string>
     <string name="menuitem_aqi">Index de la Qualité de l\'Air</string>
     <string name="zepp_os_watchface_rush">Rapide</string>
-    <string name="menuitem_last_workout">Dernier exercice</string>
-    <string name="menuitem_total_workout">Total des exercices</string>
+    <string name="menuitem_last_workout">Dernière séance d\'entraînement</string>
+    <string name="menuitem_total_workout">Total des séances d\'entraînement</string>
     <string name="zepp_os_watchface_red_fantasy">Red Fantasy</string>
     <string name="zepp_os_watchface_multiple_data">Données multiples</string>
     <string name="zepp_os_watchface_simplicity_data">Données simplifiées</string>
@@ -2281,7 +2281,7 @@
     <string name="busy_task_fetch_temperature">Récupération des données de température</string>
     <string name="femometer_measurement_mode_precise">Mode précis (3 min)</string>
     <string name="zepp_os_watchface_vast_sky">Ciel clair</string>
-    <string name="menuitem_workout_shortcuts">Raccourcis Exercice</string>
+    <string name="menuitem_workout_shortcuts">Raccourcis Séance d\'entraînement</string>
     <string name="maxStrokeRate">Vitesse maximale de course</string>
     <string name="zepp_os_watchface_lightning_flash">Flash lumineux</string>
     <string name="laneLength">Longueur de ligne</string>
@@ -2513,7 +2513,7 @@
     <string name="huawei_ignore_wakeup_status_start">Ignorer le statut à l\'allumage</string>
     <string name="huawei_ignore_wakeup_status_start_description">Peut aider pour une détection correcte du sommeil. Visible immédiatement dans la vue des activités quotidiennes.</string>
     <string name="huawei_ignore_wakeup_status_end">Ignorer l\'état de réveil</string>
-    <string name="huawei_reparse_workout_data">Retraiter les données d\'exercice</string>
+    <string name="huawei_reparse_workout_data">Retraiter les données de séance d\'entraînement</string>
     <string name="widget_layout_two">2 widgets</string>
     <string name="pref_title_fossil_hr_navigation_instructions">Instructions de navigation</string>
     <string name="pref_summary_fossil_hr_navigation_instructions">Configurer sur la montre le comportement de la navigation</string>
@@ -3550,7 +3550,7 @@
     <string name="sound_and_vibration">Son + vibration</string>
     <string name="pref_title_screen_on_on_notifications_timeout">Temps d’affichage de notification</string>
     <string name="pref_summary_screen_on_on_notifications_timeout">Délai %s avant de désactiver l’affichage après une notification</string>
-    <string name="pref_workout_send_gps_timeout_summary">Arrêter d’envoyer le GPS lorsque l’appareil n’envoie pas de signal, l’entraînement est ouvert (millisecondes)</string>
+    <string name="pref_workout_send_gps_timeout_summary">Arrêter d’envoyer le GPS lorsque l’appareil n’envoie pas de signal, la séance d\'entraînement est ouverte (millisecondes)</string>
     <string name="spo2_perc_75">75 %</string>
     <string name="notif_export_location_not_set">Emplacement d’exportation non configuré</string>
     <string name="notif_export_zip_failed_title">L\'exportation zip a échoué ! Veuillez vérifier vos paramètres.</string>
@@ -3568,7 +3568,7 @@
     <string name="weight_scale_kilogram">kilogramme - Kg</string>
     <string name="weight_scale_kilogram_format">%1$.2f Kg</string>
     <string name="weight_scale_show_measurement">Afficher poids</string>
-    <string name="workout_charts">Graphiques d’entraînement</string>
+    <string name="workout_charts">Graphiques de séances d\'entraînement</string>
     <string name="pref_display_enabled_title">Affichage activé</string>
     <string name="pref_display_enabled_summary">Activer l’affichage sur la bague</string>
     <string name="notifications_app_icon_uploading_limit_reached">La limite pour le téléchargement d\'icônes d\'application a été atteinte.</string>
@@ -4179,7 +4179,7 @@
     <string name="health_connect_finished_with_stats_and_errors">Synchronisation des données Santé Connect terminée (%1$s) [%2$s erreurs]</string>
     <string name="health_connect_finished_with_errors">La synchronisation Santé Connect a rencontré des erreurs, une partie des données ne sera pas disponible.</string>
     <string name="notification_channel_health_connect_sync_name">Synchronisation Santé Connect</string>
-    <string name="pref_health_connect_detailed_workout_sync_summary">Synchroniser les traces GPS et les mesures par seconde (fréquence cardiaque, vitesse, puissance) pour les exercices. Ceci fournit des données plus riches, mais peut prendre plus de temps.</string>
+    <string name="pref_health_connect_detailed_workout_sync_summary">Synchroniser les traces GPS et les mesures par seconde (fréquence cardiaque, vitesse, puissance) pour les séances d\'entraînement. Ceci fournit des données plus riches, mais peut prendre plus de temps.</string>
     <string name="health_connect_initial_sync_custom_date">Synchroniser à partir d\'une date donnée</string>
     <string name="health_connect_initial_sync_dialog_title">Synchronisation Santé Connect initiale</string>
     <string name="health_connect_initial_sync_dialog_message">Choisir les données à synchroniser pour la synchronisation Santé Connect initiale :</string>
@@ -4237,7 +4237,7 @@
     <string name="diving_start_cns">Toxicité CNS initiale</string>
     <string name="max_vertical_oscillation">Oscillation verticale maximum</string>
     <string name="min_vertical_oscillation">Oscillation verticale minimum</string>
-    <string name="sports_activity_quick_filter_distant_past">Historique ancien (tous exercices)</string>
+    <string name="sports_activity_quick_filter_distant_past">Historique ancien (toutes séances d\'entraînement)</string>
     <string name="nothing_equalizer_custom">Personnalisé</string>
     <string name="soundcore_equalizer_preset_small_speakers">Petits haut-parleurs</string>
     <string name="soundcore_equalizer_preset_spoken_word">Parole</string>
@@ -4383,7 +4383,7 @@
     <string name="qs_tile_cycle_values_all">Toutes valeurs</string>
     <string name="prefs_title_offgrid_mode">Mode hors réseau</string>
     <string name="prefs_title_battery_allow_bypass_mode">Permettre contournement batterie</string>
-    <string name="pref_health_connect_detailed_workout_sync_title">Sync détaillée entraînements</string>
+    <string name="pref_health_connect_detailed_workout_sync_title">Synchro détaillée des séances d\'entraînement</string>
     <string name="infinitime_filesystem_access_disabled">Accès au système de fichiers désactivé dans InfiniTime</string>
     <string name="ak102_pref_audio_auto_connect_summary">Reconnecter la montre en tant que casque à chaque fois qu\'elle se connecte. Ce lien est nécessaire pour les appels, les contacts et la liste des appels.</string>
     <string name="ak102_pref_audio_unpair_title">Désappairage du son des appels</string>
@@ -5032,13 +5032,13 @@
     <string name="statistics_chart_set_2">Ensemble 2</string>
     <string name="sports_activity_confirm_single_delete_title">Effacer l\'activité</string>
     <string name="sports_activity_confirm_single_delete_description">Êtes-vous sûr de vouloir effacer cette activité ?</string>
-    <string name="workout_export_title">Exporter les séances</string>
-    <string name="workout_export_gpx">Tracés GPX (séances avec GPS)</string>
+    <string name="workout_export_title">Exporter les séances d\'entraînement</string>
+    <string name="workout_export_gpx">Tracés GPX (séances d\'entraînement avec GPS)</string>
     <string name="workout_export_share_as">Partager comme</string>
     <string name="workout_export_separate_files">Fichiers séparés</string>
     <string name="workout_export_one_zip">Un fichier zip</string>
     <string name="workout_export_preparing">Préparation de l\'export…</string>
-    <string name="workout_export_nothing">Rien à exporter pour les séances sélectionnées</string>
+    <string name="workout_export_nothing">Rien à exporter pour les séances d\'entraînement sélectionnées</string>
     <string name="exercise_category_calf_raise">Extension des mollets</string>
     <string name="exercise_category_crunch">Crunch</string>
     <string name="exercise_category_flye">Écarté</string>
@@ -5346,4 +5346,12 @@
     <string name="notification_apps_edit_text_replacement">Modifier le remplacement</string>
     <string name="notification_apps_text_replacement">Remplacement</string>
     <string name="nothing_prefs_ultra_bass_summary">Booster basses fréquences pour une réponse en basses plus forte</string>
+    <string name="statistics_custom_range">Plage personnalisée</string>
+    <string name="workout_export_fit">Fichiers FIT</string>
+    <string name="workout_export_raw">Fichiers de périphériques bruts</string>
+    <string name="pref_workout_auto_pause_summary">Mettre une séance d\'entraînement en pause quand vous cessez de bouger</string>
+    <string name="pref_workout_auto_end_summary">Terminer une séance d\'entraînement quand elle semble terminée</string>
+    <string name="withings_scanwatch_shortcut_workout_start">Démarrer la séance d\'entraînement</string>
+    <string name="withings_scanwatch_shortcut_workout_selection">Choix de la séance d\'entraînement</string>
+    <string name="bottom_nav_workouts">Séances d\'entraînement</string>
 </resources>
