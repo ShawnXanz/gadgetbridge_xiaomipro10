@@ -174,7 +174,7 @@ public abstract class AbstractAppManagerFragment extends Fragment {
                 }
             }
             LOG.debug("App list refresh: " + app.getName() + ", isUpToDate=" + app.isUpToDate());
-            if (filterApp(app)) {
+            if (!isUpdateManager() || filterApp(app)) {
                 appList.add(app);
             }
         }
