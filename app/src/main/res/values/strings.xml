@@ -2785,6 +2785,8 @@
     <string name="notification_gps_text">Sending GPS location to %1$d devices</string>
     <string name="devicetype_amazfit_gts" translatable="false">Amazfit GTS</string>
     <string name="devicetype_amazfit_vergel" translatable="false">Amazfit Verge Lite</string>
+    <string name="devicetype_anko_43721177" translatable="false">Anko Smartband LED Watch (K: 43721177 | T: 72466568)</string>
+    <string name="devicetype_anko_43725717" translatable="false">Anko GPS Smart Watch (K: 43725717 | T: 72495698)</string>
     <string name="devicetype_sg2" translatable="false">Lemfo SG2</string>
     <string name="devicetype_lefun" translatable="false">Lefun</string>
     <string name="devicetype_bohemic_smart_bracelet" translatable="false">Bohemic Smart Bracelet</string>
