@@ -101,7 +101,7 @@ public abstract class AbstractBTLEMultiDeviceSupport extends AbstractBTLEDeviceS
     }
 
     private void validateDeviceIndex(int deviceIdx) {
-        if (deviceIdx < 0 || deviceIdx > deviceCount) {
+        if (deviceIdx < 0 || deviceIdx >= deviceCount) {
             throw new IllegalArgumentException(
                     "Request device index " + deviceIdx + " doesn't exist.");
         }
