@@ -59,6 +59,7 @@ import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice.State;
 import nodomain.freeyourgadget.gadgetbridge.service.DeviceSupport;
+import nodomain.freeyourgadget.gadgetbridge.service.btle.actions.RequestMtuAction;
 import nodomain.freeyourgadget.gadgetbridge.service.btle.actions.WriteAction;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
 
@@ -91,6 +92,7 @@ public final class BtLEQueue implements Thread.UncaughtExceptionHandler {
     private CountDownLatch mWaitForServerActionResultLatch;
     private CountDownLatch mConnectionLatch;
     private BluetoothGattCharacteristic mWaitCharacteristic;
+    private volatile BtLEAction mWaitAction;
     private final NoThrowBluetoothGattCallback<InternalGattCallback> internalGattCallback;
     private final InternalGattServerCallback internalGattServerCallback;
     private final AbstractBTLEDeviceSupport mDeviceSupport;
@@ -191,6 +193,7 @@ public final class BtLEQueue implements Thread.UncaughtExceptionHandler {
                               }
                             }
                             mWaitCharacteristic = action.getCharacteristic();
+                            mWaitAction = action;
                             mWaitForActionResultLatch = new CountDownLatch(1);
                             if (LOG.isDebugEnabled()) {
                                 LOG.debug("exec: #{} for {} {}",
@@ -227,6 +230,7 @@ public final class BtLEQueue implements Thread.UncaughtExceptionHandler {
                 } finally {
                     mWaitForActionResultLatch = null;
                     mWaitCharacteristic = null;
+                    mWaitAction = null;
                 }
             }
             LOG.debug("mDispatchThread: thread {} finished", getThreadLabel());
@@ -765,7 +769,14 @@ public final class BtLEQueue implements Thread.UncaughtExceptionHandler {
 
             final CountDownLatch latch = mWaitForActionResultLatch;
             if (latch != null) {
-                latch.countDown();
+                if (mWaitAction instanceof RequestMtuAction) {
+                    latch.countDown();
+                } else {
+                    // The MTU exchange was not requested by us (e.g. initiated by the device while a
+                    // read was pending): completing the pending action here would run the next
+                    // action too early, which then fails and aborts the whole transaction
+                    LOG.debug("onMtuChanged: not waiting for an MTU request, not completing {}", mWaitAction);
+                }
             }
         }
 
