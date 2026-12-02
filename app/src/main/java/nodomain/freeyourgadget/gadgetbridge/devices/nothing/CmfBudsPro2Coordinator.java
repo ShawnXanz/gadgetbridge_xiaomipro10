@@ -48,6 +48,8 @@ public class CmfBudsPro2Coordinator extends AbstractEarCoordinator {
         return Arrays.asList(
                 NothingAudioMode.ANC,
                 NothingAudioMode.ANCLIGHT,
+                NothingAudioMode.ANCMEDIUM,
+                NothingAudioMode.ANCADAPTIVE,
                 NothingAudioMode.TRANSPARENCY,
                 NothingAudioMode.OFF
         );
@@ -68,4 +70,7 @@ public class CmfBudsPro2Coordinator extends AbstractEarCoordinator {
     }
     @Override
     public boolean supportsUltraBass() { return true; }
+
+    @Override
+    public boolean supportsLowLatency() { return true; }
 }
