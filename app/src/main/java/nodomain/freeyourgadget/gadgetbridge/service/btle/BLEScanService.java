@@ -78,6 +78,19 @@ public class BLEScanService extends Service {
     private NotificationManager notificationManager;
     private BluetoothManager bluetoothManager;
     private BluetoothLeScanner scanner;
+    private final Handler scanRestartHandler = new Handler();
+    private final Runnable scanRestartRunnable = new Runnable() {
+        @Override
+        public void run() {
+            LOG.debug("restarting scan...");
+            try {
+                restartScan(true);
+            } catch (Exception e) {
+                LOG.error("error during scheduled scan restart", e);
+            }
+            scheduleRestartScan();
+        }
+    };
 
     private Logger LOG = LoggerFactory.getLogger(getClass());
     // private final ArrayList<ScanFilter> currentFilters = new ArrayList<>();
@@ -169,20 +182,12 @@ public class BLEScanService extends Service {
     }
 
     private void scheduleRestartScan(long millis) {
-        Handler handler = new Handler();
-        handler.postDelayed(() -> {
-            LOG.debug("restarting scan...");
-            try {
-                restartScan(true);
-            } catch (Exception e) {
-                LOG.error("error during scheduled scan restart", e);
-            }
-            scheduleRestartScan();
-        }, millis);
+        scanRestartHandler.postDelayed(scanRestartRunnable, millis);
     }
 
     @Override
     public void onDestroy() {
+        scanRestartHandler.removeCallbacks(scanRestartRunnable);
         super.onDestroy();
         unregisterReceivers();
     }
@@ -306,12 +311,11 @@ public class BLEScanService extends Service {
                 LOG.debug("stopping scan service...");
                 if (currentState.isDoingAnyScan()) {
                     if (ActivityCompat.checkSelfPermission(getApplicationContext(), Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
-                        // this should never happen
+                        // Permission may have been revoked while the service was running.
                         LOG.error("No BLUETOOTH_SCAN permission");
-                        return;
+                    } else {
+                        scanner.stopScan(scanCallback);
                     }
-
-                    scanner.stopScan(scanCallback);
                 }
                 stopSelf();
             }
