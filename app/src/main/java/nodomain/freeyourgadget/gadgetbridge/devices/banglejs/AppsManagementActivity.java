@@ -234,26 +234,6 @@ public class AppsManagementActivity extends AbstractGBActivity {
                         .build());
     }
 
-    /**
-     * {@link AbstractGBActivity} pads the content view by the system-bar insets, but the
-     * bottom edge needs one more correction. While the keyboard is up,
-     * {@code navigationBars()} reports the keyboard's height (so {@code systemBars()}
-     * grows from the navigation bar's height to the keyboard's), and padding by that would
-     * shorten the content view by the keyboard - while the WebView already makes room for
-     * it by shrinking the page's visual viewport. Pad by the part of the bottom the
-     * keyboard does not cover.
-     */
-    private void applyContentInsets() {
-        final View content = findViewById(android.R.id.content);
-        ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
-            final Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            final Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left, bars.top, bars.right, Math.max(0, bars.bottom - ime.bottom));
-            return windowInsets;
-        });
-    }
-
     private void initViews() {
         webView = findViewById(R.id.webview);
         applyWebViewInsets();

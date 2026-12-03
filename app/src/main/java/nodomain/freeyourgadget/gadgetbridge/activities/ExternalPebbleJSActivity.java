@@ -118,6 +118,7 @@ public class ExternalPebbleJSActivity extends AbstractGBActivity {
 
     private void setupWebView(@NonNull GBDevice device, @NonNull UUID uuid) {
         setContentView(R.layout.activity_legacy_external_pebble_js);
+        applyContentInsets();
         myWebView = findViewById(R.id.configureWebview);
         myWebView.clearCache(true);
         GBWebClient gbWebClient = new GBWebClient(InternetRequestType.PEBBLE_APP_CONFIG, device);

@@ -198,36 +198,6 @@ class PebbleAppStoreActivity : AbstractGBActivity()  {
         }
     }
 
-    /**
-     * {@link AbstractGBActivity} pads the content view by the system-bar insets, but the
-     * bottom edge needs one more correction. While the keyboard is up,
-     * {@code navigationBars()} reports the keyboard's height (so {@code systemBars()}
-     * grows from the navigation bar's height to the keyboard's), and padding by that would
-     * shorten the content view by the keyboard - while the WebView already makes room for
-     * it by shrinking the page's visual viewport. Pad by the part of the bottom the
-     * keyboard does not cover.
-     */
-    private fun applyContentInsets() {
-        val content = findViewById<View>(android.R.id.content)
-
-        ViewCompat.setOnApplyWindowInsetsListener(content) { view, windowInsets ->
-            val bars = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or
-                    WindowInsetsCompat.Type.displayCutout()
-            )
-            val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
-
-            view.setPadding(
-                bars.left,
-                bars.top,
-                bars.right,
-                maxOf(0, bars.bottom - ime.bottom)
-            )
-
-            windowInsets
-        }
-    }
-
     @SuppressLint("SetJavaScriptEnabled")
     private fun initViews() {
         webView = findViewById(R.id.webview)
