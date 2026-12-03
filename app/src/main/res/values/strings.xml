@@ -2516,6 +2516,7 @@
     <string name="devicetype_mykronoz_zetime" translatable="false">MyKronoz ZeTime</string>
     <string name="devicetype_id115" translatable="false">ID115</string>
     <string name="devicetype_realme_watch_5" translatable="false">realme Watch 5</string>
+    <string name="devicetype_id208_plus" translatable="false">ID208 Plus</string>
     <string name="devicetype_watch9" translatable="false">Watch 9</string>
     <string name="devicetype_watchx" translatable="false">Watch X</string>
     <string name="devicetype_watchxplus" translatable="false">Watch X Plus</string>
