@@ -481,7 +481,10 @@
     <string name="casio_location_indicator_use_current">Use current location</string>
     <string name="casio_location_indicator_import_gpx">Import GPX</string>
     <string name="casio_location_indicator_export_gpx">Export GPX</string>
-    <string name="casio_location_indicator_imported">Imported %1$d waypoints</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="one">Imported %1$d waypoint</item>
+        <item quantity="other">Imported %1$d waypoints</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">No waypoints found in file</string>
     <string name="casio_location_indicator_import_failed">Could not import GPX file</string>
     <string name="casio_location_indicator_exported">GPX exported</string>
@@ -564,7 +567,10 @@
     <string name="pref_title_allow_high_mtu">Allow high MTU</string>
     <string name="pref_summary_allow_high_mtu">Increases transfer speed, but might not work on some Android devices.</string>
     <string name="pref_title_calendar_lookahead">Number of days ahead</string>
-    <string name="pref_summary_calendar_lookahead">Sync up to %1s days of calendar events</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="one">Sync up to %1$d day of calendar events</item>
+        <item quantity="other">Sync up to %1$d days of calendar events</item>
+    </plurals>
     <string name="pref_title_overwrite_settings_on_connection">Overwrite settings on connection</string>
     <string name="pref_summary_overwrite_settings_on_connection">When connecting to the band, overwrite all the settings on it.</string>
     <string name="pref_title_device_internet_access">Allow Internet Access</string>
@@ -787,7 +793,10 @@
     <string name="pref_title_auto_export_enabled">Auto export enabled</string>
     <string name="pref_title_auto_export_location">Export location</string>
     <string name="pref_title_auto_export_interval">Export interval</string>
-    <string name="pref_summary_auto_export_interval">Export every %d hour</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="one">Export every %1$d hour</item>
+        <item quantity="other">Export every %1$d hours</item>
+    </plurals>
     <!-- GPX Auto export -->
     <string name="pref_auto_export_gpx_summary">Automatically export GPX files when syncing activity tracks</string>
     <string name="pref_export_directory">Export directory</string>
@@ -804,7 +813,10 @@
     <string name="pref_auto_fetch">Auto fetch activity data</string>
     <string name="pref_auto_fetch_summary">Fetch activity data when you unlock the screen. Requires a screen lock.</string>
     <string name="pref_auto_fetch_limit_fetches">Minimum time between fetches</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Fetches every %d minutes</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="one">Fetches every %1$d minute</item>
+        <item quantity="other">Fetches every %1$d minutes</item>
+    </plurals>
     <!-- developer/debug preferences-->
     <string name="device_stress_test_category" translatable="false">DANGEROUS Stress Test</string>
     <string name="device_stress_test_connect_count_summary" translatable="false">DeviceCommunicationService executes additional DeviceSupport.connect() calls</string>
@@ -2182,7 +2194,10 @@
     <string name="very_high">Very High</string>
     <string name="training_daily_load">Daily Load</string>
     <string name="bpm_value_unit">%1$d bpm</string>
-    <string name="seconds_value_unit">%1$d seconds</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
     <string name="glucose_value_mg_dl">%1$d mg/dL</string>
     <string name="steps_distance_unit">%1$,.2f km</string>
     <string name="body_energy_gained">Gained</string>
@@ -2788,7 +2803,10 @@
     <string name="notification_channel_full_battery_name">Full battery</string>
     <string name="notification_channel_gps">GPS tracking</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Sending GPS location to %1$d devices</string>
+    <plurals name="notification_gps_text">
+        <item quantity="one">Sending GPS location to %1$d device</item>
+        <item quantity="other">Sending GPS location to %1$d devices</item>
+    </plurals>
     <string name="devicetype_amazfit_gts" translatable="false">Amazfit GTS</string>
     <string name="devicetype_amazfit_vergel" translatable="false">Amazfit Verge Lite</string>
     <string name="devicetype_anko_43721177" translatable="false">Anko Smartband LED Watch (K: 43721177 | T: 72466568)</string>
@@ -2831,7 +2849,10 @@
     <string name="vo2max_any_sport">Any sport</string>
     <string name="generic_watch_measured_metrics">Metrics</string>
     <string name="generic_metric_select_metric">Metric</string>
-    <string name="number_of_generic_metrics">%1$d metrics</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="one">%1$d metric</item>
+        <item quantity="other">%1$d metrics</item>
+    </plurals>
     <string name="generic_metric_samples">Samples</string>
     <string name="generic_metric_chart_label_with_unit">%1$s (%2$s)</string>
     <string name="metric_garmin_endurance_score">Endurance Score</string>
@@ -3235,7 +3256,10 @@
     <string name="qhybrid_offset_time_by">Offset time by</string>
     <string name="kind_waypoints">Waypoints</string>
     <string name="kind_segments">Segments</string>
-    <string name="waypoint_count">%d waypoints</string>
+    <plurals name="waypoint_count">
+        <item quantity="one">%1$d waypoint</item>
+        <item quantity="other">%1$d waypoints</item>
+    </plurals>
     <string name="hr_widget_heart_rate">Heart rate</string>
     <string name="hr_widget_steps">Steps</string>
     <string name="hr_widget_date">Date</string>
@@ -3275,7 +3299,10 @@
     <string name="about_hash">Commit %s</string>
     <string name="gpx_receiver_activity_title">GPX Receiver Gadgetbridge</string>
     <string name="text_receiver_activity_title">Send text to device</string>
-    <string name="gpx_receiver_files_received">GPX file(s) received:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="one">GPX file received: %1$d</item>
+        <item quantity="other">GPX files received: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">Some file(s) already exist. Overwrite?</string>
     <string name="about_core_team_title">Core Team (in order of first code contribution)</string>
     <string name="about_contributors">Contributors</string>
@@ -3734,8 +3761,14 @@
     <string name="sports_activity_quick_filter_30days">30 days</string>
     <string name="sports_activity_quick_filter_distant_past">Distant past (all workouts)</string>
     <string name="sports_activity_quick_filter_select">Time period</string>
-    <string name="sports_activity_confirm_delete_title">Delete %d activities</string>
-    <string name="sports_activity_confirm_delete_description">Are you sure you want to delete %d activities?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="one">Delete %1$d activity</item>
+        <item quantity="other">Delete %1$d activities</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="one">Are you sure you want to delete %1$d activity?</item>
+        <item quantity="other">Are you sure you want to delete %1$d activities?</item>
+    </plurals>
     <string name="sports_activity_confirm_single_delete_title">Delete activity</string>
     <string name="sports_activity_confirm_single_delete_description">Are you sure you want to delete this activity?</string>
     <string name="workout_export_title">Export workouts</string>
@@ -4659,7 +4692,10 @@
 
     <string name="info_no_devices_connected">No devices connected</string>
     <string name="info_no_devices_to_sync">Connected devices do not support data sync</string>
-    <string name="info_connected_count">%d devices connected</string>
+    <plurals name="info_connected_count">
+        <item quantity="one">%1$d device connected</item>
+        <item quantity="other">%1$d devices connected</item>
+    </plurals>
     <string name="controlcenter_test_new_function">Test new function</string>
     <string name="controlcenter_set_parent_folder">Set parent folder</string>
     <string name="controlcenter_set_preferences">Set preferences</string>
@@ -4924,7 +4960,10 @@
     <string name="loyalty_cards_app_not_compatible">The installed %1$s version is not compatible with Gadgetbridge. Please update %1$s and Gadgetbridge to the latest versions.</string>
     <string name="loyalty_cards_app_permissions_summary">Gadgetbridge needs permission to read cards in %1s to sync them. Tap this button to grant it.</string>
     <string name="loyalty_cards">Loyalty Cards</string>
-    <string name="loyalty_cards_syncing">Syncing %d loyalty cards to device</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="one">Syncing %1$d loyalty card to device</item>
+        <item quantity="other">Syncing %1$d loyalty cards to device</item>
+    </plurals>
     <string name="withings_calibration_text_hours">Please use the dial below to align the hour hand to 12 o\'clock.</string>
     <string name="withings_calibration_text_minutes">Now use the dial to align the minute hand to 12 o\'clock.</string>
     <string name="withings_calibration_text_activity_target">Finally, align the activity hand to 100%.</string>
@@ -5219,8 +5258,10 @@ The result is the average of all the measurements.</string>
     <string name="error_scan_failed">Scan failed: %d</string>
     <string name="scan_not_scanning">Not scanning</string>
     <string name="scan_scanning_all_devices">Scanning all devices</string>
-    <string name="scan_scanning_single_device">Scanning 1 device</string>
-    <string name="scan_scanning_multiple_devices">Scanning %d devices</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scanning %1$d device</item>
+        <item quantity="other">Scanning %1$d devices</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Scan service</string>
     <string name="unbind_before_pair_title">Already bound</string>
     <string name="bond_before_pair_title">Pair in Android first</string>
@@ -5564,7 +5605,10 @@ The result is the average of all the measurements.</string>
     <string name="backup_restore_importing_files_i_of_n">Importing files… %1$d of %2$d</string>
     <string name="backup_restore_importing_database">Importing database…</string>
     <string name="backup_restore_importing_preferences">Importing preferences…</string>
-    <string name="backup_restore_warning_files">%1$d files failed to be restored: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="one">%1$d file failed to be restored: \n%2$s</item>
+        <item quantity="other">%1$d files failed to be restored: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Export complete</string>
     <string name="backup_restore_import_complete">Import complete</string>
     <string name="backup_restore_error_export">Export to zip failed</string>
@@ -5598,7 +5642,10 @@ The result is the average of all the measurements.</string>
     <string name="pref_music_management_title">Manage Music</string>
     <string name="pref_music_management_summary">Manage music on the watch</string>
     <string name="music_delete_confirm_description">Are you sure you want to delete \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Are you sure you want to delete \"%1$d\" songs?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="one">Are you sure you want to delete %1$d song?</item>
+        <item quantity="other">Are you sure you want to delete %1$d songs?</item>
+    </plurals>
     <string name="music_add_to_playlist">Add to playlist</string>
     <string name="music_delete_from_playlist">Delete from playlist</string>
     <string name="music_delete">Delete song</string>
@@ -5837,7 +5884,10 @@ The result is the average of all the measurements.</string>
     <string name="notifications_app_icon_upload_to_device">Upload to device</string>
     <string name="notifications_app_icon_nothing_selected">Select at least one app to upload</string>
     <string name="notifications_app_icon_uploading">The icons will be uploaded in the background. You can close this activity.</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Are you sure you want to upload %1$d app icons?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="one">Are you sure you want to upload %1$d app icon?</item>
+        <item quantity="other">Are you sure you want to upload %1$d app icons?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">The limit for uploading app icons has been reached.</string>
     <string name="pref_notifications_app_icon_upload_title">Upload notification app icons</string>
     <string name="pref_notifications_app_icon_upload_summary">Upload notification app icons to device</string>
@@ -6499,7 +6549,10 @@ The result is the average of all the measurements.</string>
     <string name="pref_category_endurain" translatable="false">Endurain</string>
     <string name="pref_category_wanderer" translatable="false">Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Upload GPX to Wanderer</string>
-    <string name="select_at_least_option">Please select at least %1$d options</string>
+    <plurals name="select_at_least_option">
+        <item quantity="one">Please select at least %1$d option</item>
+        <item quantity="other">Please select at least %1$d options</item>
+    </plurals>
 
     <!-- Auto-upload to online fitness trackers -->
     <string name="pref_endurain_auto_upload_title">Auto-upload to Endurain</string>
@@ -6957,7 +7010,10 @@ The result is the average of all the measurements.</string>
     <string name="vendor_data_import_scanning">Reading the export file…</string>
     <string name="vendor_data_import_scan_failed">Failed to read the file. Make sure that you selected the zip file from the vendor, and that you did not extract it.</string>
     <string name="vendor_data_import_no_devices">The file contains no data that Gadgetbridge can import.</string>
-    <string name="vendor_data_import_select_device">The vendor data export contains %1$d devices. Select the device whose data you want to import into %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="one">The vendor data export contains %1$d device. Select the device whose data you want to import into %2$s.</item>
+        <item quantity="other">The vendor data export contains %1$d devices. Select the device whose data you want to import into %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">An import into %1$s is already running.</string>
     <string name="vendor_data_import_model_mismatch">%1$s is not the same model as %2$s.</string>
     <string name="vendor_data_import_categories">Data to import</string>
