@@ -17,8 +17,10 @@
 package nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.impl;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -361,5 +363,23 @@ public class DailySummaryParserTest {
         assertNull(s.getStanding());
         assertNull(s.getCalories());
         assertNull(s.getSpo2Avg());
+    }
+
+    @Test
+    public void v5EmptySummaryDoesNotOpenTheDatabase() {
+        final XiaomiActivityFileId fileId = v5FileId();
+        final byte[] bytes = buildFile(fileId, new byte[4], new byte[V5_BODY_SIZE]);
+        assertFalse(DailySummaryParser.hasValidField(fileId, bytes));
+        assertTrue(new DailySummaryParser().parse(null, null, fileId, bytes));
+    }
+
+    @Test
+    public void v5SummaryWithValidZeroStepsIsNotEmpty() {
+        final XiaomiActivityFileId fileId = v5FileId();
+        final byte[] bytes = buildFile(fileId, new byte[]{(byte) 0x80, 0, 0, 0}, new byte[V5_BODY_SIZE]);
+        assertTrue(DailySummaryParser.hasValidField(fileId, bytes));
+        final XiaomiDailySummarySample sample = DailySummaryParser.decode(fileId, bytes);
+        assertNotNull(sample);
+        assertEquals(Integer.valueOf(0), sample.getSteps());
     }
 }
