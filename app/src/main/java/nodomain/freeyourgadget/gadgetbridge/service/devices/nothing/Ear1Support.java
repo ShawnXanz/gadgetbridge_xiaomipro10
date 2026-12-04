@@ -43,12 +43,14 @@ import nodomain.freeyourgadget.gadgetbridge.devices.nothing.prefs.NothingAudioMo
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.prefs.NothingTapAction;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.BatteryState;
+import nodomain.freeyourgadget.gadgetbridge.model.FindDeviceTarget;
 import nodomain.freeyourgadget.gadgetbridge.service.AbstractHeadphoneBTBRDeviceSupport;
 import nodomain.freeyourgadget.gadgetbridge.service.btbr.TransactionBuilder;
 
 import static nodomain.freeyourgadget.gadgetbridge.util.CheckSums.getCRC16ansi;
 import static nodomain.freeyourgadget.gadgetbridge.util.GB.hexdump;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
@@ -127,8 +129,20 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
     }
 
     @Override
-    public void onFindDevice(boolean start) {
-        sendCommand("find device", nothingProtocol.encodeFindDevice(start));
+    public void onFindDevice(final boolean start, @NonNull final FindDeviceTarget target) {
+        if (!getCoordinator().supportsFindDevicePerEarbud(getDevice())) {
+            sendCommand("find device", nothingProtocol.encodeFindDevice(start));
+            return;
+        }
+
+        final TransactionBuilder builder = createTransactionBuilder("find device " + target);
+        if (target != FindDeviceTarget.RIGHT) {
+            sendCommand(builder, nothingProtocol.encodeFindEarbud(NothingProtocol.battery_earphone_left, start));
+        }
+        if (target != FindDeviceTarget.LEFT) {
+            sendCommand(builder, nothingProtocol.encodeFindEarbud(NothingProtocol.battery_earphone_right, start));
+        }
+        builder.queue();
     }
 
     @Override
@@ -242,8 +256,8 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
         private int messageCounter = 0x00;
 
         private final HashMap<Byte, GBDeviceEventBatteryInfo> batteries;
-        private static final byte battery_earphone_left = 0x02;
-        private static final byte battery_earphone_right = 0x03;
+        static final byte battery_earphone_left = 0x02;
+        static final byte battery_earphone_right = 0x03;
         private static final byte battery_case = 0x04;
 
         public GBDeviceEvent[] decodeResponse(byte[] responseData) {
@@ -574,6 +588,10 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
         public byte[] encodeFindDevice(boolean start) {
             byte payload = (byte) (start ? 0x01 : 0x00);
             return encodeMessage((short) 0x120, find_device, new byte[]{payload});
+        }
+
+        public byte[] encodeFindEarbud(final byte earbud, final boolean start) {
+            return encodeMessage((short) 0x120, find_device, new byte[]{earbud, (byte) (start ? 0x01 : 0x00)});
         }
 
         public byte[] encodeSetTime() {
