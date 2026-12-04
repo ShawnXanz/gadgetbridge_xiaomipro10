@@ -191,7 +191,7 @@
     <string name="miband_pairing_using_dummy_userdata">Keine gültigen Benutzerdaten angegeben, es werden jetzt Dummy-Benutzerdaten verwendet.</string>
     <string name="miband_pairing_tap_hint">Wenn dein Mi Band vibriert und blinkt, tippe es ein paar Mal hintereinander an.</string>
     <string name="appinstaller_install">Installieren</string>
-    <string name="discovery_connected_devices_hint">Mache dein Gerät auffindbar. Derzeit verbundene Geräte werden wahrscheinlich nicht erkannt. Aktiviere die Standortbestimmung (zum Beispiel GPS). Deaktiviere Privacy Guard für Gadgetbridge, da er zu Abstürzen und Neustarts deines Telefons führen kann. Wenn nach einigen Minuten kein Gerät erkannt wird, versuche es nach dem Neustart deines mobilen Gerätes erneut.</string>
+    <string name="discovery_connected_devices_hint">Mache dein Gerät auffindbar. Derzeit verbundene Geräte werden wahrscheinlich nicht erkannt. Aktiviere die Standortbestimmung (zum Beispiel GPS).</string>
     <string name="discovery_note">Hinweis:</string>
     <string name="candidate_item_device_image">Gerätesymbol</string>
     <string name="miband_prefs_alias">Name/Alias</string>
@@ -927,7 +927,7 @@
     <string name="lefun_prefs_hydration_reminder_interval_title">Intervall der Trinkerinnerung (in Minuten)</string>
     <string name="lefun_prefs_hydration_reminder_summary">Das Band wird vibrieren, um dich daran zu erinnern, Wasser zu trinken</string>
     <string name="lefun_prefs_hydration_reminder_title">Trinkerinnerung</string>
-    <string name="firmware_update_progress">Upload wird ausgeführt\n%1$d%%bei %2$.2fkbps (durchschnittlich %3$.2fkbps)\nTeil %4$d von %5$d</string>
+    <string name="firmware_update_progress">Upload wird ausgeführt\n%1$d%% bei %2$.2fkbps (durchschnittlich %3$.2fkbps)\nTeil %4$d von %5$d</string>
     <string name="devicestatus_upload_failed">Upload ist fehlgeschlagen</string>
     <string name="devicestatus_upload_aborted">Upload wurde abgebrochen!</string>
     <string name="devicestatus_upload_validating">Upload wird überprüft</string>
@@ -953,7 +953,7 @@
     <string name="charts_min_max_heartrate_popup">Niedrigster Puls: %1$d \nHöchster Puls: %2$d \nBewegungsintensität: %3$s</string>
     <string name="gps_track">GPS-Strecke</string>
     <string name="about_version">Version %s</string>
-    <string name="menuitem_spo2">SpO2</string>
+    <string name="menuitem_spo2">SpO₂</string>
     <string name="charts_legend_heartrate_average">Ø Puls</string>
     <string name="find_lost_device_message">Nach %1$s suchen?</string>
     <string name="menuitem_stopwatch">Stoppuhr</string>
@@ -2019,7 +2019,7 @@
     <string name="activity_type_golf">Golfen</string>
     <string name="withings_calibration_text_hours">Bitte verwende das Zifferblatt unten, um den Stundenzeiger auf die 12 auszurichten.</string>
     <string name="withings_calibration_text_minutes">Verwende nun das Zifferblatt, um den Minutenzeiger auf die 12 auszurichten.</string>
-    <string name="withings_calibration_text_activity_target">Richte zum Schluss den Aktivitätszeiger auf 100% aus. Bitte beachte, dass sich dieser Zeiger nur im Uhrzeigersinn bewegt.</string>
+    <string name="withings_calibration_text_activity_target">Richte zum Schluss den Aktivitätszeiger auf 100% aus.</string>
     <string name="withings_bt_calibration_previous">Vorherige</string>
     <string name="withings_bt_calibration_next">Nächste</string>
     <string name="activity_type_kitesurfing">Kitesurfen</string>
@@ -3675,7 +3675,7 @@
     <string name="category">Kategorie</string>
     <string name="pref_printer_print_received_text">Text zum Drucken an Gadgetbridge gesendet</string>
     <string name="busy_task_processing_files">Dateien werden verarbeitet</string>
-    <string name="busy_task_progress_int">%1$d of %2$d</string>
+    <string name="busy_task_progress_int">%1$d von %2$d</string>
     <string name="diving_avg_depth">Ø Tiefe</string>
     <string name="diving_avg_descent_rate">Ø Abstiegsrate</string>
     <string name="diving_avg_ascent_rate">Ø Aufstiegsrate</string>
@@ -3987,7 +3987,7 @@
     <string name="pref_even_realities_g1_touch_long_left_summary">Wenn das linke Touchpad lange gedrückt wird, diese Aktion ausführen: %s</string>
     <string name="pref_even_realities_g1_touch_long_right_title">Langes Drücken rechts</string>
     <string name="pref_even_realities_g1_touch_long_right_summary">Wenn das rechte Touchpad lange gedrückt wird, diese Aktion ausführen: %s</string>
-    <string name="activity_title_rebble_app_store">Rebble App Store</string>
+    <string name="activity_title_rebble_app_store">Pebble App Store</string>
     <string name="prefs_internet_helper_title">Internet-Helfer</string>
     <string name="prefs_internet_helper_summary">Konfiguriere die URLs, die über die Internet-Helfer-Add-on-App angefordert werden dürfen</string>
     <string name="internet_helper_pref_app_req_title">Zusatz-App erforderlich</string>
@@ -4505,4 +4505,6 @@
     <string name="sleep_stages">Schlafstufen</string>
     <string name="pref_title_do_not_archive_activity_data">Aktivitätsdaten nicht archivieren</string>
     <string name="pref_summary_do_not_archive_activity_data">Aktivitäten auf dem Gerät nicht als synchronisiert markieren. Dies ist nützlich, wenn Gadgetbridge zusammen mit anderen Apps verwendet wird. Andernfalls kann es passieren, dass auf der Uhr der Speicherplatz knapp wird und/oder die Synchronisierung nicht mehr ordnungsgemäß funktioniert.</string>
+    <string name="pref_casio_mode_carousel_temperature">Temperatur</string>
+    <string name="pref_casio_mode_carousel_sunrise_sunset">Sonnenaufgang/Sonnenuntergang</string>
 </resources>
