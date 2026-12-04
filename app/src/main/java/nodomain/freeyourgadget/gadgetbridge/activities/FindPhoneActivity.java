@@ -31,6 +31,7 @@ import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 
 import androidx.core.content.ContextCompat;
@@ -84,6 +85,15 @@ public class FindPhoneActivity extends AbstractGBActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Show the alert over the lock screen and turn the screen on, like an alarm clock: the phone is
+        // usually locked when it gets lost. The activity only has a "found" button, nothing private.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true);
+            setTurnScreenOn(true);
+        } else {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                    | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+        }
         setContentView(R.layout.activity_find_phone);
 
         IntentFilter filter = new IntentFilter();
@@ -139,9 +149,8 @@ public class FindPhoneActivity extends AbstractGBActivity {
 
     private void playRingtone() {
         mAudioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        if (mAudioManager != null) {
-            userVolume = mAudioManager.getStreamVolume(AudioManager.STREAM_ALARM);
-        }
+        // Don't read the volume here: when the activity is started twice (full-screen notification and
+        // direct start), the alarm volume is already at the maximum and would not be restored on stop
         if (mp != null && mp.isPlaying()) {
             LOG.warn("Already playing");
             return;
