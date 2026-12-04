@@ -6,6 +6,7 @@ import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession
 import nodomain.freeyourgadget.gadgetbridge.entities.MiBandActivitySample
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind
+import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample
 import nodomain.freeyourgadget.gadgetbridge.model.SleepSession
 import nodomain.freeyourgadget.gadgetbridge.model.SleepStage
 import nodomain.freeyourgadget.gadgetbridge.util.sleep.EstimatedStage
@@ -24,7 +25,13 @@ class HuamiEstimatedSleepSessionProvider(
             tsTo + LOOK_AHEAD_SECONDS
         )
 
-        return SleepStageEstimator.estimateAll(samples.map(::toMinute))
+        // Realtime heart rate samples are stored between the minute samples, without intensity.
+        // The estimator keeps one sample a minute, so they would hide the movement of the minute.
+        val minutes = samples
+            .filter { it.rawIntensity != ActivitySample.NOT_MEASURED }
+            .map(::toMinute)
+
+        return SleepStageEstimator.estimateAll(minutes)
             .filter { it.onset.epochSecond in tsFrom..<tsTo }
             .map { estimate ->
                 SleepSession(estimate.stages.map {
