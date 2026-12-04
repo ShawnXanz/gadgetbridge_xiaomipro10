@@ -42,7 +42,7 @@ public enum NothingEqualizer implements LabeledEntry {
     }
 
     public static NothingEqualizer fromPreferences(final SharedPreferences prefs) {
-        return NothingEqualizer.valueOf(prefs.getString(DeviceSettingsPreferenceConst.PREF_HEADPHONES_EQUALIZER, NothingEqualizer.DIRAC.name().toUpperCase(Locale.ROOT)));
+        return NothingEqualizer.valueOf(prefs.getString(DeviceSettingsPreferenceConst.PREF_HEADPHONES_EQUALIZER, NothingEqualizer.DIRAC.name()).toUpperCase(Locale.ROOT));
     }
 
     @Override
