@@ -83,4 +83,7 @@ public class CmfBudsPro2Coordinator extends AbstractEarCoordinator {
 
     @Override
     public boolean supportsSpatialAudio() { return true; }
+
+    @Override
+    public boolean supportsLdac() { return true; }
 }

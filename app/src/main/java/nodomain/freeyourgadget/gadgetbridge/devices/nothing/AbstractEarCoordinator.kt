@@ -156,6 +156,15 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
                         defaultValue = false,
                     )
                 }
+                if (supportsLdac()) {
+                    switchSetting(
+                        key = "pref_nothing_ldac",
+                        title = R.string.soundcore_ldac_mode_title,
+                        summary = R.string.soundcore_ldac_mode_summary,
+                        icon = R.drawable.ic_music_note,
+                        defaultValue = false,
+                    )
+                }
             }
             xmlScreen(
                 DeviceSpecificSettingsScreen.CALLS_AND_NOTIFICATIONS,
@@ -274,6 +283,10 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
 
 
     open fun supportsSpatialAudio(): Boolean {
+        return false
+    }
+
+    open fun supportsLdac(): Boolean {
         return false
     }
 
