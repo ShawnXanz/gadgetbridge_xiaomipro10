@@ -4609,4 +4609,17 @@
     <string name="duration_short_six_months">6m</string>
     <string name="duration_short_three_months">3m</string>
     <string name="duration_short_year">1a</string>
+    <string name="appmanager_watchapps_watchfaces_updates">Actualizaciones</string>
+    <string name="appmanager_watchface_active">Activa</string>
+    <string name="pref_header_device_card">Tarjeta del dispositivo</string>
+    <string name="pref_device_card_show_items_title">Mostrar ítems de tarjeta</string>
+    <string name="pref_device_card_items_title">Ítems de tarjeta</string>
+    <string name="pref_device_card_items_summary">Personaliza los ítems en la tarjeta del dispositivo</string>
+    <string name="pref_device_card_show_quick_controls_title">Mostar ajustes rápidos</string>
+    <string name="pref_device_card_quick_controls_title">Ajustes rápidos</string>
+    <string name="pref_device_card_quick_controls_summary">Personalizar los ajustes rápidos en la tarjeta del dispositivo</string>
+    <string name="device_card_add_item">Añadir ítem</string>
+    <string name="device_card_more_summary">Los ítems debajo de este se muestran en un popup</string>
+    <string name="device_card_items_reset_confirmation">¿Reiniciar el orden de los ítems de la tarjeta del dispositivo y restaurar los ítems quitados?</string>
+    <string name="device_card_quick_controls_reset_confirmation">¿Reiniciar el orden de los ajustes rápidos, y restaurar los ajustes rápidos quitados?</string>
 </resources>
