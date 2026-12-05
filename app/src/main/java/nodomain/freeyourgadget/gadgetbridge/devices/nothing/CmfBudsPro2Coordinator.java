@@ -80,4 +80,7 @@ public class CmfBudsPro2Coordinator extends AbstractEarCoordinator {
 
     @Override
     public boolean supportsLowLatency() { return true; }
+
+    @Override
+    public boolean supportsSpatialAudio() { return true; }
 }
