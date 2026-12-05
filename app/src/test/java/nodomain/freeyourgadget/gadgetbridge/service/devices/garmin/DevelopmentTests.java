@@ -28,7 +28,7 @@ import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.FitImport
 import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.messages.GFDIMessage;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
 
-public class Development {
+public class DevelopmentTests {
     @Test
     @Ignore("helper test for development, remove this while debugging")
     public void decodeProtobuf() throws Exception {
@@ -36,8 +36,8 @@ public class Development {
         // var bytes = com.google.protobuf.ByteString.copyFromUtf8("\262\001\020\n\016\b\002\020\002 \n*\004\b\002\020\0000\n");
         // var bytes = GB.hexStringToByteArray("b201100a0e08021002200a2a0408021000300a");
 
-        Smart smart = Smart.parseFrom(bytes);
-        String dump = smart.toString();
+        var proto = Smart.parseFrom(bytes);
+        String dump = proto.toString();
         Assert.fail(dump);
     }
 
@@ -47,7 +47,7 @@ public class Development {
         var bytes = GB.hexStringToByteArray("0A008813A21300010889");
         GFDIMessage message = GFDIMessage.parseIncoming(bytes);
         String dump = message.toString();
-        Assert.assertTrue(dump, false);
+        Assert.fail(dump);
     }
 
     @Test
@@ -58,6 +58,7 @@ public class Development {
         cobsCoDec.receivedBytes(bytes);
         final byte[] deCobs = cobsCoDec.retrieveMessage();
         final GFDIMessage gfdiMessage = GFDIMessage.parseIncoming(deCobs);
+        Assert.fail(gfdiMessage.toString());
     }
 
     @Test
