@@ -61,6 +61,7 @@ public class XiaomiWatchfaceService extends AbstractXiaomiService implements Xia
     public void initialize() {
         allWatchfaces.clear();
         userWatchfaces.clear();
+        facesCache.clear();
         activeWatchface = null;
         fwHelper = null;
     }
@@ -73,7 +74,7 @@ public class XiaomiWatchfaceService extends AbstractXiaomiService implements Xia
                 return;
             case CMD_WATCHFACE_SET:
                 LOG.debug("Got watchface set response, ack={}", cmd.getWatchface().getAck());
-                //requestWatchfaceList();
+                requestWatchfaceList();
                 return;
             case CMD_WATCHFACE_DELETE:
                 LOG.debug("Got watchface delete response, ack={}", cmd.getWatchface().getAck());
@@ -81,15 +82,22 @@ public class XiaomiWatchfaceService extends AbstractXiaomiService implements Xia
                 return;
             case CMD_WATCHFACE_INSTALL:
                 final int installStatus = cmd.getWatchface().getInstallStatus();
+                final XiaomiFWHelper pending = fwHelper;
+                if (pending == null) {
+                    LOG.debug("Ignoring watchface install response without a pending install");
+                    return;
+                }
                 if (installStatus != 0) {
-                    LOG.warn("Invalid watchface install status {} for {}", installStatus, fwHelper.getId());
+                    LOG.warn("Invalid watchface install status {} for {}", installStatus, pending.getId());
+                    fwHelper = null;
+                    onUploadProgress(R.string.uploadwatchfaceoperation_failed, 100, false);
                     return;
                 }
 
                 LOG.debug("Watchface install status 0, uploading");
                 setDeviceBusy();
                 getSupport().getDataUploadService().setCallback(this);
-                getSupport().getDataUploadService().requestUpload(XiaomiDataUploadService.TYPE_WATCHFACE, fwHelper.getBytes());
+                getSupport().getDataUploadService().requestUpload(XiaomiDataUploadService.TYPE_WATCHFACE, pending.getBytes());
                 return;
         }
 
@@ -109,7 +117,13 @@ public class XiaomiWatchfaceService extends AbstractXiaomiService implements Xia
         activeWatchface = null;
 
         for (final XiaomiProto.WatchfaceInfo watchface : watchfaceList.getWatchfaceList()) {
-            final UUID uuid = toWatchfaceUUID(watchface.getId());
+            final UUID uuid;
+            try {
+                uuid = toWatchfaceUUID(watchface.getId());
+            } catch (final IllegalArgumentException e) {
+                LOG.warn("Skipping a watchface with an invalid ID");
+                continue;
+            }
             allWatchfaces.add(uuid);
             if (watchface.getCanDelete()) {
                 userWatchfaces.add(uuid);
@@ -216,8 +230,10 @@ public class XiaomiWatchfaceService extends AbstractXiaomiService implements Xia
     }
 
     public static UUID toWatchfaceUUID(final String id) {
-        // Watchface IDs are numbers as strings - pad them to the right with F
-        // and encode as UUID
+        // Watchface IDs are numbers as strings - pad them to the right with F.
+        if (id == null || id.isEmpty() || id.length() > 32) {
+            throw new IllegalArgumentException("Invalid watchface ID length");
+        }
         final String padded = String.format("%-32s", id).replace(' ', 'F');
         return UUID.fromString(
                 padded.substring(0, 8) + "-" +
@@ -249,12 +265,12 @@ public class XiaomiWatchfaceService extends AbstractXiaomiService implements Xia
                 getSupport().getDataUploadService().setCallback(null);
                 unsetDeviceBusy();
 
-                if (success) {
-                    setWatchface(fwHelper.getId());
+                final XiaomiFWHelper installed = fwHelper;
+                fwHelper = null;
+                if (success && installed != null) {
+                    setWatchface(installed.getId());
                     requestWatchfaceList();
                 }
-
-                fwHelper = null;
             });
         }
     }

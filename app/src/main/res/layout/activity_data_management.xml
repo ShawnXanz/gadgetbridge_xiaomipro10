@@ -61,6 +61,18 @@
                     android:layout_marginStart="2dp"
                     android:text="@string/activity_db_management_import_from_zip" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/exportTrendsButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/trend_export_button" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/trend_export_description"
+                android:textAppearance="?android:attr/textAppearanceSmall" />
         </LinearLayout>
 
         <LinearLayout

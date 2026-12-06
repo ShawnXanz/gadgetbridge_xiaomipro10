@@ -16,9 +16,12 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.preference.PreferenceManager;
 import android.view.MenuItem;
 import android.widget.Button;
@@ -51,6 +54,7 @@ import nodomain.freeyourgadget.gadgetbridge.entities.Device;
 import nodomain.freeyourgadget.gadgetbridge.util.FileUtils;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
 import nodomain.freeyourgadget.gadgetbridge.util.ImportExportSharedPreferences;
+import nodomain.freeyourgadget.gadgetbridge.util.backup.XiaomiTrendExport;
 
 
 public class DataManagementActivity extends AbstractGBActivity {
@@ -80,6 +84,29 @@ public class DataManagementActivity extends AbstractGBActivity {
             final SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault());
             final String defaultFilename = String.format(Locale.ROOT, "gadgetbridge_%s.zip", sdf.format(new Date()));
             backupZipFileChooser.launch(defaultFilename);
+        });
+
+        final ActivityResultLauncher<String> trendsZipFileChooser = registerForActivityResult(
+                new ActivityResultContracts.CreateDocument("application/zip"),
+                uri -> {
+                    if (uri == null) return;
+                    final Context context = getApplicationContext();
+                    final Handler main = new Handler(Looper.getMainLooper());
+                    new Thread(() -> {
+                        try {
+                            XiaomiTrendExport.export(context, uri);
+                            main.post(() -> Toast.makeText(context, R.string.trend_export_done, Toast.LENGTH_LONG).show());
+                        } catch (Exception e) {
+                            LOG.warn("Could not export Xiaomi trends", e);
+                            main.post(() -> Toast.makeText(context, R.string.trend_export_failed, Toast.LENGTH_LONG).show());
+                        }
+                    }, "gb-xiaomi-trends").start();
+                }
+        );
+        final Button trendExportButton = findViewById(R.id.exportTrendsButton);
+        trendExportButton.setOnClickListener(v -> {
+            final SimpleDateFormat date = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT);
+            trendsZipFileChooser.launch("xiaomi-health-trends-" + date.format(new Date()) + ".zip");
         });
 
         final ActivityResultLauncher<String[]> restoreFileChooser = registerForActivityResult(

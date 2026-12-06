@@ -5199,4 +5199,8 @@
     <string name="activity_summary_set_header_photo_title">Set header photo</string>
     <string name="activity_summary_remove_header_photo_title">Remove header photo</string>
     <string name="zip_backup_select_folder">Choose a folder for automatic ZIP backups. Previous backups will not be overwritten.</string>
+    <string name="trend_export_button">Export Xiaomi health trends</string>
+    <string name="trend_export_description">Save sleep and heart data as CSV files. This unencrypted file contains personal data and is not a full backup.</string>
+    <string name="trend_export_done">Health trends saved</string>
+    <string name="trend_export_failed">Unable to export health trends</string>
 </resources>

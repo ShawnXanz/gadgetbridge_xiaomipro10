@@ -4622,4 +4622,8 @@
     <string name="activity_detail_export_fit">分享 FIT 文件</string>
     <string name="activity_type_trail_hike">路线徒步</string>
     <string name="zip_backup_select_folder">请为自动 ZIP 备份选择文件夹。之前的备份不会被覆盖。</string>
+    <string name="trend_export_button">导出小米健康趋势</string>
+    <string name="trend_export_description">将睡眠和心率等数据保存为 CSV。文件未加密，包含个人数据，不能用来恢复应用。</string>
+    <string name="trend_export_done">健康趋势数据已保存</string>
+    <string name="trend_export_failed">无法导出健康趋势</string>
 </resources>

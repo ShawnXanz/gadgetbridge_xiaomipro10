@@ -3139,4 +3139,8 @@
     <string name="unit_millimeter">公釐</string>
     <string name="centimeters_second">公分/秒</string>
     <string name="zip_backup_select_folder">請為自動 ZIP 備份選擇資料夾。之前的備份不會被覆寫。</string>
+    <string name="trend_export_button">匯出小米健康趨勢</string>
+    <string name="trend_export_description">將睡眠和心率等資料儲存為 CSV。檔案未加密，包含個人資料，不能用來還原應用程式。</string>
+    <string name="trend_export_done">健康趨勢資料已儲存</string>
+    <string name="trend_export_failed">無法匯出健康趨勢</string>
 </resources>
