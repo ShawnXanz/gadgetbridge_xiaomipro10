@@ -22,7 +22,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 
-import org.greenrobot.greendao.Property;
+import de.greenrobot.dao.Property;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
