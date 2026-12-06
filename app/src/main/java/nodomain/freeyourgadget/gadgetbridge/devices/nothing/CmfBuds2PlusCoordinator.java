@@ -25,6 +25,7 @@ import java.util.regex.Pattern;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.prefs.NothingAudioMode;
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.prefs.NothingEqualizer;
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 
 public class CmfBuds2PlusCoordinator extends AbstractEarCoordinator {
     @Override
@@ -64,6 +65,11 @@ public class CmfBuds2PlusCoordinator extends AbstractEarCoordinator {
                 NothingEqualizer.CLASSICAL,
                 NothingEqualizer.CUSTOM
         );
+    }
+
+    @Override
+    public boolean supportsFindDevicePerEarbud(@NonNull final GBDevice device) {
+        return true;
     }
 
     @Override
