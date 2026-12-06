@@ -3143,4 +3143,5 @@
     <string name="trend_export_description">將睡眠和心率等資料儲存為 CSV。檔案未加密，包含個人資料，不能用來還原應用程式。</string>
     <string name="trend_export_done">健康趨勢資料已儲存</string>
     <string name="trend_export_failed">無法匯出健康趨勢</string>
+    <string name="zip_backup_finalize_failed">這個資料夾不支援完成 ZIP 備份，請選擇手機本機資料夾。</string>
 </resources>

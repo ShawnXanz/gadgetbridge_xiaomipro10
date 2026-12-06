@@ -5203,4 +5203,5 @@
     <string name="trend_export_description">Save sleep and heart data as CSV files. This unencrypted file contains personal data and is not a full backup.</string>
     <string name="trend_export_done">Health trends saved</string>
     <string name="trend_export_failed">Unable to export health trends</string>
+    <string name="zip_backup_finalize_failed">The backup folder does not allow finishing the ZIP. Choose an on-device folder.</string>
 </resources>

@@ -34,6 +34,8 @@ class ZipExportWorker(
     workerParams: WorkerParameters
 ) : Worker(mContext, workerParams), ZipBackupCallback {
     private var success = false
+    private var archiveVerified = false
+    private var exportWarnings: String? = null
     @Volatile private var activeJob: ZipBackupExportJob? = null
 
     override fun onStopped() {
@@ -78,19 +80,28 @@ class ZipExportWorker(
                 treeUri, DocumentsContract.getTreeDocumentId(treeUri)
             )
             val stamp = DateTimeUtils.formatIso8601UTC(Date()).replace(":", "-")
-            val suffix = UUID.randomUUID().toString()
+            val name = "Gadgetbridge-$stamp-${UUID.randomUUID()}"
+            // A killed process may leave a partial file, but never a broken file
+            // presented as the latest completed ZIP or an overwritten older ZIP.
             val destination = DocumentsContract.createDocument(
-                resolver, parent, "application/zip", "Gadgetbridge-$stamp-$suffix.zip"
+                resolver, parent, "application/octet-stream", "$name.partial"
             ) ?: throw IOException(mContext.getString(R.string.zip_backup_select_folder))
             val job = ZipBackupExportJob(mContext, this, destination, true)
             activeJob = job
             try {
                 if (isStopped) job.abort()
                 job.run()
+                if (archiveVerified && !isStopped) {
+                    DocumentsContract.renameDocument(resolver, destination, "$name.zip")
+                        ?: throw IOException(mContext.getString(R.string.zip_backup_finalize_failed))
+                    success = true
+                    recordSuccessfulBackup(exportWarnings)
+                }
             } finally {
                 activeJob = null
                 if (!success) {
                     runCatching { DocumentsContract.deleteDocument(resolver, destination) }
+                        .onSuccess { deleted -> if (!deleted) LOG.warn("Could not remove the failed backup") }
                         .onFailure { LOG.warn("Could not remove the failed backup", it) }
                 }
             }
@@ -123,7 +134,11 @@ class ZipExportWorker(
     }
 
     override fun onSuccess(warnings: String?) {
-        success = true
+        archiveVerified = true
+        exportWarnings = warnings
+    }
+
+    private fun recordSuccessfulBackup(warnings: String?) {
         GBApplication.getPrefs().preferences.edit {
             putLong(GBPrefs.AUTO_EXPORT_ZIP_LAST_EXECUTION, System.currentTimeMillis())
         }

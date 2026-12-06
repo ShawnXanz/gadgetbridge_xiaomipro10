@@ -4626,4 +4626,5 @@
     <string name="trend_export_description">将睡眠和心率等数据保存为 CSV。文件未加密，包含个人数据，不能用来恢复应用。</string>
     <string name="trend_export_done">健康趋势数据已保存</string>
     <string name="trend_export_failed">无法导出健康趋势</string>
+    <string name="zip_backup_finalize_failed">这个文件夹不支持完成 ZIP 备份，请选择手机本地文件夹。</string>
 </resources>
