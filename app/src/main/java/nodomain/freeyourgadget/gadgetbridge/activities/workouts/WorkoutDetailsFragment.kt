@@ -56,6 +56,8 @@ import com.github.mikephil.charting.listener.OnChartGestureListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.XiaomiCoordinator
+import nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.XiaomiActivityTrackProvider
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.ActivitySummariesChartFragment
@@ -720,7 +722,8 @@ class WorkoutDetailsFragment : Fragment(), MenuProvider {
             overflowMenu.findItem(R.id.activity_action_dev_inspect_file)?.isVisible =
                 hasRawDetails && workout.summary.rawDetailsPath?.lowercase(Locale.ROOT)?.endsWith(".fit") == true
             overflowMenu.findItem(R.id.activity_action_dev_share_raw_summary)?.isVisible = hasRawSummary
-            overflowMenu.findItem(R.id.activity_action_dev_share_raw_details)?.isVisible = hasRawDetails
+            overflowMenu.findItem(R.id.activity_action_dev_share_raw_details)?.isVisible =
+                hasRawDetails || gbDevice.deviceCoordinator is XiaomiCoordinator
 
             val devToolsMenu = overflowMenu.findItem(R.id.activity_action_dev_tools)
             val devToolsSubMenu = devToolsMenu?.subMenu
@@ -983,18 +986,23 @@ class WorkoutDetailsFragment : Fragment(), MenuProvider {
     }
 
     private fun shareRawDetails(workout: Workout) {
-        if (workout.summary.rawDetailsPath == null) {
-            GB.toast(requireContext(), "No raw details in this activity", Toast.LENGTH_LONG, GB.WARN)
-            return
-        }
-        val file = FileUtils.tryFixPath(File(workout.summary.rawDetailsPath))
-        if (file == null) {
-            GB.toast(requireContext(), "No raw details in this activity", Toast.LENGTH_LONG, GB.WARN)
-            return
-        }
-
         try {
-            AndroidUtils.shareFile(requireContext(), file, "application/octet-stream")
+            val file = FileUtils.tryFixPath(workout.summary.rawDetailsPath)
+            if (file != null) {
+                AndroidUtils.shareFile(requireContext(), file, "application/octet-stream")
+                return
+            }
+            val storedRaw = if (gbDevice.deviceCoordinator is XiaomiCoordinator) {
+                XiaomiActivityTrackProvider.readRawGpsFromDatabase(gbDevice, workout.summary)
+            } else null
+            if (storedRaw == null) {
+                GB.toast(requireContext(), "No raw details in this activity", Toast.LENGTH_LONG, GB.WARN)
+                return
+            }
+            val fileName = FileUtils.makeValidFileName(
+                "${DateTimeUtils.formatIso8601(workout.summary.startTime)}_gps_raw.bin"
+            )
+            AndroidUtils.shareBytesAsFile(requireContext(), fileName, storedRaw, "application/octet-stream")
         } catch (e: Exception) {
             GB.toast(
                 requireContext(),

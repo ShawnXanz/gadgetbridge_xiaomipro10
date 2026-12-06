@@ -135,6 +135,27 @@ public class XiaomiActivityTrackProvider implements ActivityTrackProvider {
         }
     }
 
+    /** The legacy Raw Details action for Xiaomi shares the GPS transport record. */
+    @Nullable
+    public static byte[] readRawGpsFromDatabase(@NonNull final GBDevice device,
+                                                @NonNull final BaseActivitySummary summary) {
+        if (summary.getStartTime() == null) return null;
+        try (DBHandler dbh = GBApplication.acquireDbReadOnly()) {
+            final DaoSession session = dbh.getDaoSession();
+            final Device dbDevice = DBHelper.getDevice(device, session);
+            final List<XiaomiActivityFile> files = session.getXiaomiActivityFileDao().queryBuilder()
+                    .where(XiaomiActivityFileDao.Properties.DeviceId.eq(dbDevice.getId()),
+                            XiaomiActivityFileDao.Properties.Timestamp.eq(summary.getStartTime().getTime() / 1000L),
+                            XiaomiActivityFileDao.Properties.DetailType.eq(XiaomiActivityFileId.DetailType.GPS_TRACK.getCode()))
+                    .limit(2).list();
+            // Do not guess when different records have the same timestamp.
+            return files.size() == 1 ? files.get(0).getRawData() : null;
+        } catch (final Exception e) {
+            LOG.warn("Could not read stored Xiaomi GPS transport record", e);
+            return null;
+        }
+    }
+
     public static boolean hasAnyNonNullIslandLocation(final ActivityTrack track) {
         for (final ActivityPoint p : track.getAllPoints()) {
             if (hasNonNullIslandLocation(p)) {
