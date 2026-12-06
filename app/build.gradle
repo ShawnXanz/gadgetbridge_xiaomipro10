@@ -197,6 +197,18 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
 
+        // Non-debuggable, side-by-side build for the Xiaomi 10 Pro project.
+        // Sign delivery APKs outside Gradle; no keystore is stored in this repository.
+        xiaomiPrivate {
+            initWith release
+            matchingFallbacks = ['release']
+            applicationIdSuffix ".xiaomi10pro"
+            versionNameSuffix "-xiaomi.1"
+            debuggable false
+            minifyEnabled false
+            shrinkResources false
+        }
+
         nightly {
             applicationIdSuffix ".nightly"
             versionNameSuffix "-${getGitHashShort}"
