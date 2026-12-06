@@ -26,6 +26,8 @@ class AutoExportZipSettingsActivity : AbstractSettingsActivityV2() {
     }
 
     companion object {
-        class AutoExportZipSettingsFragment : AbstractAutoExportSettingsFragment(PeriodicZipExporter)
+        class AutoExportZipSettingsFragment : AbstractAutoExportSettingsFragment(PeriodicZipExporter) {
+            override val selectDirectory = true
+        }
     }
 }

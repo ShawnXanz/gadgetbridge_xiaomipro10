@@ -23,7 +23,6 @@ import android.net.Uri;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -52,78 +51,80 @@ public class ZipBackupExportJob extends AbstractZipBackupJob {
     private static final Logger LOG = LoggerFactory.getLogger(ZipBackupExportJob.class);
 
     private final Uri mUri;
+    private final boolean verifyAfterWrite;
 
     private final byte[] copyBuffer = new byte[8192];
 
     public ZipBackupExportJob(final Context context, final ZipBackupCallback callback, final Uri uri) {
+        this(context, callback, uri, false);
+    }
+
+    public ZipBackupExportJob(final Context context, final ZipBackupCallback callback, final Uri uri,
+                              final boolean verifyAfterWrite) {
         super(context, callback);
         this.mUri = uri;
+        this.verifyAfterWrite = verifyAfterWrite;
     }
 
     @Override
     public void run() {
-        try (final OutputStream outputStream = getContext().getContentResolver().openOutputStream(mUri, "wt");
-             final BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(outputStream, 1024 * 1024);
-             final ZipOutputStream zipOut = new ZipOutputStream(bufferedOutputStream)) {
+        if (isAborted()) return;
 
-            if (isAborted()) return;
-
-            // Preferences
-            updateProgress(0, R.string.backup_restore_exporting_preferences);
-            exportPreferences(zipOut);
-
-            if (isAborted()) return;
-
-            // Database
-            updateProgress(10, R.string.backup_restore_exporting_database);
-            exportDatabase(zipOut, getContext());
-
-            if (isAborted()) return;
-
-            // External files
-            updateProgress(25, R.string.backup_restore_exporting_files);
-
-            final File externalFilesDir = FileUtils.getExternalFilesDir();
-            LOG.debug("Exporting external files from {}", externalFilesDir);
-
-            final List<String> allExternalFiles = getAllRelativeFiles(externalFilesDir);
-            LOG.debug("Got {} files to export", allExternalFiles.size());
-
-            for (int i = 0; i < allExternalFiles.size() && !isAborted(); i++) {
-                final String child = allExternalFiles.get(i);
-                exportSingleExternalFile(zipOut, externalFilesDir, child);
-
-                final int progress = (int) Math.min(99, 50 + 49 * (i / (float) allExternalFiles.size()));
-                updateProgress(progress, R.string.backup_restore_exporting_files_i_of_n, i + 1, allExternalFiles.size());
-            }
-
-            // Metadata
-            updateProgress(99, R.string.backup_restore_exporting_finishing);
-
-            if (isAborted()) return;
-
-            addMetadata(zipOut);
-
-            LOG.debug("Finishing zip");
-
-            zipOut.finish();
-
-            LOG.debug("Flushing output stream");
-
-            bufferedOutputStream.flush();
-
-            if (isAborted()) return;
+        try {
+            final OutputStream output = getContext().getContentResolver().openOutputStream(mUri, "wt");
+            final BackupArchiveWriter.ReadBack readBack = verifyAfterWrite
+                    ? () -> getContext().getContentResolver().openInputStream(mUri)
+                    : null;
+            if (!BackupArchiveWriter.write(output, readBack, this::writeArchive, this::isAborted)) return;
 
             LOG.info("Export complete");
-
             onSuccess(null);
         } catch (final Exception e) {
             LOG.error("Export failed", e);
-
             if (!isAborted()) {
                 onFailure(e.getLocalizedMessage());
             }
         }
+    }
+
+    private boolean writeArchive(final ZipOutputStream zipOut) throws IOException {
+
+        // Preferences
+        updateProgress(0, R.string.backup_restore_exporting_preferences);
+        exportPreferences(zipOut);
+
+        if (isAborted()) return false;
+
+        // Database
+        updateProgress(10, R.string.backup_restore_exporting_database);
+        exportDatabase(zipOut, getContext());
+
+        if (isAborted()) return false;
+
+        // External files
+        updateProgress(25, R.string.backup_restore_exporting_files);
+
+        final File externalFilesDir = FileUtils.getExternalFilesDir();
+        LOG.debug("Exporting external files from {}", externalFilesDir);
+
+        final List<String> allExternalFiles = getAllRelativeFiles(externalFilesDir);
+        LOG.debug("Got {} files to export", allExternalFiles.size());
+
+        for (int i = 0; i < allExternalFiles.size() && !isAborted(); i++) {
+            final String child = allExternalFiles.get(i);
+            exportSingleExternalFile(zipOut, externalFilesDir, child);
+
+            final int progress = (int) Math.min(99, 50 + 49 * (i / (float) allExternalFiles.size()));
+            updateProgress(progress, R.string.backup_restore_exporting_files_i_of_n, i + 1, allExternalFiles.size());
+        }
+
+        // Metadata
+        updateProgress(99, R.string.backup_restore_exporting_finishing);
+
+        if (isAborted()) return false;
+
+        addMetadata(zipOut);
+        return true;
     }
 
     private static void exportPreferences(final ZipOutputStream zipOut) throws IOException {
@@ -174,13 +175,12 @@ public class ZipBackupExportJob extends AbstractZipBackupJob {
     /**
      * Gets a list of the relative path of all files from a directory, recursively.
      */
-    private static List<String> getAllRelativeFiles(final File dir) {
+    private static List<String> getAllRelativeFiles(final File dir) throws IOException {
         final List<String> ret = new ArrayList<>();
 
         final String[] childEntries = dir.list();
         if (childEntries == null) {
-            LOG.warn("Files in external dir are null");
-            return ret;
+            throw new IOException("Could not list backup source directory: " + dir);
         }
 
         Arrays.sort(childEntries);
@@ -193,13 +193,12 @@ public class ZipBackupExportJob extends AbstractZipBackupJob {
 
     private static void getAllRelativeFilesAux(final List<String> currentList,
                                                final File externalFilesDir,
-                                               final String relativePath) {
+                                               final String relativePath) throws IOException {
         final File file = new File(externalFilesDir, relativePath);
         if (file.isDirectory()) {
             final String[] childEntries = file.list();
             if (childEntries == null) {
-                LOG.warn("Files in {} are null", file);
-                return;
+                throw new IOException("Could not list backup source directory: " + file);
             }
 
             Arrays.sort(childEntries);
@@ -209,8 +208,7 @@ public class ZipBackupExportJob extends AbstractZipBackupJob {
         } else if (file.isFile()) {
             currentList.add(relativePath);
         } else {
-            // Should never happen?
-            LOG.error("Unknown file type for {}", file);
+            throw new IOException("Could not read backup source: " + file);
         }
     }
 

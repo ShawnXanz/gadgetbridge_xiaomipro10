@@ -4621,4 +4621,5 @@
     <string name="performance_condition">性能状况</string>
     <string name="activity_detail_export_fit">分享 FIT 文件</string>
     <string name="activity_type_trail_hike">路线徒步</string>
+    <string name="zip_backup_select_folder">请为自动 ZIP 备份选择文件夹。之前的备份不会被覆盖。</string>
 </resources>

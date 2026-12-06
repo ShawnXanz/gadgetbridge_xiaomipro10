@@ -29,7 +29,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -144,11 +143,12 @@ public class XiaomiActivityFileFetcher {
         final byte[] fileIdBytes = Arrays.copyOfRange(data, 0, 7);
         final XiaomiActivityFileId fileId = XiaomiActivityFileId.from(fileIdBytes);
 
-        dumpBytesToExternalStorage(fileId, data);
+        final boolean savedRawData = persistRawActivity(fileId, data);
 
-        if (!XiaomiPreferences.keepActivityDataOnDevice(mHealthService.getSupport().getDevice())) {
+        if (!savedRawData) {
+            LOG.warn("Leaving {} on the band because the raw bytes could not be saved", fileId);
+        } else if (!XiaomiPreferences.keepActivityDataOnDevice(mHealthService.getSupport().getDevice())) {
             LOG.debug("Acking recorded data {}", fileId);
-            // TODO is this too early?
             mHealthService.ackRecordedData(fileId);
         }
 
@@ -260,26 +260,40 @@ public class XiaomiActivityFileFetcher {
         return null;
     }
 
-    protected void dumpBytesToExternalStorage(final XiaomiActivityFileId fileId, final byte[] bytes) {
+    private boolean persistRawActivity(final XiaomiActivityFileId fileId, final byte[] bytes) {
+        final GBDevice device = mHealthService.getSupport().getDevice();
+        final File outputFile = getRawFile(device, fileId);
+        boolean savedToFile = false;
+        File temporary = null;
         try {
-            final File outputFile = getRawFile(mHealthService.getSupport().getDevice(), fileId);
-            if (outputFile == null) {
+            if (outputFile == null || outputFile.getParentFile() == null) {
                 throw new IOException("Failed to get output file");
             }
-            final File parentFile = outputFile.getParentFile();
-            if (parentFile != null) {
-                //noinspection ResultOfMethodCallIgnored
-                parentFile.mkdirs();
+            final File parent = outputFile.getParentFile();
+            if (!parent.isDirectory() && !parent.mkdirs() && !parent.isDirectory()) {
+                throw new IOException("Failed to create raw activity folder");
             }
-
-            final OutputStream outputStream = new FileOutputStream(outputFile);
-            outputStream.write(bytes);
-            outputStream.close();
-
-            registerActivityFile(mHealthService.getSupport().getDevice(), fileId, outputFile, bytes);
+            temporary = File.createTempFile(".activity-", ".tmp", parent);
+            try (final FileOutputStream output = new FileOutputStream(temporary)) {
+                output.write(bytes);
+                output.getFD().sync();
+            }
+            if (!temporary.renameTo(outputFile)) {
+                throw new IOException("Failed to commit raw activity file");
+            }
+            savedToFile = true;
         } catch (final Exception e) {
-            LOG.error("Failed to dump bytes to storage", e);
+            LOG.error("Failed to save raw activity file", e);
+        } finally {
+            if (temporary != null && temporary.exists() && !temporary.delete()) {
+                LOG.warn("Failed to remove an incomplete raw activity file");
+            }
         }
+
+        // Try both destinations independently. Never claim that the intended on-disk
+        // path contains this payload if writing it failed.
+        final boolean savedToDatabase = registerActivityFile(device, fileId, savedToFile ? outputFile : null, bytes);
+        return savedToFile || savedToDatabase;
     }
 
     /**
@@ -306,14 +320,14 @@ public class XiaomiActivityFileFetcher {
      * current parsers do not expose. Keeping this separate from decoded samples lets a future
      * parser recover data without requiring the external Android/data file to still exist.</p>
      */
-    public static void registerActivityFile(final GBDevice gbDevice,
-                                            final XiaomiActivityFileId fileId,
-                                            final File outputFile,
-                                            @Nullable final byte[] rawData) {
+    public static boolean registerActivityFile(final GBDevice gbDevice,
+                                               final XiaomiActivityFileId fileId,
+                                               @Nullable final File outputFile,
+                                               @Nullable final byte[] rawData) {
         final Date ts = fileId.getTimestamp();
         if (ts == null) {
             LOG.warn("Skipping activity file registration - null timestamp for {}", fileId);
-            return;
+            return false;
         }
         try (DBHandler dbh = GBApplication.acquireDB()) {
             final DaoSession session = dbh.getDaoSession();
@@ -326,7 +340,7 @@ public class XiaomiActivityFileFetcher {
             entry.setDetailType(fileId.getDetailTypeCode());
             entry.setTimezone(fileId.getTimezone());
             entry.setVersion(fileId.getVersion());
-            entry.setFilePath(outputFile.getAbsolutePath());
+            entry.setFilePath(outputFile == null ? "" : outputFile.getAbsolutePath());
             entry.setRawData(rawData);
             if (rawData == null) {
                 final List<XiaomiActivityFile> existingEntries =
@@ -344,8 +358,10 @@ public class XiaomiActivityFileFetcher {
                 }
             }
             session.getXiaomiActivityFileDao().insertOrReplace(entry);
+            return true;
         } catch (final Exception e) {
             LOG.warn("Failed to register XiaomiActivityFile row for {}", fileId, e);
+            return false;
         }
     }
 }

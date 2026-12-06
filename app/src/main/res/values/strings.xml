@@ -5198,4 +5198,5 @@
     <string name="qs_tile_label_10">Gadgetbridge 10</string>
     <string name="activity_summary_set_header_photo_title">Set header photo</string>
     <string name="activity_summary_remove_header_photo_title">Remove header photo</string>
+    <string name="zip_backup_select_folder">Choose a folder for automatic ZIP backups. Previous backups will not be overwritten.</string>
 </resources>

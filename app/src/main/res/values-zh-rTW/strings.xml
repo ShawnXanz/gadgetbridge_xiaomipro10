@@ -3138,4 +3138,5 @@
     <string name="idasen_pref_stand_height">站立高度(公分)</string>
     <string name="unit_millimeter">公釐</string>
     <string name="centimeters_second">公分/秒</string>
+    <string name="zip_backup_select_folder">請為自動 ZIP 備份選擇資料夾。之前的備份不會被覆寫。</string>
 </resources>

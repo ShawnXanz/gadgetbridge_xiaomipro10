@@ -38,6 +38,15 @@ public class XiaomiActivityTrackProviderTest {
     }
 
     @Test
+    public void readsDatabaseOnlyRecordWithNoExternalFilePath() {
+        final XiaomiActivityFile entry = new XiaomiActivityFile();
+        entry.setFilePath("");
+        entry.setRawData(new byte[]{0x56, 0x78});
+
+        assertArrayEquals(new byte[]{0x56, 0x78}, XiaomiActivityTrackProvider.readBytes(entry));
+    }
+
+    @Test
     public void externalFileRemainsPreferredForDeveloperReprocessing() throws Exception {
         final File file = Files.createTempFile("xiaomi-activity-", ".bin").toFile();
         try {

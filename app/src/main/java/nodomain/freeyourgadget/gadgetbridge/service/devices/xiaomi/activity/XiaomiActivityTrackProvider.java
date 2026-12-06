@@ -201,7 +201,9 @@ public class XiaomiActivityTrackProvider implements ActivityTrackProvider {
     static byte[] readBytes(final XiaomiActivityFile entry) {
         File file = null;
         try {
-            file = FileUtils.tryFixPath(entry.getFilePath());
+            if (entry.getFilePath() != null && !entry.getFilePath().isEmpty()) {
+                file = FileUtils.tryFixPath(entry.getFilePath());
+            }
         } catch (final RuntimeException e) {
             // Path repair depends on Android storage context. A database BLOB must remain
             // readable even if storage is unavailable or not initialized yet.

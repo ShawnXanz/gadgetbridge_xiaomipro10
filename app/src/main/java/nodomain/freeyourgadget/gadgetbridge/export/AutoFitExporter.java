@@ -98,6 +98,8 @@ public class AutoFitExporter {
             summaryData = null;
         }
 
+        DocumentFile targetFile = null;
+        boolean complete = false;
         try {
             final Uri directoryUri = Uri.parse(directory);
             final DocumentFile documentDir = DocumentFile.fromTreeUri(context, directoryUri);
@@ -112,7 +114,7 @@ public class AutoFitExporter {
                 return;
             }
 
-            final DocumentFile targetFile = documentDir.createFile("application/octet-stream", fileName);
+            targetFile = documentDir.createFile("application/octet-stream", fileName);
             if (targetFile == null) {
                 LOG.error("Failed to create file: {}", fileName);
                 return;
@@ -140,9 +142,20 @@ public class AutoFitExporter {
                 }
             }
 
+            complete = true;
             LOG.info("Auto-exported FIT to: {}", targetFile.getUri());
         } catch (final Exception e) {
             LOG.error("Failed to auto-export FIT", e);
+        } finally {
+            if (!complete && targetFile != null) {
+                try {
+                    if (!targetFile.delete()) {
+                        LOG.warn("Could not remove incomplete FIT export");
+                    }
+                } catch (final RuntimeException e) {
+                    LOG.warn("Could not remove incomplete FIT export", e);
+                }
+            }
         }
     }
 }

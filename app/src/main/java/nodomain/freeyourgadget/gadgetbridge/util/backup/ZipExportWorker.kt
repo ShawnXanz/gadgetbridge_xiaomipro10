@@ -7,6 +7,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.provider.DocumentsContract
+import java.util.UUID
+import java.io.IOException
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -19,6 +22,8 @@ import androidx.work.WorkerParameters
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.util.GB
+import nodomain.freeyourgadget.gadgetbridge.util.DateTimeUtils
+import java.util.Date
 import nodomain.freeyourgadget.gadgetbridge.util.GBPrefs
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -29,6 +34,12 @@ class ZipExportWorker(
     workerParams: WorkerParameters
 ) : Worker(mContext, workerParams), ZipBackupCallback {
     private var success = false
+    @Volatile private var activeJob: ZipBackupExportJob? = null
+
+    override fun onStopped() {
+        activeJob?.abort()
+        super.onStopped()
+    }
 
     override fun doWork(): Result {
         val enabled = GBApplication.getPrefs().getBoolean(GBPrefs.AUTO_EXPORT_ZIP_ENABLED, false)
@@ -50,9 +61,43 @@ class ZipExportWorker(
             return Result.failure()
         }
 
+        val treeUri = dst.toUri()
+        // Old versions picked a single writable file. Never truncate it after upgrading.
+        if (treeUri.scheme != "content" || treeUri.pathSegments.firstOrNull() != "tree" ||
+            treeUri.pathSegments.size < 2) {
+            onFailure(mContext.getString(R.string.zip_backup_select_folder))
+            broadcastSuccess(false)
+            return Result.failure()
+        }
+
         setForegroundAsync(createForegroundInfo())
 
-        ZipBackupExportJob(mContext, this, dst.toUri()).run()
+        val resolver = mContext.contentResolver
+        try {
+            val parent = DocumentsContract.buildDocumentUriUsingTree(
+                treeUri, DocumentsContract.getTreeDocumentId(treeUri)
+            )
+            val stamp = DateTimeUtils.formatIso8601UTC(Date()).replace(":", "-")
+            val suffix = UUID.randomUUID().toString()
+            val destination = DocumentsContract.createDocument(
+                resolver, parent, "application/zip", "Gadgetbridge-$stamp-$suffix.zip"
+            ) ?: throw IOException(mContext.getString(R.string.zip_backup_select_folder))
+            val job = ZipBackupExportJob(mContext, this, destination, true)
+            activeJob = job
+            try {
+                if (isStopped) job.abort()
+                job.run()
+            } finally {
+                activeJob = null
+                if (!success) {
+                    runCatching { DocumentsContract.deleteDocument(resolver, destination) }
+                        .onFailure { LOG.warn("Could not remove the failed backup", it) }
+                }
+            }
+        } catch (e: Exception) {
+            LOG.warn("Could not write a new archive", e)
+            onFailure(e.localizedMessage)
+        }
 
         LOG.info("Zip export completed, success={}", success)
 

@@ -19,7 +19,6 @@ package nodomain.freeyourgadget.gadgetbridge.activities.automations
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.text.InputType
@@ -52,6 +51,8 @@ abstract class AbstractAutoExportSettingsFragment(
     val exporter: PeriodicExporter,
 ) : AbstractPreferenceFragment() {
 
+    protected open val selectDirectory: Boolean = false
+
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.auto_export_settings, rootKey)
 
@@ -69,7 +70,7 @@ abstract class AbstractAutoExportSettingsFragment(
         val exportLocationPicker = registerForActivityResult<Intent?, ActivityResult?>(
             StartActivityForResult(),
             ActivityResultCallback { result: ActivityResult? ->
-                if (result!!.resultCode != Activity.RESULT_OK) {
+                if (result?.resultCode != Activity.RESULT_OK) {
                     return@ActivityResultCallback
                 }
                 val uri = result.data?.data
@@ -77,10 +78,14 @@ abstract class AbstractAutoExportSettingsFragment(
                     LOG.error("Got no uri")
                     return@ActivityResultCallback
                 }
-                requireContext().contentResolver.takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                )
+                val permissionFlags = Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                        (if (selectDirectory) Intent.FLAG_GRANT_READ_URI_PERMISSION else 0)
+                try {
+                    requireContext().contentResolver.takePersistableUriPermission(uri, permissionFlags)
+                } catch (e: SecurityException) {
+                    LOG.warn("Could not keep export destination permission", e)
+                    return@ActivityResultCallback
+                }
                 gbPrefs.preferences.edit {
                     putString(prefKeyLocation, uri.toString())
                 }
@@ -97,13 +102,17 @@ abstract class AbstractAutoExportSettingsFragment(
         val prefExportLocation = findPreference<Preference>(prefKeyLocation)
         if (prefExportLocation != null) {
             prefExportLocation.setOnPreferenceClickListener {
-                val i = Intent(Intent.ACTION_CREATE_DOCUMENT)
-                i.setType(exporter.getFileMimeType())
-                i.addCategory(Intent.CATEGORY_OPENABLE)
-                i.putExtra(Intent.EXTRA_TITLE, "Gadgetbridge.${exporter.getFileExtension()}")
+                val i = if (selectDirectory) {
+                    Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                } else {
+                    Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .setType(exporter.getFileMimeType())
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .putExtra(Intent.EXTRA_TITLE, "Gadgetbridge.${exporter.getFileExtension()}")
+                }
                 i.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-                val title: String = requireContext().applicationContext.getString(R.string.choose_auto_export_location)
-                exportLocationPicker.launch(Intent.createChooser(i, title))
+                val title = getString(R.string.choose_auto_export_location)
+                exportLocationPicker.launch(if (selectDirectory) i else Intent.createChooser(i, title))
 
                 true
             }
@@ -111,7 +120,13 @@ abstract class AbstractAutoExportSettingsFragment(
                 resolveLocationSummary(
                     requireContext(),
                     gbPrefs.getString(prefKeyLocation, "")
-                )
+                ).let { summary ->
+                    if (selectDirectory && !isDocumentTree(gbPrefs.getString(prefKeyLocation, "").toUri())) {
+                        getString(R.string.zip_backup_select_folder)
+                    } else {
+                        summary
+                    }
+                }
             )
         }
 
@@ -273,6 +288,10 @@ abstract class AbstractAutoExportSettingsFragment(
         /**
          * Either returns the file path of the selected document, or the display name, or an error string
          */
+        @JvmStatic
+        fun isDocumentTree(uri: android.net.Uri): Boolean =
+            uri.scheme == "content" && uri.pathSegments.firstOrNull() == "tree" && uri.pathSegments.size >= 2
+
         fun resolveLocationSummary(context: Context, uriString: String): String {
             if (uriString == "") {
                 return ""
@@ -280,7 +299,7 @@ abstract class AbstractAutoExportSettingsFragment(
             val uri = uriString.toUri()
 
             // Handle tree URIs (from ACTION_OPEN_DOCUMENT_TREE)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && DocumentsContract.isTreeUri(uri)) {
+            if (isDocumentTree(uri)) {
                 try {
                     val treeDocId = DocumentsContract.getTreeDocumentId(uri)
                     if ("com.android.externalstorage.documents" == uri.authority) {
