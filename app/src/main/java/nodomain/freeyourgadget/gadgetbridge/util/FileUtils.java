@@ -66,6 +66,7 @@ public class FileUtils {
 
     private static final List<String> KNOWN_PACKAGES = Arrays.asList(
             "nodomain.freeyourgadget.gadgetbridge",
+            "nodomain.freeyourgadget.gadgetbridge.xiaomi10pro",
             "nodomain.freeyourgadget.gadgetbridge.nightly",
             "nodomain.freeyourgadget.gadgetbridge.nightly_nopebble",
             "com.espruino.gadgetbridge.banglejs",
@@ -455,13 +456,14 @@ public class FileUtils {
 
         final String absolutePath = file.getAbsolutePath();
         for (final String knownPackage : KNOWN_PACKAGES) {
-            final int i = absolutePath.indexOf(knownPackage);
+            final String packageSegment = "/" + knownPackage + "/";
+            final int i = absolutePath.indexOf(packageSegment);
             if (i < 0) {
                 continue;
             }
 
             // We found the gadgetbridge package in the path!
-            String relativePath = absolutePath.substring(i + knownPackage.length() + 1);
+            String relativePath = absolutePath.substring(i + packageSegment.length());
             if (relativePath.startsWith("files/")) {
                 relativePath = relativePath.substring(6);
             }

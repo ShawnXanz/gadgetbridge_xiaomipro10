@@ -205,6 +205,9 @@ public class ZipBackupExportJob extends AbstractZipBackupJob {
             for (final String child : childEntries) {
                 getAllRelativeFilesAux(currentList, externalFilesDir, relativePath + "/" + child);
             }
+        } else if (file.getName().startsWith(".activity-") && file.getName().endsWith(".tmp")) {
+            // A Xiaomi raw record being staged is not a completed backup input.
+            return;
         } else if (file.isFile()) {
             currentList.add(relativePath);
         } else {
