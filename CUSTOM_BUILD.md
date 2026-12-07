@@ -46,3 +46,33 @@ Only relevant updates create a GitHub issue for manual review. The workflow
 never merges upstream changes automatically.
 
 The `upstream-snapshot` branch records the last inspected upstream state.
+
+## Source of truth and release checks
+
+- Start new work from this fork's own integration branch. Do not rebuild a new
+  fork from each upstream change. The monitor and upstream-snapshot branch only
+  identify candidates; review and test each relevant change before merging.
+- Commit local customizations before packaging. A working copy that reports
+  `(dirty)` in About is not a valid release source. A build, its full commit ID
+  and a matching source archive should travel together. Keep the previous known
+  good APK and source as a comparison point.
+- The recovered phone baseline is the contents of local commit `d77ddfe` over
+  `ecf89ed87` (GitHub PR #6). The August APK and local build output had equal
+  bytes for every non-signature file. This baseline includes detailed v6 sleep
+  and HRV display/storage, heart-rate and blood-oxygen parsing, and the earlier
+  treadmill and raw-data behavior. Do not replace those with generic upstream
+  implementations without tests establishing equivalent behavior.
+- Use `python3 tools/verify_xiaomi_release.py --github-branch <branch>` before
+  building a distributed GitHub-source release. For an intentionally local,
+  private build, `--local-candidate` checks the clean checkout without saying
+  it is on GitHub. After building, pass `--build-config <generated BuildConfig.java>`
+  and repeat `--test-results <Gradle XML directory>` for the test runs. The tool
+  checks the compiled source revision and required regression suites. It does
+  not publish or sign anything.
+- Checklist before replacing the working install: compare the old and new daily
+  sleep detail screen on the same record, including sleep efficiency and HRV
+  summary; verify one newly synced night across band, app and CSV; verify
+  treadmill summary/detail and saved raw bytes; verify complete backup and
+  restore; verify a compatible Xiaomi watch face. Call out any real-device
+  checks not yet done instead of marking them passed. Use synthetic test data
+  and never place a user's backups, health data or signing keys in the repository.
