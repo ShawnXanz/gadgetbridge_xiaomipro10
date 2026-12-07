@@ -140,6 +140,7 @@ public class SleepStagesParser extends XiaomiActivityParser {
                     LOG.warn("Ignoring sleep sample - existing sample is more recent ({})", existingSample.getWakeupTime());
                     return true;
                 }
+                SleepDetailsParser.preserveV6ReportFields(existingSample, sample);
             }
 
             sampleProvider.addSample(sample);

@@ -5204,4 +5204,22 @@
     <string name="trend_export_done">Health trends saved</string>
     <string name="trend_export_failed">Unable to export health trends</string>
     <string name="zip_backup_finalize_failed">The backup folder does not allow finishing the ZIP. Choose an on-device folder.</string>
+    <string name="xiaomi_sleep_respiratory_quality">Sleep respiratory quality</string>
+    <string name="xiaomi_sleep_efficiency">Sleep efficiency</string>
+    <string name="xiaomi_sleep_latency">Time to fall asleep</string>
+    <string name="xiaomi_sleep_in_bed_duration">Time in bed</string>
+    <string name="xiaomi_sleep_go_to_bed_time">Went to bed</string>
+    <string name="xiaomi_sleep_leave_bed_time">Left bed</string>
+    <string name="xiaomi_sleep_hrv_average">Sleep HRV average</string>
+    <string name="xiaomi_sleep_hrv_standard_deviation">Sleep HRV standard deviation</string>
+    <string name="xiaomi_sleep_hrv_median">Sleep HRV median</string>
+    <string name="xiaomi_sleep_hrv_percentile_range">Sleep HRV percentile range</string>
+    <string name="xiaomi_sleep_hrv_middle_percentile">Sleep HRV middle percentile</string>
+    <string name="xiaomi_sleep_hrv_minimum">Sleep HRV minimum</string>
+    <string name="xiaomi_sleep_hrv_maximum">Sleep HRV maximum</string>
+    <string name="xiaomi_sleep_hrv_baseline">Sleep HRV baseline</string>
+    <string name="xiaomi_sleep_hrv_timestamp">Sleep HRV report time</string>
+    <string name="xiaomi_sleep_snore_average">Average snore level</string>
+    <string name="xiaomi_sleep_snore_range">Snore level range</string>
+    <string name="xiaomi_sleep_snore_samples">Snore samples</string>
 </resources>

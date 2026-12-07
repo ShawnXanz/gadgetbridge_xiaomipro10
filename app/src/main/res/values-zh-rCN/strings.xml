@@ -4627,4 +4627,22 @@
     <string name="trend_export_done">健康趋势数据已保存</string>
     <string name="trend_export_failed">无法导出健康趋势</string>
     <string name="zip_backup_finalize_failed">这个文件夹不支持完成 ZIP 备份，请选择手机本地文件夹。</string>
+    <string name="xiaomi_sleep_respiratory_quality">睡眠呼吸质量</string>
+    <string name="xiaomi_sleep_efficiency">睡眠效率</string>
+    <string name="xiaomi_sleep_latency">入睡耗时</string>
+    <string name="xiaomi_sleep_in_bed_duration">卧床时长</string>
+    <string name="xiaomi_sleep_go_to_bed_time">上床时间</string>
+    <string name="xiaomi_sleep_leave_bed_time">离床时间</string>
+    <string name="xiaomi_sleep_hrv_average">睡眠 HRV 平均值</string>
+    <string name="xiaomi_sleep_hrv_standard_deviation">睡眠 HRV 标准差</string>
+    <string name="xiaomi_sleep_hrv_median">睡眠 HRV 中位数</string>
+    <string name="xiaomi_sleep_hrv_percentile_range">睡眠 HRV 百分位范围</string>
+    <string name="xiaomi_sleep_hrv_middle_percentile">睡眠 HRV 中间百分位</string>
+    <string name="xiaomi_sleep_hrv_minimum">睡眠 HRV 最低值</string>
+    <string name="xiaomi_sleep_hrv_maximum">睡眠 HRV 最高值</string>
+    <string name="xiaomi_sleep_hrv_baseline">睡眠 HRV 基线范围</string>
+    <string name="xiaomi_sleep_hrv_timestamp">睡眠 HRV 汇总时间</string>
+    <string name="xiaomi_sleep_snore_average">鼾声平均值</string>
+    <string name="xiaomi_sleep_snore_range">鼾声范围</string>
+    <string name="xiaomi_sleep_snore_samples">鼾声样本数</string>
 </resources>

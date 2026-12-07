@@ -26,7 +26,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
@@ -37,6 +39,7 @@ import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
 import nodomain.freeyourgadget.gadgetbridge.entities.Device;
 import nodomain.freeyourgadget.gadgetbridge.entities.User;
 import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiActivitySample;
+import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiActivitySampleDao;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.XiaomiActivityFileId;
@@ -186,6 +189,27 @@ public class DailyDetailsParser extends XiaomiActivityParser {
             final Device device = DBHelper.getDevice(gbDevice, session);
             final User user = DBHelper.getUser(session);
 
+            // A v6 sleep report may be reprocessed before its overlapping daily-details file.
+            // Daily details are sparse: a zero/null means no estimate, rather than a measured
+            // value. Preserve any already-decoded sleep HR/SpO2 point in that case instead of
+            // replacing it with the sparse daily sample.
+            if (!samples.isEmpty()) {
+                final XiaomiActivitySampleDao activityDao = session.getXiaomiActivitySampleDao();
+                final int firstTimestamp = samples.get(0).getTimestamp();
+                final int lastTimestamp = samples.get(samples.size() - 1).getTimestamp();
+                final List<XiaomiActivitySample> existingSamples = activityDao.queryBuilder()
+                        .where(
+                                XiaomiActivitySampleDao.Properties.DeviceId.eq(device.getId()),
+                                XiaomiActivitySampleDao.Properties.Timestamp.ge(firstTimestamp),
+                                XiaomiActivitySampleDao.Properties.Timestamp.le(lastTimestamp)
+                        )
+                        .list();
+                final int preservedValues = preserveMissingPhysiologicalValues(samples, existingSamples);
+                if (preservedValues > 0) {
+                    LOG.debug("Preserved {} existing Xiaomi HR/SpO2 values missing from daily details", preservedValues);
+                }
+            }
+
             for (final XiaomiActivitySample sample : samples) {
                 sample.setDevice(device);
                 sample.setUser(user);
@@ -199,5 +223,38 @@ public class DailyDetailsParser extends XiaomiActivityParser {
             LOG.error("Error saving activity samples", e);
             return false;
         }
+    }
+
+    /**
+     * Merge fields where an incoming daily record has no physiological estimate. This deliberately
+     * does not replace a non-zero daily value: the daily-details source remains authoritative when
+     * it actually contains a measurement.
+     */
+    static int preserveMissingPhysiologicalValues(final List<XiaomiActivitySample> incomingSamples,
+                                                   final List<XiaomiActivitySample> existingSamples) {
+        final Map<Integer, XiaomiActivitySample> existingByTimestamp = new HashMap<>();
+        for (final XiaomiActivitySample existingSample : existingSamples) {
+            existingByTimestamp.put(existingSample.getTimestamp(), existingSample);
+        }
+
+        int preserved = 0;
+        for (final XiaomiActivitySample incomingSample : incomingSamples) {
+            final XiaomiActivitySample existingSample = existingByTimestamp.get(incomingSample.getTimestamp());
+            if (existingSample == null) {
+                continue;
+            }
+
+            if (incomingSample.getHeartRate() <= 0 && existingSample.getHeartRate() > 0) {
+                incomingSample.setHeartRate(existingSample.getHeartRate());
+                preserved++;
+            }
+            if ((incomingSample.getSpo2() == null || incomingSample.getSpo2() <= 0)
+                    && existingSample.getSpo2() != null && existingSample.getSpo2() > 0) {
+                incomingSample.setSpo2(existingSample.getSpo2());
+                preserved++;
+            }
+        }
+
+        return preserved;
     }
 }

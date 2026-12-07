@@ -79,7 +79,7 @@ public class GBDaoGenerator {
             outputDir.mkdirs();
         }
 
-        final Schema schema = new Schema(137, MAIN_PACKAGE + ".entities");
+        final Schema schema = new Schema(138, MAIN_PACKAGE + ".entities");
 
         final List<Entity> sampleProvidersToGenerate = new LinkedList<>();
 
@@ -115,6 +115,7 @@ public class GBDaoGenerator {
         addXiaomiActivitySample(schema, user, device);
         addXiaomiActivityFile(schema, user, device);
         sampleProvidersToGenerate.add(addXiaomiSleepTimeSamples(schema, user, device));
+        sampleProvidersToGenerate.add(addXiaomiSleepSnoreSamples(schema, user, device));
         sampleProvidersToGenerate.add(addHeartPulseSamples(schema, user, device));
         sampleProvidersToGenerate.add(addHeartRrIntervalSamples(schema, user, device));
         sampleProvidersToGenerate.add(addXiaomiSleepStageSamples(schema, user, device));
@@ -624,6 +625,33 @@ public class GBDaoGenerator {
         sample.addIntProperty("lightSleepDuration");
         sample.addIntProperty("remSleepDuration");
         sample.addIntProperty("awakeDuration");
+        sample.addIntProperty("sleepFull");
+        sample.addIntProperty("sleepRespiratoryQuality");
+        sample.addIntProperty("sleepEfficiency");
+        sample.addLongProperty("asleepDuration");
+        sample.addLongProperty("inBedDuration");
+        sample.addLongProperty("goBedTime");
+        sample.addLongProperty("leaveBedTime");
+        sample.addIntProperty("hrvAverage");
+        sample.addIntProperty("hrvStandardDeviation");
+        sample.addIntProperty("hrvMedian");
+        sample.addIntProperty("hrvLowerPercentile");
+        sample.addIntProperty("hrvUpperPercentile");
+        sample.addIntProperty("hrvMiddlePercentile");
+        sample.addLongProperty("hrvTimestamp");
+        sample.addIntProperty("hrvMax");
+        sample.addIntProperty("hrvMin");
+        sample.addIntProperty("hrvBaselineMax");
+        sample.addIntProperty("hrvBaselineMin");
+        return sample;
+    }
+
+    private static Entity addXiaomiSleepSnoreSamples(Schema schema, Entity user, Entity device) {
+        Entity sample = addEntity(schema, "XiaomiSleepSnoreSample");
+        addCommonTimeSampleProperties("AbstractTimeSample", sample, user, device);
+        // V6 stores each snore value as an unsigned 32-bit integer. Keep the unscaled value so
+        // future samples can refine its meaning without requiring the original file.
+        sample.addLongProperty("value").notNull();
         return sample;
     }
 

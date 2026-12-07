@@ -26,7 +26,9 @@ import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
@@ -35,15 +37,21 @@ import nodomain.freeyourgadget.gadgetbridge.devices.ComputedHrvSummarySampleProv
 import nodomain.freeyourgadget.gadgetbridge.devices.HeartPulseSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericHrvValueSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.XiaomiSleepStageSampleProvider;
+import nodomain.freeyourgadget.gadgetbridge.devices.XiaomiSleepSnoreSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.XiaomiSleepTimeSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
 import nodomain.freeyourgadget.gadgetbridge.entities.Device;
 import nodomain.freeyourgadget.gadgetbridge.entities.GenericHrvValueSample;
 import nodomain.freeyourgadget.gadgetbridge.entities.HeartPulseSample;
 import nodomain.freeyourgadget.gadgetbridge.entities.User;
+import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiActivitySample;
+import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiActivitySampleDao;
 import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiSleepStageSample;
+import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiSleepSnoreSample;
 import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiSleepTimeSample;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind;
+import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.XiaomiActivityFileId;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.XiaomiActivityParser;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
@@ -90,7 +98,11 @@ public class SleepDetailsParser extends XiaomiActivityParser {
                 // clear, and sleepFull is no longer represented in the validity bitmap.
                 final int rawSleepQuality = buf.get() & 0xff;
                 if (validData(header, 2)) {
-                    sleepQuality = rawSleepQuality;
+                    if (rawSleepQuality >= 40 && rawSleepQuality <= 100) {
+                        sleepQuality = rawSleepQuality;
+                    } else {
+                        LOG.warn("Ignoring invalid v6 sleep respiratory quality {}", rawSleepQuality);
+                    }
                 }
             } else if (validData(header, headerIdx)) {
                 // Preserve the established behavior for older sleep formats.
@@ -116,23 +128,36 @@ public class SleepDetailsParser extends XiaomiActivityParser {
 
         final List<XiaomiSleepTimeSample> summaries = new ArrayList<>();
         final List<HrvPoint> hrvPoints = new ArrayList<>();
+        final List<AssistPoint> heartRatePoints = new ArrayList<>();
+        final List<AssistPoint> spo2Points = new ArrayList<>();
+        final List<LongAssistPoint> snorePoints = new ArrayList<>();
+        V6AdditionalData v6Data = null;
 
         XiaomiSleepTimeSample sample = new XiaomiSleepTimeSample();
         sample.setTimestamp(bedTime * 1000L);
         sample.setWakeupTime(wakeupTime * 1000L);
         sample.setIsAwake(isAwake == 1);
+        if (version == 6 && isAwake > 1) {
+            LOG.warn("Unexpected v6 sleepFull value {}", isAwake);
+        }
 
         if (fileId.getVersion() == 6) {
             try {
-                final V6AdditionalData v6Data = decodeV6AdditionalData(buf, header);
+                v6Data = decodeV6AdditionalData(buf, header);
                 hrvPoints.addAll(v6Data.hrvPoints);
+                heartRatePoints.addAll(v6Data.heartRatePoints);
+                spo2Points.addAll(v6Data.spo2Points);
+                snorePoints.addAll(v6Data.snorePoints);
                 LOG.debug(
-                        "V6 sleep report: efficiency {}%, asleep in {}s, in bed {}s, HRV avg {}ms, {} valid HRV points",
+                        "V6 sleep report: efficiency {}%, asleep in {}s, in bed {}s, HRV avg {}ms, {} HR, {} SpO2, {} HRV, {} snore points",
                         v6Data.sleepEfficiency,
-                        v6Data.entrySleepDuration,
+                        v6Data.asleepDuration,
                         v6Data.inBedDuration,
                         v6Data.hrvAverage,
-                        v6Data.hrvPoints.size()
+                        v6Data.heartRatePoints.size(),
+                        v6Data.spo2Points.size(),
+                        v6Data.hrvPoints.size(),
+                        v6Data.snorePoints.size()
                 );
             } catch (final IllegalArgumentException | BufferUnderflowException e) {
                 // Packet scanning below is self-synchronizing, so a malformed optional report
@@ -311,6 +336,14 @@ public class SleepDetailsParser extends XiaomiActivityParser {
             summaries.add(sample);
         }
 
+        if (version == 6) {
+            for (final XiaomiSleepTimeSample summary : summaries) {
+                if (summary != null) {
+                    applyV6ReportFields(summary, isAwake, sleepQuality, v6Data);
+                }
+            }
+        }
+
         boolean persistSuccess = !stagesParseFailed;
 
         // save all the samples that we got
@@ -330,9 +363,14 @@ public class SleepDetailsParser extends XiaomiActivityParser {
                 if (!existingSamples.isEmpty()) {
                     final XiaomiSleepTimeSample existingSample = existingSamples.get(0);
                     if (existingSample.getWakeupTime() > summary.getWakeupTime()) {
-                        LOG.warn("Ignoring sleep sample - existing sample is more recent ({})", existingSample.getWakeupTime());
+                        // Keep the later session boundaries, but still retain any structured v6
+                        // fields that only this file contains.
+                        preserveV6ReportFields(summary, existingSample);
+                        sampleProvider.addSample(existingSample);
+                        LOG.warn("Kept newer sleep sample ({}) and merged missing v6 report fields", existingSample.getWakeupTime());
                         continue;
                     }
+                    preserveV6ReportFields(existingSample, summary);
                 }
 
                 sampleProvider.addSample(summary);
@@ -365,6 +403,18 @@ public class SleepDetailsParser extends XiaomiActivityParser {
             } catch (final Exception e) {
                 GB.toast(context, "Error saving sleep HRV samples", Toast.LENGTH_LONG, GB.ERROR);
                 LOG.error("Error saving sleep HRV samples", e);
+                persistSuccess = false;
+            }
+        }
+
+        if (!heartRatePoints.isEmpty() || !spo2Points.isEmpty()) {
+            if (!persistV6AssistSeries(context, gbDevice, heartRatePoints, spo2Points)) {
+                persistSuccess = false;
+            }
+        }
+
+        if (!snorePoints.isEmpty()) {
+            if (!persistV6SnoreSeries(context, gbDevice, snorePoints)) {
                 persistSuccess = false;
             }
         }
@@ -414,6 +464,258 @@ public class SleepDetailsParser extends XiaomiActivityParser {
         }
 
         return persistSuccess;
+    }
+
+    private static void applyV6ReportFields(final XiaomiSleepTimeSample sample,
+                                            final int sleepFull,
+                                            final int sleepRespiratoryQuality,
+                                            final V6AdditionalData data) {
+        sample.setSleepFull(sleepFull);
+        if (sleepRespiratoryQuality >= 0) {
+            sample.setSleepRespiratoryQuality(sleepRespiratoryQuality);
+        }
+        if (data == null) {
+            return;
+        }
+
+        sample.setSleepEfficiency(data.sleepEfficiency);
+        sample.setAsleepDuration(data.asleepDuration);
+        sample.setInBedDuration(data.inBedDuration);
+        sample.setGoBedTime(toMilliseconds(data.goBedTime));
+        sample.setLeaveBedTime(toMilliseconds(data.leaveBedTime));
+        sample.setHrvAverage(data.hrvAverage);
+        sample.setHrvStandardDeviation(data.hrvStandardDeviation);
+        sample.setHrvMedian(data.hrvMedian);
+        sample.setHrvLowerPercentile(data.hrvLowerPercentile);
+        sample.setHrvUpperPercentile(data.hrvUpperPercentile);
+        sample.setHrvMiddlePercentile(data.hrvMiddlePercentile);
+        sample.setHrvTimestamp(toMilliseconds(data.hrvTimestamp));
+        sample.setHrvMax(data.hrvMax);
+        sample.setHrvMin(data.hrvMin);
+        sample.setHrvBaselineMax(data.hrvBaselineMax);
+        sample.setHrvBaselineMin(data.hrvBaselineMin);
+    }
+
+    private static Long toMilliseconds(final Long seconds) {
+        return seconds == null ? null : seconds * 1000L;
+    }
+
+    /**
+     * Older Xiaomi sleep files can describe the same session. Do not let reprocessing one of
+     * those files replace structured v6 values with nulls.
+     */
+    static void preserveV6ReportFields(final XiaomiSleepTimeSample existing,
+                                       final XiaomiSleepTimeSample replacement) {
+        if (replacement.getSleepFull() == null) {
+            replacement.setSleepFull(existing.getSleepFull());
+        }
+        if (replacement.getSleepRespiratoryQuality() == null) {
+            replacement.setSleepRespiratoryQuality(existing.getSleepRespiratoryQuality());
+        }
+        if (replacement.getSleepEfficiency() == null) {
+            replacement.setSleepEfficiency(existing.getSleepEfficiency());
+        }
+        if (replacement.getAsleepDuration() == null) {
+            replacement.setAsleepDuration(existing.getAsleepDuration());
+        }
+        if (replacement.getInBedDuration() == null) {
+            replacement.setInBedDuration(existing.getInBedDuration());
+        }
+        if (replacement.getGoBedTime() == null) {
+            replacement.setGoBedTime(existing.getGoBedTime());
+        }
+        if (replacement.getLeaveBedTime() == null) {
+            replacement.setLeaveBedTime(existing.getLeaveBedTime());
+        }
+        if (replacement.getHrvAverage() == null) {
+            replacement.setHrvAverage(existing.getHrvAverage());
+        }
+        if (replacement.getHrvStandardDeviation() == null) {
+            replacement.setHrvStandardDeviation(existing.getHrvStandardDeviation());
+        }
+        if (replacement.getHrvMedian() == null) {
+            replacement.setHrvMedian(existing.getHrvMedian());
+        }
+        if (replacement.getHrvLowerPercentile() == null) {
+            replacement.setHrvLowerPercentile(existing.getHrvLowerPercentile());
+        }
+        if (replacement.getHrvUpperPercentile() == null) {
+            replacement.setHrvUpperPercentile(existing.getHrvUpperPercentile());
+        }
+        if (replacement.getHrvMiddlePercentile() == null) {
+            replacement.setHrvMiddlePercentile(existing.getHrvMiddlePercentile());
+        }
+        if (replacement.getHrvTimestamp() == null) {
+            replacement.setHrvTimestamp(existing.getHrvTimestamp());
+        }
+        if (replacement.getHrvMax() == null) {
+            replacement.setHrvMax(existing.getHrvMax());
+        }
+        if (replacement.getHrvMin() == null) {
+            replacement.setHrvMin(existing.getHrvMin());
+        }
+        if (replacement.getHrvBaselineMax() == null) {
+            replacement.setHrvBaselineMax(existing.getHrvBaselineMax());
+        }
+        if (replacement.getHrvBaselineMin() == null) {
+            replacement.setHrvBaselineMin(existing.getHrvBaselineMin());
+        }
+    }
+
+    /**
+     * V6 sleep reports contain sparse minute-level heart-rate and SpO2 samples. The Xiaomi
+     * activity table is already the coordinator's source for both charts, so merge only missing
+     * values into it instead of creating a parallel source that the UI and exports would ignore.
+     *
+     * Existing daily-detail values always win. The full original v6 file is also retained by
+     * {@link nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.XiaomiActivityFileFetcher},
+     * so a later decoder can still inspect a disagreement without any data being lost.
+     */
+    private static boolean persistV6AssistSeries(final Context context,
+                                                 final GBDevice gbDevice,
+                                                 final List<AssistPoint> heartRatePoints,
+                                                 final List<AssistPoint> spo2Points) {
+        final Map<Integer, AssistValues> valuesByTimestamp = new HashMap<>();
+
+        addAssistValues(valuesByTimestamp, heartRatePoints, true);
+        addAssistValues(valuesByTimestamp, spo2Points, false);
+
+        if (valuesByTimestamp.isEmpty()) {
+            return true;
+        }
+
+        int firstTimestamp = Integer.MAX_VALUE;
+        int lastTimestamp = Integer.MIN_VALUE;
+        for (final int timestamp : valuesByTimestamp.keySet()) {
+            firstTimestamp = Math.min(firstTimestamp, timestamp);
+            lastTimestamp = Math.max(lastTimestamp, timestamp);
+        }
+
+        try (DBHandler handler = GBApplication.acquireDB()) {
+            final DaoSession session = handler.getDaoSession();
+            final Device device = DBHelper.getDevice(gbDevice, session);
+            final User user = DBHelper.getUser(session);
+            final XiaomiActivitySampleDao activityDao = session.getXiaomiActivitySampleDao();
+            final Map<Integer, XiaomiActivitySample> samplesByTimestamp = new HashMap<>();
+
+            final List<XiaomiActivitySample> existingSamples = activityDao.queryBuilder()
+                    .where(
+                            XiaomiActivitySampleDao.Properties.DeviceId.eq(device.getId()),
+                            XiaomiActivitySampleDao.Properties.Timestamp.ge(firstTimestamp),
+                            XiaomiActivitySampleDao.Properties.Timestamp.le(lastTimestamp)
+                    )
+                    .list();
+            for (final XiaomiActivitySample existingSample : existingSamples) {
+                samplesByTimestamp.put(existingSample.getTimestamp(), existingSample);
+            }
+
+            final List<XiaomiActivitySample> changedSamples = new ArrayList<>();
+            for (final Map.Entry<Integer, AssistValues> entry : valuesByTimestamp.entrySet()) {
+                final int timestamp = entry.getKey();
+                final AssistValues values = entry.getValue();
+                XiaomiActivitySample activitySample = samplesByTimestamp.get(timestamp);
+                if (activitySample == null) {
+                    activitySample = newV6AssistActivitySample(timestamp, device, user);
+                    samplesByTimestamp.put(timestamp, activitySample);
+                }
+
+                boolean changed = false;
+                if (values.heartRate != null && activitySample.getHeartRate() <= 0) {
+                    activitySample.setHeartRate(values.heartRate);
+                    changed = true;
+                }
+                if (values.spo2 != null && (activitySample.getSpo2() == null || activitySample.getSpo2() <= 0)) {
+                    activitySample.setSpo2(values.spo2);
+                    changed = true;
+                }
+
+                if (changed) {
+                    changedSamples.add(activitySample);
+                }
+            }
+
+            if (!changedSamples.isEmpty()) {
+                activityDao.insertOrReplaceInTx(changedSamples);
+            }
+            LOG.debug(
+                    "Persisted {} v6 sleep assist samples ({} heart-rate, {} SpO2 source points)",
+                    changedSamples.size(),
+                    heartRatePoints.size(),
+                    spo2Points.size()
+            );
+            return true;
+        } catch (final Exception e) {
+            GB.toast(context, "Error saving sleep heart rate / SpO2 samples", Toast.LENGTH_LONG, GB.ERROR);
+            LOG.error("Error saving v6 sleep assist samples", e);
+            return false;
+        }
+    }
+
+    private static boolean persistV6SnoreSeries(final Context context,
+                                                final GBDevice gbDevice,
+                                                final List<LongAssistPoint> points) {
+        try (DBHandler handler = GBApplication.acquireDB()) {
+            final DaoSession session = handler.getDaoSession();
+            final Device device = DBHelper.getDevice(gbDevice, session);
+            final User user = DBHelper.getUser(session);
+            final List<XiaomiSleepSnoreSample> samples = new ArrayList<>(points.size());
+
+            for (final LongAssistPoint point : points) {
+                final XiaomiSleepSnoreSample sample = new XiaomiSleepSnoreSample();
+                sample.setTimestamp(point.timestamp);
+                sample.setValue(point.value);
+                sample.setDevice(device);
+                sample.setUser(user);
+                samples.add(sample);
+            }
+
+            new XiaomiSleepSnoreSampleProvider(gbDevice, session).addSamples(samples);
+            LOG.debug("Persisted {} raw v6 sleep snore samples", samples.size());
+            return true;
+        } catch (final Exception e) {
+            GB.toast(context, "Error saving sleep snore samples", Toast.LENGTH_LONG, GB.ERROR);
+            LOG.error("Error saving v6 sleep snore samples", e);
+            return false;
+        }
+    }
+
+    private static void addAssistValues(final Map<Integer, AssistValues> valuesByTimestamp,
+                                        final List<AssistPoint> points,
+                                        final boolean heartRate) {
+        for (final AssistPoint point : points) {
+            final long timestampSeconds = point.timestamp / 1000L;
+            if (timestampSeconds > Integer.MAX_VALUE) {
+                LOG.warn("Ignoring v6 sleep assist sample with out-of-range timestamp {}", point.timestamp);
+                continue;
+            }
+
+            final AssistValues values = valuesByTimestamp.computeIfAbsent(
+                    (int) timestampSeconds,
+                    ignored -> new AssistValues()
+            );
+            if (heartRate) {
+                values.heartRate = point.value;
+            } else {
+                values.spo2 = point.value;
+            }
+        }
+    }
+
+    private static XiaomiActivitySample newV6AssistActivitySample(final int timestamp,
+                                                                   final Device device,
+                                                                   final User user) {
+        final XiaomiActivitySample sample = new XiaomiActivitySample();
+        sample.setTimestamp(timestamp);
+        sample.setDevice(device);
+        sample.setUser(user);
+        sample.setRawKind(ActivityKind.UNKNOWN.getCode());
+        sample.setRawIntensity(ActivitySample.NOT_MEASURED);
+        sample.setSteps(ActivitySample.NOT_MEASURED);
+        sample.setHeartRate(ActivitySample.NOT_MEASURED);
+        sample.setDistanceCm(ActivitySample.NOT_MEASURED);
+        sample.setActiveCalories(ActivitySample.NOT_MEASURED);
+        sample.setEnergy(ActivitySample.NOT_MEASURED);
+        return sample;
     }
 
     private static boolean readStagePacketHeader(final ByteBuffer buffer) {
@@ -468,43 +770,72 @@ public class SleepDetailsParser extends XiaomiActivityParser {
             throw new IllegalArgumentException("V6 fixed report requires 41 bytes, got " + buf.remaining());
         }
 
+        final int rawSleepEfficiency = buf.get() & 0xff;
+        final long rawAsleepDuration = Integer.toUnsignedLong(buf.getInt());
+        final long rawInBedDuration = Integer.toUnsignedLong(buf.getInt());
+        final long rawGoBedTime = Integer.toUnsignedLong(buf.getInt());
+        final long rawLeaveBedTime = Integer.toUnsignedLong(buf.getInt());
+        final int rawHrvAverage = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvStandardDeviation = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvMedian = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvLowerPercentile = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvUpperPercentile = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvMiddlePercentile = Short.toUnsignedInt(buf.getShort());
+        final long rawHrvTimestamp = Integer.toUnsignedLong(buf.getInt());
+        final int rawHrvMax = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvMin = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvBaselineMax = Short.toUnsignedInt(buf.getShort());
+        final int rawHrvBaselineMin = Short.toUnsignedInt(buf.getShort());
+
         final V6AdditionalData result = new V6AdditionalData();
-        result.sleepEfficiency = buf.get() & 0xff;
-        result.entrySleepDuration = Integer.toUnsignedLong(buf.getInt());
-        result.inBedDuration = Integer.toUnsignedLong(buf.getInt());
-        result.goBedTime = Integer.toUnsignedLong(buf.getInt());
-        result.leaveBedTime = Integer.toUnsignedLong(buf.getInt());
-        result.hrvAverage = Short.toUnsignedInt(buf.getShort());
-        result.hrvStandardDeviation = Short.toUnsignedInt(buf.getShort());
-        result.hrvMedian = Short.toUnsignedInt(buf.getShort());
-        result.hrvLowerPercentile = Short.toUnsignedInt(buf.getShort());
-        result.hrvUpperPercentile = Short.toUnsignedInt(buf.getShort());
-        result.hrvMiddlePercentile = Short.toUnsignedInt(buf.getShort());
-        result.hrvTimestamp = Integer.toUnsignedLong(buf.getInt());
-        result.hrvMax = Short.toUnsignedInt(buf.getShort());
-        result.hrvMin = Short.toUnsignedInt(buf.getShort());
-        result.hrvBaselineMax = Short.toUnsignedInt(buf.getShort());
-        result.hrvBaselineMin = Short.toUnsignedInt(buf.getShort());
+        result.sleepEfficiency = validData(validity, 3) ? rawSleepEfficiency : null;
+        result.asleepDuration = validData(validity, 4) ? rawAsleepDuration : null;
+        result.inBedDuration = validData(validity, 5) ? rawInBedDuration : null;
+        result.goBedTime = validData(validity, 6) ? rawGoBedTime : null;
+        result.leaveBedTime = validData(validity, 7) ? rawLeaveBedTime : null;
+        result.hrvAverage = validData(validity, 8) ? rawHrvAverage : null;
+        result.hrvStandardDeviation = validData(validity, 9) ? rawHrvStandardDeviation : null;
+        result.hrvMedian = validData(validity, 10) ? rawHrvMedian : null;
+        result.hrvLowerPercentile = validData(validity, 11) ? rawHrvLowerPercentile : null;
+        result.hrvUpperPercentile = validData(validity, 12) ? rawHrvUpperPercentile : null;
+        result.hrvMiddlePercentile = validData(validity, 13) ? rawHrvMiddlePercentile : null;
+        result.hrvTimestamp = validData(validity, 14) ? rawHrvTimestamp : null;
+        result.hrvMax = validData(validity, 15) ? rawHrvMax : null;
+        result.hrvMin = validData(validity, 16) ? rawHrvMin : null;
+        result.hrvBaselineMax = validData(validity, 17) ? rawHrvBaselineMax : null;
+        result.hrvBaselineMin = validData(validity, 18) ? rawHrvBaselineMin : null;
+
+        if (result.sleepEfficiency != null && result.sleepEfficiency > 100) {
+            LOG.warn("Ignoring invalid v6 sleep efficiency {}", result.sleepEfficiency);
+            result.sleepEfficiency = null;
+        }
 
         if (validData(validity, 19)) {
-            skipAssistSeries(buf, 1, "heart rate");
+            result.heartRatePoints.addAll(readByteAssistSeries(buf, "heart rate", 20, 240));
         }
         if (validData(validity, 20)) {
-            skipAssistSeries(buf, 1, "SpO2");
+            result.spo2Points.addAll(readByteAssistSeries(buf, "SpO2", 50, 100));
         }
         if (validData(validity, 21)) {
             result.hrvPoints.addAll(readHrvAssistSeries(buf));
         }
         if (validData(validity, 22)) {
-            skipAssistSeries(buf, 4, "snore");
+            result.snorePoints.addAll(readLongAssistSeries(buf, "snore"));
         }
 
         return result;
     }
 
-    private static void skipAssistSeries(final ByteBuffer buf, final int sampleWidth, final String name) {
-        final AssistSeriesHeader header = readAssistSeriesHeader(buf, sampleWidth, name);
-        buf.position(buf.position() + header.count * sampleWidth);
+    private static List<LongAssistPoint> readLongAssistSeries(final ByteBuffer buf, final String name) {
+        final AssistSeriesHeader header = readAssistSeriesHeader(buf, 4, name);
+        final List<LongAssistPoint> points = new ArrayList<>(header.count);
+        for (int i = 0; i < header.count; i++) {
+            points.add(new LongAssistPoint(
+                    (header.firstRecordTime + (long) header.sampleUnit * i) * 1000L,
+                    Integer.toUnsignedLong(buf.getInt())
+            ));
+        }
+        return points;
     }
 
     private static List<HrvPoint> readHrvAssistSeries(final ByteBuffer buf) {
@@ -520,6 +851,38 @@ public class SleepDetailsParser extends XiaomiActivityParser {
                 ));
             }
         }
+        return points;
+    }
+
+    private static List<AssistPoint> readByteAssistSeries(final ByteBuffer buf,
+                                                           final String name,
+                                                           final int minimum,
+                                                           final int maximum) {
+        final AssistSeriesHeader header = readAssistSeriesHeader(buf, 1, name);
+        final List<AssistPoint> points = new ArrayList<>(header.count);
+        int invalidCount = 0;
+
+        for (int i = 0; i < header.count; i++) {
+            final int value = buf.get() & 0xff;
+            // Xiaomi uses zero-filled slots when no estimate was produced.
+            if (value == 0) {
+                continue;
+            }
+            if (value < minimum || value > maximum) {
+                invalidCount++;
+                continue;
+            }
+
+            points.add(new AssistPoint(
+                    (header.firstRecordTime + (long) header.sampleUnit * i) * 1000L,
+                    value
+            ));
+        }
+
+        if (invalidCount > 0) {
+            LOG.warn("Ignoring {} out-of-range v6 sleep {} assist values", invalidCount, name);
+        }
+
         return points;
     }
 
@@ -552,23 +915,36 @@ public class SleepDetailsParser extends XiaomiActivityParser {
     }
 
     static final class V6AdditionalData {
-        int sleepEfficiency;
-        long entrySleepDuration;
-        long inBedDuration;
-        long goBedTime;
-        long leaveBedTime;
-        int hrvAverage;
-        int hrvStandardDeviation;
-        int hrvMedian;
-        int hrvLowerPercentile;
-        int hrvUpperPercentile;
-        int hrvMiddlePercentile;
-        long hrvTimestamp;
-        int hrvMax;
-        int hrvMin;
-        int hrvBaselineMax;
-        int hrvBaselineMin;
+        Integer sleepEfficiency;
+        Long asleepDuration;
+        Long inBedDuration;
+        Long goBedTime;
+        Long leaveBedTime;
+        Integer hrvAverage;
+        Integer hrvStandardDeviation;
+        Integer hrvMedian;
+        Integer hrvLowerPercentile;
+        Integer hrvUpperPercentile;
+        Integer hrvMiddlePercentile;
+        Long hrvTimestamp;
+        Integer hrvMax;
+        Integer hrvMin;
+        Integer hrvBaselineMax;
+        Integer hrvBaselineMin;
+        final List<AssistPoint> heartRatePoints = new ArrayList<>();
+        final List<AssistPoint> spo2Points = new ArrayList<>();
         final List<HrvPoint> hrvPoints = new ArrayList<>();
+        final List<LongAssistPoint> snorePoints = new ArrayList<>();
+    }
+
+    static final class AssistPoint {
+        final long timestamp;
+        final int value;
+
+        AssistPoint(final long timestamp, final int value) {
+            this.timestamp = timestamp;
+            this.value = value;
+        }
     }
 
     static final class HrvPoint {
@@ -591,6 +967,21 @@ public class SleepDetailsParser extends XiaomiActivityParser {
             this.count = count;
             this.firstRecordTime = firstRecordTime;
         }
+    }
+
+    static final class LongAssistPoint {
+        final long timestamp;
+        final long value;
+
+        LongAssistPoint(final long timestamp, final long value) {
+            this.timestamp = timestamp;
+            this.value = value;
+        }
+    }
+
+    private static final class AssistValues {
+        Integer heartRate;
+        Integer spo2;
     }
 
     static XiaomiSleepTimeSample decodeSummaryPacket(final byte[] data,
