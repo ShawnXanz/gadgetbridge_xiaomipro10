@@ -1,6 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application android:label="Gadgetbridge 10 Pro" tools:replace="android:label">
+        <!-- The legacy Pebble authority is globally unique on Android. This variant
+             must coexist with a legacy Gadgetbridge or Pebble installation. -->
+        <provider
+            android:name=".contentprovider.PebbleContentProvider"
+            android:authorities="${applicationId}.pebble_provider"
+            tools:replace="android:authorities" />
         <activity
             android:name=".activities.ControlCenterv2"
             android:label="Gadgetbridge 10 Pro"

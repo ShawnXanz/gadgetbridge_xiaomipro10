@@ -203,7 +203,7 @@ android {
             initWith release
             matchingFallbacks = ['release']
             applicationIdSuffix ".xiaomi10pro"
-            versionNameSuffix "-xiaomi.1"
+            versionNameSuffix "-xiaomi.2"
             debuggable false
             minifyEnabled false
             shrinkResources false
@@ -239,6 +239,12 @@ android {
 
         applicationVariants.all { variant ->
             variant.resValue "string", "applicationId", variant.applicationId
+
+            if (variant.buildType.name == 'xiaomiPrivate') {
+                variant.outputs.all {
+                    setVersionCodeOverride(252)
+                }
+            }
 
             if (variant.buildType.name == 'nightly' || variant.buildType.name == 'nopebble') {
                 variant.outputs.all {
