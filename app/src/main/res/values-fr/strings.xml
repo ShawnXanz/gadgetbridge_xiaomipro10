@@ -169,9 +169,9 @@
     <string name="n_a">N.D.</string>
     <string name="initialized">Initialisé</string>
     <string name="appversion_by_creator">%1$s par %2$s</string>
-    <string name="title_activity_discovery">Scanner les appareils</string>
-    <string name="discovery_stop_scanning">Arrêter le scan</string>
-    <string name="discovery_start_scanning">Démarrer le scan</string>
+    <string name="title_activity_discovery">Rechercher les appareils</string>
+    <string name="discovery_stop_scanning">Arrêter la recherche</string>
+    <string name="discovery_start_scanning">Démarrer la recherche</string>
     <string name="action_discover">Connecter nouvel appareil</string>
     <string name="title_activity_android_pairing">Appairer l\'appareil</string>
     <string name="title_activity_mi_band_pairing">Appairer votre Mi Band</string>
@@ -896,7 +896,7 @@
     <string name="descentMeters">Descente</string>
     <string name="ascentMeters">Montée</string>
     <string name="distanceMeters">Distance</string>
-    <string name="error_location_enabled_mandatory">La localisation doit être activée pour scanner les appareils</string>
+    <string name="error_location_enabled_mandatory">La localisation doit être activée pour rechercher les appareils</string>
     <string name="error_retrieving_devices_database">Erreur lors de la récupération des appareils de la base de données</string>
     <string name="error_setting_alias">Erreur pour configurer l\'alias:</string>
     <string name="error_exporting_device_preferences">Erreur à l\'exportation des préférences spécifiques de cet appareil</string>
@@ -1345,7 +1345,7 @@
     <string name="controlcenter_power_off">Éteindre</string>
     <string name="controlcenter_power_off_confirm_title">Éteindre</string>
     <string name="controlcenter_power_off_confirm_description">Etes-vous sûr de vouloir éteindre l\'appareil \?</string>
-    <string name="discover_unsupported_devices_description">Activez cette option pour afficher tous les appareils Bluetooth lors du scan. Un appui bref copie le nom de l\'appareil et son adresse mac dans le presse-papier. Un appui long ouvrira le dialogue \"Ajouter un appareil de test\". Peut provoquer un blocage de l\'application.</string>
+    <string name="discover_unsupported_devices_description">Activez cette option pour afficher tous les appareils Bluetooth lors de la recherche. Un appui bref copie le nom de l\'appareil et son adresse mac dans le presse-papier. Un appui long ouvrira le dialogue \"Ajouter un appareil de test\". Peut provoquer un blocage de l\'application.</string>
     <string name="activity_type_hiking">Randonnée</string>
     <string name="ascentDistance">Distance en montée</string>
     <string name="descentDistance">Distance en descente</string>
@@ -1384,8 +1384,8 @@
     <string name="pref_activity_recognition_mode_none">aucune</string>
     <string name="pref_activity_recognition_mode_auto">auto</string>
     <string name="watchface_dialog_widget_width">Largeur du widget (en pixels)</string>
-    <string name="discovery_bluetooth_scan">Scan Bluetooth :</string>
-    <string name="discovery_bluetooth_le_scan">Scan Bluetooth LE :</string>
+    <string name="discovery_bluetooth_scan">Recherche Bluetooth :</string>
+    <string name="discovery_bluetooth_le_scan">Recherche Bluetooth LE :</string>
     <string name="sony_speak_to_chat">Speak-to-chat</string>
     <string name="sony_speak_to_chat_sensitivity_auto">Automatique</string>
     <string name="sony_speak_to_chat_timeout">Délai expiré</string>
@@ -3322,7 +3322,7 @@
     <string name="music_multiselect_limit">Limite pour la sélection de plus d’un élément atteinte</string>
     <string name="title_activity_even_realities_g1_pairing">Même appairage de G1</string>
     <string name="pairing_even_realities_g1_working">Appairage avec %1s…</string>
-    <string name="pairing_even_realities_g1_find_both_fail">Échec pour trouver les objectifs droit et gauche. Veuillez scanner à nouveau.</string>
+    <string name="pairing_even_realities_g1_find_both_fail">Échec pour trouver les objectifs droit et gauche. Veuillez rechercher à nouveau.</string>
     <string name="pairing_even_realities_g1_select_next_lens">Objectif %1$s sélectionné pour l\'appairage. Plusieurs candidats pour l\'objectif %2$s ont été trouvés. Veuillez sélectionner l\'objectif %2$s dans la liste ci-dessous.</string>
     <string name="pref_vibration_intensity">Intensité vibration</string>
     <string name="serbian_latin">Serbe (Latin)</string>
@@ -5252,7 +5252,7 @@
     <string name="withings_scanwatch_pref_spo2_mode_sleep">Surveiller pendant le sommeil</string>
     <string name="withings_scanwatch_pref_spo2_mode_sleep_summary">Permettre des mesures automatiques pendant le sommeil. Notez que ceci diminuera la durée de vie de la batterie. Mesure toutes les 30 minutes pendant le sommeil. Le résultat est la moyenne de toutes les mesures.</string>
     <string name="withings_scanwatch_pref_respiratory_scan_title">Analyse respiratoire</string>
-    <string name="withings_scanwatch_pref_respiratory_scan_automatic">Automatique (scans quelques nuits, impact minime de la batterie)</string>
+    <string name="withings_scanwatch_pref_respiratory_scan_automatic">Automatique (scans certaines nuits, impact minime sur la batterie)</string>
     <string name="withings_scanwatch_pref_respiratory_scan_always">Toujours (scans chaque nuit, utilisation de la batterie plus élevée)</string>
     <string name="withings_scanwatch_pref_afib_day_title">Détection AFib (journée)</string>
     <string name="withings_scanwatch_pref_afib_day_summary">Activer la détection de fibrillation auriculaire de jour</string>
@@ -5431,7 +5431,7 @@
     <string name="solar_charging_daily_battery_gain">Gain quotidien de la batterie</string>
     <string name="metric_garmin_training_status">Statut d\'entraînement</string>
     <string name="training_status_productive">Productif</string>
-    <string name="training_status_maintaining"></string>
+    <string name="training_status_maintaining"/>
     <string name="training_status_recovery">Récupération</string>
     <string name="training_status_detraining">Post-entraînement</string>
     <string name="training_status_peaking">Plafonnement</string>
@@ -5598,4 +5598,24 @@
     <string name="eightbitdo_disable_sleep">Désactiver sommeil</string>
     <string name="eightbitdo_button_left">Gauche</string>
     <string name="eightbitdo_button_right">Droite</string>
+    <string name="install_app_fail">Impossible d\'ouvrir l\'app store pour installer %s</string>
+    <string name="prefs_jabra_mute_mic_boom_arm">Couper automatiquement le micro via le bras micro</string>
+    <string name="body_composition_bmi_value">%1$.1f</string>
+    <string name="redmi_buds_5_pro_combo_anc_off">ANC / désactivé</string>
+    <string name="redmi_buds_5_pro_combo_anc_transparency">ANC / transparence</string>
+    <string name="redmi_buds_5_pro_combo_all">ANC / transparence / désactivé</string>
+    <string name="sony_ambient_sound_noise_cancelling_short">ANC</string>
+    <string name="sony_reon_pocket_tag_serial_title">Numéro de série du tag</string>
+    <string name="sony_reon_pocket_tag_address_title">Adresse du tag</string>
+    <string name="sony_reon_pocket_tag_title">Reon Tag</string>
+    <string name="sony_reon_pocket_tag_address_summary">Aucun tag enregistré</string>
+    <string name="sony_reon_pocket_tag_register_title">Enregistrer un tag</string>
+    <string name="sony_reon_pocket_tag_register_summary">Chercher un Reon Tag (RNPT-1) proche et l\'enregistrer</string>
+    <string name="sony_reon_pocket_tag_scanning">Recherche de Reon Tag…</string>
+    <string name="sony_reon_pocket_tag_scan_failed">Échec de la recherche de tag</string>
+    <string name="sony_reon_pocket_tag_not_found">Aucun Reon Tag proche trouvé</string>
+    <string name="sony_reon_pocket_tag_registered">Reon Tag enregistré : %1$s</string>
+    <string name="sony_reon_pocket_tag_unregister_title">Oublier le tag</string>
+    <string name="sony_reon_pocket_tag_unregister_summary">Supprimer le tag actuellement enregistré</string>
+    <string name="sony_reon_pocket_tag_temperature_title">Température du tag</string>
 </resources>
