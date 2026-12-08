@@ -88,6 +88,16 @@ public class ZeppOsWatchfaceService extends AbstractZeppOsService {
         DIGITAL_WRAITH(0x00002DE8, R.string.zepp_os_watchface_digital_wraith),
         VITAL_ORANGE(0x00002DE9, R.string.zepp_os_watchface_vital_orange),
         VITAL(0x00002DEA, R.string.zepp_os_watchface_vital),
+
+        // Codes are from Amazfit Band 7
+        BAND7_BIG_DIGITS(0x00002CF1, R.string.zepp_os_watchface_band7_big_digits),
+        BAND7_OUTLINE(0x00002CF2, R.string.zepp_os_watchface_band7_outline),
+        BAND7_ITALIC(0x00002CF3, R.string.zepp_os_watchface_band7_italic_digits),
+        BAND7_SHIMMER(0x00002CF4, R.string.zepp_os_watchface_band7_shimmer),
+        BAND7_COLORFUL(0x00002CF5, R.string.zepp_os_watchface_band7_colorful_analog),
+        BAND7_SPORT(0x00002CF6, R.string.zepp_os_watchface_band7_sport_big_digits),
+        BAND7_COLOR_BARS(0x00002CF7, R.string.zepp_os_watchface_band7_color_bars),
+        BAND7_GRAPHENE(0x00002CF8, R.string.zepp_os_watchface_band7_graphene),
         ;
 
         private final int code;
