@@ -10,6 +10,7 @@
 * Initial support for Garmin Montana 700
 * Initial support for Huawei Band A2, TalkBand B7
 * Initial support for iGPSPORT BSC300T
+* Initial support for Liu Jo Energy (MoYoung / Da Fit)
 * Initial support for Mijia Smart Neck and Shoulder Massager
 * Initial support for Realme Watch 5 (VeryFit)
 * Initial support for Redmi Buds 8 Lite
@@ -20,19 +21,26 @@
 * Initial support for Soundpeats Q3 Pro
 * Initial support for Withings ScanWatch / ScanWatch Light / ScanWatch 2
 * Initial support for X9 Ultra (Wearfit)
+* Experimental support for Nothing Ear (open)
 * Experimental support for Realme Buds Air 6, T500 Pro
 * 1MORE SonoFlow (SE): Add noise control quick actions
 * Add automatic sync of loyalty cards
+* Amazfit Band 7: Map default watchface names
 * Avoid sending stale media state
+* Bangle.js: Add support for heart rate variance
 * Bangle.js: Fix health connect trigger on activity sync finish
 * Bangle.js: Send calendar reminders
 * Casio GBD-200: Migrate old paired devices to new implementation
 * Charts: Use material dropdown for generic metric selector
 * CMF Buds Pro 2: Enable low latency, ANC medium/adaptive
+* CMF Buds Pro 2: Enable spatial audio support
+* CMF Buds Pro 2: Find individual earbuds
+* CMF Buds: Custom equalizer bands
 * CMF Watch Pro 2/3: Fix auth key negotiation
 * Coospo: Expose live heart rate
 * Debug: Add database vacuum/defragmentation
 * Enable predictive back gesture
+* Find phone: Show the alert over the lock screen
 * FIT export: Ensure activity summary data is populated
 * Fix BLE scan termination when closing Gadgetbridge
 * Fix companion pairing from device card for some devices
@@ -40,6 +48,7 @@
 * Fix first heart rate sample not being used for average
 * Fix occasional crash when pairing new device
 * Fix zip backup metadata in release builds
+* Garmin CIRQA: Fix wear location configuration
 * Garmin Forerunner 235: Fix ML initialization
 * Garmin: Add charts for training status
 * Garmin: Add new dashboard widgets for ascent, descent, and dive readiness
@@ -58,6 +67,7 @@
 * Huawei Band 10: Fix battery level
 * Huawei FreeBuds 6: Enable noise cancelling and ANC levels
 * Huawei: Enable ECG charts
+* Huawei: Fix automatic HR and SpO2 settings when forced
 * Huawei: Fix TruSleep PPG peak deltas decoding
 * Huawei: Fix workout sync on some watches
 * Huawei: Include capabilities in zip export / import
@@ -67,6 +77,7 @@
 * Nothing Ear/CMF Buds: Add noise control quick actions
 * Pebble: Add SpO2 support
 * Pebble: Fix connection sequence number reset
+* Pebble: Fix keyboard in app config
 * Replace initial permissions request with per-device permissions
 * Respect system animations being disabled
 * Test Device: Add ECG support
