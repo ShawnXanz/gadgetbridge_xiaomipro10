@@ -54,6 +54,7 @@ import nodomain.freeyourgadget.gadgetbridge.activities.workouts.StatTileData;
 import nodomain.freeyourgadget.gadgetbridge.activities.workouts.StatTileGridUtilKt;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
 import nodomain.freeyourgadget.gadgetbridge.databinding.FragmentWeeksleepChartBinding;
+import nodomain.freeyourgadget.gadgetbridge.devices.SleepSessionProvider;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityUser;
 import nodomain.freeyourgadget.gadgetbridge.model.SleepScoreSample;
@@ -129,16 +130,15 @@ public class SleepPeriodFragment extends SleepFragment<SleepPeriodFragment.MyCha
 
         final List<SleepSession> allSessions = device.getDeviceCoordinator()
                 .getSleepSessionProvider(device, db.getDaoSession())
-                .getSleepSessionsEndingIn(firstRange[0], lastRange[1]);
+                .getSleepSessionsCenteredIn(firstRange[0], lastRange[1]);
 
         final List<List<SleepSession>> result = new ArrayList<>(TOTAL_DAYS);
         final Calendar cursor = (Calendar) firstDay.clone();
         for (int counter = 0; counter < TOTAL_DAYS; counter++) {
             final int[] range = SleepRangeUtils.getSleepRange(cursor);
             final List<SleepSession> daySessions = new ArrayList<>();
-            for (SleepSession session : allSessions) {
-                final long endSeconds = session.getEndTime() / 1000L;
-                if (endSeconds > range[0] && endSeconds <= range[1]) {
+            for (final SleepSession session : allSessions) {
+                if (SleepSessionProvider.isCenteredIn(session, range[0], range[1])) {
                     daySessions.add(session);
                 }
             }

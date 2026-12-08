@@ -230,9 +230,15 @@ class WidgetDataScope(
      * from the sleep measuring device with the most sleep samples.
      */
     suspend fun sleepStretches(): List<HypnogramSegment> = db { db ->
-        val (from, toExclusive) = SleepRangeUtils.getSleepRange(query.timeTo)
-        val to = toExclusive - 1
+        val (rangeFrom, rangeTo) = SleepRangeUtils.getSleepRange(query.timeTo)
         val nights = devices.filter { it.deviceCoordinator.supportsSleepMeasurement(it) }.map { dev ->
+            val sessions = dev.deviceCoordinator.getSleepSessionProvider(dev, db.daoSession)
+                .getSleepSessionsCenteredIn(rangeFrom, rangeTo)
+            if (sessions.isEmpty()) {
+                return@map emptyList<Pair<Long, Int>>()
+            }
+            val from = (sessions.first().startTime / 1000L).toInt()
+            val to = (sessions.last().endTime / 1000L).toInt()
             val provider = dev.deviceCoordinator.getSampleProvider(dev, db.daoSession)
             provider?.getAllActivitySamples(from, to).orEmpty().mapNotNull { sample ->
                 sleepLane(sample.kind)?.let { sample.timestamp.toLong() to it }

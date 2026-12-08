@@ -16,15 +16,24 @@ interface SleepSessionProvider {
     fun getSleepSessions(tsFrom: Int, tsTo: Int): List<SleepSession>
 
     /**
-     * Returns all sleep sessions that END within (tsFrom, tsTo] (epoch seconds), in full.
+     * Returns all sleep sessions with their midpoint within [tsFrom, tsTo) (epoch seconds), in full.
      */
-    fun getSleepSessionsEndingIn(tsFrom: Int, tsTo: Int): List<SleepSession> {
+    fun getSleepSessionsCenteredIn(tsFrom: Int, tsTo: Int): List<SleepSession> {
         return getSleepSessions(tsFrom - MAX_SESSION_SECONDS, tsTo)
-            .filter { (it.endTime / 1000L) in (tsFrom + 1L)..tsTo }
+            .filter { isCenteredIn(it, tsFrom, tsTo) }
     }
 
     companion object {
         private const val MAX_SESSION_SECONDS: Int = 24 * 60 * 60
+
+        /**
+         * Whether the midpoint of the session is within [tsFrom, tsTo) (epoch seconds).
+         */
+        @JvmStatic
+        fun isCenteredIn(session: SleepSession, tsFrom: Int, tsTo: Int): Boolean {
+            val midpointSeconds = (session.startTime + session.endTime) / 2000L
+            return midpointSeconds >= tsFrom && midpointSeconds < tsTo
+        }
 
         /**
          * Sanitizes a list of sleep stages, into a known sleep session start /end times. Returns null
