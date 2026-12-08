@@ -115,6 +115,7 @@ public class BluetoothNameTest extends TestBase {
             put("S10", DeviceType.QECNATO_S10);
             put("S52", DeviceType.S52);
             put("ZL02D", DeviceType.ZL02D);
+            put("LIUJO ENERGY", DeviceType.LIU_JO_ENERGY); // #7521
             put("R11C_B200", DeviceType.YAWELL_R11);
             put("R11_B200", DeviceType.YAWELL_R11);
             put("iP900BPB", DeviceType.INNOVO_IP900BP_B); // #7134

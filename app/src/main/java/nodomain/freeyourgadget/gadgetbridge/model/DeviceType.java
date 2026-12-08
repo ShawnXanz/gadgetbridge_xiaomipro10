@@ -512,6 +512,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.ITechActive3Coordina
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.KT80Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.KsixVentureCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.L70Coordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.LiuJoEnergyCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.MT55Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.MisirunC17Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.P22B1Coordinator;
@@ -1347,6 +1348,7 @@ public enum DeviceType {
     FIREBOLTT_NINJA_PHANTOM(FireBolttNinjaPhantomCoordinator::new),
     VIRAN_C29(ViranC29Coordinator::new),
     ZL02D(ZL02DCoordinator::new),
+    LIU_JO_ENERGY(LiuJoEnergyCoordinator::new),
     R50PRO(R50ProCoordinator::new),
     RAINBUVVY_T97(RainbuvvyT97Coordinator::new),
     MT55(MT55Coordinator::new),
