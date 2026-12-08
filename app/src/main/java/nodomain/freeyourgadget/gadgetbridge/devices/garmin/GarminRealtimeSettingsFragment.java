@@ -305,16 +305,30 @@ public class GarminRealtimeSettingsFragment extends AbstractPreferenceFragment {
                         });
                         break;
                     case SELECTION: // list preference
+                    {
                         pref = new ListPreference(activity);
-                        final CharSequence[] values = new String[entry.getLinkOptions().getSelectionOptions().getRowsList().size()];
+                        String header = null;
+                        final ArrayList<CharSequence> labels = new ArrayList<>();
+                        final ArrayList<CharSequence> keys = new ArrayList<>();
                         int optionIndex = 0;
                         for (final GdiRealtimeSettings.SelectionItem option : entry.getLinkOptions().getSelectionOptions().getRowsList()) {
-                            values[optionIndex] = option.getTitle().getText();
+                            if (option.hasType() && option.getType() == GdiRealtimeSettings.RowType.HEADER) {
+                                header = option.getTitle().getText();
+                            } else if (option.hasType() && option.getType() == GdiRealtimeSettings.RowType.SPACER) {
+                                // skip
+                            } else {
+                                String label = option.getTitle().getText();
+                                if (header != null) {
+                                    label = header + " / " + label;
+                                }
+                                labels.add(label);
+                                keys.add(Integer.toString(optionIndex));
+                            }
                             optionIndex++;
                         }
                         final ListPreference listPreference = (ListPreference) pref;
-                        listPreference.setEntries(values); // replacing % -> %% will display "%%" and not "%"
-                        listPreference.setEntryValues(values);
+                        listPreference.setEntries(labels.toArray(new CharSequence[0])); // replacing % -> %% will display "%%" and not "%"
+                        listPreference.setEntryValues(keys.toArray(new CharSequence[0]));
 
                         GdiRealtimeSettings.DoubleLabelSettings summary = Objects.requireNonNull(state).getDoubleLabelSettings();
                         if (summary.hasSelectionSettings()) {
@@ -322,40 +336,39 @@ public class GarminRealtimeSettingsFragment extends AbstractPreferenceFragment {
                             GdiRealtimeSettings.SelectionSettings summaryList = summary.getSelectionSettings();
                             if (summaryList.hasSelectedIndex()) {
                                 int index = summaryList.getSelectedIndex();
-                                if (0 <= index && index < values.length) {
-                                    CharSequence value = values[index];
-                                    if (value != null) {
-                                        listPreference.setValue(value.toString());
-                                    }
+                                String key = Integer.toString(index);
+                                if (keys.contains(key)) {
+                                    listPreference.setValue(key);
                                 }
                             }
                         }
                         listPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                            int newValueIdx = -1;
-                            for (int i = 0; i < values.length; i++) {
-                                if (values[i].equals(newValue.toString())) {
-                                    newValueIdx = i;
-                                    break;
-                                }
+                            if (newValue == null) {
+                                LOG.error("Failed to find selection index for <null>");
+                                return false;
                             }
-                            if (newValueIdx < 0) {
-                                LOG.error("Failed to find index for {}", newValue);
+
+                            final int newValueIdx;
+                            try {
+                                newValueIdx = Integer.parseInt(newValue.toString());
+                            } catch (NullPointerException | NumberFormatException e) {
+                                LOG.error("Failed to find selection index for {}", newValue, e);
                                 return false;
                             }
 
                             pref.setEnabled(false);
                             sendChangeRequest(
-                                    GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                                            .setCompositionId(screenId)
-                                            .setRowId(entry.getRowId())
-                                            .setSelectionChange(GdiRealtimeSettings.SelectionChange.newBuilder()
-                                                    .setNewSelectedIndex(newValueIdx)
-                                            )
+                                GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
+                                    .setCompositionId(screenId)
+                                    .setRowId(entry.getRowId())
+                                    .setSelectionChange(GdiRealtimeSettings.SelectionChange.newBuilder()
+                                        .setNewSelectedIndex(newValueIdx)
+                                    )
                             );
                             return true;
                         });
                         break;
-
+                    }
                     case TOD_PICKER: // time
                         pref = new XTimePreference(activity, null);
                         ((XTimePreference) pref).setValue(
