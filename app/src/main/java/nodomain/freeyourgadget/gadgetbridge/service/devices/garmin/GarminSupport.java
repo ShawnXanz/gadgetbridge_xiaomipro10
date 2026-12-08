@@ -1148,6 +1148,12 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
             sendOutgoingMessage("set setup wizard complete", new SystemEventMessage(SystemEventMessage.GarminSystemEventType.SETUP_WIZARD_COMPLETE, 0));
             this.mFirstConnect = false;
         }
+
+        // A reconnect drops the realtime registrations on the watch; restore them for an ongoing tracking.
+        if (sleepAsAndroidSender != null && sleepAsAndroidSender.isTrackingOngoing()) {
+            LOG.info("Sleep as Android tracking is ongoing, enabling realtime data again");
+            toggleSleepAsAndroidRealtimeData(true);
+        }
     }
 
     @Override

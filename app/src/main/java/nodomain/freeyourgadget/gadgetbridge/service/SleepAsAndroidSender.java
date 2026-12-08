@@ -59,7 +59,7 @@ public class SleepAsAndroidSender {
     static final float HR_MAX_VALID = 240f;
 
     private GBDevice device;
-    private boolean trackingOngoing = false;
+    private volatile boolean trackingOngoing = false;
     private boolean trackingPaused = false;
 
     private ScheduledExecutorService trackingPauseScheduler;
@@ -365,6 +365,16 @@ public class SleepAsAndroidSender {
         LOG.debug("Confirming connected");
         Intent intent = new Intent(SleepAsAndroidAction.CONFIRM_CONNECTED);
         broadcastToSleepAsAndroid(intent);
+    }
+
+    /**
+     * Whether a tracking session is running on this device: it is the Sleep as Android device, and
+     * tracking was started and not stopped. It stays true while Sleep as Android has suspended
+     * tracking (SET_SUSPENDED), but not during a timed pause (SET_PAUSE), which stops tracking
+     * until the pause ends.
+     */
+    public boolean isTrackingOngoing() {
+        return isDeviceDefault() && trackingOngoing;
     }
 
     /**
