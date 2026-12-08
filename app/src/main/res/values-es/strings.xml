@@ -6088,4 +6088,12 @@
     <string name="magic_touch_head_init_title">Inicialización del cabezal de masaje</string>
     <string name="magic_touch_unplug_charger">Desenchufa el cargador para controlar el masajeador</string>
     <string name="magic_touch_turn_on_first">Enciende primero el masajeador</string>
+    <string name="zepp_os_watchface_band7_big_digits">Dígitos grandes</string>
+    <string name="zepp_os_watchface_band7_outline">Contorno</string>
+    <string name="zepp_os_watchface_band7_italic_digits">Dígitos en cursiva</string>
+    <string name="zepp_os_watchface_band7_shimmer">Destello</string>
+    <string name="zepp_os_watchface_band7_colorful_analog">Analógica colorida</string>
+    <string name="zepp_os_watchface_band7_sport_big_digits">Deportiva de dígitos grandes</string>
+    <string name="zepp_os_watchface_band7_color_bars">Barras de color</string>
+    <string name="zepp_os_watchface_band7_graphene">Grafeno</string>
 </resources>
