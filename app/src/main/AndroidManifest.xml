@@ -89,6 +89,8 @@
 
     <!-- Used for reverse find device -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Find phone: show the alert over the lock screen (setFullScreenIntent is ignored without it since Android 10) -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <!-- Used for weather provider access -->
     <uses-permission android:name="cyanogenmod.permission.ACCESS_WEATHER_MANAGER" />
