@@ -527,6 +527,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.nothing.CmfBudsPro2Coordinat
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.Ear1Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.Ear2Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.EarACoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.nothing.EarOpenCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.nothing.EarStickCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.nut.NutCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.nxwear.NxWearB8Coordinator;
@@ -1111,6 +1112,7 @@ public enum DeviceType {
     NOTHING_EAR1(Ear1Coordinator::new),
     NOTHING_EAR2(Ear2Coordinator::new),
     NOTHING_EAR_A(EarACoordinator::new),
+    NOTHING_EAR_OPEN(EarOpenCoordinator::new),
     NOTHING_EAR_STICK(EarStickCoordinator::new),
     NOTHING_CMF_BUDS_2(CmfBuds2Coordinator::new),
     NOTHING_CMF_BUDS_2A(CmfBuds2aCoordinator::new),

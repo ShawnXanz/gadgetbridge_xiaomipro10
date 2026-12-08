@@ -208,6 +208,9 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
     }
 
     override fun getQuickControls(device: GBDevice): List<QuickControl> {
+        if (audioModes.isEmpty()) {
+            return emptyList()
+        }
         return QuickControls.fromDeviceSettings(
             device = device,
             keys = listOf(DeviceSettingsPreferenceConst.PREF_NOTHING_EAR1_AUDIOMODE)
