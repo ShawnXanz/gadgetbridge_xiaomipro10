@@ -33,6 +33,15 @@ public final class BoseProtocol {
     public static final int BLOCK_AUDIO_MANAGEMENT = 0x05;
     public static final int BLOCK_NOTIFICATION = 0x09;
 
+    public static final int BLOCK_AUDIO_MODES = 0x1f;
+
+    // Audio modes functions
+    public static final int FUNCTION_AUDIO_MODE = 0x03;
+
+    public static final int AUDIO_MODE_QUIET = 0;
+    public static final int AUDIO_MODE_AWARE = 1;
+    public static final int AUDIO_MODE_IMMERSION = 2;
+
     // Operators
     public static final int OP_GET = 0x01;
     public static final int OP_SETGET = 0x02;
