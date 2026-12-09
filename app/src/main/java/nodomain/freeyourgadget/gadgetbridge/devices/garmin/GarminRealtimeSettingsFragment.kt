@@ -458,6 +458,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     ): Preference {
         val linkOptions = compositionRow.linkOptions
         return when (linkOptions.linkType) {
+            LinkType.DATE_PICKER -> DatePicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.FLOAT_PICKER -> FloatPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.HEIGHT_PICKER -> HeightPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.TOD_PICKER -> TodPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+
             LinkType.INTERNAL,
             LinkType.INTERNAL_REINSTANTIATE -> Preference(activity).apply {
                 setOnPreferenceClickListener {
@@ -529,10 +536,6 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            LinkType.TOD_PICKER -> TodPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
-            LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
-            LinkType.FLOAT_PICKER -> FloatPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
-            LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.EXTERNAL -> {
                 val supported = linkOptions.destPage in setOf(
                     ExternalLinkDestination.GARMIN_PAY_SETUP,
@@ -560,60 +563,11 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 isEnabled = false
             }
 
-            LinkType.DATE_PICKER -> XDatePreference(activity, null).apply {
-                val datePickerSettings = requireNotNull(rowValue).doubleLabelSettings.datePickerSettings
-                setValue(
-                    datePickerSettings.selectedDate.year,
-                    datePickerSettings.selectedDate.month,
-                    datePickerSettings.selectedDate.day,
-                )
-                if (datePickerSettings.hasMinimumDate()) {
-                    val calendar: Calendar = GregorianCalendar.getInstance()
-                    calendar.set(
-                        datePickerSettings.minimumDate.year,
-                        datePickerSettings.minimumDate.month - 1,
-                        datePickerSettings.minimumDate.day,
-                    )
-                    setMinDate(calendar.timeInMillis)
-                }
-                if (datePickerSettings.hasMaximumDate()) {
-                    val calendar: Calendar = GregorianCalendar.getInstance()
-                    calendar.set(
-                        datePickerSettings.maximumDate.year,
-                        datePickerSettings.maximumDate.month - 1,
-                        datePickerSettings.maximumDate.day,
-                    )
-                    setMaxDate(calendar.timeInMillis)
-                }
-                summary = datePickerSettings.formattedValue.text
-                setOnPreferenceChangeListener { preference, newDate ->
-                    val pieces = newDate.toString().split("-")
-                    val year = pieces[0].toInt()
-                    val month = pieces[1].toInt()
-                    val day = pieces[2].toInt()
-
-                    preference.sendSettingsChange(compositionRow.rowId) {
-                        setDatePickerChange(
-                            GdiRealtimeSettings.DatePickerChange.newBuilder()
-                                .setNewDate(
-                                    GdiRealtimeSettings.Date.newBuilder()
-                                        .setYear(year)
-                                        .setMonth(month)
-                                        .setDay(day),
-                                ),
-                        )
-                    }
-                    true
-                }
-            }
-
             LinkType.CIQ_LINK -> Preference(activity).apply {
                 isVisible = GBApplication.getDevicePrefs(requireNotNull(device))
                     .getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
                 isEnabled = false
             }
-
-            LinkType.HEIGHT_PICKER -> HeightPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             else -> {
                 LOG.info("unknown setting type {}", linkOptions.linkType)
@@ -759,6 +713,59 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 true
             }
             prefScreen.addPreference(sortPref)
+        }
+    }
+
+    private inner class DatePicker(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference {
+            val preference = XDatePreference(activity, null)
+            val datePickerSettings = rowValue.doubleLabelSettings.datePickerSettings
+            preference.setValue(
+                datePickerSettings.selectedDate.year,
+                datePickerSettings.selectedDate.month,
+                datePickerSettings.selectedDate.day,
+            )
+            if (datePickerSettings.hasMinimumDate()) {
+                val calendar: Calendar = GregorianCalendar.getInstance()
+                calendar.set(
+                    datePickerSettings.minimumDate.year,
+                    datePickerSettings.minimumDate.month - 1,
+                    datePickerSettings.minimumDate.day,
+                )
+                preference.setMinDate(calendar.timeInMillis)
+            }
+            if (datePickerSettings.hasMaximumDate()) {
+                val calendar: Calendar = GregorianCalendar.getInstance()
+                calendar.set(
+                    datePickerSettings.maximumDate.year,
+                    datePickerSettings.maximumDate.month - 1,
+                    datePickerSettings.maximumDate.day,
+                )
+                preference.setMaxDate(calendar.timeInMillis)
+            }
+            preference.summary = datePickerSettings.formattedValue.text
+            preference.setOnPreferenceChangeListener { changedPreference, newDate ->
+                val pieces = newDate.toString().split("-")
+                val year = pieces[0].toInt()
+                val month = pieces[1].toInt()
+                val day = pieces[2].toInt()
+
+                changedPreference.sendSettingsChange(compositionRow.rowId) {
+                    setDatePickerChange(
+                        GdiRealtimeSettings.DatePickerChange.newBuilder()
+                            .setNewDate(
+                                GdiRealtimeSettings.Date.newBuilder()
+                                    .setYear(year)
+                                    .setMonth(month)
+                                    .setDay(day),
+                            ),
+                    )
+                }
+                true
+            }
+            return preference
         }
     }
 
