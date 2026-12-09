@@ -172,4 +172,51 @@ public class SleepAsAndroidSenderSessionTest extends TestBase {
 
         Assert.assertEquals(0, countBroadcasts(ACTION_HEART_RATE_DATA_UPDATE));
     }
+
+    @Test
+    public void aSessionIsOngoingFromStartToStop() {
+        Assert.assertFalse(sender.isTrackingOngoing());
+
+        sender.startTracking(trackingExtras(false));
+        Assert.assertTrue(sender.isTrackingOngoing());
+
+        sender.stopTracking();
+        Assert.assertFalse(sender.isTrackingOngoing());
+    }
+
+    @Test
+    public void aSuspendedSessionIsStillOngoing() {
+        // The device keeps its sensors registered while suspended, so a reconnect restores them.
+        sender.startTracking(trackingExtras(false));
+
+        sender.pauseTracking(true);
+
+        Assert.assertTrue(sender.isTrackingOngoing());
+    }
+
+    @Test
+    public void aTimedPauseIsNotOngoingUntilItEnds() throws InterruptedException {
+        sender.startTracking(trackingExtras(false));
+
+        sender.pauseTracking(1_000L);
+        Assert.assertFalse(sender.isTrackingOngoing());
+
+        // The pause ends on its own scheduler, which also keeps it from outliving the test.
+        final long deadline = System.currentTimeMillis() + 10_000L;
+        while (!sender.isTrackingOngoing() && System.currentTimeMillis() < deadline) {
+            Thread.sleep(50L);
+        }
+        Assert.assertTrue(sender.isTrackingOngoing());
+    }
+
+    @Test
+    public void aSessionIsNotOngoingOnceAnotherDeviceProvidesSleepAsAndroid() {
+        sender.startTracking(trackingExtras(false));
+
+        GBApplication.getPrefs().getPreferences().edit()
+                .putString(GBPrefs.SLEEP_AS_ANDROID_DEVICE, "66:77:88:99:AA:BB")
+                .apply();
+
+        Assert.assertFalse(sender.isTrackingOngoing());
+    }
 }
