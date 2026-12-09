@@ -519,16 +519,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                         return@setOnPreferenceChangeListener false
                     }
 
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId)
-                            .setSelectionChange(
-                                GdiRealtimeSettings.SelectionChange.newBuilder()
-                                    .setNewSelectedIndex(newSelectedIndexInt),
-                            ),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setSelectionChange(
+                            GdiRealtimeSettings.SelectionChange.newBuilder()
+                                .setNewSelectedIndex(newSelectedIndexInt),
+                        )
+                    }
                     true
                 }
             }
@@ -548,23 +544,19 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     val hour = pieces[0].toInt()
                     val minute = pieces[1].toInt()
 
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId)
-                            .setTodPickerChange(
-                                GdiRealtimeSettings.TODPickerChange.newBuilder()
-                                    .setNewSeconds(hour * 3600 + minute * 60),
-                            ),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setTodPickerChange(
+                            GdiRealtimeSettings.TODPickerChange.newBuilder()
+                                .setNewSeconds(hour * 3600 + minute * 60),
+                        )
+                    }
                     true
                 }
             }
 
-            LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
-            LinkType.FLOAT_PICKER -> FloatPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
-            LinkType.TIME_PICKER -> DurationPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
+            LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.FLOAT_PICKER -> FloatPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.EXTERNAL -> {
                 val supported = linkOptions.destPage in setOf(
                     ExternalLinkDestination.GARMIN_PAY_SETUP,
@@ -624,21 +616,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     val month = pieces[1].toInt()
                     val day = pieces[2].toInt()
 
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId)
-                            .setDatePickerChange(
-                                GdiRealtimeSettings.DatePickerChange.newBuilder()
-                                    .setNewDate(
-                                        GdiRealtimeSettings.Date.newBuilder()
-                                            .setYear(year)
-                                            .setMonth(month)
-                                            .setDay(day),
-                                    ),
-                            ),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setDatePickerChange(
+                            GdiRealtimeSettings.DatePickerChange.newBuilder()
+                                .setNewDate(
+                                    GdiRealtimeSettings.Date.newBuilder()
+                                        .setYear(year)
+                                        .setMonth(month)
+                                        .setDay(day),
+                                ),
+                        )
+                    }
                     true
                 }
             }
@@ -667,17 +655,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
                 setOnPreferenceChangeListener { preference, heightValue ->
                     val heightValueInt = heightValue.toString().toInt()
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId)
-                            .setHeightPickerValueChange(
-                                GdiRealtimeSettings.HeightPickerValueChange.newBuilder()
-                                    .setHeightValue(heightValueInt)
-                                    .setMeasurementUnit(heightPickerSettings.measurementUnit),
-                            ),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setHeightPickerValueChange(
+                            GdiRealtimeSettings.HeightPickerValueChange.newBuilder()
+                                .setHeightValue(heightValueInt)
+                                .setMeasurementUnit(heightPickerSettings.measurementUnit),
+                        )
+                    }
                     true
                 }
             }
@@ -705,16 +689,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 isChecked = toggleSettings.toggleValue
                 summary = toggleSettings.subtext.text
                 setOnPreferenceChangeListener { preference, newToggleValue ->
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId)
-                            .setToggleChange(
-                                GdiRealtimeSettings.ToggleChange.newBuilder()
-                                    .setNewToggleValue(newToggleValue as Boolean),
-                            ),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setToggleChange(
+                            GdiRealtimeSettings.ToggleChange.newBuilder()
+                                .setNewToggleValue(newToggleValue as Boolean),
+                        )
+                    }
                     true
                 }
             }
@@ -724,12 +704,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             RowType.SINGLE_LABEL_WITH_ACTION_ICON,
             RowType.ACTION -> Preference(activity).apply {
                 setOnPreferenceClickListener { preference ->
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId)
                     true
                 }
             }
@@ -760,16 +735,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     if (StringUtils.isNullOrEmpty(newEditTextValue.toString())) {
                         return@setOnPreferenceChangeListener true
                     }
-                    preference.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(compositionRow.rowId)
-                            .setEditTextValueChange(
-                                GdiRealtimeSettings.EditTextValueChange.newBuilder()
-                                    .setNewEditTextValue(newEditTextValue.toString()),
-                            ),
-                    )
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setEditTextValueChange(
+                            GdiRealtimeSettings.EditTextValueChange.newBuilder()
+                                .setNewEditTextValue(newEditTextValue.toString()),
+                        )
+                    }
                     true
                 }
             }
@@ -793,46 +764,34 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             if (i > 0) {
                 sortableOptions.add(
                     RunnableListIconItem(activity.getString(R.string.widget_move_up), R.drawable.ic_arrow_upward) {
-                        sortPref.isEnabled = false
-                        sendSettingsChangeRequest(
-                            GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                                .setCompositionId(compositionId)
-                                .setRowId(reorderListItem.rowId)
-                                .setReorderableItemChange(
-                                    GdiRealtimeSettings.ReorderableItemChange.newBuilder()
-                                        .setNewListPosition(i - 1),
-                                ),
-                        )
+                        sortPref.sendSettingsChange(reorderListItem.rowId) {
+                            setReorderableItemChange(
+                                GdiRealtimeSettings.ReorderableItemChange.newBuilder()
+                                    .setNewListPosition(i - 1),
+                            )
+                        }
                     },
                 )
             }
             if (i < listItems.size - 1) {
                 sortableOptions.add(
                     RunnableListIconItem(activity.getString(R.string.widget_move_down), R.drawable.ic_arrow_downward) {
-                        sortPref.isEnabled = false
-                        sendSettingsChangeRequest(
-                            GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                                .setCompositionId(compositionId)
-                                .setRowId(reorderListItem.rowId)
-                                .setReorderableItemChange(
-                                    GdiRealtimeSettings.ReorderableItemChange.newBuilder()
-                                        .setNewListPosition(i + 1),
-                                ),
-                        )
+                        sortPref.sendSettingsChange(reorderListItem.rowId) {
+                            setReorderableItemChange(
+                                GdiRealtimeSettings.ReorderableItemChange.newBuilder()
+                                    .setNewListPosition(i + 1),
+                            )
+                        }
                     },
                 )
             }
             sortableOptions.add(
                 RunnableListIconItem(activity.getString(R.string.appmananger_app_delete), R.drawable.ic_delete) {
-                    sortPref.isEnabled = false
-                    sendSettingsChangeRequest(
-                        GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(compositionId)
-                            .setRowId(reorderListItem.rowId)
-                            .setReorderableItemChange(
-                                GdiRealtimeSettings.ReorderableItemChange.newBuilder().setIsDelete(true),
-                            ),
-                    )
+                    sortPref.sendSettingsChange(reorderListItem.rowId) {
+                        setReorderableItemChange(
+                            GdiRealtimeSettings.ReorderableItemChange.newBuilder().setIsDelete(true),
+                        )
+                    }
                 },
             )
 
@@ -856,7 +815,6 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
     private inner class IntegerPicker(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
-        private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             editText.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
@@ -874,16 +832,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         override fun onPreferenceChange(preference: Preference, newIntegerValue: Any): Boolean {
             val newIntegerValueInt = newIntegerValue.toString().toInt()
-            preference.isEnabled = false
-            sendSettingsChangeRequest(
-                GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                    .setCompositionId(compositionId)
-                    .setRowId(compositionRow.rowId)
-                    .setIntegerPickerChange(
-                        GdiRealtimeSettings.IntegerPickerChange.newBuilder()
-                            .setNewIntegerValue(newIntegerValueInt),
-                    ),
-            )
+            preference.sendSettingsChange(compositionRow.rowId) {
+                setIntegerPickerChange(
+                    GdiRealtimeSettings.IntegerPickerChange.newBuilder()
+                        .setNewIntegerValue(newIntegerValueInt),
+                )
+            }
             return true
         }
 
@@ -900,7 +854,6 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
     private inner class DurationPicker(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
-        private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             editText.inputType = InputType.TYPE_CLASS_NUMBER
@@ -918,16 +871,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         override fun onPreferenceChange(preference: Preference, newSeconds: Any): Boolean {
             val newSecondsInt = newSeconds.toString().toInt()
-            preference.isEnabled = false
-            sendSettingsChangeRequest(
-                GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                    .setCompositionId(compositionId)
-                    .setRowId(compositionRow.rowId)
-                    .setTimePickerChange(
-                        GdiRealtimeSettings.TimePickerChange.newBuilder()
-                            .setNewSeconds(newSecondsInt),
-                    ),
-            )
+            preference.sendSettingsChange(compositionRow.rowId) {
+                setTimePickerChange(
+                    GdiRealtimeSettings.TimePickerChange.newBuilder()
+                        .setNewSeconds(newSecondsInt),
+                )
+            }
             return true
         }
 
@@ -944,7 +893,6 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
     private inner class FloatPicker(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
-        private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             editText.inputType = InputType.TYPE_CLASS_NUMBER or
@@ -964,16 +912,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         override fun onPreferenceChange(preference: Preference, newFloatValue: Any): Boolean {
             val newFloatValueParsed = newFloatValue.toString().toFloat()
-            preference.isEnabled = false
-            sendSettingsChangeRequest(
-                GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                    .setCompositionId(compositionId)
-                    .setRowId(compositionRow.rowId)
-                    .setFloatPickerChange(
-                        GdiRealtimeSettings.FloatPickerChange.newBuilder()
-                            .setNewFloatValue(newFloatValueParsed),
-                    ),
-            )
+            preference.sendSettingsChange(compositionRow.rowId) {
+                setFloatPickerChange(
+                    GdiRealtimeSettings.FloatPickerChange.newBuilder()
+                        .setNewFloatValue(newFloatValueParsed),
+                )
+            }
             return true
         }
 
@@ -1037,6 +981,18 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 0
             }
         }
+    }
+
+    private fun Preference.sendSettingsChange(
+        rowId: Int,
+        configure: GdiRealtimeSettings.SettingsChangeRequest.Builder.() -> Unit = {},
+    ) {
+        isEnabled = false
+        val settingsChangeRequest = GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
+            .setCompositionId(compositionId)
+            .setRowId(rowId)
+            .apply(configure)
+        sendSettingsChangeRequest(settingsChangeRequest)
     }
 
     private fun sendSettingsChangeRequest(settingsChangeRequest: GdiRealtimeSettings.SettingsChangeRequest.Builder) {
