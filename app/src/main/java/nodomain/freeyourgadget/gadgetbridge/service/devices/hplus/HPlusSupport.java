@@ -493,7 +493,7 @@ public class HPlusSupport extends AbstractBTLESingleDeviceSupport {
     public void onFetchRecordedData(int dataTypes) {
 
         if (syncHelper == null) {
-            syncHelper = new HPlusHandlerThread(gbDevice, getContext(), this);
+            syncHelper = new HPlusHandlerThread(getDevice(), getContext(), this);
             syncHelper.start();
         }
 
@@ -656,7 +656,7 @@ public class HPlusSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     public void setUnicodeSupport(boolean support) {
-        HPlusCoordinator.setUnicodeSupport(gbDevice.getAddress(), support);
+        HPlusCoordinator.setUnicodeSupport(getDevice().getAddress(), support);
     }
 
 
@@ -744,11 +744,11 @@ public class HPlusSupport extends AbstractBTLESingleDeviceSupport {
 
             int length = messageBytes.length / 17;
 
-            int linesNumbers = HPlusCoordinator.getNotificationLinesNumber(this.gbDevice.getAddress());
+            int linesNumbers = HPlusCoordinator.getNotificationLinesNumber(getDevice().getAddress());
             length = length > linesNumbers ? linesNumbers : length;
             LOG.info("msglength:" + messageBytes.length + " length:" + length + " linesNumbers:" + linesNumbers);
 
-            if (HPlusCoordinator.getDisplayIncomingMessageIcon(this.gbDevice.getAddress()))
+            if (HPlusCoordinator.getDisplayIncomingMessageIcon(getDevice().getAddress()))
                 builder.write(ctrlCharacteristic,
                         new byte[]{HPlusConstants.CMD_SET_INCOMING_MESSAGE, HPlusConstants.ARG_INCOMING_MESSAGE});
 
@@ -811,7 +811,7 @@ public class HPlusSupport extends AbstractBTLESingleDeviceSupport {
     private byte[] encodeStringToDevice(String s) {
 
         List<Byte> outBytes = new ArrayList<Byte>();
-        boolean unicode = HPlusCoordinator.getUnicodeSupport(this.gbDevice.getAddress());
+        boolean unicode = HPlusCoordinator.getUnicodeSupport(getDevice().getAddress());
         LOG.info("Encode String: Unicode=" + unicode);
 
         if (unicode) {

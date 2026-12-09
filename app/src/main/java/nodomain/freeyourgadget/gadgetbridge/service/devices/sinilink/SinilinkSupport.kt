@@ -252,7 +252,7 @@ class SinilinkSupport : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     override fun onSendConfiguration(config: String) {
-        val prefs = Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address))
+        val prefs = Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().address))
         when (config) {
             SinilinkButton.PREVIOUS.name,
             SinilinkButton.PLAY_PAUSE.name,

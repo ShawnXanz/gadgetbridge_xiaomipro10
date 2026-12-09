@@ -223,7 +223,7 @@ public class ID115Support extends AbstractBTLESingleDeviceSupport {
     }
 
     ID115Support setWrist(TransactionBuilder builder) {
-        String value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION,
+        String value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION,
                 "left");
 
         byte wrist;
@@ -241,7 +241,7 @@ public class ID115Support extends AbstractBTLESingleDeviceSupport {
     }
 
     ID115Support setScreenOrientation(TransactionBuilder builder) {
-        String value = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getString(DeviceSettingsPreferenceConst.PREF_SCREEN_ORIENTATION,
+        String value = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getString(DeviceSettingsPreferenceConst.PREF_SCREEN_ORIENTATION,
                 "horizontal");
 
         byte orientation;

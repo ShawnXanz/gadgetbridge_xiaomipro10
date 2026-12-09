@@ -362,7 +362,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
 // Unfortunately this extra pairing causes problems when bonding is not used/does not work
 // so we only do this when configured to keep data on the device
 
-        Prefs prefs = GBApplication.getDevicePrefs(gbDevice);
+        Prefs prefs = GBApplication.getDevicePrefs(getDevice());
         if (prefs.getBoolean("keep_activity_data_on_device", false)) {
             LOG.info("Attempting to pair MI device...");
             BluetoothGattCharacteristic characteristic = getCharacteristic(MiBandService.UUID_CHARACTERISTIC_PAIR);
@@ -600,7 +600,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
         Calendar now = GregorianCalendar.getInstance();
         Date date = now.getTime();
         LOG.info("Sending current time to Mi Band: " + DateTimeUtils.formatDate(date) + " (" + date.toGMTString() + ")");
-        byte[] nowBytes = MiBandDateConverter.calendarToRawBytes(now, gbDevice.getAddress());
+        byte[] nowBytes = MiBandDateConverter.calendarToRawBytes(now, getDevice().getAddress());
         byte[] time = new byte[]{
                 nowBytes[0],
                 nowBytes[1],
@@ -868,7 +868,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
 
     public void logDate(byte[] value, int status) {
         if (status == BluetoothGatt.GATT_SUCCESS) {
-            GregorianCalendar calendar = MiBandDateConverter.rawBytesToCalendar(value, gbDevice.getAddress());
+            GregorianCalendar calendar = MiBandDateConverter.rawBytesToCalendar(value, getDevice().getAddress());
             LOG.info("Got Mi Band Date: " + DateTimeUtils.formatDateTime(calendar.getTime()));
         } else {
             logMessageContent(value);
@@ -942,7 +942,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
                         Device device = DBHelper.getDevice(getDevice(), session);
                         User user = DBHelper.getUser(session);
                         int ts = (int) (System.currentTimeMillis() / 1000);
-                        MiBandSampleProvider provider = new MiBandSampleProvider(gbDevice, session);
+                        MiBandSampleProvider provider = new MiBandSampleProvider(getDevice(), session);
                         MiBandActivitySample sample = createActivitySample(device, user, ts, provider);
                         sample.setHeartRate(getHeartrateBpm());
                         sample.setRawIntensity(ActivitySample.NOT_MEASURED);
@@ -1058,7 +1058,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
      * @param characteristic
      */
     private void queueAlarm(Alarm alarm, TransactionBuilder builder, BluetoothGattCharacteristic characteristic) {
-        byte[] alarmCalBytes = MiBandDateConverter.calendarToRawBytes(AlarmUtils.toCalendar(alarm), gbDevice.getAddress());
+        byte[] alarmCalBytes = MiBandDateConverter.calendarToRawBytes(AlarmUtils.toCalendar(alarm), getDevice().getAddress());
 
         byte[] alarmMessage = new byte[]{
                 MiBandService.COMMAND_SET_TIMER,
@@ -1096,7 +1096,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
             BatteryInfo info = new BatteryInfo(value);
             batteryCmd.level = ((short) info.getLevelInPercent());
             batteryCmd.state = info.getState();
-            batteryCmd.lastChargeTime = info.getLastChargeTime(gbDevice.getAddress());
+            batteryCmd.lastChargeTime = info.getLastChargeTime(getDevice().getAddress());
             batteryCmd.numCharges = info.getNumCharges();
             handleGBDeviceEvent(batteryCmd);
         }
@@ -1147,7 +1147,7 @@ public class MiBandSupport extends AbstractBTLESingleDeviceSupport {
             TransactionBuilder builder = performInitialized("Send upcoming events");
             BluetoothGattCharacteristic characteristic = getCharacteristic(MiBandService.UUID_CHARACTERISTIC_CONTROL_POINT);
 
-            Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+            Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
             int availableSlots = prefs.getInt(DeviceSettingsPreferenceConst.PREF_RESERVER_ALARMS_CALENDAR, 0);
             if (availableSlots >3) {
                 availableSlots = 3;

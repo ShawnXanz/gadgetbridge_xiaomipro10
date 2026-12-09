@@ -65,7 +65,7 @@ class SennheiserMomentum3Support : AbstractHeadphoneBTBRDeviceSupport(LOG, 1024)
 
     override fun useAutoConnect(): Boolean = false
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         if (!receiverRegistered) {
             val filter = IntentFilter().apply {

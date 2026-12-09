@@ -369,7 +369,7 @@ public class NutSupport extends AbstractBTLESingleDeviceSupport {
                 Map.Entry<BigInteger, BigInteger> key = NutKey.reversePasswordGeneration(
                         challenge,
                         response,
-                        gbDevice.getAddress()
+                        getDevice().getAddress()
                 );
                 if (key == null) {
                     GB.toast("No correct key available for the device", Toast.LENGTH_LONG, GB.ERROR);
@@ -401,7 +401,7 @@ public class NutSupport extends AbstractBTLESingleDeviceSupport {
                 payload[0] = 0x02;
 
                 // Modify the challenge
-                byte[] response = NutKey.passwordGeneration(gbDevice.getAddress(), received, key1, key2);
+                byte[] response = NutKey.passwordGeneration(getDevice().getAddress(), received, key1, key2);
                 System.arraycopy(response, 0, payload, 1, response.length);
 
                 writeCharacteristic("Authentication",

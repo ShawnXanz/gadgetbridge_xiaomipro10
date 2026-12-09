@@ -211,7 +211,7 @@ public class CyclingSensorSupport extends CyclingSensorBaseSupport {
 
         loadConfiguration();
 
-        gbDevice.setFirmwareVersion("1.0.0");
+        getDevice().setFirmwareVersion("1.0.0");
 
         return builder;
     }

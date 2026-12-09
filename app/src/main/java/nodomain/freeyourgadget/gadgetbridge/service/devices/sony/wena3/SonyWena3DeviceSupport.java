@@ -1021,7 +1021,7 @@ public class SonyWena3DeviceSupport extends AbstractBTLESingleDeviceSupport {
 
                 case SonyWena3SettingKeys.SMART_WAKEUP_MARGIN_MINUTES:
                     // Resend alarms
-                    onSetAlarms(new ArrayList<>(DBHelper.getAlarms(gbDevice)));
+                    onSetAlarms(new ArrayList<>(DBHelper.getAlarms(getDevice())));
                     break;
 
                 case DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_NOAUTO:

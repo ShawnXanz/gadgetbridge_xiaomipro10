@@ -92,7 +92,7 @@ class GloryFitSupport : AbstractBTLESingleDeviceSupport(LOG) {
         return true
     }
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         mMediaManager = MediaManager(context)
         mAppNotificationSettingsRepository = AppSpecificNotificationSettingsRepository(gbDevice)
@@ -477,8 +477,8 @@ class GloryFitSupport : AbstractBTLESingleDeviceSupport(LOG) {
     override fun onSetContacts(contacts: ArrayList<out Contact>) {
         // command + count + 0x37 + 0xfb + numberLength + nameLength + 15 + 20
         val minSize = 2 + 1 + 4 + 15 + 20
-        var chunkSize = calcMaxWriteChunk(mtu)
-        if (mtu < minSize) {
+        var chunkSize = calcMaxWriteChunk(MTU)
+        if (MTU < minSize) {
             LOG.warn("MTU is too low - setting contacts might fail")
             chunkSize = 244
         }
@@ -1070,7 +1070,7 @@ class GloryFitSupport : AbstractBTLESingleDeviceSupport(LOG) {
         LOG.debug("Setting user info")
 
         val activityUser = ActivityUser()
-        val devicePrefs = getDevicePrefs()
+        val devicePrefs = devicePrefs
 
         val raiseHandToActivateDisplay = devicePrefs.getBoolean(
             DeviceSettingsPreferenceConst.PREF_LIFTWRIST_NOSHED,
@@ -1171,7 +1171,7 @@ class GloryFitSupport : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun setSedentaryReminder(builder: TransactionBuilder) {
-        val devicePrefs = getDevicePrefs()
+        val devicePrefs = devicePrefs
 
         val enabled = devicePrefs.getBoolean(DeviceSettingsPreferenceConst.PREF_INACTIVITY_ENABLE, false)
         val startTime = devicePrefs.getLocalTime(DeviceSettingsPreferenceConst.PREF_INACTIVITY_START, "06:00")
@@ -1236,7 +1236,7 @@ class GloryFitSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun setUnits(builder: TransactionBuilder) {
         val distanceUnit = GBApplication.getPrefs().distanceUnit
-        val devicePrefs = getDevicePrefs()
+        val devicePrefs = devicePrefs
 
         val timeFormat24h = DeviceSettingsPreferenceConst.PREF_TIMEFORMAT_24H == devicePrefs.timeFormat
 
@@ -1376,7 +1376,7 @@ class GloryFitSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun rearmBatteryStateRequestTimer() {
         mHandler.removeCallbacks(mBatteryStateRequestRunnable)
-        val devicePrefs = getDevicePrefs()
+        val devicePrefs = devicePrefs
         if (devicePrefs.batteryPollingEnabled) {
             LOG.debug("Rearming battery state request timer")
             mHandler.postDelayed(

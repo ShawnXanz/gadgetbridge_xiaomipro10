@@ -149,7 +149,7 @@ public class CasioGB6900DeviceSupport extends CasioSupport {
             return builder;
         }
 
-        String name = gbDevice.getName();
+        String name = getDevice().getName();
 
         if(name.contains("5600B")) {
             mModel = CasioConstants.Model.MODEL_CASIO_5600B;
@@ -297,12 +297,12 @@ public class CasioGB6900DeviceSupport extends CasioSupport {
                 }
                 mHandlerThread = new CasioGB6900HandlerThread(getDevice(), getContext(), this);
                 mHandlerThread.start();
-                gbDevice.setUpdateState(GBDevice.State.INITIALIZED, getContext());
+                getDevice().setUpdateState(GBDevice.State.INITIALIZED, getContext());
                 handled = true;
                 break;
             default:
                 LOG.warn("handleInitResponse: Error initializing device, received unexpected value: " + data);
-                gbDevice.setUpdateState(GBDevice.State.NOT_CONNECTED, getContext());
+                getDevice().setUpdateState(GBDevice.State.NOT_CONNECTED, getContext());
                 handled = true;
                 break;
         }

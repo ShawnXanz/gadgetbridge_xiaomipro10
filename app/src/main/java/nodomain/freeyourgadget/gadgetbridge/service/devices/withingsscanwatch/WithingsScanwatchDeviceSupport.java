@@ -198,7 +198,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
         //
         // Local notifications and HR alert thresholds are still sent here because
         // they are ScanWatch-specific commands that don't exist in the base class.
-        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
         final boolean ecgActivated = prefs.getBoolean(PREF_ECG_ACTIVATED, false);
         final boolean spo2Activated = prefs.getBoolean(PREF_SPO2_ACTIVATED, false);
         final String  spo2Mode  = prefs.getString(PREF_SPO2_MODE,           "on_demand");
@@ -216,7 +216,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
 
     @Override
     protected void addExtraSyncCommandsWhenSkippingFullSync() {
-        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
         final boolean ecgActivated = prefs.getBoolean(PREF_ECG_ACTIVATED, false);
         final boolean spo2Activated = prefs.getBoolean(PREF_SPO2_ACTIVATED, false);
         final String spo2Mode = prefs.getString(PREF_SPO2_MODE, "on_demand");
@@ -239,11 +239,11 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
 
     @Override
     protected WithingsEcgHandler createEcgHandler() {
-        return getScanwatchCoordinator().supportsEcgMeasurement(gbDevice) ? new WithingsEcgHandler(this, gbDevice) : null;
+        return getScanwatchCoordinator().supportsEcgMeasurement(getDevice()) ? new WithingsEcgHandler(this, getDevice()) : null;
     }
 
     private WithingsScanwatchDeviceCoordinator getScanwatchCoordinator() {
-        return (WithingsScanwatchDeviceCoordinator) gbDevice.getDeviceCoordinator();
+        return (WithingsScanwatchDeviceCoordinator) getDevice().getDeviceCoordinator();
     }
 
     @Override
@@ -253,13 +253,13 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
 
     @Override
     protected boolean supportsStoredMeasureSync() {
-        return getScanwatchCoordinator().supportsSpo2(gbDevice)
-                || getScanwatchCoordinator().supportsEcgMeasurement(gbDevice);
+        return getScanwatchCoordinator().supportsSpo2(getDevice())
+                || getScanwatchCoordinator().supportsEcgMeasurement(getDevice());
     }
 
     @Override
     protected boolean supportsSleepBreathingSync() {
-        return getScanwatchCoordinator().supportsRespiratoryScan(gbDevice);
+        return getScanwatchCoordinator().supportsRespiratoryScan(getDevice());
     }
 
     /**
@@ -285,7 +285,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
         // sending only the notification tag bundle can leave ECG/SpO2 features inactive
         // until the next full sync. Re-assert the ScanWatch health tag bundle in the
         // same transaction to keep ECG/SpO2/respiratory/AFib state stable.
-        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
         final boolean ecgActivated = prefs.getBoolean(PREF_ECG_ACTIVATED, false);
         final boolean spo2Activated = prefs.getBoolean(PREF_SPO2_ACTIVATED, false);
         final String spo2Mode = prefs.getString(PREF_SPO2_MODE, "on_demand");
@@ -309,7 +309,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
             return true;
         }
         if (PREF_SHORTCUT_ACTION.equals(config)) {
-            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
             final String val = prefs.getString(PREF_SHORTCUT_ACTION, "0");
             final byte action;
             try {
@@ -319,8 +319,8 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
                 return true;
             }
             if (!isShortcutActionSupported(action,
-                    getScanwatchCoordinator().supportsEcgMeasurement(gbDevice),
-                    getScanwatchCoordinator().supportsSpo2(gbDevice))) {
+                    getScanwatchCoordinator().supportsEcgMeasurement(getDevice()),
+                    getScanwatchCoordinator().supportsSpo2(getDevice()))) {
                 logger.warn("Ignoring unsupported shortcut action: {}", action);
                 return true;
             }
@@ -334,7 +334,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
                 || PREF_SPO2_MODE.equals(config) || PREF_RESPIRATORY_SCAN.equals(config)
                 || PREF_AFIB_DAY_ENABLED.equals(config) || PREF_AFIB_NIGHT_ENABLED.equals(config)
                 || PREF_ACTIVITY_REMINDER.equals(config)) {
-            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
             persistOneWayFeatureActivation(prefs, PREF_ECG_ENABLE, PREF_ECG_ACTIVATED);
             persistOneWayFeatureActivation(prefs, PREF_SPO2_ENABLE, PREF_SPO2_ACTIVATED);
             final boolean ecgActivated = prefs.getBoolean(PREF_ECG_ACTIVATED, false);
@@ -353,7 +353,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
         }
         if (PREF_HR_ALERT_MODE.equals(config) || PREF_HR_ALERT_LOW.equals(config)
                 || PREF_HR_ALERT_HIGH.equals(config)) {
-            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
             final boolean ecgActivated = prefs.getBoolean(PREF_ECG_ACTIVATED, false);
             final boolean spo2Activated = prefs.getBoolean(PREF_SPO2_ACTIVATED, false);
             final String  spo2Mode  = prefs.getString(PREF_SPO2_MODE,           "on_demand");
@@ -370,7 +370,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
             return true;
         }
         if (PREF_QUICKLOOK.equals(config)) {
-            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
             final boolean enabled = prefs.getBoolean(PREF_QUICKLOOK, false);
             final WithingsMessage msg = new WithingsMessage(WithingsMessageType.GLANCE_SET,
                     new GlanceStatus(enabled));
@@ -383,7 +383,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
             return true;
         }
         if (PREF_MOVE_HANDS.equals(config)) {
-            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
             final boolean enabled = prefs.getBoolean(PREF_MOVE_HANDS, false);
             final WithingsMessage msg = new WithingsMessage(WithingsMessageType.SET_TRACKER_MOVE_HANDS,
                     new TrackerMoveHands(enabled));
@@ -392,7 +392,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
             return true;
         }
         if (DeviceSettingsPreferenceConst.PREF_WEARLOCATION.equals(config)) {
-            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+            final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
             final String location = prefs.getString(DeviceSettingsPreferenceConst.PREF_WEARLOCATION, "left");
             final byte pos = "left".equals(location) ? TrackerWearPos.POS_LEFT_WRIST : TrackerWearPos.POS_RIGHT_WRIST;
             final WithingsMessage msg = new WithingsMessage(WithingsMessageType.SET_TRACKER_WEAR_POS,
@@ -409,7 +409,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
      * corresponding {@code CMD_SET_LUMINOSITY_LEVEL} (0x0941) command to the watch.
      */
     private void sendLuminosityLevel() {
-        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
         final boolean autoMode = prefs.getBoolean(PREF_AUTO_BRIGHTNESS, true);
         final byte mode;
         final byte level;
@@ -477,13 +477,13 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
                                        final boolean afibDayEnabled, final boolean afibNightEnabled,
                                        final boolean hrAlertsOn) {
         final WithingsMessage msg = new WithingsMessage(WithingsMessageType.SET_FEATURE_TAGS_DEPRECATED);
-        final SharedPreferences featurePrefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences featurePrefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
         msg.addDataStructure(new FeatureTagsUserId(0));
 
         final WithingsScanwatchDeviceCoordinator coordinator = getScanwatchCoordinator();
-        final boolean ecgSupported = coordinator.supportsEcgMeasurement(gbDevice);
-        final boolean spo2Supported = coordinator.supportsSpo2(gbDevice);
-        final boolean respiratorySupported = coordinator.supportsRespiratoryScan(gbDevice);
+        final boolean ecgSupported = coordinator.supportsEcgMeasurement(getDevice());
+        final boolean spo2Supported = coordinator.supportsSpo2(getDevice());
+        final boolean respiratorySupported = coordinator.supportsRespiratoryScan(getDevice());
         final boolean spo2SleepMode = spo2Supported && spo2Activated && "sleep".equals(spo2Mode);
 
         final boolean respAutomatic = respiratorySupported && "automatic".equals(respiratoryScan);
@@ -744,7 +744,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
 
         try (DBHandler dbHandler = GBApplication.acquireDB()) {
             final AbstractSampleProvider<? extends AbstractWithingsActivitySample> provider =
-                    createSampleProvider(gbDevice, dbHandler.getDaoSession());
+                    createSampleProvider(getDevice(), dbHandler.getDaoSession());
             final List<? extends AbstractWithingsActivitySample> samples =
                     provider.getAllActivitySamples(tsFrom, tsTo);
 
@@ -851,7 +851,7 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
      */
     @Override
     protected void addScreenListCommands() {
-        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress());
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
         final int userId = prefs.getInt(WithingsBaseDeviceSupport.PREF_WITHINGS_USER_ID, 0);
         if (userId <= 0) {
             logger.warn("Skipping SET_SCREEN_LIST: missing confirmed watch userId (value={})", userId);
@@ -870,8 +870,8 @@ public class WithingsScanwatchDeviceSupport extends WithingsBaseDeviceSupport {
         }
 
         enabledScreens = effectiveScreenKeys(enabledScreens,
-                getScanwatchCoordinator().supportsEcgMeasurement(gbDevice),
-                getScanwatchCoordinator().supportsSpo2(gbDevice));
+                getScanwatchCoordinator().supportsEcgMeasurement(getDevice()),
+                getScanwatchCoordinator().supportsSpo2(getDevice()));
 
         // "Watch face (Date)" is always pinned at position 0. Enforce this at send time
         // regardless of what the UI preference contains, so the watch is always consistent

@@ -49,7 +49,7 @@ public abstract class CasioSupport extends AbstractBTLESingleDeviceSupport {
 
     public void setInitialized() {
         mFirstConnect = false;
-        gbDevice.setUpdateState(GBDevice.State.INITIALIZED, getContext());
+        getDevice().setUpdateState(GBDevice.State.INITIALIZED, getContext());
     }
 
     @Override

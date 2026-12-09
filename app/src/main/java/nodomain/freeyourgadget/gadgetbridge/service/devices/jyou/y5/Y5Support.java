@@ -157,7 +157,7 @@ public class Y5Support extends JYouSupport {
                     try (DBHandler handler = GBApplication.acquireDB()) {
                         DaoSession session = handler.getDaoSession();
                         int ts = (int) (System.currentTimeMillis() / 1000);
-                        JYouSampleProvider provider = new JYouSampleProvider(gbDevice, session);
+                        JYouSampleProvider provider = new JYouSampleProvider(getDevice(), session);
                         JYouActivitySample sample = createActivitySample(DBHelper.getDevice(getDevice(), session), DBHelper.getUser(session), ts, provider);
                         sample.setHeartRate(getHeartrateBpm());
                         sample.setRawIntensity(ActivitySample.NOT_MEASURED);

@@ -45,7 +45,7 @@ public class GenericHeadphonesSupport extends AbstractBluetoothDeviceSupport imp
         @Override
         public void onReceive(final Context context, final Intent intent) {
             final BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
-            if (device == null || !gbDevice.getAddress().equalsIgnoreCase(device.getAddress())) {
+            if (device == null || !getDevice().getAddress().equalsIgnoreCase(device.getAddress())) {
                 return;
             }
             setConnectionState(intent.getIntExtra(BluetoothProfile.EXTRA_STATE, BluetoothProfile.STATE_DISCONNECTED));
@@ -53,16 +53,16 @@ public class GenericHeadphonesSupport extends AbstractBluetoothDeviceSupport imp
     };
 
     private BluetoothDevice getHeadphones() {
-        return getBluetoothAdapter().getRemoteDevice(gbDevice.getAddress());
+        return getBluetoothAdapter().getRemoteDevice(getDevice().getAddress());
     }
 
     private void setConnectionState(final int headsetState) {
         if (headsetState == BluetoothProfile.STATE_CONNECTED) {
-            gbDevice.setState(GBDevice.State.INITIALIZED);
+            getDevice().setState(GBDevice.State.INITIALIZED);
         } else {
-            gbDevice.setState(GBDevice.State.WAITING_FOR_RECONNECT);
+            getDevice().setState(GBDevice.State.WAITING_FOR_RECONNECT);
         }
-        gbDevice.sendDeviceUpdateIntent(getContext());
+        getDevice().sendDeviceUpdateIntent(getContext());
     }
 
     @Override
@@ -112,8 +112,8 @@ public class GenericHeadphonesSupport extends AbstractBluetoothDeviceSupport imp
         if (isConnected()) {
             return false;
         }
-        gbDevice.setState(GBDevice.State.CONNECTING);
-        gbDevice.sendDeviceUpdateIntent(getContext(), GBDevice.DeviceUpdateSubject.CONNECTION_STATE);
+        getDevice().setState(GBDevice.State.CONNECTING);
+        getDevice().sendDeviceUpdateIntent(getContext(), GBDevice.DeviceUpdateSubject.CONNECTION_STATE);
 
         final GBDeviceEventVersionInfo versionCmd = new GBDeviceEventVersionInfo();
         versionCmd.fwVersion2 = "N/A";

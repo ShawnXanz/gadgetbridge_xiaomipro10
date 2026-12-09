@@ -164,7 +164,7 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
 
     private fun finishConnection() {
         // Live posture is session-only: a reconnect must never resume this function.
-        getDevicePrefs().getPreferences().edit().putBoolean(PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE, false).apply()
+        devicePrefs.getPreferences().edit().putBoolean(PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE, false).apply()
         lastLivePostureUpdateMs = 0L
 
         // Request battery status
@@ -200,7 +200,7 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
                 updateStandardPostureStatus(STANDARD_POSTURE_STATUS_CANCELLED)
             }
             PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE -> {
-                val livePostureEnabled = getDevicePrefs().getBoolean(PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE, false)
+                val livePostureEnabled = devicePrefs.getBoolean(PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE, false)
                 if (livePostureEnabled) {
                     lastLivePostureUpdateMs = 0L
                 }
@@ -307,7 +307,7 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
                     postureHandler.removeCallbacks(reminderConfigurationWriteRunnable)
                     postureHandler.postDelayed(reminderConfigurationWriteRunnable, DOUBLE_REMINDER_DELAY_MS)
                 } else {
-                    getDevicePrefs().getPreferences().edit()
+                    devicePrefs.getPreferences().edit()
                         .putBoolean(PREF_XIAOMI_HIPEE_P1_LONG_VIBRATION, settings.longVibration)
                         .putString(PREF_XIAOMI_HIPEE_P1_REMINDER_ANGLE, settings.angleDegrees.toString())
                         .putString(PREF_XIAOMI_HIPEE_P1_EXERCISE_REMINDER_ANGLE, settings.exerciseAngleDegrees.toString())
@@ -322,13 +322,13 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
                 if (!enabled) {
                     // The device only reports the enabled flag here. Do not retain a stale
                     // interval when it explicitly reports that the reminder is disabled.
-                    getDevicePrefs().getPreferences().edit()
+                    devicePrefs.getPreferences().edit()
                         .putString(PREF_XIAOMI_HIPEE_P1_DOUBLE_REMINDER_INTERVAL, "0")
                         .apply()
                 }
             }
             0x35.toByte() -> {
-                if (getDevicePrefs().getBoolean(PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE, false)) {
+                if (devicePrefs.getBoolean(PREF_XIAOMI_HIPEE_P1_VIEW_LIVE_POSTURE, false)) {
                     parseLivePosture(payload)?.let { incline ->
                         val now = SystemClock.elapsedRealtime()
                         if (now - lastLivePostureUpdateMs >= LIVE_POSTURE_UPDATE_INTERVAL_MS) {
@@ -362,7 +362,7 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun updateStandardPostureStatus(status: String) {
-        getDevicePrefs().getPreferences().edit()
+        devicePrefs.getPreferences().edit()
             .putString(PREF_XIAOMI_HIPEE_P1_STANDARD_POSTURE_STATUS, status)
             .apply()
     }
@@ -390,16 +390,16 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
     }
 
     private fun writeReminderSettings() {
-        val reminderAngle = getDevicePrefs().getString(PREF_XIAOMI_HIPEE_P1_REMINDER_ANGLE, "10").toIntOrNull()
+        val reminderAngle = devicePrefs.getString(PREF_XIAOMI_HIPEE_P1_REMINDER_ANGLE, "10").toIntOrNull()
             ?.takeIf { it in REMINDER_ANGLES } ?: DEFAULT_REMINDER_ANGLE
-        val reminderDelay = getDevicePrefs().getString(PREF_XIAOMI_HIPEE_P1_DELAY_REMINDER, "3").toIntOrNull()
+        val reminderDelay = devicePrefs.getString(PREF_XIAOMI_HIPEE_P1_DELAY_REMINDER, "3").toIntOrNull()
             ?.takeIf { it in REMINDER_DELAYS } ?: DEFAULT_REMINDER_DELAY
-        val exerciseReminderAngle = getDevicePrefs().getString(PREF_XIAOMI_HIPEE_P1_EXERCISE_REMINDER_ANGLE, "10").toIntOrNull()
+        val exerciseReminderAngle = devicePrefs.getString(PREF_XIAOMI_HIPEE_P1_EXERCISE_REMINDER_ANGLE, "10").toIntOrNull()
             ?.takeIf { it in EXERCISE_REMINDER_ANGLES } ?: DEFAULT_EXERCISE_REMINDER_ANGLE
-        val sedentaryReminderMinutes = getDevicePrefs().getString(PREF_XIAOMI_HIPEE_P1_SEDENTARY_REMINDER, "60").toIntOrNull()
+        val sedentaryReminderMinutes = devicePrefs.getString(PREF_XIAOMI_HIPEE_P1_SEDENTARY_REMINDER, "60").toIntOrNull()
             ?.takeIf { it in SEDENTARY_REMINDER_MINUTES } ?: DEFAULT_SEDENTARY_REMINDER_MINUTES
-        val vibrationDisabled = getDevicePrefs().getBoolean(PREF_VIBRATION_ENABLE, true).not()
-        val longVibration = getDevicePrefs().getBoolean(PREF_XIAOMI_HIPEE_P1_LONG_VIBRATION, false)
+        val vibrationDisabled = devicePrefs.getBoolean(PREF_VIBRATION_ENABLE, true).not()
+        val longVibration = devicePrefs.getBoolean(PREF_XIAOMI_HIPEE_P1_LONG_VIBRATION, false)
         createTransactionBuilder("Set P1 reminder settings")
             .writeLegacy(
                 getCharacteristic(UUID_WRITE),
@@ -420,7 +420,7 @@ class XiaomiHipeeP1Support : AbstractBTLESingleDeviceSupport(LOG) {
      * previous separate boolean only when no interval was persisted, then remove that obsolete key.
      */
     private fun getDoubleReminderIntervalMinutes(): Int {
-        val preferences = getDevicePrefs().getPreferences()
+        val preferences = devicePrefs.getPreferences()
         if (!preferences.contains(PREF_XIAOMI_HIPEE_P1_DOUBLE_REMINDER_INTERVAL)) {
             val migratedInterval = if (preferences.getBoolean(PREF_XIAOMI_HIPEE_P1_DOUBLE_REMINDER, true)) {
                 DEFAULT_DOUBLE_REMINDER_INTERVAL

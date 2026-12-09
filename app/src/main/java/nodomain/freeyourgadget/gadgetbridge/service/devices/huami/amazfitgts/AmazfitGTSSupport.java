@@ -59,7 +59,7 @@ public class AmazfitGTSSupport extends AmazfitBipSupport {
 
     @Override
     public UpdateFirmwareOperation createUpdateFirmwareOperation(Uri uri) {
-        Version version = new Version(gbDevice.getFirmwareVersion());
+        Version version = new Version(getDevice().getFirmwareVersion());
         if (version.compareTo(new Version("0.1.1.16")) >= 0) {
             return new UpdateFirmwareOperation2020(uri, this);
         }
@@ -76,8 +76,8 @@ public class AmazfitGTSSupport extends AmazfitBipSupport {
     @Override
     protected void handleDeviceInfo(nodomain.freeyourgadget.gadgetbridge.service.btle.profiles.deviceinfo.DeviceInfo info) {
         super.handleDeviceInfo(info);
-        if (gbDevice.getFirmwareVersion() != null) {
-            Version version = new Version(gbDevice.getFirmwareVersion());
+        if (getDevice().getFirmwareVersion() != null) {
+            Version version = new Version(getDevice().getFirmwareVersion());
             if (version.compareTo(new Version("0.0.9.00")) > 0) {
                 mActivitySampleSize = 8;
             }

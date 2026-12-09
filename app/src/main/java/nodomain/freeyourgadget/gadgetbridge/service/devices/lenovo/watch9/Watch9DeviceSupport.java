@@ -24,7 +24,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-
+import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -98,7 +98,7 @@ public class Watch9DeviceSupport extends AbstractBTLESingleDeviceSupport {
         addSupportedService(GattService.SERVICE_GATT.uuid);
         addSupportedService(Watch9Constants.UUID_SERVICE_WATCH9);
 
-        LocalBroadcastManager broadcastManager = LocalBroadcastManager.getInstance(getContext());
+        LocalBroadcastManager broadcastManager = LocalBroadcastManager.getInstance(GBApplication.getContext());
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(Watch9Constants.ACTION_CALIBRATION);
         intentFilter.addAction(Watch9Constants.ACTION_CALIBRATION_SEND);

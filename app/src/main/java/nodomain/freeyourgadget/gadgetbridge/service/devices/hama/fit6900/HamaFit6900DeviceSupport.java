@@ -101,7 +101,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
         builder.write(writeCharacteristic, makeSetDoNotDisturbMessage());
         builder.write(writeCharacteristic, makeSetHydrationReminderMessage());
         builder.write(writeCharacteristic, makeSetLiftWristMessage());
-        builder.write(writeCharacteristic, Message.encodeSetAlarms(new ArrayList(DBHelper.getAlarms(gbDevice))));
+        builder.write(writeCharacteristic, Message.encodeSetAlarms(new ArrayList(DBHelper.getAlarms(getDevice()))));
 
         builder.setDeviceState(GBDevice.State.INITIALIZED);
 
@@ -386,7 +386,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private boolean getDevicePrefsNotificationEnabled() {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         return prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_NOTIFICATION_ENABLE, false);
     }
 
@@ -408,7 +408,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private byte[] makeSetSystemDataMessage() {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         final String localeString = prefs.getString(DeviceSettingsPreferenceConst.PREF_LANGUAGE, DeviceSettingsPreferenceConst.PREF_LANGUAGE_AUTO);
 
         String language;
@@ -441,7 +441,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private byte[] makeSetDoNotDisturbMessage() {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
 
         final String enabled = prefs.getString(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_NOAUTO, "off");
         if (!enabled.equals(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_SCHEDULED)) {
@@ -467,7 +467,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private byte[] makeSetAutoHeartRate() {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
 
         final boolean enabled = prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_AUTOHEARTRATE_SWITCH, false);
         if (!enabled) {
@@ -502,7 +502,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private byte[] makeSetHydrationReminderMessage() {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
 
         boolean enabled = prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_HYDRATION_SWITCH, false);
         final String intervalStr = prefs.getString(DeviceSettingsPreferenceConst.PREF_HYDRATION_PERIOD, "60");
@@ -530,7 +530,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private byte[] makeSetLiftWristMessage() {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         final String enabled = prefs.getString(DeviceSettingsPreferenceConst.PREF_ACTIVATE_DISPLAY_ON_LIFT, "off");
 
         final boolean isEnabled = !enabled.equals("off");
@@ -552,7 +552,7 @@ public final class HamaFit6900DeviceSupport extends AbstractBTLESingleDeviceSupp
     }
 
     private void handleCameraRemote(GBDeviceEventCameraRemote.Event eventType) {
-        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        final Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         if (!prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_CAMERA_REMOTE, false))
             return;
 

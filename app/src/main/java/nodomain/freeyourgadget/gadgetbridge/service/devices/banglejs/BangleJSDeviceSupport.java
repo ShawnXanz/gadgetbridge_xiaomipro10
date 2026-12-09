@@ -204,15 +204,16 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
     public BangleJSDeviceSupport() {
         super(LOG);
         addSupportedService(BangleJSConstants.UUID_SERVICE_NORDIC_UART);
-
-        registerLocalIntents();
-        registerGlobalIntents();
     }
 
     @Override
     public void setContext(final GBDevice gbDevice, final BluetoothAdapter btAdapter, final Context context) {
         super.setContext(gbDevice, btAdapter, context);
         this.mediaManager = new MediaManager(context);
+        // Register only after the device is set. The receiver handles ACTION_DEVICE_CHANGED,
+        // which can arrive immediately, and getDevice() throws if called before setContext().
+        registerLocalIntents();
+        registerGlobalIntents();
     }
 
     @Override
@@ -258,7 +259,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
                         String data = String.valueOf(intent.getExtras().get("DATA"));
                         BtLEQueue queue = getQueue();
                         if (queue==null) {
-                            LOG.warn("BANGLEJS_COMMAND_TX received, but getQueue()==null (state=" + gbDevice.getStateString(context) + ")");
+                            LOG.warn("BANGLEJS_COMMAND_TX received, but getQueue()==null (state=" + getDevice().getStateString(context) + ")");
                         } else {
                             try {
                                 TransactionBuilder builder = performInitialized("TX");
@@ -271,13 +272,13 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
                         break;
                     }
                     case GBDevice.ACTION_DEVICE_CHANGED: {
-                        String stateString = (gbDevice!=null ? gbDevice.getStateString(context):"");
+                        String stateString = (getDevice()!=null ? getDevice().getStateString(context):"");
                         if (!stateString.equals(lastStateString)) {
                           lastStateString = stateString;
                           LOG.info("ACTION_DEVICE_CHANGED " + stateString);
                           addReceiveHistory("\n================================================\nACTION_DEVICE_CHANGED "+stateString+" "+(new SimpleDateFormat("yyyy-MM-dd hh:mm:ss", Locale.US)).format(Calendar.getInstance().getTime())+"\n================================================\n");
                         }
-                        if (gbDevice!=null && (gbDevice.getState() == GBDevice.State.NOT_CONNECTED || gbDevice.getState() == GBDevice.State.WAITING_FOR_RECONNECT)) {
+                        if (getDevice()!=null && (getDevice().getState() == GBDevice.State.NOT_CONNECTED || getDevice().getState() == GBDevice.State.WAITING_FOR_RECONNECT)) {
                             stopLocationUpdate();
                         }
                     }
@@ -305,12 +306,12 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
                           Variable: Number, Configure on Import, NOT structured, Value set, Nothing Exported, NOT Same as value
                          */
                         final String address = intent.getStringExtra(IntentApiReceiver.EXTRA_DEVICE);
-                        if (address != null && address.compareToIgnoreCase(gbDevice.getAddress()) != 0) {
+                        if (address != null && address.compareToIgnoreCase(getDevice().getAddress()) != 0) {
                             LOG.debug("ignoring intent {} for {} because this is {}",
-                                    BANGLE_ACTION_UART_TX, address, gbDevice.getAddress());
+                                    BANGLE_ACTION_UART_TX, address, getDevice().getAddress());
                             return;
                         }
-                        final Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+                        final Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
                         if (!devicePrefs.getBoolean(PREF_DEVICE_INTENTS, false)) {
                             LOG.debug("ignoring intent {} for {} because device preference {} is not true",
                                     BANGLE_ACTION_UART_TX, address, PREF_DEVICE_INTENTS);
@@ -343,7 +344,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         LOG.info("Initializing");
 
         if (sleepAsAndroidSender == null) {
-            sleepAsAndroidSender = new SleepAsAndroidSender(gbDevice);
+            sleepAsAndroidSender = new SleepAsAndroidSender(getDevice());
         }
 
         builder.setDeviceState(GBDevice.State.INITIALIZING);
@@ -360,7 +361,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         builder.setCallback(this);
         builder.notify(rxCharacteristic, true);
 
-        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         allowHighMTU = devicePrefs.getBoolean(PREF_ALLOW_HIGH_MTU, true);
 
         if (allowHighMTU) {
@@ -723,7 +724,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         calendar.setTimeInMillis(new Timestamp(alarmTimestamp).getTime());
 
         // Get Alarm in relevant slot
-        nodomain.freeyourgadget.gadgetbridge.entities.Alarm currentAlarm = DBHelper.getAlarms(gbDevice).get(SleepAsAndroidSender.getAlarmSlot());
+        nodomain.freeyourgadget.gadgetbridge.entities.Alarm currentAlarm = DBHelper.getAlarms(getDevice()).get(SleepAsAndroidSender.getAlarmSlot());
         currentAlarm.setRepetition(Alarm.ALARM_ONCE);
         currentAlarm.setHour(calendar.get(Calendar.HOUR_OF_DAY));
         currentAlarm.setMinute(calendar.get(Calendar.MINUTE));
@@ -735,7 +736,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         DBHelper.store(currentAlarm);
 
         // Send alarms to Gadgetbridge
-        this.onSetAlarms(new ArrayList<Alarm>(DBHelper.getAlarms(gbDevice)));
+        this.onSetAlarms(new ArrayList<Alarm>(DBHelper.getAlarms(getDevice())));
 
     }
 
@@ -790,7 +791,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         // Wake the Android device if the setting is toggled on by user.
         // Doesn't work if run after the notification handling below for some reason (which
         // I'd rather do since the screen would only be opened once the content was ready).
-        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         if (devicePrefs.getBoolean(PREF_NOTIFICATION_WAKE_ON_OPEN, false) && response.equals("OPEN")) {
             WakeActivity.start(getContext());
         }
@@ -950,7 +951,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
             return;
         }
 
-        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         if (!devicePrefs.getBoolean(PREF_DEVICE_INTERNET_ACCESS, false)) {
             uartTxJSONError("http", "Internet access not enabled for this watch", id);
             return;
@@ -1039,7 +1040,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         ArrayList<Long> idsDeletedList = new ArrayList<>(ids.length());
         try (DBHandler dbHandler = GBApplication.acquireDB()) {
             DaoSession session = dbHandler.getDaoSession();
-            Long deviceId = DBHelper.getDevice(gbDevice, session).getId();
+            Long deviceId = DBHelper.getDevice(getDevice(), session).getId();
             QueryBuilder<CalendarSyncState> qb = session.getCalendarSyncStateDao().queryBuilder();
             //FIXME just use that and don't query every time?
             List<CalendarSyncState> states = qb.where(
@@ -1087,7 +1088,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
      * Handle "intent" packet: broadcast an Android intent
      */
     private void handleIntent(JSONObject json) throws JSONException {
-        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         if (!devicePrefs.getBoolean(PREF_DEVICE_INTENTS, false)) {
             uartTxJSONError("intent", "Android Intents not enabled, check Gadgetbridge Device Settings", null);
             return;
@@ -1413,7 +1414,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
         txt = txt.replaceAll("…", "...");
         /* If we're not doing conversion, pass this right back (we use the EmojiConverter
         As we would have done if BangleJSCoordinator.supportsUnicodeEmojis had reported false */
-        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         if (!devicePrefs.getBoolean(PREF_BANGLEJS_TEXT_BITMAP, false))
             return EmojiConverter.convertUnicodeEmojiToAscii(txt, GBApplication.getContext());
          // Otherwise split up and check each word
@@ -1628,7 +1629,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
     @Override
     public void onSetCallState(CallSpec callSpec) {
         try {
-            final boolean enableMissedCall = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).getBoolean(PREF_BANGLEJS_NOTIFICATION_MISSED_CALL_ENABLE, false);
+            final boolean enableMissedCall = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()).getBoolean(PREF_BANGLEJS_NOTIFICATION_MISSED_CALL_ENABLE, false);
             switch (callSpec.getCommand()) {
                 case CallSpec.CALL_INCOMING:
                     // possible missed call
@@ -2209,7 +2210,7 @@ public class BangleJSDeviceSupport extends AbstractBTLESingleDeviceSupport {
 
     public Bitmap textToBitmap(String text) {
         Paint paint = new Paint(0); // Paint.ANTI_ALIAS_FLAG not wanted as 1bpp
-        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs devicePrefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         paint.setTextSize(devicePrefs.getInt(PREF_BANGLEJS_TEXT_BITMAP_SIZE, 18));
         paint.setColor(0xFFFFFFFF);
         paint.setTextAlign(Paint.Align.LEFT);

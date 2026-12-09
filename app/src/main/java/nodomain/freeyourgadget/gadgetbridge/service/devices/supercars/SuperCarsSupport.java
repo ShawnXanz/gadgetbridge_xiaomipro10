@@ -64,7 +64,7 @@ public class SuperCarsSupport extends AbstractBTLESingleDeviceSupport {
         getDevice().setFirmwareVersion("N/A");
         getDevice().setFirmwareVersion2("N/A");
         builder.setDeviceState(GBDevice.State.INITIALIZED);
-        LOG.debug("Connected to: " + gbDevice.getName());
+        LOG.debug("Connected to: " + getDevice().getName());
         return builder;
     }
 

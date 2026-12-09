@@ -587,7 +587,7 @@ public class CmfWatchProSupport extends AbstractBTLESingleDeviceSupport implemen
     }
 
     protected CmfWatchProCoordinator getCoordinator() {
-        return (CmfWatchProCoordinator) gbDevice.getDeviceCoordinator();
+        return (CmfWatchProCoordinator) getDevice().getDeviceCoordinator();
     }
 
     @Override

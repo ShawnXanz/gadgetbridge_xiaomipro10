@@ -89,7 +89,7 @@ public class MarstekB2500DeviceSupport extends AbstractBTLESingleDeviceSupport {
                 decodeDischargeIntervalsToPreferences(value);
                 if (!is_initialized) {
                     sendCommand("set time (initial)", encodeSetCurrentTime());
-                    gbDevice.setUpdateState(GBDevice.State.INITIALIZED, getContext());
+                    getDevice().setUpdateState(GBDevice.State.INITIALIZED, getContext());
                     is_initialized = true;
                 }
                 return true;

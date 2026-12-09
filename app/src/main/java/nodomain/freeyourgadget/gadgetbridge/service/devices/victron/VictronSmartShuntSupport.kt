@@ -114,7 +114,7 @@ class VictronSmartShuntSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
                     try {
                         GBApplication.acquireDB().use { db ->
-                            val batteryPowerSampleProvider = BatteryPowerSampleProvider(gbDevice, db.daoSession)
+                            val batteryPowerSampleProvider = BatteryPowerSampleProvider(getDevice(), db.daoSession)
                             val sample = BatteryPowerSample()
                             sample.timestamp = System.currentTimeMillis()
                             sample.batteryIndex = 0
@@ -158,7 +158,7 @@ class VictronSmartShuntSupport : AbstractBTLESingleDeviceSupport(LOG) {
 
                     try {
                         GBApplication.acquireDB().use { db ->
-                            val batteryCurrentSampleProvider = BatteryCurrentSampleProvider(gbDevice, db.daoSession)
+                            val batteryCurrentSampleProvider = BatteryCurrentSampleProvider(getDevice(), db.daoSession)
                             val sample = BatteryCurrentSample()
                             sample.timestamp = System.currentTimeMillis()
                             sample.batteryIndex = 0

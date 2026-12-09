@@ -259,11 +259,11 @@ class XiaomiScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         requestInitialProperties()
         requestRideHistory()
 
-        gbDevice.setUpdateState(GBDevice.State.INITIALIZED, context)
+        getDevice().setUpdateState(GBDevice.State.INITIALIZED, context)
     }
 
     private fun getAuthKey(): ByteArray? {
-        val prefs = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address)
+        val prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().address)
         val raw = prefs?.getString(DeviceSettingsPreferenceConst.PREF_AUTH_KEY, "")?.trim() ?: return null
         val hex = if (raw.startsWith("0x")) raw.substring(2) else raw
         if (hex.length != 64) {
@@ -574,7 +574,7 @@ class XiaomiScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         try {
             GBApplication.acquireDB().use { db ->
                 for ((sink, value) in pending) {
-                    sink.persist(gbDevice, db.daoSession, context, timestamp, value)
+                    sink.persist(getDevice(), db.daoSession, context, timestamp, value)
                 }
             }
         } catch (e: Exception) {
@@ -614,7 +614,7 @@ class XiaomiScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
         try {
             GBApplication.acquireDB().use { db ->
                 val daoSession = db.daoSession
-                val device = DBHelper.getDevice(gbDevice, daoSession)
+                val device = DBHelper.getDevice(getDevice(), daoSession)
                 val user = DBHelper.getUser(daoSession)
                 val summaryDao = daoSession.baseActivitySummaryDao
 
@@ -702,7 +702,7 @@ class XiaomiScooterSupport : AbstractBTLESingleDeviceSupport(LOG) {
     override fun onSendConfiguration(config: String) {
         val mapping = XiaomiScooterProperties.SETTINGS_BY_PREF_KEY[config]
         if (mapping != null) {
-            val prefs = Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.address))
+            val prefs = Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().address))
             val data = mapping.encode(prefs)
             enqueueMessage(
                 XiaomiScooterProtocol.encodeSet(

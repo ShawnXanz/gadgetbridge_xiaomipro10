@@ -38,7 +38,7 @@ public class AmazfitGTRSupport extends AmazfitGTSSupport {
 
     @Override
     public UpdateFirmwareOperation createUpdateFirmwareOperation(Uri uri) {
-        Version version = new Version(gbDevice.getFirmwareVersion());
+        Version version = new Version(getDevice().getFirmwareVersion());
         if ((!isCH(version) && (version.compareTo(new Version("1.3.7.16")) >= 0)) || (version.compareTo(new Version("1.7.0.10")) >= 0)) {
             return new UpdateFirmwareOperation2020(uri, this);
         }
@@ -49,8 +49,8 @@ public class AmazfitGTRSupport extends AmazfitGTSSupport {
     @Override
     protected void handleDeviceInfo(nodomain.freeyourgadget.gadgetbridge.service.btle.profiles.deviceinfo.DeviceInfo info) {
         super.handleDeviceInfo(info);
-        if (gbDevice.getFirmwareVersion() != null) {
-            Version version = new Version(gbDevice.getFirmwareVersion());
+        if (getDevice().getFirmwareVersion() != null) {
+            Version version = new Version(getDevice().getFirmwareVersion());
             if (version.compareTo(new Version("1.3.5.79")) >= 0 || // For GTR 47mm
                     (!is47mm(version) && version.compareTo(new Version("0.1.1.15")) >= 0)) { // for GTR 32mm with a different version scheme
                 mActivitySampleSize = 8;

@@ -42,8 +42,8 @@ import nodomain.freeyourgadget.gadgetbridge.activities.maps.MapsSettingsFragment
 import nodomain.freeyourgadget.gadgetbridge.databinding.ActivitySendWaypointBinding
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.DistanceUnit
-import nodomain.freeyourgadget.gadgetbridge.service.AbstractDeviceSupport.BUNDLE_EXTRA_INSTALL_BYTES
-import nodomain.freeyourgadget.gadgetbridge.service.AbstractDeviceSupport.BUNDLE_EXTRA_INSTALL_TASK_NAME
+import nodomain.freeyourgadget.gadgetbridge.service.AbstractDeviceSupport.Companion.BUNDLE_EXTRA_INSTALL_BYTES
+import nodomain.freeyourgadget.gadgetbridge.service.AbstractDeviceSupport.Companion.BUNDLE_EXTRA_INSTALL_TASK_NAME
 import nodomain.freeyourgadget.gadgetbridge.util.GB
 import nodomain.freeyourgadget.gadgetbridge.util.WaypointHelper
 import nodomain.freeyourgadget.gadgetbridge.util.kotlin.getParcelableCompat

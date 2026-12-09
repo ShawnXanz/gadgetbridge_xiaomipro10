@@ -365,7 +365,7 @@ public class YawellRingDeviceSupport extends AbstractBTLESingleDeviceSupport {
                             daysAgo++;
                             fetchHistoryHRV();
                         } else {
-                            if (getDevice().getDeviceCoordinator().supportsTemperatureMeasurement(gbDevice)) {
+                            if (getDevice().getDeviceCoordinator().supportsTemperatureMeasurement(getDevice())) {
                                 fetchTemperature();
                             } else {
                                 fetchRecordedDataFinished();
@@ -788,7 +788,7 @@ public class YawellRingDeviceSupport extends AbstractBTLESingleDeviceSupport {
     private void handleButtonEvent() {
 
         // If disabled we return from function immediately
-        Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         if (!prefs.getBoolean(YawellRingConstants.PREF_BUTTON_ACTION_ENABLE, false)) {
             return;
         }
@@ -895,7 +895,7 @@ public class YawellRingDeviceSupport extends AbstractBTLESingleDeviceSupport {
     }
 
     private void sendSystemBroadcastWithButtonId() {
-        Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()));
+        Prefs prefs = new Prefs(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
         String requiredButtonPressMessage = prefs.getString(YawellRingConstants.PREF_BUTTON_ACTION_BROADCAST,
                 this.getContext().getString(R.string.mi2_prefs_button_press_broadcast_default_value));
         Intent in = new Intent();

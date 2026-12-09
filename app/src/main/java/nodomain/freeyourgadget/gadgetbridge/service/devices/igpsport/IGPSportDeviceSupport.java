@@ -368,8 +368,8 @@ public class IGPSportDeviceSupport extends AbstractBTLESingleDeviceSupport {
                         final String resultMessage = result == 0 ? getContext().getString(R.string.route_upload_completed) : getContext().getString(R.string.route_upload_failed);
                         GB.updateInstallNotification(resultMessage, false, 100, getContext());
 
-                        gbDevice.unsetBusyTask();
-                        gbDevice.sendDeviceUpdateIntent(getContext());
+                        getDevice().unsetBusyTask();
+                        getDevice().sendDeviceUpdateIntent(getContext());
                         final LocalBroadcastManager broadcastManager = LocalBroadcastManager.getInstance(GBApplication.getContext());
                         broadcastManager.sendBroadcast(new Intent(GB.ACTION_SET_INFO_TEXT).putExtra(GB.DISPLAY_MESSAGE_MESSAGE, ""));
                         broadcastManager.sendBroadcast(new Intent(GB.ACTION_SET_PROGRESS_TEXT).putExtra(GB.DISPLAY_MESSAGE_MESSAGE, resultMessage));
@@ -462,12 +462,12 @@ public class IGPSportDeviceSupport extends AbstractBTLESingleDeviceSupport {
     public void handleFactoryData(byte[] data) throws InvalidProtocolBufferException {
         Factory.factory_msg factoryMsg = Factory.factory_msg.parseFrom(data);
         if (factoryMsg.hasBattaryMsg()) {
-            gbDevice.setBatteryLevel(factoryMsg.getBattaryMsg().getPowerPercent(), 0);
+            getDevice().setBatteryLevel(factoryMsg.getBattaryMsg().getPowerPercent(), 0);
         }
         if (factoryMsg.getFactorySnMsgList().size() > 0) {
             // save serial to volatile address now, need to find way to use it as identifier in database
             // instead of MAc, because MAC changes on rebind for this devices
-            gbDevice.setVolatileAddress(factoryMsg.getFactorySnMsg(0).getSn());
+            getDevice().setVolatileAddress(factoryMsg.getFactorySnMsg(0).getSn());
         }
     }
 
@@ -476,7 +476,7 @@ public class IGPSportDeviceSupport extends AbstractBTLESingleDeviceSupport {
         if (firmwareMsg.hasFirmwareDataMsg()) {
             Firmware.firmware_data_message fwDataMsg = firmwareMsg.getFirmwareDataMsg();
             if (fwDataMsg.hasBleBootFirmwareVer()) {
-                gbDevice.setFirmwareVersion2(String.valueOf(fwDataMsg.getBleBootFirmwareVer()));
+                getDevice().setFirmwareVersion2(String.valueOf(fwDataMsg.getBleBootFirmwareVer()));
             }
         }
     }

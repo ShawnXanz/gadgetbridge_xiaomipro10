@@ -43,7 +43,7 @@ open class TestDeviceSupport : AbstractBluetoothDeviceSupport() {
     private val handler = Handler(Looper.getMainLooper())
     private var gallerySource: TestGallerySource? = null
 
-    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter, context: Context) {
+    override fun setContext(gbDevice: GBDevice, btAdapter: BluetoothAdapter?, context: Context) {
         super.setContext(gbDevice, btAdapter, context)
         progressNotification = GBProgressNotification(context, GB.NOTIFICATION_CHANNEL_ID_TRANSFER)
     }
@@ -144,7 +144,7 @@ open class TestDeviceSupport : AbstractBluetoothDeviceSupport() {
         CatimaManager.notifySynced(context, device, true)
     }
 
-    protected val coordinator: TestDeviceCoordinator
+    protected override val coordinator: TestDeviceCoordinator
         get() = device.deviceCoordinator as TestDeviceCoordinator
 
     companion object {

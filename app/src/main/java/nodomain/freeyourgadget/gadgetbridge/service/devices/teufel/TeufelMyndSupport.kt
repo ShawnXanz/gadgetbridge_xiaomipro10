@@ -540,8 +540,8 @@ class TeufelMyndSupport : AbstractHeadphoneBTBRDeviceSupport(LOG, MAX_MTU) {
         }
         LOG.debug("No more commands in queue")
 
-        if (gbDevice.state == GBDevice.State.INITIALIZING) {
-            gbDevice.setUpdateState(GBDevice.State.INITIALIZED, context)
+        if (getDevice().state == GBDevice.State.INITIALIZING) {
+            getDevice().setUpdateState(GBDevice.State.INITIALIZED, context)
         }
     }
 
