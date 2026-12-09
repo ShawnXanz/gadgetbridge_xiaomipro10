@@ -48,6 +48,11 @@ import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.RunnableListIconItem
 import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiDataTypes
 import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings
+import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings.Icon
+import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings.LinkOptions.ExternalLinkDestination
+import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings.LinkOptions.LinkType
+import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings.RowType
+import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings.RowValue.ViewState
 import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiSmartProto.Smart
 import nodomain.freeyourgadget.gadgetbridge.util.GB
 import nodomain.freeyourgadget.gadgetbridge.util.Prefs
@@ -249,7 +254,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         for (compositionRow in composition.rowsList) {
             val rowValue = rowValueById[compositionRow.rowId]
-            if (!compositionRow.hasLinkOptions() && compositionRow.type.name == "REORDER_ITEM") {
+            if (!compositionRow.hasLinkOptions() && compositionRow.type == RowType.REORDER_ITEM) {
                 addReorderPreferences(activity, prefScreen, compositionRow)
                 continue
             }
@@ -261,8 +266,8 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             if (StringUtils.isNullOrEmpty(pref.title)
-                && compositionRow.type.name != "TEXT"
-                && compositionRow.type.name != "SPACER"
+                && compositionRow.type != RowType.TEXT
+                && compositionRow.type != RowType.SPACER
             ) {
                 pref.title = if (!StringUtils.isEmpty(compositionRow.title.text)) {
                     compositionRow.title.text
@@ -287,9 +292,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             if (rowValue != null && rowValue.hasViewState()) {
-                when (rowValue.viewState.name) {
-                    "HIDDEN" -> pref.isVisible = false
-                    "DISABLED" -> pref.isEnabled = false
+                when (rowValue.viewState) {
+                    ViewState.HIDDEN -> pref.isVisible = false
+                    ViewState.DISABLED -> pref.isEnabled = false
                     else -> LOG.warn("Unknown state value {}", rowValue.viewState)
                 }
             }
@@ -361,8 +366,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
             var supported = true
             if (menuItemDefinition.hasLinkOptions()) {
-                when (menuItemDefinition.linkOptions.linkType.name) {
-                    "INTERNAL", "INTERNAL_REINSTANTIATE" -> menuItem.setOnMenuItemClickListener {
+                when (menuItemDefinition.linkOptions.linkType) {
+                    LinkType.INTERNAL,
+                    LinkType.INTERNAL_REINSTANTIATE -> menuItem.setOnMenuItemClickListener {
                         val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java)
                         newIntent.putExtra(GBDevice.EXTRA_DEVICE, currentDevice)
                         newIntent.putExtra(
@@ -392,39 +398,47 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
     private fun isSupported(compositionRow: GdiRealtimeSettings.CompositionRow): Boolean {
         if (!compositionRow.hasLinkOptions()) {
-            return compositionRow.type.name in setOf(
-                "TEXT",
-                "HEADER",
-                "SPACER",
-                "TOGGLE",
-                "SINGLE_LABEL",
-                "DOUBLE_LABEL",
-                "SINGLE_LABEL_WITH_ACTION_ICON",
-                "ACTION",
-                "DEVICE_VIEW",
-                "FEATURE_SETUP",
-                "FIND_MY_DEVICE",
-                "PREFERRED_ACTIVITY_TRACKER",
-                "HELP_AND_INFO",
-                "AVAILABLE_ACCESSORIES",
-                "REORDER_ITEM",
-                "EDIT_TEXT",
+            return compositionRow.type in setOf(
+                RowType.TEXT,
+                RowType.HEADER,
+                RowType.SPACER,
+                RowType.TOGGLE,
+                RowType.SINGLE_LABEL,
+                RowType.DOUBLE_LABEL,
+                RowType.SINGLE_LABEL_WITH_ACTION_ICON,
+                RowType.ACTION,
+                RowType.DEVICE_VIEW,
+                RowType.FEATURE_SETUP,
+                RowType.FIND_MY_DEVICE,
+                RowType.PREFERRED_ACTIVITY_TRACKER,
+                RowType.HELP_AND_INFO,
+                RowType.AVAILABLE_ACCESSORIES,
+                RowType.REORDER_ITEM,
+                RowType.EDIT_TEXT,
             )
         }
 
         val linkOptions = compositionRow.linkOptions
-        return when (linkOptions.linkType.name) {
-            "INTERNAL", "INTERNAL_REINSTANTIATE", "SELECTION", "TOD_PICKER",
-            "INTEGER_PICKER", "FLOAT_PICKER", "TIME_PICKER", "DEVICE_ONLY",
-            "DATE_PICKER", "CIQ_LINK", "HEIGHT_PICKER" -> true
+        return when (linkOptions.linkType) {
+            LinkType.INTERNAL,
+            LinkType.INTERNAL_REINSTANTIATE,
+            LinkType.SELECTION,
+            LinkType.TOD_PICKER,
+            LinkType.INTEGER_PICKER,
+            LinkType.FLOAT_PICKER,
+            LinkType.TIME_PICKER,
+            LinkType.DEVICE_ONLY,
+            LinkType.DATE_PICKER,
+            LinkType.CIQ_LINK,
+            LinkType.HEIGHT_PICKER -> true
 
-            "EXTERNAL" -> linkOptions.destPage.name in setOf(
-                "GARMIN_PAY_SETUP",
-                "TEXT_RESPONSE_SETUP",
-                "MUSIC_PROVIDERS",
-                "SOLAR_INTENSITY",
-                "ECG_SETUP",
-                "ECG_FEATURE",
+            LinkType.EXTERNAL -> linkOptions.destPage in setOf(
+                ExternalLinkDestination.GARMIN_PAY_SETUP,
+                ExternalLinkDestination.TEXT_RESPONSE_SETUP,
+                ExternalLinkDestination.MUSIC_PROVIDERS,
+                ExternalLinkDestination.SOLAR_INTENSITY,
+                ExternalLinkDestination.ECG_SETUP,
+                ExternalLinkDestination.ECG_FEATURE,
             )
 
             else -> false
@@ -437,8 +451,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         rowValue: GdiRealtimeSettings.RowValue?,
     ): Preference {
         val linkOptions = compositionRow.linkOptions
-        return when (linkOptions.linkType.name) {
-            "INTERNAL", "INTERNAL_REINSTANTIATE" -> Preference(activity).apply {
+        return when (linkOptions.linkType) {
+            LinkType.INTERNAL,
+            LinkType.INTERNAL_REINSTANTIATE -> Preference(activity).apply {
                 setOnPreferenceClickListener {
                     val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java)
                     newIntent.putExtra(GBDevice.EXTRA_DEVICE, requireNotNull(device))
@@ -451,15 +466,15 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "SELECTION" -> ListPreference(activity).apply {
+            LinkType.SELECTION -> ListPreference(activity).apply {
                 var header: String? = null
                 val labels = ArrayList<CharSequence>()
                 val keys = ArrayList<CharSequence>()
                 var optionIndex = 0
                 for (selectionItem in linkOptions.selectionOptions.rowsList) {
-                    if (selectionItem.hasType() && selectionItem.type.name == "HEADER") {
+                    if (selectionItem.hasType() && selectionItem.type == RowType.HEADER) {
                         header = selectionItem.title.text
-                    } else if (selectionItem.hasType() && selectionItem.type.name == "SPACER") {
+                    } else if (selectionItem.hasType() && selectionItem.type == RowType.SPACER) {
                         // skip
                     } else {
                         var label = selectionItem.title.text
@@ -512,13 +527,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "TOD_PICKER" -> XTimePreference(activity, null).apply {
+            LinkType.TOD_PICKER -> XTimePreference(activity, null).apply {
                 val todPickerSettings = requireNotNull(rowValue).doubleLabelSettings.todPickerSettings
                 setValue(todPickerSettings.seconds / 3600, (todPickerSettings.seconds % 3600) / 60)
                 if (todPickerSettings.hasTimeFormat()) {
-                    when (todPickerSettings.timeFormat.name) {
-                        "TWELVE_HOUR" -> setFormat(XTimePreference.Format.FORMAT_12H)
-                        "TWENTY_FOUR_HOUR" -> setFormat(XTimePreference.Format.FORMAT_24H)
+                    when (todPickerSettings.timeFormat) {
+                        GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWELVE_HOUR -> setFormat(XTimePreference.Format.FORMAT_12H)
+                        GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWENTY_FOUR_HOUR -> setFormat(XTimePreference.Format.FORMAT_24H)
                     }
                 }
                 summary = requireNotNull(rowValue).doubleLabelSettings.datePickerSettings.formattedValue.text
@@ -541,17 +556,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "INTEGER_PICKER" -> IntegerPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
-            "FLOAT_PICKER" -> FloatPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
-            "TIME_PICKER" -> DurationPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
-            "EXTERNAL" -> {
-                val supported = linkOptions.destPage.name in setOf(
-                    "GARMIN_PAY_SETUP",
-                    "TEXT_RESPONSE_SETUP",
-                    "MUSIC_PROVIDERS",
-                    "SOLAR_INTENSITY",
-                    "ECG_SETUP",
-                    "ECG_FEATURE",
+            LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
+            LinkType.FLOAT_PICKER -> FloatPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
+            LinkType.TIME_PICKER -> DurationPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
+            LinkType.EXTERNAL -> {
+                val supported = linkOptions.destPage in setOf(
+                    ExternalLinkDestination.GARMIN_PAY_SETUP,
+                    ExternalLinkDestination.TEXT_RESPONSE_SETUP,
+                    ExternalLinkDestination.MUSIC_PROVIDERS,
+                    ExternalLinkDestination.SOLAR_INTENSITY,
+                    ExternalLinkDestination.ECG_SETUP,
+                    ExternalLinkDestination.ECG_FEATURE,
                 )
                 if (supported) {
                     Preference(activity).apply {
@@ -565,13 +580,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "DEVICE_ONLY" -> Preference(activity).apply {
+            LinkType.DEVICE_ONLY -> Preference(activity).apply {
                 isVisible = GBApplication.getDevicePrefs(requireNotNull(device))
                     .getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
                 isEnabled = false
             }
 
-            "DATE_PICKER" -> XDatePreference(activity, null).apply {
+            LinkType.DATE_PICKER -> XDatePreference(activity, null).apply {
                 val datePickerSettings = requireNotNull(rowValue).doubleLabelSettings.datePickerSettings
                 setValue(
                     datePickerSettings.selectedDate.year,
@@ -622,13 +637,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "CIQ_LINK" -> Preference(activity).apply {
+            LinkType.CIQ_LINK -> Preference(activity).apply {
                 isVisible = GBApplication.getDevicePrefs(requireNotNull(device))
                     .getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
                 isEnabled = false
             }
 
-            "HEIGHT_PICKER" -> EditTextPreference(activity).apply {
+            LinkType.HEIGHT_PICKER -> EditTextPreference(activity).apply {
                 val heightPickerSettings = requireNotNull(rowValue).doubleLabelSettings.heightPickerSettings
                 text = heightPickerSettings.heightValue.toString()
                 summary = heightPickerSettings.formattedValue.text
@@ -674,11 +689,11 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         rowValue: GdiRealtimeSettings.RowValue?,
         debug: Boolean,
     ): Preference {
-        return when (compositionRow.type.name) {
-            "TEXT" -> Preference(activity).apply { summary = compositionRow.title.text }
-            "HEADER" -> PreferenceCategory(activity)
-            "SPACER" -> PreferenceCategory(activity).apply { title = "" }
-            "TOGGLE" -> SwitchPreferenceCompat(activity).apply {
+        return when (compositionRow.type) {
+            RowType.TEXT -> Preference(activity).apply { summary = compositionRow.title.text }
+            RowType.HEADER -> PreferenceCategory(activity)
+            RowType.SPACER -> PreferenceCategory(activity).apply { title = "" }
+            RowType.TOGGLE -> SwitchPreferenceCompat(activity).apply {
                 setLayoutResource(R.layout.preference_checkbox)
                 val toggleSettings = requireNotNull(rowValue).toggleSettings
                 isChecked = toggleSettings.toggleValue
@@ -698,8 +713,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "SINGLE_LABEL", "DOUBLE_LABEL" -> Preference(activity)
-            "SINGLE_LABEL_WITH_ACTION_ICON", "ACTION" -> Preference(activity).apply {
+            RowType.SINGLE_LABEL,
+            RowType.DOUBLE_LABEL -> Preference(activity)
+            RowType.SINGLE_LABEL_WITH_ACTION_ICON,
+            RowType.ACTION -> Preference(activity).apply {
                 setOnPreferenceClickListener { preference ->
                     preference.isEnabled = false
                     sendSettingsChangeRequest(
@@ -711,13 +728,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "DEVICE_VIEW", "FEATURE_SETUP", "FIND_MY_DEVICE", "PREFERRED_ACTIVITY_TRACKER",
-            "HELP_AND_INFO", "AVAILABLE_ACCESSORIES" -> Preference(activity).apply {
+            RowType.DEVICE_VIEW,
+            RowType.FEATURE_SETUP,
+            RowType.FIND_MY_DEVICE,
+            RowType.PREFERRED_ACTIVITY_TRACKER,
+            RowType.HELP_AND_INFO,
+            RowType.AVAILABLE_ACCESSORIES -> Preference(activity).apply {
                 isVisible = debug
                 isEnabled = false
             }
 
-            "EDIT_TEXT" -> EditTextPreference(activity).apply {
+            RowType.EDIT_TEXT -> EditTextPreference(activity).apply {
                 setOnBindEditTextListener { editText ->
                     val editTextOptions = compositionRow.editTextOptions
                     if (editTextOptions.hasEditTextProperties()
@@ -965,41 +986,44 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             return 0
         }
 
-        return when (compositionRow.icon.name) {
-            "GARMIN_PAY" -> R.drawable.ic_credit_card
-            "TEXT_RESPONSES" -> R.drawable.ic_reply
-            "WATCH_FACE" -> R.drawable.ic_access_time
-            "WIDGETS" -> R.drawable.ic_widgets
-            "CONTROLS" -> R.drawable.ic_menu
-            "ACTIVITIES_AND_APPS" -> R.drawable.ic_activity_unknown_small
-            "SHORTCUT" -> R.drawable.ic_shortcut
-            "NOTIFICATIONS_AND_ALERTS" -> R.drawable.ic_notifications
-            "WRIST_HR" -> R.drawable.ic_heartrate
-            "ALARMS" -> R.drawable.ic_access_alarms
-            "SENSORS_AND_ACCESSORIES", "WATCH_SENSORS" -> R.drawable.ic_sensor_calibration
-            "ACCESSORIES", "CONNECTIVITY" -> R.drawable.ic_bluetooth_searching
-            "MAP" -> R.drawable.ic_map
-            "MUSIC" -> R.drawable.ic_music_note
-            "PHONE" -> R.drawable.ic_phone
-            "AUDIO_PROMPTS", "SOUND_AND_VIB" -> R.drawable.ic_volume_up
-            "DISPLAY_AND_BRIGHTNESS" -> R.drawable.ic_wb_sunny
-            "FOCUS_MODES" -> R.drawable.ic_focus
-            "USER_PROFILE" -> R.drawable.ic_person
-            "SAFETY" -> R.drawable.ic_emergency
-            "ACTIVITY_TRACKING" -> R.drawable.ic_activity_unknown_small
-            "NAVIGATION" -> R.drawable.ic_navigation
-            "POWER_SETTINGS" -> R.drawable.ic_battery
-            "SYSTEM_SETTINGS" -> R.drawable.ic_settings
-            "SOLAR_OPTIONS" -> R.drawable.ic_wb_sunny
-            "APPEARANCE" -> R.drawable.ic_paint
-            "HEALTH_AND_WELLNESS" -> R.drawable.ic_health
-            "ACCESSIBILITY" -> R.drawable.ic_accessibility_new
-            "ADD_ACTION" -> R.drawable.ic_add_gray
-            "DELETE_ACTION" -> R.drawable.ic_remove
-            "INREACH_TRACKING" -> R.drawable.ic_share_location
-            "INREACH_REMOTE" -> R.drawable.ic_settings_remote
-            "SOUND_SETTINGS" -> R.drawable.ic_notifications_active
-            "DISPLAY" -> R.drawable.ic_device_display
+        return when (compositionRow.icon) {
+            Icon.GARMIN_PAY -> R.drawable.ic_credit_card
+            Icon.TEXT_RESPONSES -> R.drawable.ic_reply
+            Icon.WATCH_FACE -> R.drawable.ic_access_time
+            Icon.WIDGETS -> R.drawable.ic_widgets
+            Icon.CONTROLS -> R.drawable.ic_menu
+            Icon.ACTIVITIES_AND_APPS -> R.drawable.ic_activity_unknown_small
+            Icon.SHORTCUT -> R.drawable.ic_shortcut
+            Icon.NOTIFICATIONS_AND_ALERTS -> R.drawable.ic_notifications
+            Icon.WRIST_HR -> R.drawable.ic_heartrate
+            Icon.ALARMS -> R.drawable.ic_access_alarms
+            Icon.SENSORS_AND_ACCESSORIES,
+            Icon.WATCH_SENSORS -> R.drawable.ic_sensor_calibration
+            Icon.ACCESSORIES,
+            Icon.CONNECTIVITY -> R.drawable.ic_bluetooth_searching
+            Icon.MAP -> R.drawable.ic_map
+            Icon.MUSIC -> R.drawable.ic_music_note
+            Icon.PHONE -> R.drawable.ic_phone
+            Icon.AUDIO_PROMPTS,
+            Icon.SOUND_AND_VIB -> R.drawable.ic_volume_up
+            Icon.DISPLAY_AND_BRIGHTNESS -> R.drawable.ic_wb_sunny
+            Icon.FOCUS_MODES -> R.drawable.ic_focus
+            Icon.USER_PROFILE -> R.drawable.ic_person
+            Icon.SAFETY -> R.drawable.ic_emergency
+            Icon.ACTIVITY_TRACKING -> R.drawable.ic_activity_unknown_small
+            Icon.NAVIGATION -> R.drawable.ic_navigation
+            Icon.POWER_SETTINGS -> R.drawable.ic_battery
+            Icon.SYSTEM_SETTINGS -> R.drawable.ic_settings
+            Icon.SOLAR_OPTIONS -> R.drawable.ic_wb_sunny
+            Icon.APPEARANCE -> R.drawable.ic_paint
+            Icon.HEALTH_AND_WELLNESS -> R.drawable.ic_health
+            Icon.ACCESSIBILITY -> R.drawable.ic_accessibility_new
+            Icon.ADD_ACTION -> R.drawable.ic_add_gray
+            Icon.DELETE_ACTION -> R.drawable.ic_remove
+            Icon.INREACH_TRACKING -> R.drawable.ic_share_location
+            Icon.INREACH_REMOTE -> R.drawable.ic_settings_remote
+            Icon.SOUND_SETTINGS -> R.drawable.ic_notifications_active
+            Icon.DISPLAY -> R.drawable.ic_device_display
             else -> {
                 LOG.info("no icon mapping found for: {}", compositionRow.icon)
                 0
