@@ -536,7 +536,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                         GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWENTY_FOUR_HOUR -> setFormat(XTimePreference.Format.FORMAT_24H)
                     }
                 }
-                summary = requireNotNull(rowValue).doubleLabelSettings.datePickerSettings.formattedValue.text
+                summary = todPickerSettings.formattedValue.text
                 setOnPreferenceChangeListener { preference, newSeconds ->
                     val pieces = newSeconds.toString().split(":")
                     val hour = pieces[0].toInt()
