@@ -462,6 +462,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             LinkType.FLOAT_PICKER -> FloatPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.HEIGHT_PICKER -> HeightPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.SELECTION -> SelectionPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.TOD_PICKER -> TodPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
@@ -475,63 +476,6 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                         linkOptions.destCompositionId,
                     )
                     activity.startActivityForResult(newIntent, 0)
-                    true
-                }
-            }
-
-            LinkType.SELECTION -> ListPreference(activity).apply {
-                var header: String? = null
-                val labels = ArrayList<CharSequence>()
-                val keys = ArrayList<CharSequence>()
-                var optionIndex = 0
-                for (selectionItem in linkOptions.selectionOptions.rowsList) {
-                    if (selectionItem.hasType() && selectionItem.type == RowType.HEADER) {
-                        header = selectionItem.title.text
-                    } else if (selectionItem.hasType() && selectionItem.type == RowType.SPACER) {
-                        // skip
-                    } else {
-                        var label = selectionItem.title.text
-                        if (header != null) {
-                            label = "$header / $label"
-                        }
-                        labels.add(label)
-                        keys.add(optionIndex.toString())
-                    }
-                    optionIndex++
-                }
-                entries = labels.toTypedArray()
-                entryValues = keys.toTypedArray()
-
-                val doubleLabelSettings = requireNotNull(rowValue).doubleLabelSettings
-                if (doubleLabelSettings.hasSelectionSettings()) {
-                    val selectionSettings = doubleLabelSettings.selectionSettings
-                    if (selectionSettings.hasSelectedIndex()) {
-                        val selectedIndexKey = selectionSettings.selectedIndex.toString()
-                        if (keys.contains(selectedIndexKey)) {
-                            value = selectedIndexKey
-                        }
-                    }
-                }
-
-                setOnPreferenceChangeListener { preference, newSelectedIndex ->
-                    if (newSelectedIndex == null) {
-                        LOG.error("Failed to find selection index for <null>")
-                        return@setOnPreferenceChangeListener false
-                    }
-
-                    val newSelectedIndexInt = try {
-                        newSelectedIndex.toString().toInt()
-                    } catch (e: NumberFormatException) {
-                        LOG.error("Failed to find selection index for {}", newSelectedIndex, e)
-                        return@setOnPreferenceChangeListener false
-                    }
-
-                    preference.sendSettingsChange(compositionRow.rowId) {
-                        setSelectionChange(
-                            GdiRealtimeSettings.SelectionChange.newBuilder()
-                                .setNewSelectedIndex(newSelectedIndexInt),
-                        )
-                    }
                     true
                 }
             }
@@ -714,6 +658,68 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
             prefScreen.addPreference(sortPref)
         }
+    }
+
+    private inner class SelectionPicker(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference =
+            ListPreference(activity).apply {
+                var header: String? = null
+                val labels = ArrayList<CharSequence>()
+                val keys = ArrayList<CharSequence>()
+                var optionIndex = 0
+                for (selectionItem in compositionRow.linkOptions.selectionOptions.rowsList) {
+                    if (selectionItem.hasType() && selectionItem.type == RowType.HEADER) {
+                        header = selectionItem.title.text
+                    } else if (selectionItem.hasType() && selectionItem.type == RowType.SPACER) {
+                        // skip
+                    } else {
+                        var label = selectionItem.title.text
+                        if (header != null) {
+                            label = "$header / $label"
+                        }
+                        labels.add(label)
+                        keys.add(optionIndex.toString())
+                    }
+                    optionIndex++
+                }
+                entries = labels.toTypedArray()
+                entryValues = keys.toTypedArray()
+
+                val doubleLabelSettings = rowValue.doubleLabelSettings
+                if (doubleLabelSettings.hasSelectionSettings()) {
+                    val selectionSettings = doubleLabelSettings.selectionSettings
+                    if (selectionSettings.hasSelectedIndex()) {
+                        val selectedIndexKey = selectionSettings.selectedIndex.toString()
+                        if (keys.contains(selectedIndexKey)) {
+                            value = selectedIndexKey
+                        }
+                    }
+                }
+
+                setOnPreferenceChangeListener { preference, newSelectedIndex ->
+                    if (newSelectedIndex == null) {
+                        LOG.error("Failed to find selection index for <null>")
+                        return@setOnPreferenceChangeListener false
+                    }
+
+                    val newSelectedIndexInt = try {
+                        newSelectedIndex.toString().toInt()
+                    } catch (e: NumberFormatException) {
+                        LOG.error("Failed to find selection index for {}", newSelectedIndex, e)
+                        return@setOnPreferenceChangeListener false
+                    }
+
+                    preference.sendSettingsChange(compositionRow.rowId) {
+                        setSelectionChange(
+                            GdiRealtimeSettings.SelectionChange.newBuilder()
+                                .setNewSelectedIndex(newSelectedIndexInt),
+                        )
+                    }
+                    true
+                }
+            }
     }
 
     private inner class DatePicker(
