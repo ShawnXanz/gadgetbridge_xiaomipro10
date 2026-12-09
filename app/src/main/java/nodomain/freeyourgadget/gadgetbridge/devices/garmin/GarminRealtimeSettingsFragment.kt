@@ -593,31 +593,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 isEnabled = false
             }
 
-            RowType.EDIT_TEXT -> EditTextPreference(activity).apply {
-                setOnBindEditTextListener { editText ->
-                    val editTextOptions = compositionRow.editTextOptions
-                    if (editTextOptions.hasEditTextProperties()
-                        && editTextOptions.editTextProperties.hasMaximumCodePointLength()
-                    ) {
-                        editText.setFilters(
-                            arrayOf(InputFilter.LengthFilter(editTextOptions.editTextProperties.maximumCodePointLength)),
-                        )
-                    }
-                    editText.setSelection(editText.text.length)
-                }
-                setOnPreferenceChangeListener { preference, newEditTextValue ->
-                    if (StringUtils.isNullOrEmpty(newEditTextValue.toString())) {
-                        return@setOnPreferenceChangeListener true
-                    }
-                    preference.sendSettingsChange(compositionRow.rowId) {
-                        setEditTextValueChange(
-                            GdiRealtimeSettings.EditTextValueChange.newBuilder()
-                                .setNewEditTextValue(newEditTextValue.toString()),
-                        )
-                    }
-                    true
-                }
-            }
+            RowType.EDIT_TEXT -> EditTextRow(compositionRow).createPreference(activity)
 
             else -> {
                 LOG.info("unknown row type {}", compositionRow.type)
@@ -881,6 +857,42 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 true
             }
             return preference
+        }
+    }
+
+    private inner class EditTextRow(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
+        override fun onBindEditText(editText: EditText) {
+            val editTextOptions = compositionRow.editTextOptions
+            if (editTextOptions.hasEditTextProperties()
+                && editTextOptions.editTextProperties.hasMaximumCodePointLength()
+            ) {
+                editText.setFilters(
+                    arrayOf(InputFilter.LengthFilter(editTextOptions.editTextProperties.maximumCodePointLength)),
+                )
+            }
+            editText.setSelection(editText.text.length)
+        }
+
+        override fun onPreferenceChange(preference: Preference, newEditTextValue: Any): Boolean {
+            if (StringUtils.isNullOrEmpty(newEditTextValue.toString())) {
+                return true
+            }
+            preference.sendSettingsChange(compositionRow.rowId) {
+                setEditTextValueChange(
+                    GdiRealtimeSettings.EditTextValueChange.newBuilder()
+                        .setNewEditTextValue(newEditTextValue.toString()),
+                )
+            }
+            return true
+        }
+
+        fun createPreference(activity: FragmentActivity): EditTextPreference {
+            return EditTextPreference(activity).apply {
+                setOnBindEditTextListener(this@EditTextRow)
+                setOnPreferenceChangeListener(this@EditTextRow)
+            }
         }
     }
 
