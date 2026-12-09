@@ -41,12 +41,13 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dagger.hilt.android.AndroidEntryPoint
 import nodomain.freeyourgadget.gadgetbridge.BuildConfig
-import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractPreferenceFragment
 import nodomain.freeyourgadget.gadgetbridge.adapter.SimpleIconListAdapter
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
+import nodomain.freeyourgadget.gadgetbridge.model.DeviceService
 import nodomain.freeyourgadget.gadgetbridge.model.RunnableListIconItem
 import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiDataTypes
 import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiRealtimeSettings
@@ -64,12 +65,21 @@ import nodomain.freeyourgadget.gadgetbridge.util.XTimePreference
 import nodomain.freeyourgadget.gadgetbridge.util.kotlin.getDevice
 import nodomain.freeyourgadget.gadgetbridge.util.preferences.MinMaxFloatWatcher
 import nodomain.freeyourgadget.gadgetbridge.util.preferences.MinMaxTextWatcher
+import nodomain.freeyourgadget.gadgetbridge.util.preferences.ScopedPrefsProvider
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.time.LocalDate
 import java.time.ZoneId
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
+    @Inject
+    lateinit var deviceService: DeviceService
+
+    @Inject
+    lateinit var scopedPrefsProvider: ScopedPrefsProvider
+
     private var device: GBDevice? = null
     private var compositionId = ROOT_COMPOSITION_ID
 
@@ -233,12 +243,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         if (compositionId == 0) {
             return
         }
-        GBApplication.deviceService(currentDevice).onReadConfiguration("compositionId:$compositionId")
+        deviceService.forDevice(currentDevice).onReadConfiguration("compositionId:$compositionId")
     }
 
     fun reload() {
         val currentDevice = device ?: return
-        val debug = GBApplication.getDevicePrefs(currentDevice).getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
+        val debug = scopedPrefsProvider.getDevicePrefs(currentDevice).getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
 
         val activity = activity
         if (activity == null) {
@@ -391,7 +401,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     fun populateMenu(menu: Menu) {
         val composition = this.composition ?: return
         val currentDevice = device ?: return
-        val debug = GBApplication.getDevicePrefs(currentDevice).getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
+        val debug = scopedPrefsProvider.getDevicePrefs(currentDevice).getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
 
         for (menuItemDefinition in composition.menuItemsList) {
             val menuItem = menu.add(Menu.NONE, Menu.NONE, Menu.NONE, menuItemDefinition.title.text)
@@ -500,7 +510,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 )
                 if (supported) {
                     Preference(activity).apply {
-                        isVisible = GBApplication.getDevicePrefs(requireNotNull(device))
+                        isVisible = scopedPrefsProvider.getDevicePrefs(requireNotNull(device))
                             .getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
                         isEnabled = false
                     }
@@ -511,13 +521,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             LinkType.DEVICE_ONLY -> Preference(activity).apply {
-                isVisible = GBApplication.getDevicePrefs(requireNotNull(device))
+                isVisible = scopedPrefsProvider.getDevicePrefs(requireNotNull(device))
                     .getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
                 isEnabled = false
             }
 
             LinkType.CIQ_LINK -> Preference(activity).apply {
-                isVisible = GBApplication.getDevicePrefs(requireNotNull(device))
+                isVisible = scopedPrefsProvider.getDevicePrefs(requireNotNull(device))
                     .getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
                 isEnabled = false
             }
@@ -1126,12 +1136,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             )
             .build()
         val currentDevice = device ?: return
-        GBApplication.deviceService(currentDevice).onSendConfiguration("protobuf:${GB.hexdump(smart.toByteArray())}")
+        deviceService.forDevice(currentDevice).onSendConfiguration("protobuf:${GB.hexdump(smart.toByteArray())}")
     }
 
     fun toggleDebug() {
         val currentDevice = device ?: return
-        val prefs: Prefs = GBApplication.getDevicePrefs(currentDevice)
+        val prefs: Prefs = scopedPrefsProvider.getDevicePrefs(currentDevice)
         prefs.preferences.edit()
             .putBoolean(PREF_DEBUG, !prefs.getBoolean(PREF_DEBUG, BuildConfig.DEBUG))
             .apply()
