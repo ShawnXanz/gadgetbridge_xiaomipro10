@@ -401,16 +401,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             if (menuItemDefinition.hasLinkOptions()) {
                 when (menuItemDefinition.linkOptions.linkType) {
                     LinkType.INTERNAL,
-                    LinkType.INTERNAL_REINSTANTIATE -> menuItem.setOnMenuItemClickListener {
-                        val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java)
-                        newIntent.putExtra(GBDevice.EXTRA_DEVICE, currentDevice)
-                        newIntent.putExtra(
-                            GarminRealtimeSettingsActivity.EXTRA_COMPOSITION_ID,
-                            menuItemDefinition.linkOptions.destCompositionId,
-                        )
-                        subSettingsLauncher.launch(newIntent)
-                        true
-                    }
+                    LinkType.INTERNAL_REINSTANTIATE -> menuItem.setOnMenuItemClickListener(
+                        InternalSubSettings(menuItemDefinition.linkOptions.destCompositionId),
+                    )
 
                     else -> {
                         LOG.info("unknown menu target type {}", menuItemDefinition.linkOptions.linkType)
@@ -494,18 +487,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             LinkType.TOD_PICKER -> TodPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             LinkType.INTERNAL,
-            LinkType.INTERNAL_REINSTANTIATE -> Preference(activity).apply {
-                setOnPreferenceClickListener {
-                    val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java)
-                    newIntent.putExtra(GBDevice.EXTRA_DEVICE, requireNotNull(device))
-                    newIntent.putExtra(
-                        GarminRealtimeSettingsActivity.EXTRA_COMPOSITION_ID,
-                        linkOptions.destCompositionId,
-                    )
-                    subSettingsLauncher.launch(newIntent)
-                    true
-                }
-            }
+            LinkType.INTERNAL_REINSTANTIATE -> InternalSubSettings(compositionRow).createPreference(activity)
 
             LinkType.EXTERNAL -> {
                 val supported = linkOptions.destPage in setOf(
@@ -846,6 +828,41 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     ) : Preference.OnPreferenceClickListener {
         override fun onPreferenceClick(preference: Preference): Boolean {
             preference.sendSettingsChange(compositionRow.rowId)
+            return true
+        }
+
+        fun createPreference(activity: FragmentActivity): Preference {
+            val preference = Preference(activity)
+            preference.setOnPreferenceClickListener(this)
+            return preference
+        }
+    }
+
+    private inner class InternalSubSettings(
+        private val destCompositionId: Int,
+    ) : Preference.OnPreferenceClickListener, MenuItem.OnMenuItemClickListener {
+        constructor(compositionRow: GdiRealtimeSettings.CompositionRow) : this(
+            compositionRow.linkOptions.destCompositionId,
+        )
+
+        private fun launch() {
+            val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java).apply {
+                putExtra(GBDevice.EXTRA_DEVICE, requireNotNull(device))
+                putExtra(
+                    GarminRealtimeSettingsActivity.EXTRA_COMPOSITION_ID,
+                    destCompositionId,
+                )
+            }
+            subSettingsLauncher.launch(newIntent)
+        }
+
+        override fun onPreferenceClick(preference: Preference): Boolean {
+            launch()
+            return true
+        }
+
+        override fun onMenuItemClick(item: MenuItem): Boolean {
+            launch()
             return true
         }
 
