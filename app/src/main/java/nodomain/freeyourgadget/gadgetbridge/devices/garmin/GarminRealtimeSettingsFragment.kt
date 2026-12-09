@@ -71,6 +71,7 @@ import org.slf4j.LoggerFactory
 import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
+import androidx.core.content.edit
 
 @AndroidEntryPoint
 class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
@@ -859,7 +860,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         fun createPreference(activity: FragmentActivity): Preference {
             val preference = Preference(activity)
-            preference.setOnPreferenceClickListener(this)
+            preference.onPreferenceClickListener = this
             return preference
         }
     }
@@ -894,7 +895,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         fun createPreference(activity: FragmentActivity): Preference {
             val preference = Preference(activity)
-            preference.setOnPreferenceClickListener(this)
+            preference.onPreferenceClickListener = this
             return preference
         }
     }
@@ -915,11 +916,11 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): SwitchPreferenceCompat {
             val preference = SwitchPreferenceCompat(activity)
-            preference.setLayoutResource(R.layout.preference_checkbox)
+            preference.layoutResource = R.layout.preference_checkbox
             val toggleSettings = rowValue.toggleSettings
             preference.isChecked = toggleSettings.toggleValue
             preference.summary = toggleSettings.subtext.text
-            preference.setOnPreferenceChangeListener(this)
+            preference.onPreferenceChangeListener = this
             return preference
         }
     }
@@ -1083,7 +1084,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             preference.text = floatPickerSettings.floatValue.toString()
             preference.summary = floatPickerSettings.formattedValue.text
             preference.setOnBindEditTextListener(this)
-            preference.setOnPreferenceChangeListener(this)
+            preference.onPreferenceChangeListener = this
             return preference
         }
     }
@@ -1167,9 +1168,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     fun toggleDebug() {
         val currentDevice = device ?: return
         val prefs: Prefs = scopedPrefsProvider.getDevicePrefs(currentDevice)
-        prefs.preferences.edit()
-            .putBoolean(PREF_DEBUG, !prefs.getBoolean(PREF_DEBUG, BuildConfig.DEBUG))
-            .apply()
+        prefs.preferences.edit {
+            putBoolean(PREF_DEBUG, !prefs.getBoolean(PREF_DEBUG, BuildConfig.DEBUG))
+        }
 
         reload()
     }
