@@ -661,14 +661,30 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 entries = labels.toTypedArray()
                 entryValues = keys.toTypedArray()
 
-                val doubleLabelSettings = rowValue.doubleLabelSettings
-                if (doubleLabelSettings.hasSelectionSettings()) {
-                    val selectionSettings = doubleLabelSettings.selectionSettings
-                    if (selectionSettings.hasSelectedIndex()) {
-                        val selectedIndexKey = selectionSettings.selectedIndex.toString()
-                        if (keys.contains(selectedIndexKey)) {
-                            value = selectedIndexKey
+                var selectedIndexKey: String? = null
+
+                if (rowValue.hasDoubleLabelSettings()) {
+                    val doubleLabelSettings = rowValue.doubleLabelSettings
+                    if (doubleLabelSettings.hasSelectionSettings()) {
+                        val selectionSettings = doubleLabelSettings.selectionSettings
+                        if (selectionSettings.hasSelectedIndex()) {
+                            selectedIndexKey = selectionSettings.selectedIndex.toString()
                         }
+                    }
+                }
+
+                if (selectedIndexKey == null) {
+                    if (rowValue.hasSingleLabelSelectionSettings()) {
+                        val selectionSettings = rowValue.singleLabelSelectionSettings
+                        if (selectionSettings.hasSelectedIndex()) {
+                            selectedIndexKey = selectionSettings.selectedIndex.toString()
+                        }
+                    }
+                }
+
+                if (selectedIndexKey != null) {
+                    if (keys.contains(selectedIndexKey)) {
+                        value = selectedIndexKey
                     }
                 }
 
