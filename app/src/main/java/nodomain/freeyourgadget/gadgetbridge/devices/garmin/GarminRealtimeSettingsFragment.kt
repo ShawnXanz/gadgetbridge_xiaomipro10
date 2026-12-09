@@ -557,21 +557,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             RowType.TEXT -> Preference(activity).apply { summary = compositionRow.title.text }
             RowType.HEADER -> PreferenceCategory(activity)
             RowType.SPACER -> PreferenceCategory(activity).apply { title = "" }
-            RowType.TOGGLE -> SwitchPreferenceCompat(activity).apply {
-                setLayoutResource(R.layout.preference_checkbox)
-                val toggleSettings = requireNotNull(rowValue).toggleSettings
-                isChecked = toggleSettings.toggleValue
-                summary = toggleSettings.subtext.text
-                setOnPreferenceChangeListener { preference, newToggleValue ->
-                    preference.sendSettingsChange(compositionRow.rowId) {
-                        setToggleChange(
-                            GdiRealtimeSettings.ToggleChange.newBuilder()
-                                .setNewToggleValue(newToggleValue as Boolean),
-                        )
-                    }
-                    true
-                }
-            }
+            RowType.TOGGLE -> ToggleRow(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             RowType.SINGLE_LABEL,
             RowType.DOUBLE_LABEL -> Preference(activity)
@@ -856,6 +842,31 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
                 true
             }
+            return preference
+        }
+    }
+
+    private inner class ToggleRow(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) : Preference.OnPreferenceChangeListener {
+        override fun onPreferenceChange(preference: Preference, newToggleValue: Any): Boolean {
+            val newToggleValueBoolean = newToggleValue as? Boolean ?: return false
+            preference.sendSettingsChange(compositionRow.rowId) {
+                setToggleChange(
+                    GdiRealtimeSettings.ToggleChange.newBuilder()
+                        .setNewToggleValue(newToggleValueBoolean),
+                )
+            }
+            return true
+        }
+
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): SwitchPreferenceCompat {
+            val preference = SwitchPreferenceCompat(activity)
+            preference.setLayoutResource(R.layout.preference_checkbox)
+            val toggleSettings = rowValue.toggleSettings
+            preference.isChecked = toggleSettings.toggleValue
+            preference.summary = toggleSettings.subtext.text
+            preference.setOnPreferenceChangeListener(this)
             return preference
         }
     }
