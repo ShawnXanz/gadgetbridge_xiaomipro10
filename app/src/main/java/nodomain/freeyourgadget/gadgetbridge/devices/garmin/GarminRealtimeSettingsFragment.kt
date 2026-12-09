@@ -566,7 +566,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 isEnabled = false
             }
 
-            RowType.EDIT_TEXT -> EditTextPreferenceRow(compositionRow).createPreference(activity)
+            RowType.EDIT_TEXT -> EditTextPreferenceRow(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             else -> {
                 LOG.info("unknown row type {}", compositionRow.type)
@@ -913,6 +913,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             val editTextOptions = compositionRow.editTextOptions
+            editText.inputType = when (editTextOptions.editTextType) {
+                GdiRealtimeSettings.EditTextOptions.KeyBoardType.INTEGER ->
+                    InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
+
+                GdiRealtimeSettings.EditTextOptions.KeyBoardType.DECIMAL ->
+                    InputType.TYPE_CLASS_NUMBER or
+                        InputType.TYPE_NUMBER_FLAG_DECIMAL or
+                        InputType.TYPE_NUMBER_FLAG_SIGNED
+
+                else -> InputType.TYPE_CLASS_TEXT
+            }
             if (editTextOptions.hasEditTextProperties()
                 && editTextOptions.editTextProperties.hasMaximumCodePointLength()
             ) {
@@ -924,9 +935,6 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
 
         override fun onPreferenceChange(preference: Preference, newEditTextValue: Any): Boolean {
-            if (StringUtils.isNullOrEmpty(newEditTextValue.toString())) {
-                return true
-            }
             preference.sendSettingsChange(compositionRow.rowId) {
                 setEditTextValueChange(
                     GdiRealtimeSettings.EditTextValueChange.newBuilder()
@@ -936,8 +944,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             return true
         }
 
-        fun createPreference(activity: FragmentActivity): EditTextPreference {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): EditTextPreference {
             return EditTextPreference(activity).apply {
+                text = rowValue.editTextSettings.editTextValue.text
                 setOnBindEditTextListener(this@EditTextPreferenceRow)
                 setOnPreferenceChangeListener(this@EditTextPreferenceRow)
             }
