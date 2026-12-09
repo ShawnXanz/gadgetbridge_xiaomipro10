@@ -1,6 +1,23 @@
+/*  Copyright (C) 2026 José Rebelo, Thomas Kuehne
+
+    This file is part of Gadgetbridge.
+
+    Gadgetbridge is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Gadgetbridge is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.util
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.core.net.toUri
@@ -10,6 +27,52 @@ import java.io.IOException
 
 object UriUtils {
     private val LOG = LoggerFactory.getLogger(UriUtils::class.java)
+
+    /**
+     * Updates persistable URI permissions when a new URI is selected:
+     * - Takes persistable read/write permissions for [newUri] matching [intentFlags] (or read+write if unspecified).
+     * - Releases permissions for [oldUriString] if it differs from [newUri], only if taking permissions on [newUri] succeeded.
+     *
+     * @return true if taking persistable permission succeeded, false otherwise.
+     */
+    fun updatePersistableUriPermission(
+        context: Context,
+        oldUriString: String?,
+        newUri: Uri,
+        intentFlags: Int? = null,
+    ): Boolean {
+        val contentResolver = context.contentResolver
+
+        val readWriteMask = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        val flagsToTake = intentFlags?.takeIf { it != 0 }?.and(readWriteMask) ?: readWriteMask
+
+        val taken = try {
+            contentResolver.takePersistableUriPermission(newUri, flagsToTake)
+            true
+        } catch (e: SecurityException) {
+            LOG.warn("Failed to take persistable URI permission for {}", newUri, e)
+            false
+        }
+
+        if (taken && !oldUriString.isNullOrEmpty() && oldUriString != newUri.toString()) {
+            val oldUri = oldUriString.toUri()
+            contentResolver.persistedUriPermissions
+                .firstOrNull { it.uri == oldUri }
+                ?.let { perm ->
+                    val releaseFlags = (if (perm.isReadPermission) Intent.FLAG_GRANT_READ_URI_PERMISSION else 0) or
+                            (if (perm.isWritePermission) Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
+                    if (releaseFlags != 0) {
+                        try {
+                            contentResolver.releasePersistableUriPermission(oldUri, releaseFlags)
+                        } catch (e: SecurityException) {
+                            LOG.warn("Failed to release persistable URI permission for {}", oldUri, e)
+                        }
+                    }
+                }
+        }
+
+        return taken
+    }
 
     fun fileNameOf(context: Context, uri: Uri): String = try {
         UriHelper.get(uri, context).fileName

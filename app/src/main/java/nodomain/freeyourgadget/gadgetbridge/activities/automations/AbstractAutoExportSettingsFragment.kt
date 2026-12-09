@@ -1,4 +1,4 @@
-/*  Copyright (C) 2025 José Rebelo
+/*  Copyright (C) 2025-2026 José Rebelo, Thomas Kuehne
 
     This file is part of Gadgetbridge.
 
@@ -20,6 +20,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
+import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.core.content.edit
@@ -35,6 +36,7 @@ import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractPreferenceFragment
 import nodomain.freeyourgadget.gadgetbridge.util.DateTimeUtils
+import nodomain.freeyourgadget.gadgetbridge.util.GB
 import nodomain.freeyourgadget.gadgetbridge.util.GBPrefs
 import nodomain.freeyourgadget.gadgetbridge.util.PeriodicExporter
 import nodomain.freeyourgadget.gadgetbridge.util.UriUtils
@@ -73,12 +75,24 @@ abstract class AbstractAutoExportSettingsFragment(
                 LOG.error("Got no uri")
                 return@registerForActivityResult
             }
-            requireContext().contentResolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            val oldLocation = gbPrefs.getString(prefKeyLocation, null)
+            val updated = UriUtils.updatePersistableUriPermission(
+                context = requireContext(),
+                oldUriString = oldLocation,
+                newUri = uri,
+                intentFlags = result.data?.flags
             )
-            gbPrefs.preferences.edit {
-                putString(prefKeyLocation, uri.toString())
+            if (updated) {
+                gbPrefs.preferences.edit {
+                    putString(prefKeyLocation, uri.toString())
+                }
+            } else {
+                GB.toast(
+                    requireContext(),
+                    getString(R.string.auto_export_invalid_location, uri.toString()),
+                    Toast.LENGTH_LONG,
+                    GB.ERROR
+                )
             }
             val summary = UriUtils.resolveLocationSummary(
                 requireContext(),
@@ -96,7 +110,11 @@ abstract class AbstractAutoExportSettingsFragment(
                 i.type = exporter.getFileMimeType()
                 i.addCategory(Intent.CATEGORY_OPENABLE)
                 i.putExtra(Intent.EXTRA_TITLE, "Gadgetbridge.${exporter.getFileExtension()}")
-                i.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+                i.addFlags(
+                    Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
                 val title: String = requireContext().applicationContext.getString(R.string.choose_auto_export_location)
                 exportLocationPicker.launch(Intent.createChooser(i, title))
 

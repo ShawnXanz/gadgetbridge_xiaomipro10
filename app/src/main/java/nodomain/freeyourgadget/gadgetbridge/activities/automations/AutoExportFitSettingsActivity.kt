@@ -1,4 +1,4 @@
-/*  Copyright (C) 2026 Dany Mestas
+/*  Copyright (C) 2026 Dany Mestas, Thomas Kuehne
 
     This file is part of Gadgetbridge.
 
@@ -18,6 +18,7 @@ package nodomain.freeyourgadget.gadgetbridge.activities.automations
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.edit
@@ -28,6 +29,7 @@ import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractPreferenceFragment
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractSettingsActivityV2
+import nodomain.freeyourgadget.gadgetbridge.util.GB
 import nodomain.freeyourgadget.gadgetbridge.util.GBPrefs
 import nodomain.freeyourgadget.gadgetbridge.util.UriUtils
 import org.slf4j.LoggerFactory
@@ -65,16 +67,29 @@ class AutoExportFitSettingsActivity : AbstractSettingsActivityV2() {
                         return@registerForActivityResult
                     }
 
-                    requireContext().contentResolver.takePersistableUriPermission(
-                        uri,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    val oldLocation = gbPrefs.getString(GBPrefs.AUTO_EXPORT_FIT_DIRECTORY, null)
+                    val updated = UriUtils.updatePersistableUriPermission(
+                        context = requireContext(),
+                        oldUriString = oldLocation,
+                        newUri = uri,
+                        intentFlags = result.data?.flags
                     )
 
-                    gbPrefs.preferences.edit {
-                        putString(GBPrefs.AUTO_EXPORT_FIT_DIRECTORY, uri.toString())
+                    if (updated) {
+                        gbPrefs.preferences.edit {
+                            putString(GBPrefs.AUTO_EXPORT_FIT_DIRECTORY, uri.toString())
+                        }
+                    } else {
+                        GB.toast(
+                            requireContext(),
+                            getString(R.string.auto_export_invalid_location, uri.toString()),
+                            Toast.LENGTH_LONG,
+                            GB.ERROR
+                        )
                     }
 
-                    updateCustomDirectorySummary(uri.toString())
+                    val currentUri = gbPrefs.getString(GBPrefs.AUTO_EXPORT_FIT_DIRECTORY, "")
+                    updateCustomDirectorySummary(currentUri)
                 }
 
                 val customDirPref = findPreference<Preference>(GBPrefs.AUTO_EXPORT_FIT_DIRECTORY)
