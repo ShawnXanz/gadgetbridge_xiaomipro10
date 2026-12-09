@@ -64,10 +64,10 @@ import java.util.GregorianCalendar
 
 class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     private var device: GBDevice? = null
-    private var screenId = ROOT_SCREEN_ID
+    private var compositionId = ROOT_COMPOSITION_ID
 
-    private var screenDefinition: GdiRealtimeSettings.Composition? = null
-    private var screenState: GdiRealtimeSettings.Settings? = null
+    private var composition: GdiRealtimeSettings.Composition? = null
+    private var settings: GdiRealtimeSettings.Settings? = null
 
     private val mReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent) {
@@ -78,57 +78,57 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             when (action) {
-                ACTION_SCREEN_DEFINITION -> {
-                    val incomingScreen = try {
+                ACTION_COMPOSITION_DEFINITION -> {
+                    val incomingComposition = try {
                         GdiRealtimeSettings.Composition.parseFrom(intent.getByteArrayExtra(EXTRA_PROTOBUF))
                     } catch (e: com.google.protobuf.InvalidProtocolBufferException) {
                         // should never happen
-                        LOG.error("Failed to parse protobuf for screen definition on {}", screenId, e)
+                        LOG.error("Failed to parse protobuf for screen definition on {}", compositionId, e)
                         return
                     }
-                    if (incomingScreen.compositionId != screenId) {
+                    if (incomingComposition.compositionId != compositionId) {
                         return
                     }
-                    LOG.debug("Got screen definition for screenId={}", screenId)
-                    screenDefinition = incomingScreen
+                    LOG.debug("Got screen definition for compositionId={}", compositionId)
+                    composition = incomingComposition
                 }
 
-                ACTION_SCREEN_STATE -> {
-                    val incomingState = try {
+                ACTION_SETTINGS_RESPONSE -> {
+                    val incomingSettings = try {
                         GdiRealtimeSettings.Settings.parseFrom(intent.getByteArrayExtra(EXTRA_PROTOBUF))
                     } catch (e: com.google.protobuf.InvalidProtocolBufferException) {
                         // should never happen
-                        LOG.error("Failed to parse protobuf for screen state on {}", screenId, e)
+                        LOG.error("Failed to parse protobuf for screen state on {}", compositionId, e)
                         return
                     }
-                    if (incomingState.compositionId != screenId) {
+                    if (incomingSettings.compositionId != compositionId) {
                         return
                     }
-                    LOG.debug("Got screen state for screenId={}", screenId)
-                    screenState = incomingState
+                    LOG.debug("Got screen state for screenId={}", compositionId)
+                    settings = incomingSettings
                 }
 
-                ACTION_CHANGE -> {
-                    val incomingChange = try {
+                ACTION_SETTINGS_CHANGE_RESPONSE -> {
+                    val settingsChangeResponse = try {
                         GdiRealtimeSettings.SettingsChangeResponse.parseFrom(intent.getByteArrayExtra(EXTRA_PROTOBUF))
                     } catch (e: com.google.protobuf.InvalidProtocolBufferException) {
                         // should never happen
                         LOG.error("Failed to parse protobuf for change", e)
                         return
                     }
-                    if (incomingChange.updatedSettings.compositionId != screenId) {
+                    if (settingsChangeResponse.updatedSettings.compositionId != compositionId) {
                         return
                     }
 
-                    if (incomingChange.isExitInstance) {
-                        LOG.debug("Returning from {}", screenId)
+                    if (settingsChangeResponse.isExitInstance) {
+                        LOG.debug("Returning from {}", compositionId)
                         requireActivity().finish()
                         return
                     }
 
-                    LOG.debug("Got screen change for screenId={}", screenId)
+                    LOG.debug("Got screen change for compositionId={}", compositionId)
                     val currentDevice = device ?: return
-                    GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$screenId")
+                    GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$compositionId")
                     return
                 }
 
@@ -148,9 +148,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         arguments = args
     }
 
-    private fun setScreenId(screenId: Int) {
+    private fun setCompositionId(compositionId: Int) {
         val args = arguments ?: Bundle()
-        args.putInt(EXTRA_SCREEN_ID, screenId)
+        args.putInt(EXTRA_COMPOSITION_ID, compositionId)
         arguments = args
     }
 
@@ -158,24 +158,24 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         val args = arguments ?: return
         device = args.getParcelableCompat(GBDevice.EXTRA_DEVICE)
         val currentDevice = device ?: return
-        screenId = args.getInt(EXTRA_SCREEN_ID, ROOT_SCREEN_ID)
-        if (screenId == 0) {
+        compositionId = args.getInt(EXTRA_COMPOSITION_ID, ROOT_COMPOSITION_ID)
+        if (compositionId == 0) {
             return
         }
 
-        LOG.info("Opened realtime preferences screen for {}", screenId)
+        LOG.info("Opened realtime preferences screen for {}", compositionId)
 
         preferenceManager.setSharedPreferencesName("garmin_rt_${currentDevice.address}")
         setPreferencesFromResource(R.xml.garmin_realtime_settings, rootKey)
 
         val filter = IntentFilter().apply {
-            addAction(ACTION_SCREEN_DEFINITION)
-            addAction(ACTION_SCREEN_STATE)
-            addAction(ACTION_CHANGE)
+            addAction(ACTION_COMPOSITION_DEFINITION)
+            addAction(ACTION_SETTINGS_RESPONSE)
+            addAction(ACTION_SETTINGS_CHANGE_RESPONSE)
         }
         LocalBroadcastManager.getInstance(requireContext()).registerReceiver(mReceiver, filter)
 
-        GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$screenId")
+        GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$compositionId")
     }
 
     override fun onResume() {
@@ -189,11 +189,11 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     }
 
     fun refreshFromDevice() {
-        screenDefinition = null
-        screenState = null
+        composition = null
+        settings = null
         reload()
         val currentDevice = device ?: return
-        GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$screenId")
+        GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$compositionId")
     }
 
     fun reload() {
@@ -215,9 +215,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             return
         }
 
-        val definition = screenDefinition
-        val state = screenState
-        if (definition == null || state == null) {
+        val composition = this.composition
+        val settings = this.settings
+        if (composition == null || settings == null) {
             (activity as GarminRealtimeSettingsActivity).setActionBarTitle(activity.getString(R.string.loading))
 
             // Disable all existing preferences while loading
@@ -232,40 +232,40 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         if (debug) {
             val pref = PreferenceCategory(activity)
             pref.isIconSpaceReserved = false
-            pref.title = "Screen ID: $screenId"
+            pref.title = "Screen ID: $compositionId"
             pref.isPersistent = false
-            pref.key = "rt_pref_header_$screenId"
+            pref.key = "rt_pref_header_$compositionId"
             prefScreen.addPreference(pref)
         }
 
-        if (definition.hasTitle()) {
-            (activity as GarminRealtimeSettingsActivity).setActionBarTitle(definition.title.text)
+        if (composition.hasTitle()) {
+            (activity as GarminRealtimeSettingsActivity).setActionBarTitle(composition.title.text)
         }
 
-        val stateById = mutableMapOf<Int, GdiRealtimeSettings.RowValue>()
-        for (rowState in state.rowsList) {
-            stateById[rowState.rowId] = rowState
+        val rowValueById = mutableMapOf<Int, GdiRealtimeSettings.RowValue>()
+        for (rowValue in settings.rowsList) {
+            rowValueById[rowValue.rowId] = rowValue
         }
 
-        for (entry in definition.rowsList) {
-            val rowState = stateById[entry.rowId]
-            if (!entry.hasLinkOptions() && entry.type.name == "REORDER_ITEM") {
-                addReorderPreferences(activity, prefScreen, entry)
+        for (compositionRow in composition.rowsList) {
+            val rowValue = rowValueById[compositionRow.rowId]
+            if (!compositionRow.hasLinkOptions() && compositionRow.type.name == "REORDER_ITEM") {
+                addReorderPreferences(activity, prefScreen, compositionRow)
                 continue
             }
 
-            val pref = if (entry.hasLinkOptions()) {
-                createLinkPreference(activity, entry, rowState)
+            val pref = if (compositionRow.hasLinkOptions()) {
+                createLinkPreference(activity, compositionRow, rowValue)
             } else {
-                createRowPreference(activity, entry, rowState, debug)
+                createRowPreference(activity, compositionRow, rowValue, debug)
             }
 
             if (StringUtils.isNullOrEmpty(pref.title)
-                && entry.type.name != "TEXT"
-                && entry.type.name != "SPACER"
+                && compositionRow.type.name != "TEXT"
+                && compositionRow.type.name != "SPACER"
             ) {
-                pref.title = if (!StringUtils.isEmpty(entry.title.text)) {
-                    entry.title.text
+                pref.title = if (!StringUtils.isEmpty(compositionRow.title.text)) {
+                    compositionRow.title.text
                 } else {
                     activity.getString(R.string.unknown)
                 }
@@ -275,26 +275,26 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            val icon = getIcon(entry)
+            val icon = getIcon(compositionRow)
             if (icon != 0) {
                 pref.setIcon(icon)
             } else {
                 pref.isIconSpaceReserved = false
             }
 
-            if (rowState != null && !StringUtils.isEmpty(rowState.doubleLabelSettings.subtext.text)) {
-                pref.summary = rowState.doubleLabelSettings.subtext.text.replace("%", "%%")
+            if (rowValue != null && !StringUtils.isEmpty(rowValue.doubleLabelSettings.subtext.text)) {
+                pref.summary = rowValue.doubleLabelSettings.subtext.text.replace("%", "%%")
             }
 
-            if (rowState != null && rowState.hasViewState()) {
-                when (rowState.viewState.name) {
+            if (rowValue != null && rowValue.hasViewState()) {
+                when (rowValue.viewState.name) {
                     "HIDDEN" -> pref.isVisible = false
                     "DISABLED" -> pref.isEnabled = false
-                    else -> LOG.warn("Unknown state value {}", rowState.viewState)
+                    else -> LOG.warn("Unknown state value {}", rowValue.viewState)
                 }
             }
 
-            if (!isSupported(entry)) {
+            if (!isSupported(compositionRow)) {
                 pref.isEnabled = false
                 if (StringUtils.isNullOrEmpty(pref.summary)) {
                     pref.setSummary(R.string.unsupported)
@@ -306,17 +306,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             if (debug) {
                 val sb = StringBuilder()
                 pref.summary?.takeIf { it.isNotEmpty() }?.let { sb.append(it).append("\n") }
-                sb.append("id=").append(entry.rowId)
-                sb.append(", type=").append(entry.type)
+                sb.append("id=").append(compositionRow.rowId)
+                sb.append(", type=").append(compositionRow.type)
 
-                if (icon == 0 && entry.hasIcon()) {
-                    sb.append(", icon=").append(entry.icon)
+                if (icon == 0 && compositionRow.hasIcon()) {
+                    sb.append(", icon=").append(compositionRow.icon)
                 }
 
-                if (entry.hasLinkOptions()) {
-                    sb.append(", targetType=").append(entry.linkOptions.linkType)
-                    if (entry.linkOptions.hasDestPage()) {
-                        sb.append(", targetActivity=").append(entry.linkOptions.destPage)
+                if (compositionRow.hasLinkOptions()) {
+                    sb.append(", targetType=").append(compositionRow.linkOptions.linkType)
+                    if (compositionRow.linkOptions.hasDestPage()) {
+                        sb.append(", targetActivity=").append(compositionRow.linkOptions.destPage)
                     }
                 }
 
@@ -326,7 +326,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             pref.isPersistent = false
-            pref.key = "rt_pref_${screenId}_${entry.rowId}"
+            pref.key = "rt_pref_${compositionId}_${compositionRow.rowId}"
             prefScreen.addPreference(pref)
         }
 
@@ -351,35 +351,35 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     }
 
     fun populateMenu(menu: Menu) {
-        val definition = screenDefinition ?: return
+        val composition = this.composition ?: return
         val currentDevice = device ?: return
         val debug = GBApplication.getDevicePrefs(currentDevice).getBoolean(PREF_DEBUG, BuildConfig.DEBUG)
 
-        for (menuEntry in definition.menuItemsList) {
-            val menuItem = menu.add(Menu.NONE, Menu.NONE, Menu.NONE, menuEntry.title.text)
+        for (menuItemDefinition in composition.menuItemsList) {
+            val menuItem = menu.add(Menu.NONE, Menu.NONE, Menu.NONE, menuItemDefinition.title.text)
             menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
 
             var supported = true
-            if (menuEntry.hasLinkOptions()) {
-                when (menuEntry.linkOptions.linkType.name) {
+            if (menuItemDefinition.hasLinkOptions()) {
+                when (menuItemDefinition.linkOptions.linkType.name) {
                     "INTERNAL", "INTERNAL_REINSTANTIATE" -> menuItem.setOnMenuItemClickListener {
                         val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java)
                         newIntent.putExtra(GBDevice.EXTRA_DEVICE, currentDevice)
                         newIntent.putExtra(
-                            GarminRealtimeSettingsActivity.EXTRA_SCREEN_ID,
-                            menuEntry.linkOptions.destCompositionId,
+                            GarminRealtimeSettingsActivity.EXTRA_COMPOSITION_ID,
+                            menuItemDefinition.linkOptions.destCompositionId,
                         )
                         requireActivity().startActivityForResult(newIntent, 0)
                         true
                     }
 
                     else -> {
-                        LOG.info("unknown menu target type {}", menuEntry.linkOptions.linkType)
+                        LOG.info("unknown menu target type {}", menuItemDefinition.linkOptions.linkType)
                         supported = false
                     }
                 }
             } else {
-                LOG.info("Menu entry {} has no target", menuEntry.title.text)
+                LOG.info("Menu entry {} has no target", menuItemDefinition.title.text)
                 supported = false
             }
 
@@ -390,9 +390,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private fun isSupported(entry: GdiRealtimeSettings.CompositionRow): Boolean {
-        if (!entry.hasLinkOptions()) {
-            return entry.type.name in setOf(
+    private fun isSupported(compositionRow: GdiRealtimeSettings.CompositionRow): Boolean {
+        if (!compositionRow.hasLinkOptions()) {
+            return compositionRow.type.name in setOf(
                 "TEXT",
                 "HEADER",
                 "SPACER",
@@ -412,7 +412,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             )
         }
 
-        val linkOptions = entry.linkOptions
+        val linkOptions = compositionRow.linkOptions
         return when (linkOptions.linkType.name) {
             "INTERNAL", "INTERNAL_REINSTANTIATE", "SELECTION", "TOD_PICKER",
             "INTEGER_PICKER", "FLOAT_PICKER", "TIME_PICKER", "DEVICE_ONLY",
@@ -433,17 +433,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
     private fun createLinkPreference(
         activity: FragmentActivity,
-        entry: GdiRealtimeSettings.CompositionRow,
-        state: GdiRealtimeSettings.RowValue?,
+        compositionRow: GdiRealtimeSettings.CompositionRow,
+        rowValue: GdiRealtimeSettings.RowValue?,
     ): Preference {
-        val linkOptions = entry.linkOptions
+        val linkOptions = compositionRow.linkOptions
         return when (linkOptions.linkType.name) {
             "INTERNAL", "INTERNAL_REINSTANTIATE" -> Preference(activity).apply {
                 setOnPreferenceClickListener {
                     val newIntent = Intent(requireContext(), GarminRealtimeSettingsActivity::class.java)
                     newIntent.putExtra(GBDevice.EXTRA_DEVICE, requireNotNull(device))
                     newIntent.putExtra(
-                        GarminRealtimeSettingsActivity.EXTRA_SCREEN_ID,
+                        GarminRealtimeSettingsActivity.EXTRA_COMPOSITION_ID,
                         linkOptions.destCompositionId,
                     )
                     activity.startActivityForResult(newIntent, 0)
@@ -456,13 +456,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 val labels = ArrayList<CharSequence>()
                 val keys = ArrayList<CharSequence>()
                 var optionIndex = 0
-                for (option in linkOptions.selectionOptions.rowsList) {
-                    if (option.hasType() && option.type.name == "HEADER") {
-                        header = option.title.text
-                    } else if (option.hasType() && option.type.name == "SPACER") {
+                for (selectionItem in linkOptions.selectionOptions.rowsList) {
+                    if (selectionItem.hasType() && selectionItem.type.name == "HEADER") {
+                        header = selectionItem.title.text
+                    } else if (selectionItem.hasType() && selectionItem.type.name == "SPACER") {
                         // skip
                     } else {
-                        var label = option.title.text
+                        var label = selectionItem.title.text
                         if (header != null) {
                             label = "$header / $label"
                         }
@@ -474,38 +474,38 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 entries = labels.toTypedArray()
                 entryValues = keys.toTypedArray()
 
-                val summary = requireNotNull(state).doubleLabelSettings
-                if (summary.hasSelectionSettings()) {
-                    val summaryList = summary.selectionSettings
-                    if (summaryList.hasSelectedIndex()) {
-                        val key = summaryList.selectedIndex.toString()
-                        if (keys.contains(key)) {
-                            value = key
+                val doubleLabelSettings = requireNotNull(rowValue).doubleLabelSettings
+                if (doubleLabelSettings.hasSelectionSettings()) {
+                    val selectionSettings = doubleLabelSettings.selectionSettings
+                    if (selectionSettings.hasSelectedIndex()) {
+                        val selectedIndexKey = selectionSettings.selectedIndex.toString()
+                        if (keys.contains(selectedIndexKey)) {
+                            value = selectedIndexKey
                         }
                     }
                 }
 
-                setOnPreferenceChangeListener { preference, newValue ->
-                    if (newValue == null) {
+                setOnPreferenceChangeListener { preference, newSelectedIndex ->
+                    if (newSelectedIndex == null) {
                         LOG.error("Failed to find selection index for <null>")
                         return@setOnPreferenceChangeListener false
                     }
 
-                    val newValueIdx = try {
-                        newValue.toString().toInt()
+                    val newSelectedIndexInt = try {
+                        newSelectedIndex.toString().toInt()
                     } catch (e: NumberFormatException) {
-                        LOG.error("Failed to find selection index for {}", newValue, e)
+                        LOG.error("Failed to find selection index for {}", newSelectedIndex, e)
                         return@setOnPreferenceChangeListener false
                     }
 
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId)
                             .setSelectionChange(
                                 GdiRealtimeSettings.SelectionChange.newBuilder()
-                                    .setNewSelectedIndex(newValueIdx),
+                                    .setNewSelectedIndex(newSelectedIndexInt),
                             ),
                     )
                     true
@@ -513,25 +513,25 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             "TOD_PICKER" -> XTimePreference(activity, null).apply {
-                val pickerSettings = requireNotNull(state).doubleLabelSettings.todPickerSettings
-                setValue(pickerSettings.seconds / 3600, (pickerSettings.seconds % 3600) / 60)
-                if (pickerSettings.hasTimeFormat()) {
-                    when (pickerSettings.timeFormat.name) {
+                val todPickerSettings = requireNotNull(rowValue).doubleLabelSettings.todPickerSettings
+                setValue(todPickerSettings.seconds / 3600, (todPickerSettings.seconds % 3600) / 60)
+                if (todPickerSettings.hasTimeFormat()) {
+                    when (todPickerSettings.timeFormat.name) {
                         "TWELVE_HOUR" -> setFormat(XTimePreference.Format.FORMAT_12H)
                         "TWENTY_FOUR_HOUR" -> setFormat(XTimePreference.Format.FORMAT_24H)
                     }
                 }
-                summary = requireNotNull(state).doubleLabelSettings.datePickerSettings.formattedValue.text
-                setOnPreferenceChangeListener { preference, newValue ->
-                    val pieces = newValue.toString().split(":")
+                summary = requireNotNull(rowValue).doubleLabelSettings.datePickerSettings.formattedValue.text
+                setOnPreferenceChangeListener { preference, newSeconds ->
+                    val pieces = newSeconds.toString().split(":")
                     val hour = pieces[0].toInt()
                     val minute = pieces[1].toInt()
 
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId)
                             .setTodPickerChange(
                                 GdiRealtimeSettings.TODPickerChange.newBuilder()
                                     .setNewSeconds(hour * 3600 + minute * 60),
@@ -541,9 +541,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            "INTEGER_PICKER" -> IntegerPicker(entry, screenId).createPreference(activity, requireNotNull(state))
-            "FLOAT_PICKER" -> FloatPicker(entry, screenId).createPreference(activity, requireNotNull(state))
-            "TIME_PICKER" -> DurationPicker(entry, screenId).createPreference(activity, requireNotNull(state))
+            "INTEGER_PICKER" -> IntegerPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
+            "FLOAT_PICKER" -> FloatPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
+            "TIME_PICKER" -> DurationPicker(compositionRow, compositionId).createPreference(activity, requireNotNull(rowValue))
             "EXTERNAL" -> {
                 val supported = linkOptions.destPage.name in setOf(
                     "GARMIN_PAY_SETUP",
@@ -572,42 +572,42 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             "DATE_PICKER" -> XDatePreference(activity, null).apply {
-                val pickerSettings = requireNotNull(state).doubleLabelSettings.datePickerSettings
+                val datePickerSettings = requireNotNull(rowValue).doubleLabelSettings.datePickerSettings
                 setValue(
-                    pickerSettings.selectedDate.year,
-                    pickerSettings.selectedDate.month,
-                    pickerSettings.selectedDate.day,
+                    datePickerSettings.selectedDate.year,
+                    datePickerSettings.selectedDate.month,
+                    datePickerSettings.selectedDate.day,
                 )
-                if (pickerSettings.hasMinimumDate()) {
+                if (datePickerSettings.hasMinimumDate()) {
                     val calendar: Calendar = GregorianCalendar.getInstance()
                     calendar.set(
-                        pickerSettings.minimumDate.year,
-                        pickerSettings.minimumDate.month - 1,
-                        pickerSettings.minimumDate.day,
+                        datePickerSettings.minimumDate.year,
+                        datePickerSettings.minimumDate.month - 1,
+                        datePickerSettings.minimumDate.day,
                     )
                     setMinDate(calendar.timeInMillis)
                 }
-                if (pickerSettings.hasMaximumDate()) {
+                if (datePickerSettings.hasMaximumDate()) {
                     val calendar: Calendar = GregorianCalendar.getInstance()
                     calendar.set(
-                        pickerSettings.maximumDate.year,
-                        pickerSettings.maximumDate.month - 1,
-                        pickerSettings.maximumDate.day,
+                        datePickerSettings.maximumDate.year,
+                        datePickerSettings.maximumDate.month - 1,
+                        datePickerSettings.maximumDate.day,
                     )
                     setMaxDate(calendar.timeInMillis)
                 }
-                summary = pickerSettings.formattedValue.text
-                setOnPreferenceChangeListener { preference, newValue ->
-                    val pieces = newValue.toString().split("-")
+                summary = datePickerSettings.formattedValue.text
+                setOnPreferenceChangeListener { preference, newDate ->
+                    val pieces = newDate.toString().split("-")
                     val year = pieces[0].toInt()
                     val month = pieces[1].toInt()
                     val day = pieces[2].toInt()
 
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId)
                             .setDatePickerChange(
                                 GdiRealtimeSettings.DatePickerChange.newBuilder()
                                     .setNewDate(
@@ -629,10 +629,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             "HEIGHT_PICKER" -> EditTextPreference(activity).apply {
-                val pickerSettings = requireNotNull(state).doubleLabelSettings.heightPickerSettings
-                text = pickerSettings.heightValue.toString()
-                summary = pickerSettings.formattedValue.text
-                if (pickerSettings.measurementUnit == GdiDataTypes.MeasurementUnit.METRIC) {
+                val heightPickerSettings = requireNotNull(rowValue).doubleLabelSettings.heightPickerSettings
+                text = heightPickerSettings.heightValue.toString()
+                summary = heightPickerSettings.formattedValue.text
+                if (heightPickerSettings.measurementUnit == GdiDataTypes.MeasurementUnit.METRIC) {
                     setDialogTitle(R.string.activity_prefs_height_cm)
                     setTitle(R.string.activity_prefs_height_cm)
                 } else {
@@ -644,17 +644,17 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     editText.addTextChangedListener(MinMaxTextWatcher(editText, 0, 300))
                     editText.setSelection(editText.text.length)
                 }
-                setOnPreferenceChangeListener { preference, newValue ->
-                    val newValueInt = newValue.toString().toInt()
+                setOnPreferenceChangeListener { preference, heightValue ->
+                    val heightValueInt = heightValue.toString().toInt()
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId)
                             .setHeightPickerValueChange(
                                 GdiRealtimeSettings.HeightPickerValueChange.newBuilder()
-                                    .setHeightValue(newValueInt)
-                                    .setMeasurementUnit(pickerSettings.measurementUnit),
+                                    .setHeightValue(heightValueInt)
+                                    .setMeasurementUnit(heightPickerSettings.measurementUnit),
                             ),
                     )
                     true
@@ -670,28 +670,28 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
     private fun createRowPreference(
         activity: FragmentActivity,
-        entry: GdiRealtimeSettings.CompositionRow,
-        state: GdiRealtimeSettings.RowValue?,
+        compositionRow: GdiRealtimeSettings.CompositionRow,
+        rowValue: GdiRealtimeSettings.RowValue?,
         debug: Boolean,
     ): Preference {
-        return when (entry.type.name) {
-            "TEXT" -> Preference(activity).apply { summary = entry.title.text }
+        return when (compositionRow.type.name) {
+            "TEXT" -> Preference(activity).apply { summary = compositionRow.title.text }
             "HEADER" -> PreferenceCategory(activity)
             "SPACER" -> PreferenceCategory(activity).apply { title = "" }
             "TOGGLE" -> SwitchPreferenceCompat(activity).apply {
                 setLayoutResource(R.layout.preference_checkbox)
-                val toggleSettings = requireNotNull(state).toggleSettings
+                val toggleSettings = requireNotNull(rowValue).toggleSettings
                 isChecked = toggleSettings.toggleValue
                 summary = toggleSettings.subtext.text
-                setOnPreferenceChangeListener { preference, newValue ->
+                setOnPreferenceChangeListener { preference, newToggleValue ->
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId)
                             .setToggleChange(
                                 GdiRealtimeSettings.ToggleChange.newBuilder()
-                                    .setNewToggleValue(newValue as Boolean),
+                                    .setNewToggleValue(newToggleValue as Boolean),
                             ),
                     )
                     true
@@ -702,10 +702,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             "SINGLE_LABEL_WITH_ACTION_ICON", "ACTION" -> Preference(activity).apply {
                 setOnPreferenceClickListener { preference ->
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId),
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId),
                     )
                     true
                 }
@@ -719,7 +719,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
             "EDIT_TEXT" -> EditTextPreference(activity).apply {
                 setOnBindEditTextListener { editText ->
-                    val editTextOptions = entry.editTextOptions
+                    val editTextOptions = compositionRow.editTextOptions
                     if (editTextOptions.hasEditTextProperties()
                         && editTextOptions.editTextProperties.hasMaximumCodePointLength()
                     ) {
@@ -729,18 +729,18 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     }
                     editText.setSelection(editText.text.length)
                 }
-                setOnPreferenceChangeListener { preference, newValue ->
-                    if (StringUtils.isNullOrEmpty(newValue.toString())) {
+                setOnPreferenceChangeListener { preference, newEditTextValue ->
+                    if (StringUtils.isNullOrEmpty(newEditTextValue.toString())) {
                         return@setOnPreferenceChangeListener true
                     }
                     preference.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(entry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(compositionRow.rowId)
                             .setEditTextValueChange(
                                 GdiRealtimeSettings.EditTextValueChange.newBuilder()
-                                    .setNewEditTextValue(newValue.toString()),
+                                    .setNewEditTextValue(newEditTextValue.toString()),
                             ),
                     )
                     true
@@ -748,7 +748,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             else -> {
-                LOG.info("unknown row type {}", entry.type)
+                LOG.info("unknown row type {}", compositionRow.type)
                 Preference(activity)
             }
         }
@@ -757,20 +757,20 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     private fun addReorderPreferences(
         activity: FragmentActivity,
         prefScreen: PreferenceScreen,
-        entry: GdiRealtimeSettings.CompositionRow,
+        compositionRow: GdiRealtimeSettings.CompositionRow,
     ) {
-        val listItems = entry.reorderListOptions.listItemsList
-        for ((i, sortEntry) in listItems.withIndex()) {
+        val listItems = compositionRow.reorderListOptions.listItemsList
+        for ((i, reorderListItem) in listItems.withIndex()) {
             val sortPref = Preference(activity)
             val sortableOptions = ArrayList<RunnableListIconItem>(3)
             if (i > 0) {
                 sortableOptions.add(
                     RunnableListIconItem(activity.getString(R.string.widget_move_up), R.drawable.ic_arrow_upward) {
                         sortPref.isEnabled = false
-                        sendChangeRequest(
+                        sendSettingsChangeRequest(
                             GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                                .setCompositionId(screenId)
-                                .setRowId(sortEntry.rowId)
+                                .setCompositionId(compositionId)
+                                .setRowId(reorderListItem.rowId)
                                 .setReorderableItemChange(
                                     GdiRealtimeSettings.ReorderableItemChange.newBuilder()
                                         .setNewListPosition(i - 1),
@@ -783,10 +783,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 sortableOptions.add(
                     RunnableListIconItem(activity.getString(R.string.widget_move_down), R.drawable.ic_arrow_downward) {
                         sortPref.isEnabled = false
-                        sendChangeRequest(
+                        sendSettingsChangeRequest(
                             GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                                .setCompositionId(screenId)
-                                .setRowId(sortEntry.rowId)
+                                .setCompositionId(compositionId)
+                                .setRowId(reorderListItem.rowId)
                                 .setReorderableItemChange(
                                     GdiRealtimeSettings.ReorderableItemChange.newBuilder()
                                         .setNewListPosition(i + 1),
@@ -798,10 +798,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             sortableOptions.add(
                 RunnableListIconItem(activity.getString(R.string.appmananger_app_delete), R.drawable.ic_delete) {
                     sortPref.isEnabled = false
-                    sendChangeRequest(
+                    sendSettingsChangeRequest(
                         GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                            .setCompositionId(screenId)
-                            .setRowId(sortEntry.rowId)
+                            .setCompositionId(compositionId)
+                            .setRowId(reorderListItem.rowId)
                             .setReorderableItemChange(
                                 GdiRealtimeSettings.ReorderableItemChange.newBuilder().setIsDelete(true),
                             ),
@@ -810,10 +810,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             )
 
             val sortOptionsAdapter = SimpleIconListAdapter(activity, sortableOptions)
-            sortPref.title = sortEntry.title.text
+            sortPref.title = reorderListItem.title.text
             sortPref.isPersistent = false
             sortPref.isIconSpaceReserved = false
-            sortPref.key = "rt_pref_${screenId}_${entry.rowId}__${sortEntry.rowId}"
+            sortPref.key = "rt_pref_${compositionId}_${compositionRow.rowId}__${reorderListItem.rowId}"
             sortPref.setOnPreferenceClickListener {
                 MaterialAlertDialogBuilder(activity)
                     .setTitle(sortPref.title)
@@ -828,43 +828,43 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     }
 
     private inner class IntegerPicker(
-        private val integerEntry: GdiRealtimeSettings.CompositionRow,
-        private val integerScreenId: Int,
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+        private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             editText.inputType = InputType.TYPE_CLASS_NUMBER
-            var minValue = Int.MIN_VALUE
-            var maxValue = Int.MAX_VALUE
-            if (integerEntry.linkOptions.integerPickerOptions.hasMinimum()) {
-                minValue = integerEntry.linkOptions.integerPickerOptions.minimum
+            var minimum = Int.MIN_VALUE
+            var maximum = Int.MAX_VALUE
+            if (compositionRow.linkOptions.integerPickerOptions.hasMinimum()) {
+                minimum = compositionRow.linkOptions.integerPickerOptions.minimum
             }
-            if (integerEntry.linkOptions.integerPickerOptions.hasMaximum()) {
-                maxValue = integerEntry.linkOptions.integerPickerOptions.maximum
+            if (compositionRow.linkOptions.integerPickerOptions.hasMaximum()) {
+                maximum = compositionRow.linkOptions.integerPickerOptions.maximum
             }
-            editText.addTextChangedListener(MinMaxTextWatcher(editText, minValue, maxValue))
+            editText.addTextChangedListener(MinMaxTextWatcher(editText, minimum, maximum))
             editText.setSelection(editText.text.length)
         }
 
-        override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
-            val newValueInt = newValue.toString().toInt()
+        override fun onPreferenceChange(preference: Preference, newIntegerValue: Any): Boolean {
+            val newIntegerValueInt = newIntegerValue.toString().toInt()
             preference.isEnabled = false
-            sendChangeRequest(
+            sendSettingsChangeRequest(
                 GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                    .setCompositionId(integerScreenId)
-                    .setRowId(integerEntry.rowId)
+                    .setCompositionId(compositionId)
+                    .setRowId(compositionRow.rowId)
                     .setIntegerPickerChange(
                         GdiRealtimeSettings.IntegerPickerChange.newBuilder()
-                            .setNewIntegerValue(newValueInt),
+                            .setNewIntegerValue(newIntegerValueInt),
                     ),
             )
             return true
         }
 
-        fun createPreference(activity: FragmentActivity, state: GdiRealtimeSettings.RowValue): Preference {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference {
             val preference = EditTextPreference(activity)
-            val summaryValue = state.doubleLabelSettings.integerPickerSettings
-            preference.text = summaryValue.integerValue.toString()
-            preference.summary = summaryValue.formattedValue.text
+            val integerPickerSettings = rowValue.doubleLabelSettings.integerPickerSettings
+            preference.text = integerPickerSettings.integerValue.toString()
+            preference.summary = integerPickerSettings.formattedValue.text
             preference.setOnBindEditTextListener(this)
             preference.setOnPreferenceChangeListener(this)
             return preference
@@ -872,43 +872,43 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     }
 
     private inner class DurationPicker(
-        private val durationEntry: GdiRealtimeSettings.CompositionRow,
-        private val durationScreenId: Int,
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+        private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             editText.inputType = InputType.TYPE_CLASS_NUMBER
-            var minValue = 0
-            var maxValue = Int.MAX_VALUE
-            if (durationEntry.linkOptions.timePickerOptions.hasMinTimeSeconds()) {
-                minValue = durationEntry.linkOptions.timePickerOptions.minTimeSeconds
+            var minTimeSeconds = 0
+            var maxTimeSeconds = Int.MAX_VALUE
+            if (compositionRow.linkOptions.timePickerOptions.hasMinTimeSeconds()) {
+                minTimeSeconds = compositionRow.linkOptions.timePickerOptions.minTimeSeconds
             }
-            if (durationEntry.linkOptions.timePickerOptions.hasMaxTimeSeconds()) {
-                maxValue = durationEntry.linkOptions.timePickerOptions.maxTimeSeconds
+            if (compositionRow.linkOptions.timePickerOptions.hasMaxTimeSeconds()) {
+                maxTimeSeconds = compositionRow.linkOptions.timePickerOptions.maxTimeSeconds
             }
-            editText.addTextChangedListener(MinMaxTextWatcher(editText, minValue, maxValue))
+            editText.addTextChangedListener(MinMaxTextWatcher(editText, minTimeSeconds, maxTimeSeconds))
             editText.setSelection(editText.text.length)
         }
 
-        override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
-            val newSeconds = newValue.toString().toInt()
+        override fun onPreferenceChange(preference: Preference, newSeconds: Any): Boolean {
+            val newSecondsInt = newSeconds.toString().toInt()
             preference.isEnabled = false
-            sendChangeRequest(
+            sendSettingsChangeRequest(
                 GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                    .setCompositionId(durationScreenId)
-                    .setRowId(durationEntry.rowId)
+                    .setCompositionId(compositionId)
+                    .setRowId(compositionRow.rowId)
                     .setTimePickerChange(
                         GdiRealtimeSettings.TimePickerChange.newBuilder()
-                            .setNewSeconds(newSeconds),
+                            .setNewSeconds(newSecondsInt),
                     ),
             )
             return true
         }
 
-        fun createPreference(activity: FragmentActivity, state: GdiRealtimeSettings.RowValue): Preference {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference {
             val preference = EditTextPreference(activity)
-            val summaryValue = state.doubleLabelSettings.timePickerSettings
-            preference.text = summaryValue.seconds.toString()
-            preference.summary = summaryValue.formattedValue.text
+            val timePickerSettings = rowValue.doubleLabelSettings.timePickerSettings
+            preference.text = timePickerSettings.seconds.toString()
+            preference.summary = timePickerSettings.formattedValue.text
             preference.setOnBindEditTextListener(this)
             preference.setOnPreferenceChangeListener(this)
             return preference
@@ -916,43 +916,43 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     }
 
     private inner class FloatPicker(
-        private val floatEntry: GdiRealtimeSettings.CompositionRow,
-        private val floatScreenId: Int,
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+        private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
             editText.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
-            var minValue = Float.MIN_VALUE
-            var maxValue = Float.MAX_VALUE
-            if (floatEntry.linkOptions.floatPickerOptions.hasMinimum()) {
-                minValue = floatEntry.linkOptions.floatPickerOptions.minimum
+            var minimum = Float.MIN_VALUE
+            var maximum = Float.MAX_VALUE
+            if (compositionRow.linkOptions.floatPickerOptions.hasMinimum()) {
+                minimum = compositionRow.linkOptions.floatPickerOptions.minimum
             }
-            if (floatEntry.linkOptions.floatPickerOptions.hasMaximum()) {
-                maxValue = floatEntry.linkOptions.floatPickerOptions.maximum
+            if (compositionRow.linkOptions.floatPickerOptions.hasMaximum()) {
+                maximum = compositionRow.linkOptions.floatPickerOptions.maximum
             }
-            editText.addTextChangedListener(MinMaxFloatWatcher(editText, minValue, maxValue))
+            editText.addTextChangedListener(MinMaxFloatWatcher(editText, minimum, maximum))
             editText.setSelection(editText.text.length)
         }
 
-        override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
-            val newFloat = newValue.toString().toFloat()
+        override fun onPreferenceChange(preference: Preference, newFloatValue: Any): Boolean {
+            val newFloatValueParsed = newFloatValue.toString().toFloat()
             preference.isEnabled = false
-            sendChangeRequest(
+            sendSettingsChangeRequest(
                 GdiRealtimeSettings.SettingsChangeRequest.newBuilder()
-                    .setCompositionId(floatScreenId)
-                    .setRowId(floatEntry.rowId)
+                    .setCompositionId(compositionId)
+                    .setRowId(compositionRow.rowId)
                     .setFloatPickerChange(
                         GdiRealtimeSettings.FloatPickerChange.newBuilder()
-                            .setNewFloatValue(newFloat),
+                            .setNewFloatValue(newFloatValueParsed),
                     ),
             )
             return true
         }
 
-        fun createPreference(activity: FragmentActivity, state: GdiRealtimeSettings.RowValue): EditTextPreference {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): EditTextPreference {
             val preference = EditTextPreference(activity)
-            val summaryValue = state.doubleLabelSettings.floatPickerSettings
-            preference.text = summaryValue.floatValue.toString()
-            preference.summary = summaryValue.formattedValue.text
+            val floatPickerSettings = rowValue.doubleLabelSettings.floatPickerSettings
+            preference.text = floatPickerSettings.floatValue.toString()
+            preference.summary = floatPickerSettings.formattedValue.text
             preference.setOnBindEditTextListener(this)
             preference.setOnPreferenceChangeListener(this)
             return preference
@@ -960,12 +960,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     }
 
     @DrawableRes
-    private fun getIcon(entry: GdiRealtimeSettings.CompositionRow): Int {
-        if (!entry.hasIcon()) {
+    private fun getIcon(compositionRow: GdiRealtimeSettings.CompositionRow): Int {
+        if (!compositionRow.hasIcon()) {
             return 0
         }
 
-        return when (entry.icon.name) {
+        return when (compositionRow.icon.name) {
             "GARMIN_PAY" -> R.drawable.ic_credit_card
             "TEXT_RESPONSES" -> R.drawable.ic_reply
             "WATCH_FACE" -> R.drawable.ic_access_time
@@ -1001,19 +1001,19 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             "SOUND_SETTINGS" -> R.drawable.ic_notifications_active
             "DISPLAY" -> R.drawable.ic_device_display
             else -> {
-                LOG.info("no icon mapping found for: {}", entry.icon)
+                LOG.info("no icon mapping found for: {}", compositionRow.icon)
                 0
             }
         }
     }
 
-    private fun sendChangeRequest(changeRequest: GdiRealtimeSettings.SettingsChangeRequest.Builder) {
-        screenDefinition = null
-        screenState = null
+    private fun sendSettingsChangeRequest(settingsChangeRequest: GdiRealtimeSettings.SettingsChangeRequest.Builder) {
+        composition = null
+        settings = null
         val smart = Smart.newBuilder()
             .setRealtimeSettingsService(
                 GdiRealtimeSettings.RealtimeSettingsService.newBuilder()
-                    .setSettingsChangeRequest(changeRequest),
+                    .setSettingsChangeRequest(settingsChangeRequest),
             )
             .build()
         val currentDevice = device ?: return
@@ -1035,18 +1035,18 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         intent.type = "text/plain"
 
         val sb = StringBuilder()
-        sb.append("screenId: ").append(screenId)
+        sb.append("compositionId: ").append(compositionId)
         sb.append("\n")
 
-        sb.append("settingsScreen: ")
-        sb.append(screenDefinition?.let { GB.hexdump(it.toByteArray()) } ?: "null")
+        sb.append("composition: ")
+        sb.append(composition?.let { GB.hexdump(it.toByteArray()) } ?: "null")
         sb.append("\n")
 
-        sb.append("settingsState: ")
-        sb.append(screenState?.let { GB.hexdump(it.toByteArray()) } ?: "null")
+        sb.append("settings: ")
+        sb.append(settings?.let { GB.hexdump(it.toByteArray()) } ?: "null")
         sb.append("\n")
 
-        intent.putExtra(Intent.EXTRA_SUBJECT, "Garmin Settings Screen $screenId")
+        intent.putExtra(Intent.EXTRA_SUBJECT, "Garmin Settings Screen $compositionId")
         intent.putExtra(Intent.EXTRA_TEXT, sb.toString())
 
         try {
@@ -1059,20 +1059,20 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
     companion object {
         private val LOG: Logger = LoggerFactory.getLogger(GarminRealtimeSettingsFragment::class.java)
 
-        const val EXTRA_SCREEN_ID = "screenId"
+        const val EXTRA_COMPOSITION_ID = "compositionId"
         const val PREF_DEBUG = "garmin_rt_debug_mode"
-        const val ROOT_SCREEN_ID: Int = GdiRealtimeSettings.WellKnownCompositionId.DEVICE_SETTINGS_HOME_VALUE
+        const val ROOT_COMPOSITION_ID: Int = GdiRealtimeSettings.WellKnownCompositionId.DEVICE_SETTINGS_HOME_VALUE
 
         const val EXTRA_PROTOBUF = "protobuf"
-        const val ACTION_SCREEN_DEFINITION = "nodomain.freeyourgadget.gadgetbridge.garmin.realtime_settings.screen_definition"
-        const val ACTION_SCREEN_STATE = "nodomain.freeyourgadget.gadgetbridge.garmin.realtime_settings.screen_state"
-        const val ACTION_CHANGE = "nodomain.freeyourgadget.gadgetbridge.garmin.realtime_settings.change"
+        const val ACTION_COMPOSITION_DEFINITION = "nodomain.freeyourgadget.gadgetbridge.garmin.realtime_settings.composition_definition"
+        const val ACTION_SETTINGS_RESPONSE = "nodomain.freeyourgadget.gadgetbridge.garmin.realtime_settings.settings_response"
+        const val ACTION_SETTINGS_CHANGE_RESPONSE = "nodomain.freeyourgadget.gadgetbridge.garmin.realtime_settings.settings_change_response"
 
         @JvmStatic
-        fun newInstance(device: GBDevice?, screenId: Int): GarminRealtimeSettingsFragment {
+        fun newInstance(device: GBDevice?, compositionId: Int): GarminRealtimeSettingsFragment {
             return GarminRealtimeSettingsFragment().apply {
                 setDevice(device)
-                setScreenId(screenId)
+                setCompositionId(compositionId)
             }
         }
     }
