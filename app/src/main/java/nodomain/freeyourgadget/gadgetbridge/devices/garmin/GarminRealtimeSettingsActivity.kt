@@ -22,13 +22,15 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
 import androidx.preference.PreferenceFragmentCompat
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractPreferenceFragment
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractSettingsActivityV2
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.util.GB
-import nodomain.freeyourgadget.gadgetbridge.util.kotlin.getParcelableCompat
+import nodomain.freeyourgadget.gadgetbridge.util.kotlin.getDevice
 
 class GarminRealtimeSettingsActivity : AbstractSettingsActivityV2() {
     private var device: GBDevice? = null
@@ -39,7 +41,7 @@ class GarminRealtimeSettingsActivity : AbstractSettingsActivityV2() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        device = intent.getParcelableCompat(GBDevice.EXTRA_DEVICE)
+        device = intent.getDevice()
         compositionId = intent.getIntExtra(EXTRA_COMPOSITION_ID, GarminRealtimeSettingsFragment.ROOT_COMPOSITION_ID)
 
         super.onCreate(savedInstanceState)
@@ -47,36 +49,40 @@ class GarminRealtimeSettingsActivity : AbstractSettingsActivityV2() {
         if (device?.isInitialized != true) {
             GB.toast(getString(R.string.watch_not_connected), Toast.LENGTH_SHORT, GB.INFO)
             finish()
-        }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val inflater: MenuInflater = menuInflater
-        getFragment()?.populateMenu(menu)
-        inflater.inflate(R.menu.menu_garmin_realtime_settings, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.garmin_rt_debug_toggle -> {
-                getFragment()?.toggleDebug()
-                return true
-            }
-
-            R.id.garmin_rt_debug_share -> {
-                getFragment()?.shareDebug()
-                return true
-            }
+            return
         }
 
-        return super.onOptionsItemSelected(item)
-    }
+        addMenuProvider(
+            object : MenuProvider {
+                override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                    getFragment()?.populateMenu(menu)
+                    menuInflater.inflate(R.menu.menu_garmin_realtime_settings, menu)
+                }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+                override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                    return when (menuItem.itemId) {
+                        R.id.garmin_rt_debug_toggle -> {
+                            getFragment()?.toggleDebug()
+                            true
+                        }
 
-        getFragment()?.refreshFromDevice()
+                        R.id.garmin_rt_debug_share -> {
+                            getFragment()?.shareDebug()
+                            true
+                        }
+
+                        android.R.id.home -> {
+                            onBackPressedDispatcher.onBackPressed()
+                            true
+                        }
+
+                        else -> false
+                    }
+                }
+            },
+            this,
+            Lifecycle.State.STARTED,
+        )
     }
 
     private fun getFragment(): GarminRealtimeSettingsFragment? {
