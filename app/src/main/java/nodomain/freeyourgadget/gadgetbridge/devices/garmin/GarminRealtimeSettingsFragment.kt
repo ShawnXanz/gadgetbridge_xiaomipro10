@@ -562,12 +562,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             RowType.SINGLE_LABEL,
             RowType.DOUBLE_LABEL -> Preference(activity)
             RowType.SINGLE_LABEL_WITH_ACTION_ICON,
-            RowType.ACTION -> Preference(activity).apply {
-                setOnPreferenceClickListener { preference ->
-                    preference.sendSettingsChange(compositionRow.rowId)
-                    true
-                }
-            }
+            RowType.ACTION -> ActionRow(compositionRow).createPreference(activity)
 
             RowType.DEVICE_VIEW,
             RowType.FEATURE_SETUP,
@@ -842,6 +837,21 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
                 true
             }
+            return preference
+        }
+    }
+
+    private inner class ActionRow(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) : Preference.OnPreferenceClickListener {
+        override fun onPreferenceClick(preference: Preference): Boolean {
+            preference.sendSettingsChange(compositionRow.rowId)
+            return true
+        }
+
+        fun createPreference(activity: FragmentActivity): Preference {
+            val preference = Preference(activity)
+            preference.setOnPreferenceClickListener(this)
             return preference
         }
     }
