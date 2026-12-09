@@ -2563,6 +2563,7 @@
     <string name="devicetype_ak102" translatable="false">AK102</string>
     <string name="devicetype_ak75_pro" translatable="false">AK75 PRO</string>
     <string name="devicetype_ak86" translatable="false">AK86</string>
+    <string name="devicetype_swiss_military_dom4" translatable="false">Swiss Military DOM 4</string>
     <string name="devicetype_domyos_t540" translatable="false">Domyos T540</string>
     <string name="devicetype_concept2_pm5" translatable="false">Concept2 PM5</string>
     <string name="devicetype_even_realities_g1" translatable="false">Even Realities G1</string>

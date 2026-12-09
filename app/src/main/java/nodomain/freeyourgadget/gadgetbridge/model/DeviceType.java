@@ -76,6 +76,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.ak102.Ak102Coordina
 import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.ak75.Ak75ProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.ak86.Ak86Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.colmi.ColmiI31Coordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.swissmilitary.SwissMilitaryDom4Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitpro.FitProDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitpro.colacao.ColaCao21Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitpro.colacao.ColaCao23Coordinator;
@@ -900,6 +901,7 @@ public enum DeviceType {
     AK102(Ak102Coordinator::new),
     AK75_PRO(Ak75ProCoordinator::new),
     AK86(Ak86Coordinator::new),
+    SWISS_MILITARY_DOM4(SwissMilitaryDom4Coordinator::new),
     LAXASFIT_Q11(LaxasFitCoordinator::new),
     ITAG(ITagCoordinator::new),
     IKEA_IDASEN(IdasenCoordinator::new),
