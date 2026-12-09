@@ -613,34 +613,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 isEnabled = false
             }
 
-            LinkType.HEIGHT_PICKER -> EditTextPreference(activity).apply {
-                val heightPickerSettings = requireNotNull(rowValue).doubleLabelSettings.heightPickerSettings
-                text = heightPickerSettings.heightValue.toString()
-                summary = heightPickerSettings.formattedValue.text
-                if (heightPickerSettings.measurementUnit == GdiDataTypes.MeasurementUnit.METRIC) {
-                    setDialogTitle(R.string.activity_prefs_height_cm)
-                    setTitle(R.string.activity_prefs_height_cm)
-                } else {
-                    setDialogTitle(R.string.activity_prefs_height_inches)
-                    setTitle(R.string.activity_prefs_height_inches)
-                }
-                setOnBindEditTextListener { editText ->
-                    editText.inputType = InputType.TYPE_CLASS_NUMBER
-                    editText.addTextChangedListener(MinMaxTextWatcher(editText, 0, 300))
-                    editText.setSelection(editText.text.length)
-                }
-                setOnPreferenceChangeListener { preference, heightValue ->
-                    val heightValueInt = heightValue.toString().toInt()
-                    preference.sendSettingsChange(compositionRow.rowId) {
-                        setHeightPickerValueChange(
-                            GdiRealtimeSettings.HeightPickerValueChange.newBuilder()
-                                .setHeightValue(heightValueInt)
-                                .setMeasurementUnit(heightPickerSettings.measurementUnit),
-                        )
-                    }
-                    true
-                }
-            }
+            LinkType.HEIGHT_PICKER -> HeightPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             else -> {
                 LOG.info("unknown setting type {}", linkOptions.linkType)
@@ -815,6 +788,41 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     setTodPickerChange(
                         GdiRealtimeSettings.TODPickerChange.newBuilder()
                             .setNewSeconds(hour * 3600 + minute * 60),
+                    )
+                }
+                true
+            }
+            return preference
+        }
+    }
+
+    private inner class HeightPicker(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference {
+            val preference = EditTextPreference(activity)
+            val heightPickerSettings = rowValue.doubleLabelSettings.heightPickerSettings
+            preference.text = heightPickerSettings.heightValue.toString()
+            preference.summary = heightPickerSettings.formattedValue.text
+            if (heightPickerSettings.measurementUnit == GdiDataTypes.MeasurementUnit.METRIC) {
+                preference.setDialogTitle(R.string.activity_prefs_height_cm)
+                preference.setTitle(R.string.activity_prefs_height_cm)
+            } else {
+                preference.setDialogTitle(R.string.activity_prefs_height_inches)
+                preference.setTitle(R.string.activity_prefs_height_inches)
+            }
+            preference.setOnBindEditTextListener { editText ->
+                editText.inputType = InputType.TYPE_CLASS_NUMBER
+                editText.addTextChangedListener(MinMaxTextWatcher(editText, 0, 300))
+                editText.setSelection(editText.text.length)
+            }
+            preference.setOnPreferenceChangeListener { changedPreference, heightValue ->
+                val heightValueInt = heightValue.toString().toInt()
+                changedPreference.sendSettingsChange(compositionRow.rowId) {
+                    setHeightPickerValueChange(
+                        GdiRealtimeSettings.HeightPickerValueChange.newBuilder()
+                            .setHeightValue(heightValueInt)
+                            .setMeasurementUnit(heightPickerSettings.measurementUnit),
                     )
                 }
                 true
