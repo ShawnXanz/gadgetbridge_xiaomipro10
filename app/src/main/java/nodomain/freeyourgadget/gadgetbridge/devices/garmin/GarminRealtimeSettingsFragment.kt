@@ -132,8 +132,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     }
 
                     LOG.debug("Got screen change for compositionId={}", compositionId)
-                    val currentDevice = device ?: return
-                    GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$compositionId")
+                    requestConfiguration()
                     return
                 }
 
@@ -180,7 +179,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
         LocalBroadcastManager.getInstance(requireContext()).registerReceiver(mReceiver, filter)
 
-        GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$compositionId")
+        requestConfiguration()
     }
 
     override fun onResume() {
@@ -197,8 +196,15 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         composition = null
         settings = null
         reload()
+        requestConfiguration()
+    }
+
+    private fun requestConfiguration() {
         val currentDevice = device ?: return
-        GBApplication.deviceService(currentDevice).onReadConfiguration("screenId:$compositionId")
+        if (compositionId == 0) {
+            return
+        }
+        GBApplication.deviceService(currentDevice).onReadConfiguration("compositionId:$compositionId")
     }
 
     fun reload() {
