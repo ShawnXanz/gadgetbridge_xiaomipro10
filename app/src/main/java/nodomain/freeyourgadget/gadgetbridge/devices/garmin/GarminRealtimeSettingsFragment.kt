@@ -529,31 +529,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 }
             }
 
-            LinkType.TOD_PICKER -> XTimePreference(activity, null).apply {
-                val todPickerSettings = requireNotNull(rowValue).doubleLabelSettings.todPickerSettings
-                setValue(todPickerSettings.seconds / 3600, (todPickerSettings.seconds % 3600) / 60)
-                if (todPickerSettings.hasTimeFormat()) {
-                    when (todPickerSettings.timeFormat) {
-                        GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWELVE_HOUR -> setFormat(XTimePreference.Format.FORMAT_12H)
-                        GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWENTY_FOUR_HOUR -> setFormat(XTimePreference.Format.FORMAT_24H)
-                    }
-                }
-                summary = todPickerSettings.formattedValue.text
-                setOnPreferenceChangeListener { preference, newSeconds ->
-                    val pieces = newSeconds.toString().split(":")
-                    val hour = pieces[0].toInt()
-                    val minute = pieces[1].toInt()
-
-                    preference.sendSettingsChange(compositionRow.rowId) {
-                        setTodPickerChange(
-                            GdiRealtimeSettings.TODPickerChange.newBuilder()
-                                .setNewSeconds(hour * 3600 + minute * 60),
-                        )
-                    }
-                    true
-                }
-            }
-
+            LinkType.TOD_PICKER -> TodPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.FLOAT_PICKER -> FloatPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
@@ -810,6 +786,40 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 true
             }
             prefScreen.addPreference(sortPref)
+        }
+    }
+
+    private inner class TodPicker(
+        private val compositionRow: GdiRealtimeSettings.CompositionRow,
+    ) {
+        fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference {
+            val preference = XTimePreference(activity, null)
+            val todPickerSettings = rowValue.doubleLabelSettings.todPickerSettings
+            preference.setValue(todPickerSettings.seconds / 3600, (todPickerSettings.seconds % 3600) / 60)
+            if (todPickerSettings.hasTimeFormat()) {
+                when (todPickerSettings.timeFormat) {
+                    GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWELVE_HOUR ->
+                        preference.setFormat(XTimePreference.Format.FORMAT_12H)
+
+                    GdiRealtimeSettings.TODPickerSettings.TimeFormat.TWENTY_FOUR_HOUR ->
+                        preference.setFormat(XTimePreference.Format.FORMAT_24H)
+                }
+            }
+            preference.summary = todPickerSettings.formattedValue.text
+            preference.setOnPreferenceChangeListener { changedPreference, newSeconds ->
+                val pieces = newSeconds.toString().split(":")
+                val hour = pieces[0].toInt()
+                val minute = pieces[1].toInt()
+
+                changedPreference.sendSettingsChange(compositionRow.rowId) {
+                    setTodPickerChange(
+                        GdiRealtimeSettings.TODPickerChange.newBuilder()
+                            .setNewSeconds(hour * 3600 + minute * 60),
+                    )
+                }
+                true
+            }
+            return preference
         }
     }
 
