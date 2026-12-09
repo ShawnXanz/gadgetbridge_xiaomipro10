@@ -853,7 +853,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
-            editText.inputType = InputType.TYPE_CLASS_NUMBER
+            editText.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
             var minimum = Int.MIN_VALUE
             var maximum = Int.MAX_VALUE
             if (compositionRow.linkOptions.integerPickerOptions.hasMinimum()) {
@@ -941,8 +941,10 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         private val compositionId: Int,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
-            editText.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
-            var minimum = Float.MIN_VALUE
+            editText.inputType = InputType.TYPE_CLASS_NUMBER or
+                InputType.TYPE_NUMBER_FLAG_DECIMAL or
+                InputType.TYPE_NUMBER_FLAG_SIGNED
+            var minimum = -Float.MAX_VALUE
             var maximum = Float.MAX_VALUE
             if (compositionRow.linkOptions.floatPickerOptions.hasMinimum()) {
                 minimum = compositionRow.linkOptions.floatPickerOptions.minimum
