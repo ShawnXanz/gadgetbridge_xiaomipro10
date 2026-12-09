@@ -67,10 +67,13 @@ public class XTimePreference extends DialogPreference {
     }
 
     void updateSummary() {
-        if (is24HourFormat())
-            setSummary(getTime24h());
-        else
-            setSummary(getTime12h());
+        if (getSummaryProvider() == null) {
+            if (is24HourFormat()) {
+                setSummary(getTime24h());
+            } else {
+                setSummary(getTime12h());
+            }
+        }
     }
 
     String getTime24h() {
