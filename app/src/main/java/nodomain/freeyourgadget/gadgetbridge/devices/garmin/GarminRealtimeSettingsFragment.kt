@@ -108,7 +108,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                         GdiRealtimeSettings.Composition.parseFrom(intent.getByteArrayExtra(EXTRA_PROTOBUF))
                     } catch (e: com.google.protobuf.InvalidProtocolBufferException) {
                         // should never happen
-                        LOG.error("Failed to parse protobuf for screen definition on {}", compositionId, e)
+                        LOG.error("Failed to parse protobuf for screen definition on compositionId={}", compositionId, e)
                         return
                     }
                     if (incomingComposition.compositionId != compositionId) {
@@ -123,13 +123,13 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                         GdiRealtimeSettings.Settings.parseFrom(intent.getByteArrayExtra(EXTRA_PROTOBUF))
                     } catch (e: com.google.protobuf.InvalidProtocolBufferException) {
                         // should never happen
-                        LOG.error("Failed to parse protobuf for screen state on {}", compositionId, e)
+                        LOG.error("Failed to parse protobuf for screen state on compositionId={}", compositionId, e)
                         return
                     }
                     if (incomingSettings.compositionId != compositionId) {
                         return
                     }
-                    LOG.debug("Got screen state for screenId={}", compositionId)
+                    LOG.debug("Got screen state for compositionId={}", compositionId)
                     settings = incomingSettings
                 }
 
@@ -306,7 +306,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             val pref = if (compositionRow.hasLinkOptions()) {
-                createLinkPreference(activity, compositionRow, rowValue)
+                createLinkPreference(activity, compositionRow, rowValue, debug)
             } else {
                 createRowPreference(activity, compositionRow, rowValue, debug)
             }
@@ -346,6 +346,9 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             if (!isSupported(compositionRow)) {
+                if (debug){
+                    LOG.info("Unsupported CompositionRow: {}", compositionRow)
+                }
                 pref.isEnabled = false
                 if (StringUtils.isNullOrEmpty(pref.summary)) {
                     pref.setSummary(R.string.unsupported)
@@ -417,12 +420,20 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                     )
 
                     else -> {
-                        LOG.info("unknown menu target type {}", menuItemDefinition.linkOptions.linkType)
+                        if (debug) {
+                            LOG.warn("MenuItem has unsupported LinkType={}: {}", menuItemDefinition.linkOptions.linkType, menuItemDefinition)
+                        } else {
+                            LOG.info("MenuItem has unsupported LinkType={}", menuItemDefinition.linkOptions.linkType)
+                        }
                         supported = false
                     }
                 }
             } else {
-                LOG.info("Menu entry {} has no target", menuItemDefinition.title.text)
+                if (debug) {
+                    LOG.warn("MenuItem has no LinkType: {}", menuItemDefinition)
+                } else {
+                    LOG.info("MenuItem has no LinkType: {}", menuItemDefinition.title.text)
+                }
                 supported = false
             }
 
@@ -452,6 +463,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 RowType.AVAILABLE_ACCESSORIES,
                 RowType.REORDER_ITEM,
                 RowType.EDIT_TEXT,
+                RowType.EMPTY_STATE_VIEW
             )
         }
 
@@ -460,6 +472,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             LinkType.INTERNAL,
             LinkType.INTERNAL_REINSTANTIATE,
             LinkType.SELECTION,
+            LinkType.SELECTION_WITH_CONFIRMATION,
             LinkType.TOD_PICKER,
             LinkType.INTEGER_PICKER,
             LinkType.FLOAT_PICKER,
@@ -486,6 +499,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         activity: FragmentActivity,
         compositionRow: GdiRealtimeSettings.CompositionRow,
         rowValue: GdiRealtimeSettings.RowValue?,
+        debug: Boolean,
     ): Preference {
         val linkOptions = compositionRow.linkOptions
         return when (linkOptions.linkType) {
@@ -494,6 +508,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             LinkType.HEIGHT_PICKER -> HeightPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.SELECTION -> SelectionPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.SELECTION_WITH_CONFIRMATION  -> SelectionPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.TOD_PICKER -> TimeOfDayPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
@@ -516,7 +531,11 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                         isEnabled = false
                     }
                 } else {
-                    LOG.info("unknown activity {}", linkOptions.destPage)
+                    if (debug) {
+                        LOG.warn("Unknown ExternalLinkDestination={}: {}", linkOptions.destPage, compositionRow)
+                    } else {
+                        LOG.info("Unknown ExternalLinkDestination={}", linkOptions.destPage)
+                    }
                     Preference(activity)
                 }
             }
@@ -534,7 +553,11 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             }
 
             else -> {
-                LOG.info("unknown setting type {}", linkOptions.linkType)
+                if (debug) {
+                    LOG.warn("Unknown LinkType={}: {}", linkOptions.linkType, compositionRow)
+                } else {
+                    LOG.info("Unknown LinkType={}", linkOptions.linkType)
+                }
                 Preference(activity)
             }
         }
@@ -557,6 +580,8 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             RowType.SINGLE_LABEL_WITH_ACTION_ICON,
             RowType.ACTION -> ActionPreferenceRow(compositionRow).createPreference(activity)
 
+            RowType.EMPTY_STATE_VIEW -> Preference(activity).apply { summary = compositionRow.emptyStateViewOptions.description.text }
+
             RowType.DEVICE_VIEW,
             RowType.FEATURE_SETUP,
             RowType.FIND_MY_DEVICE,
@@ -565,12 +590,19 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             RowType.AVAILABLE_ACCESSORIES -> Preference(activity).apply {
                 isVisible = debug
                 isEnabled = false
+                if (debug) {
+                    LOG.warn("Unsupported RowType={}: {}", compositionRow.type, compositionRow)
+                }
             }
 
             RowType.EDIT_TEXT -> EditTextPreferenceRow(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             else -> {
-                LOG.info("unknown row type {}", compositionRow.type)
+                if (debug) {
+                    LOG.warn("Unknown RowType={}: {}", compositionRow.type, compositionRow)
+                } else {
+                    LOG.info("Unknown RowType={}", compositionRow.type)
+                }
                 Preference(activity)
             }
         }
