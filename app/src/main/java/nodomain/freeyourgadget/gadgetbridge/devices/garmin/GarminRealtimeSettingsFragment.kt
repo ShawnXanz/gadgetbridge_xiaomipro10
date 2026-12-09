@@ -402,7 +402,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 when (menuItemDefinition.linkOptions.linkType) {
                     LinkType.INTERNAL,
                     LinkType.INTERNAL_REINSTANTIATE -> menuItem.setOnMenuItemClickListener(
-                        InternalSubSettings(menuItemDefinition.linkOptions.destCompositionId),
+                        InternalSubSettingsNavigator(menuItemDefinition.linkOptions.destCompositionId),
                     )
 
                     else -> {
@@ -479,15 +479,15 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         val linkOptions = compositionRow.linkOptions
         return when (linkOptions.linkType) {
             LinkType.DATE_PICKER -> DatePicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
-            LinkType.FLOAT_PICKER -> FloatPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.FLOAT_PICKER -> FloatingPointPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.HEIGHT_PICKER -> HeightPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.INTEGER_PICKER -> IntegerPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.SELECTION -> SelectionPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
             LinkType.TIME_PICKER -> DurationPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
-            LinkType.TOD_PICKER -> TodPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            LinkType.TOD_PICKER -> TimeOfDayPicker(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             LinkType.INTERNAL,
-            LinkType.INTERNAL_REINSTANTIATE -> InternalSubSettings(compositionRow).createPreference(activity)
+            LinkType.INTERNAL_REINSTANTIATE -> InternalSubSettingsNavigator(compositionRow).createPreference(activity)
 
             LinkType.EXTERNAL -> {
                 val supported = linkOptions.destPage in setOf(
@@ -539,12 +539,12 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
             RowType.TEXT -> Preference(activity).apply { summary = compositionRow.title.text }
             RowType.HEADER -> PreferenceCategory(activity)
             RowType.SPACER -> PreferenceCategory(activity).apply { title = "" }
-            RowType.TOGGLE -> ToggleRow(compositionRow).createPreference(activity, requireNotNull(rowValue))
+            RowType.TOGGLE -> TogglePreferenceRow(compositionRow).createPreference(activity, requireNotNull(rowValue))
 
             RowType.SINGLE_LABEL,
             RowType.DOUBLE_LABEL -> Preference(activity)
             RowType.SINGLE_LABEL_WITH_ACTION_ICON,
-            RowType.ACTION -> ActionRow(compositionRow).createPreference(activity)
+            RowType.ACTION -> ActionPreferenceRow(compositionRow).createPreference(activity)
 
             RowType.DEVICE_VIEW,
             RowType.FEATURE_SETUP,
@@ -556,7 +556,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
                 isEnabled = false
             }
 
-            RowType.EDIT_TEXT -> EditTextRow(compositionRow).createPreference(activity)
+            RowType.EDIT_TEXT -> EditTextPreferenceRow(compositionRow).createPreference(activity)
 
             else -> {
                 LOG.info("unknown row type {}", compositionRow.type)
@@ -753,7 +753,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private inner class TodPicker(
+    private inner class TimeOfDayPicker(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
     ) {
         fun createPreference(activity: FragmentActivity, rowValue: GdiRealtimeSettings.RowValue): Preference {
@@ -823,7 +823,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private inner class ActionRow(
+    private inner class ActionPreferenceRow(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
     ) : Preference.OnPreferenceClickListener {
         override fun onPreferenceClick(preference: Preference): Boolean {
@@ -838,7 +838,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private inner class InternalSubSettings(
+    private inner class InternalSubSettingsNavigator(
         private val destCompositionId: Int,
     ) : Preference.OnPreferenceClickListener, MenuItem.OnMenuItemClickListener {
         constructor(compositionRow: GdiRealtimeSettings.CompositionRow) : this(
@@ -873,7 +873,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private inner class ToggleRow(
+    private inner class TogglePreferenceRow(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
     ) : Preference.OnPreferenceChangeListener {
         override fun onPreferenceChange(preference: Preference, newToggleValue: Any): Boolean {
@@ -898,7 +898,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private inner class EditTextRow(
+    private inner class EditTextPreferenceRow(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
@@ -928,8 +928,8 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
 
         fun createPreference(activity: FragmentActivity): EditTextPreference {
             return EditTextPreference(activity).apply {
-                setOnBindEditTextListener(this@EditTextRow)
-                setOnPreferenceChangeListener(this@EditTextRow)
+                setOnBindEditTextListener(this@EditTextPreferenceRow)
+                setOnPreferenceChangeListener(this@EditTextPreferenceRow)
             }
         }
     }
@@ -1012,7 +1012,7 @@ class GarminRealtimeSettingsFragment : AbstractPreferenceFragment() {
         }
     }
 
-    private inner class FloatPicker(
+    private inner class FloatingPointPicker(
         private val compositionRow: GdiRealtimeSettings.CompositionRow,
     ) : EditTextPreference.OnBindEditTextListener, Preference.OnPreferenceChangeListener {
         override fun onBindEditText(editText: EditText) {
