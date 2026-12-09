@@ -6196,4 +6196,12 @@
     <string name="slovak">斯洛伐克语</string>
     <string name="slovenian">斯洛文尼亚语</string>
     <string name="prefs_hi_res_codec">高清晰度编解码器</string>
+    <string name="zepp_os_watchface_band7_big_digits">大数字</string>
+    <string name="zepp_os_watchface_band7_outline">轮廓</string>
+    <string name="zepp_os_watchface_band7_italic_digits">斜体数字</string>
+    <string name="zepp_os_watchface_band7_shimmer">微光</string>
+    <string name="zepp_os_watchface_band7_colorful_analog">多彩模拟</string>
+    <string name="zepp_os_watchface_band7_sport_big_digits">运动大数字</string>
+    <string name="zepp_os_watchface_band7_color_bars">彩条</string>
+    <string name="zepp_os_watchface_band7_graphene">石墨烯</string>
 </resources>
