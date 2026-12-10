@@ -20,8 +20,8 @@
 
       android-composition = pkgs.androidenv.composeAndroidPackages {
         cmdLineToolsVersion = "latest";
-        platformVersions = [ "37" ];
-        buildToolsVersions = [ "36.0.0" ];
+        platformVersions = [ "37.2" ];
+        buildToolsVersions = [ "37.0.0" ];
         includeEmulator = false;
         includeNDK = false;
         includeSources = false;
