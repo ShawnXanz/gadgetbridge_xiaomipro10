@@ -6204,4 +6204,5 @@
     <string name="zepp_os_watchface_band7_sport_big_digits">运动大数字</string>
     <string name="zepp_os_watchface_band7_color_bars">彩条</string>
     <string name="zepp_os_watchface_band7_graphene">石墨烯</string>
+    <string name="pref_header_watch_apps">手表应用</string>
 </resources>
