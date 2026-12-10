@@ -6275,4 +6275,13 @@
     <string name="slovak">Słowacki</string>
     <string name="slovenian">Słoweński</string>
     <string name="prefs_hi_res_codec">Kodek Hi-Res</string>
+    <string name="pref_header_watch_apps">Aplikacje na zegarek</string>
+    <string name="zepp_os_watchface_band7_big_digits">Duże cyfry</string>
+    <string name="zepp_os_watchface_band7_outline">Kontur</string>
+    <string name="zepp_os_watchface_band7_italic_digits">Pochyłe cyfry</string>
+    <string name="zepp_os_watchface_band7_shimmer">Połysk</string>
+    <string name="zepp_os_watchface_band7_colorful_analog">Kolorowa analogowa</string>
+    <string name="zepp_os_watchface_band7_sport_big_digits">Sportowe duże cyfry</string>
+    <string name="zepp_os_watchface_band7_color_bars">Kolorowe paski</string>
+    <string name="zepp_os_watchface_band7_graphene">Grafen</string>
 </resources>
