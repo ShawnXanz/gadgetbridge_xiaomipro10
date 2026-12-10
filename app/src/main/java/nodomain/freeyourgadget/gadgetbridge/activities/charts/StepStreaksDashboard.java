@@ -16,6 +16,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.activities.charts;
 
+import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -361,6 +362,7 @@ public class StepStreaksDashboard extends MaterialDialogFragment {
         }
     }
 
+    @SuppressLint("ThreadConstraint")
     private void take_share_screenshot(Context context) {
         final ScrollView layout = getView().findViewById(R.id.streaks_dashboard);
         final LinearLayout sharingLayout = getView().findViewById(R.id.streaks_dashboard_inner);

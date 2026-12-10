@@ -22,6 +22,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.externalevents;
 
+import android.annotation.SuppressLint;
 import android.app.ActivityOptions;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -363,6 +364,7 @@ public class NotificationListener extends NotificationListenerService {
         onNotificationPosted(sbn, null);
     }
 
+    @SuppressLint("ThreadConstraint")
     @Override
     public void onNotificationPosted(StatusBarNotification sbn, RankingMap rankingMap) {
         logNotification(sbn, true);

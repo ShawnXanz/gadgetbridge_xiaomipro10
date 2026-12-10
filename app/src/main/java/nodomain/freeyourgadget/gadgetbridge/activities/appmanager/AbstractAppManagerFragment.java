@@ -20,6 +20,7 @@ package nodomain.freeyourgadget.gadgetbridge.activities.appmanager;
 
 import static nodomain.freeyourgadget.gadgetbridge.service.devices.qhybrid.QHybridSupport.QHYBRID_ACTION_DOWNLOADED_FILE;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
@@ -284,6 +285,7 @@ public abstract class AbstractAppManagerFragment extends Fragment {
     }
 
     private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
+        @SuppressLint("ThreadConstraint")
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
