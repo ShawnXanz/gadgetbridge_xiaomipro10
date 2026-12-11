@@ -330,8 +330,7 @@ class EndurainApiClient(
             val headers = signInHeaders()
             headers["Content-Type"] = "application/x-www-form-urlencoded"
 
-            // Not redirected: the body carries the credentials.
-            val responseText = InternetUtils.doStringRequestNoRedirects(
+            val responseText = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
@@ -363,8 +362,7 @@ class EndurainApiClient(
             val headers = buildHeaders(EndurainAuthType.NONE)
             headers["Content-Type"] = "application/json"
 
-            // Not redirected: the body carries the credentials.
-            val responseText = InternetUtils.doStringRequestNoRedirects(
+            val responseText = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
@@ -392,7 +390,7 @@ class EndurainApiClient(
         try {
             val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
-            val response = InternetUtils.doStringRequestNoRedirects(
+            val response = InternetUtils.doStringRequestWithStatus(
                 uri = "$baseUrl/api/v1/auth/mfa/verify".toUri(),
                 method = "POST",
                 requestHeaders = headers,
@@ -437,8 +435,7 @@ class EndurainApiClient(
 
             fun send(): StringResponse? {
                 val (headers, body) = refreshTokenRequest() ?: return null
-                // Not redirected: from 0.21 the body carries the refresh token.
-                return InternetUtils.doStringRequestNoRedirects(
+                return InternetUtils.doStringRequestWithStatus(
                     uri = uri,
                     method = "POST",
                     requestHeaders = headers,
@@ -478,8 +475,7 @@ class EndurainApiClient(
                 LOG.warn("Logout: no refresh token stored, no session to end")
                 return EndurainLogout(true, null)
             }
-            // Not redirected: from 0.21 the body carries the refresh token.
-            val response = InternetUtils.doStringRequestNoRedirects(
+            val response = InternetUtils.doStringRequestWithStatus(
                 uri = "$baseUrl/api/v1/auth/logout".toUri(),
                 method = "POST",
                 requestHeaders = headers,
@@ -537,7 +533,7 @@ class EndurainApiClient(
         try {
             val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
-            val response = InternetUtils.doStringRequestNoRedirects(
+            val response = InternetUtils.doStringRequestWithStatus(
                 uri = "$baseUrl/api/v1/auth/password-change".toUri(),
                 method = "POST",
                 requestHeaders = headers,
@@ -569,7 +565,7 @@ class EndurainApiClient(
             val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
 
-            val response = InternetUtils.doStringRequestNoRedirects(
+            val response = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,

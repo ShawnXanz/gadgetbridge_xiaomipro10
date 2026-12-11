@@ -113,33 +113,10 @@ class InternetUtils {
             body: String? = null,
             allowInsecure: Boolean = false,
             onError: (reason: String) -> Unit = {},
-        ): StringResponse = stringRequest(uri, method, requestHeaders, body, allowInsecure, true, onError)
-
-        /**
-         * As [doStringRequestWithStatus], but a redirect is answered as it came rather than
-         * followed, for a request whose body carries a credential that must not be sent anywhere
-         * else. The Internet Helper app makes its requests itself, so this holds only with direct
-         * internet access.
-         */
-        fun doStringRequestNoRedirects(
-            uri: Uri,
-            method: String = "GET",
-            requestHeaders: Map<String, String> = emptyMap(),
-            body: String? = null,
-        ): StringResponse = stringRequest(uri, method, requestHeaders, body, false, false) {}
-
-        private fun stringRequest(
-            uri: Uri,
-            method: String,
-            requestHeaders: Map<String, String>,
-            body: String?,
-            allowInsecure: Boolean,
-            followRedirects: Boolean,
-            onError: (reason: String) -> Unit,
         ): StringResponse {
             val response: WebResourceResponse? = try {
                 if (GBApplication.hasDirectInternetAccess()) {
-                    directRequest(uri, method, requestHeaders, body, allowInsecure, followRedirects)
+                    directRequest(uri, method, requestHeaders, body, allowInsecure)
                 } else {
                     InternetHelperSingleton.send(
                         uri,
@@ -457,13 +434,10 @@ class InternetUtils {
             method: String,
             requestHeaders: Map<String, String>,
             body: String?,
-            allowInsecure: Boolean,
-            followRedirects: Boolean = true
+            allowInsecure: Boolean
         ): WebResourceResponse {
 
-            val base = if (allowInsecure) createInsecureClient() else defaultClient
-            val client = if (followRedirects) base
-            else base.newBuilder().followRedirects(false).followSslRedirects(false).build()
+            val client = if (allowInsecure) createInsecureClient() else defaultClient
 
             val builder = Request.Builder().url(uri.toString())
 
