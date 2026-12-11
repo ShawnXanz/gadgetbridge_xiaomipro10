@@ -28,7 +28,7 @@ import nodomain.freeyourgadget.gadgetbridge.entities.WorkoutUploadDao;
  * since they still name their media on a server up to 0.20. The old column is left in place and
  * no longer read.
  */
-public class GadgetbridgeUpdate_164 implements DBUpdateScript {
+public class GadgetbridgeUpdate_165 implements DBUpdateScript {
     private static final String OLD_PHOTO_MEDIA_ID = "PHOTO_MEDIA_ID";
 
     @Override

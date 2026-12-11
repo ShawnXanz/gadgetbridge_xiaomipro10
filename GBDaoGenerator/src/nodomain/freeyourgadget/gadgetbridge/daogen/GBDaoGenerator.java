@@ -112,7 +112,7 @@ public class GBDaoGenerator {
             outputDir.mkdirs();
         }
 
-        final Schema schema = new Schema(164, MAIN_PACKAGE + ".entities");
+        final Schema schema = new Schema(165, MAIN_PACKAGE + ".entities");
 
         final List<Entity> sampleProvidersToGenerate = new LinkedList<>();
         final List<Entity> batterySampleProvidersToGenerate = new LinkedList<>();
@@ -1985,7 +1985,7 @@ public class GBDaoGenerator {
         // Id of the media entry the header photo was uploaded as, so it can be deleted when the
         // photo is replaced or removed without touching media the user attached on the server.
         // A string because Endurain ids are UUIDs from 0.21; it replaces the integer
-        // PHOTO_MEDIA_ID column, see GadgetbridgeUpdate_164.
+        // PHOTO_MEDIA_ID column, see GadgetbridgeUpdate_165.
         upload.addStringProperty("remotePhotoMediaId");
         // Fingerprint of everything about the summary that a later edit or a reprocess can
         // change. Compared on every sync to decide whether the workout is worth re-exporting.
