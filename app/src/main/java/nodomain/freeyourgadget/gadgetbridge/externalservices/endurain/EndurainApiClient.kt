@@ -64,7 +64,6 @@ data class EndurainLoginResponse(
     val token_type: String? = null,
     val mfa_challenge: String? = null,
     val methods: List<String>? = null,
-    val password_change_challenge: String? = null,
     val device_id: String? = null,
     val mfa_required: Boolean? = null,
     val username: String? = null,
@@ -102,13 +101,6 @@ data class EndurainMfaChallengeRequest(
 @GsonSerialized
 data class EndurainTokenExchangeRequest(
     val code_verifier: String
-)
-
-/** The password-change step of a 0.21 sign-in. */
-@GsonSerialized
-data class EndurainPasswordChangeRequest(
-    val password_change_challenge: String,
-    val password: String
 )
 
 /** A page of identity providers, as `GET /public/idp` answers from 0.21. */
@@ -521,29 +513,6 @@ class EndurainApiClient(
         } catch (e: Exception) {
             LOG.error("Error fetching identity providers", e)
             return null
-        }
-    }
-
-    /**
-     * The password-change step of a 0.21 sign-in, for an account whose password an administrator
-     * set: [challenge] comes from the step before. A password the account's policy refuses is
-     * answered 422 and keeps the challenge; an expired or used challenge is answered 401.
-     */
-    fun completePasswordChange(challenge: String, password: String): EndurainAuthReply {
-        try {
-            val headers = signInHeaders()
-            headers["Content-Type"] = "application/json"
-            val response = InternetUtils.doStringRequestWithStatus(
-                uri = "$baseUrl/api/v1/auth/password-change".toUri(),
-                method = "POST",
-                requestHeaders = headers,
-                body = gson.toJson(EndurainPasswordChangeRequest(challenge, password))
-            )
-            val answer = parseLoginResponse(response.body).also { rememberDeviceId(it) }
-            return EndurainAuthReply(response.statusCode, answer)
-        } catch (e: Exception) {
-            LOG.error("Password change error", e)
-            return EndurainAuthReply(null, null)
         }
     }
 
