@@ -3969,4 +3969,5 @@
     <string name="stratos4pro_audio_rebonding">L\'orologio non riconosce più questo telefono, rimuove l\'associazione obsoleta e ricomincia da capo</string>
     <string name="stratos4pro_password_six_digits">La password dell\'orologio deve essere composta esattamente da 6 cifre</string>
     <string name="stratos4pro_pref_reply_all_apps_title">Rispondi dall\'orologio a qualsiasi app</string>
+    <string name="appmanager_watchface_active">Attivo</string>
 </resources>
