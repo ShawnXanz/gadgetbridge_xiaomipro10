@@ -290,7 +290,7 @@ public class ProtocolBufferHandler implements MessageHandler {
                         message.getRequestId(),
                         message.getDataOffset(),
                         ProtobufStatusMessage.ProtobufChunkStatus.DISCARDED,
-                        ProtobufStatusMessage.ProtobufStatusCode.UNKNOWN_REQUEST_ID
+                        ProtobufStatusMessage.ProtobufStatusCode.UNKNOWN_PROTOBUF_MESSAGE
                 ));
             }
         }
