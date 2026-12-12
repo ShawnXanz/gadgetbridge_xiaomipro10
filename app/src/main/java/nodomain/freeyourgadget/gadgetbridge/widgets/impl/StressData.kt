@@ -3,6 +3,7 @@ package nodomain.freeyourgadget.gadgetbridge.widgets.impl
 import android.content.Context
 import android.graphics.Color
 import androidx.core.content.ContextCompat
+import java.text.NumberFormat
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.charts.StressFragment
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
@@ -37,6 +38,8 @@ data class StressData(
     val hoursStarted: Int = WidgetHistory.HOURS_PER_DAY,
     val quarters: FloatArray? = null,
     val latestSeconds: Long? = null,
+    /** Whether the time in each zone is shown as a share of the readings (see [nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator.showStressLevelInPercents]). */
+    val inPercents: Boolean = false,
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -49,6 +52,7 @@ data class StressData(
         if (hoursStarted != other.hoursStarted) return false
         if (!quarters.contentEquals(other.quarters)) return false
         if (latestSeconds != other.latestSeconds) return false
+        if (inPercents != other.inPercents) return false
 
         return true
     }
@@ -61,6 +65,7 @@ data class StressData(
         result = 31 * result + hoursStarted
         result = 31 * result + quarters.contentHashCode()
         result = 31 * result + (latestSeconds?.hashCode() ?: 0)
+        result = 31 * result + inPercents.hashCode()
         return result
     }
 }
@@ -113,10 +118,12 @@ suspend fun computeStress(
 
             stressDevice = dev
             val stressRanges = dev.deviceCoordinator.stressRanges
+            // Each sample stands for the device's sampling interval (one minute for most devices)
+            val sampleSeconds = dev.deviceCoordinator.stressChartParameters[0]
             for (sample in samples) {
                 val stressType = StressFragment.StressType.fromStress(sample.stress, stressRanges)
                 if (stressType != StressFragment.StressType.UNKNOWN) {
-                    totalTime[stressType.ordinal - 1] += 60
+                    totalTime[stressType.ordinal - 1] += sampleSeconds
                 }
             }
             latestMillis = valid.maxOf { it.timestamp }
@@ -147,6 +154,7 @@ suspend fun computeStress(
             null
         },
         latestSeconds = if (windowSeconds != null && scope.isToday) latestMillis / 1000L else null,
+        inPercents = device.deviceCoordinator.showStressLevelInPercents(),
     )
 }
 
@@ -209,15 +217,20 @@ internal fun stressTimeInZones(
     val labels =
         intArrayOf(R.string.stress_relaxed, R.string.stress_mild, R.string.stress_moderate, R.string.stress_high)
     val minutes = FloatArray(colors.size) { data.totalTime[it] / 60f }
+    val total = data.totalTime.sum()
     val legend = colors.indices.map { zone ->
         LegendRow(
             colors[zone],
             context.getString(labels[zone]),
-            context.getString(
-                R.string.widget_duration_hours_minutes,
-                minutes[zone].toInt() / 60,
-                minutes[zone].toInt() % 60
-            ),
+            if (data.inPercents) {
+                NumberFormat.getPercentInstance().format(if (total > 0) data.totalTime[zone].toDouble() / total else 0.0)
+            } else {
+                context.getString(
+                    R.string.widget_duration_hours_minutes,
+                    minutes[zone].toInt() / 60,
+                    minutes[zone].toInt() % 60
+                )
+            },
         )
     }
     return MiniChart.Composition(colors, minutes) to legend
