@@ -95,6 +95,7 @@ suspend fun computeStress(
 ): StressData? {
     var stressDevice: GBDevice? = null
     var averageStress = -1.0
+    var inPercents = false
     var latestMillis = 0L
     var hourlySamples: List<TimedValue> = emptyList()
 
@@ -117,6 +118,10 @@ suspend fun computeStress(
             }
 
             stressDevice = dev
+            // The zones add up the samples of all the devices, each counted with its own interval, so their shares are
+            // meaningful for all of them, while a time is not for devices that only send single readings: show the
+            // shares as soon as one of the devices uses them
+            inPercents = inPercents || dev.deviceCoordinator.showStressLevelInPercents()
             val stressRanges = dev.deviceCoordinator.stressRanges
             // Each sample stands for the device's sampling interval (one minute for most devices)
             val sampleSeconds = dev.deviceCoordinator.stressChartParameters[0]
@@ -154,7 +159,7 @@ suspend fun computeStress(
             null
         },
         latestSeconds = if (windowSeconds != null && scope.isToday) latestMillis / 1000L else null,
-        inPercents = device.deviceCoordinator.showStressLevelInPercents(),
+        inPercents = inPercents,
     )
 }
 
