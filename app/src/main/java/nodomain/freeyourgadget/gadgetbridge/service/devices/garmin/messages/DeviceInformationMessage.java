@@ -43,7 +43,8 @@ public class DeviceInformationMessage extends GFDIMessage {
         this.bluetoothFriendlyName = bluetoothFriendlyName;
         this.deviceName = deviceName;
         this.deviceModel = deviceModel;
-        this.statusMessage = getStatusMessage();
+        // generateOutgoing() generates a GarminMessage.RESPONSE message - don't send duplicates
+        this.statusMessage = generateOutgoing ? null : getStatusMessage();
         this.generateOutgoing = generateOutgoing;
     }
 
