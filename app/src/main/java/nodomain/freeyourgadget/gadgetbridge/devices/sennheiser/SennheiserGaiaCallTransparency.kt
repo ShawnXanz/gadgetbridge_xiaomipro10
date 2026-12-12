@@ -7,7 +7,7 @@ import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.Labele
 enum class SennheiserGaiaCallTransparency(override val label: Int, val code: Int) : LabeledEntry {
     OFF(R.string.off, 0),
     LOW(R.string.low, 1),
-    MEDIUM(R.string.medium_amount, 2),
+    MEDIUM(R.string.vibration_profile_medium, 2),
     HIGH(R.string.high, 3);
 
     val preferenceValue: String get() = name.lowercase()

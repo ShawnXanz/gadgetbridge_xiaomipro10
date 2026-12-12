@@ -8,7 +8,7 @@ import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.Labele
  * presets: the app sends a preset as the gains of the five bands, in tenths of a dB.
  */
 enum class SennheiserGaiaEqualizerPreset(override val label: Int, val gains: IntArray?) : LabeledEntry {
-    NEUTRAL(R.string.sennheiser_gaia_equalizer_neutral, intArrayOf(0, 0, 0, 0, 0)),
+    NEUTRAL(R.string.soundcore_equalizer_preset_flat, intArrayOf(0, 0, 0, 0, 0)),
     ROCK(R.string.nothing_equalizer_rock, intArrayOf(-25, 5, 25, -5, -35)),
     POP(R.string.nothing_equalizer_pop, intArrayOf(0, -25, 0, 25, -10)),
     DANCE(R.string.soundcore_equalizer_preset_dance, intArrayOf(30, -10, -20, 0, 10)),

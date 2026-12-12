@@ -19,9 +19,9 @@ enum class SennheiserGaiaTouchFunction(
     PREVIOUS_TRACK(R.string.pref_media_previous, 3, tapOnly = true),
     NEXT_TRACK(R.string.pref_media_next, 2, tapOnly = true),
     VOICE_ASSISTANT(R.string.pref_title_touch_voice_assistant, 7),
-    NOISE_CANCELLING(R.string.sennheiser_gaia_touch_noise_cancelling, 9),
-    TRANSPARENT_HEARING(R.string.sennheiser_gaia_touch_transparent_hearing, 6),
-    DISABLE_CONTROLS(R.string.sennheiser_gaia_touch_disable_controls, 13),
+    NOISE_CANCELLING(R.string.pref_switch_controls_anc_off, 9),
+    TRANSPARENT_HEARING(R.string.pref_switch_controls_ambient_off, 6),
+    DISABLE_CONTROLS(R.string.prefs_touch_lock, 13),
     VOLUME_UP(R.string.pref_media_volumeup, 4, holdOnly = true),
     VOLUME_DOWN(R.string.pref_media_volumedown, 5, holdOnly = true);
 

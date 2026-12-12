@@ -16,7 +16,7 @@ enum class SennheiserGaiaNoiseControl(
 ) : LabeledEntry {
     OFF(R.string.off, R.string.off, R.drawable.ic_hearing_disabled),
     NOISE_CANCELLING(R.string.prefs_active_noise_cancelling, R.string.sony_ambient_sound_noise_cancelling_short, R.drawable.ic_noise_control_on),
-    TRANSPARENT_HEARING(R.string.sennheiser_momentum_3_noise_control_transparent_hearing, R.string.sony_ambient_sound_ambient_sound_short, R.drawable.ic_hearing);
+    TRANSPARENT_HEARING(R.string.sony_ambient_sound_ambient_sound, R.string.sony_ambient_sound_ambient_sound_short, R.drawable.ic_hearing);
 
     val preferenceValue: String get() = name.lowercase()
 

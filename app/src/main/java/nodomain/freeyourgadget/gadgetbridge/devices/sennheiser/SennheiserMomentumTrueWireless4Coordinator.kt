@@ -75,8 +75,7 @@ class SennheiserMomentumTrueWireless4Coordinator : AbstractBLClassicDeviceCoordi
             // Like the official app: anti-wind only applies to noise cancelling.
             switchSetting(
                 key = DeviceSettingsPreferenceConst.PREF_SENNHEISER_GAIA_ANTI_WIND,
-                title = R.string.sennheiser_momentum_3_noise_control_anti_wind,
-                summary = R.string.sennheiser_gaia_anti_wind_summary,
+                title = R.string.sony_ambient_sound_wind_noise_reduction,
                 icon = R.drawable.ic_air,
                 defaultValue = true,
                 visibleWhen = { prefs -> noiseControl(prefs) == SennheiserGaiaNoiseControl.NOISE_CANCELLING },
@@ -84,7 +83,7 @@ class SennheiserMomentumTrueWireless4Coordinator : AbstractBLClassicDeviceCoordi
             // The official app offers five steps.
             seekbar(
                 key = DeviceSettingsPreferenceConst.PREF_SENNHEISER_GAIA_TRANSPARENCY_LEVEL,
-                title = R.string.sennheiser_gaia_transparency_level_title,
+                title = R.string.sony_ambient_sound_level,
                 icon = R.drawable.ic_hearing,
                 min = 0,
                 max = SennheiserGaiaSupport.TRANSPARENCY_STEPS - 1,
@@ -127,8 +126,7 @@ class SennheiserMomentumTrueWireless4Coordinator : AbstractBLClassicDeviceCoordi
             )
             switchSetting(
                 key = DeviceSettingsPreferenceConst.PREF_SENNHEISER_GAIA_SMART_PAUSE,
-                title = R.string.sennheiser_gaia_smart_pause_title,
-                summary = R.string.sennheiser_gaia_smart_pause_summary,
+                title = R.string.sony_pause_when_taken_off,
                 icon = R.drawable.ic_pause,
                 defaultValue = true,
             )
@@ -140,8 +138,8 @@ class SennheiserMomentumTrueWireless4Coordinator : AbstractBLClassicDeviceCoordi
         ) {
             switchSetting(
                 key = DeviceSettingsPreferenceConst.PREF_SENNHEISER_GAIA_TOUCH_LOCK,
-                title = R.string.soundpeats_touch_lock,
-                summary = R.string.sennheiser_gaia_touch_lock_summary,
+                title = R.string.prefs_touch_lock,
+                summary = R.string.prefs_touch_lock_summary,
                 icon = R.drawable.ic_touch,
                 defaultValue = false,
             )
@@ -169,13 +167,13 @@ class SennheiserMomentumTrueWireless4Coordinator : AbstractBLClassicDeviceCoordi
         ) {
             enumList<SennheiserGaiaCallTransparency>(
                 key = DeviceSettingsPreferenceConst.PREF_SENNHEISER_GAIA_CALL_TRANSPARENCY,
-                title = R.string.sennheiser_gaia_call_transparency_title,
+                title = R.string.prefs_ambient_sound_during_call_title,
                 icon = R.drawable.ic_hearing,
                 defaultValue = SennheiserGaiaCallTransparency.LOW,
             )
             switchSetting(
                 key = DeviceSettingsPreferenceConst.PREF_SENNHEISER_GAIA_AUTO_ANSWER,
-                title = R.string.sennheiser_gaia_auto_answer_title,
+                title = R.string.pref_auto_reply_calls_title,
                 summary = R.string.sennheiser_gaia_auto_answer_summary,
                 icon = R.drawable.ic_phone,
                 defaultValue = false,
