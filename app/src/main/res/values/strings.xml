@@ -2620,6 +2620,7 @@
     <string name="devicetype_haylou_s35_anc" translatable="false">Haylou S35 ANC</string>
     <string name="devicetype_sennheiser_momentum_in_ear_wireless" translatable="false">Sennheiser MOMENTUM In-Ear Wireless</string>
     <string name="devicetype_sennheiser_momentum_3_wireless" translatable="false">Sennheiser MOMENTUM 3 Wireless</string>
+    <string name="devicetype_sennheiser_momentum_true_wireless_4" translatable="false">Sennheiser MOMENTUM True Wireless 4</string>
     <string name="devicetype_pixel_buds_a_series" translatable="false">Pixel Buds A-Series</string>
     <string name="devicetype_moondrop_space_travel" translatable="false">Moondrop Space Travel</string>
     <string name="devicetype_moondrop_space_travel_2" translatable="false">Moondrop Space Travel 2</string>
@@ -6620,6 +6621,25 @@ The result is the average of all the measurements.</string>
     <string name="sennheiser_momentum_3_noise_control_anti_pressure_short">Pressure</string>
     <string name="sennheiser_momentum_3_transparent_pause_title">Pause music automatically</string>
     <string name="sennheiser_momentum_3_transparent_pause_summary">Automatically pauses your music when transparent hearing is activated</string>
+    <string name="sennheiser_gaia_anti_wind_summary">Reduces wind noise. Only available in noise cancelling mode</string>
+    <string name="sennheiser_gaia_transparency_level_title">Transparency level</string>
+    <string name="sennheiser_gaia_percent_format">%1$.0f %%</string>
+    <string name="sennheiser_gaia_db_format">%1$+.1f dB</string>
+    <string name="sennheiser_gaia_equalizer_neutral">Neutral</string>
+    <string name="sennheiser_gaia_equalizer_band_1" translatable="false">63 Hz</string>
+    <string name="sennheiser_gaia_equalizer_band_2" translatable="false">250 Hz</string>
+    <string name="sennheiser_gaia_equalizer_band_3" translatable="false">1 kHz</string>
+    <string name="sennheiser_gaia_equalizer_band_4" translatable="false">4 kHz</string>
+    <string name="sennheiser_gaia_equalizer_band_5" translatable="false">8 kHz</string>
+    <string name="sennheiser_gaia_smart_pause_title">Smart pause</string>
+    <string name="sennheiser_gaia_smart_pause_summary">Pause music when you take an earbud out</string>
+    <string name="sennheiser_gaia_call_transparency_title">Transparency during calls</string>
+    <string name="sennheiser_gaia_auto_answer_title">Answer calls automatically</string>
+    <string name="sennheiser_gaia_auto_answer_summary">Accept an incoming call when you take the earbuds out of the case</string>
+    <string name="sennheiser_gaia_touch_lock_summary">Until the earbuds switch off</string>
+    <string name="sennheiser_gaia_touch_noise_cancelling">Noise cancelling on/off</string>
+    <string name="sennheiser_gaia_touch_transparent_hearing">Transparent hearing on/off</string>
+    <string name="sennheiser_gaia_touch_disable_controls">Disable touch controls</string>
 
     <string name="devicetype_f8" translatable="false">F8</string>
     <string name="f8_prefs_users">Users</string>
