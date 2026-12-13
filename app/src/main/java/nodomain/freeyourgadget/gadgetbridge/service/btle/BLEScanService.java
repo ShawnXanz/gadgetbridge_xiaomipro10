@@ -40,6 +40,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Parcel;
+import android.util.Pair;
 
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
@@ -57,6 +58,7 @@ import java.util.List;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.service.DeviceCommunicationService;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
 
 public class BLEScanService extends Service {
@@ -68,6 +70,7 @@ public class BLEScanService extends Service {
 
     public static final String EXTRA_DEVICE = "EXTRA_DEVICE";
     public static final String EXTRA_DEVICE_ADDRESS = "EXTRA_DEVICE_ADDRESS";
+    public static final String EXTRA_FOUND_ADDRESS = "EXTRA_FOUND_ADDRESS";
     public static final String EXTRA_RSSI = "EXTRA_RSSI";
     public static final String EXTRA_MANUFACTURER_SPECIFIC_DATA = "EXTRA_MANUFACTURER_SPECIFIC_DATA";
 
@@ -93,7 +96,7 @@ public class BLEScanService extends Service {
     };
 
     private Logger LOG = LoggerFactory.getLogger(getClass());
-    // private final ArrayList<ScanFilter> currentFilters = new ArrayList<>();
+    private final List<Pair<ScanFilter, String>> reconnectFilters = new ArrayList<>();
 
     private enum ScanningState {
         NOT_SCANNING,
@@ -120,7 +123,8 @@ public class BLEScanService extends Service {
             LOG.debug("onScanResult: {}", result);
 
             Intent intent = new Intent(EVENT_DEVICE_FOUND);
-            intent.putExtra(EXTRA_DEVICE_ADDRESS, device.getAddress());
+            intent.putExtra(EXTRA_DEVICE_ADDRESS, findDeviceAddress(result));
+            intent.putExtra(EXTRA_FOUND_ADDRESS, device.getAddress());
             intent.putExtra(EXTRA_RSSI, result.getRssi());
 
             Parcel parcel = Parcel.obtain();
@@ -400,25 +404,46 @@ public class BLEScanService extends Service {
                 scanner.stopScan(scanCallback);
             }
         }
+        reconnectFilters.clear();
+        int scannedDeviceCount = 0;
+        int devicesWithoutFilters = 0;
+        // GBDevice equality is by address: the service's devices go first, so that a
+        // DeviceManager copy that is not waiting (yet) does not hide one that is.
+        final List<GBDevice> waitingDevices = new ArrayList<>(DeviceCommunicationService.getDevicesWaitingForScan());
+        for (final GBDevice device : GBApplication.app().getDeviceManager().getDevices()) {
+            if (device.getState() == GBDevice.State.WAITING_FOR_SCAN && !waitingDevices.contains(device)) {
+                waitingDevices.add(device);
+            }
+        }
+        for (final GBDevice device : waitingDevices) {
+            final List<ScanFilter> filters = device.getDeviceCoordinator().createReconnectScanFilters(device);
+            if (filters.isEmpty()) {
+                LOG.warn("restartScan: {} is waiting for a scan, but has no reconnect scan filters", device.getAddress());
+                devicesWithoutFilters++;
+                continue;
+            }
+            scannedDeviceCount++;
+            for (ScanFilter filter : filters) {
+                reconnectFilters.add(Pair.create(filter, device.getAddress()));
+            }
+        }
+
         ArrayList<ScanFilter> scanFilters = null;
 
         if (applyFilters) {
-            List<GBDevice> devices = GBApplication.app().getDeviceManager().getDevices();
-
-            scanFilters = new ArrayList<>(devices.size());
-
-            for (GBDevice device : devices) {
-                if (device.getState() == GBDevice.State.WAITING_FOR_SCAN) {
-                    scanFilters.add(new ScanFilter.Builder()
-                            .setDeviceAddress(device.getAddress())
-                            .build()
-                    );
-                }
+            scanFilters = new ArrayList<>(reconnectFilters.size());
+            for (Pair<ScanFilter, String> reconnectFilter : reconnectFilters) {
+                scanFilters.add(reconnectFilter.first);
             }
 
             if (scanFilters.isEmpty()) {
                 // no need to start scanning
-                LOG.debug("restartScan: stopping BLE scan, no devices");
+                if (devicesWithoutFilters > 0) {
+                    LOG.warn("restartScan: stopping BLE scan, none of the {} waiting devices has reconnect scan filters",
+                            devicesWithoutFilters);
+                } else {
+                    LOG.debug("restartScan: stopping BLE scan, no devices");
+                }
                 currentState = ScanningState.NOT_SCANNING;
                 updateNotification(false, 0);
                 return;
@@ -436,8 +461,8 @@ public class BLEScanService extends Service {
 
         scanner.startScan(scanFilters, scanSettingsBuilder.build(), scanCallback);
         if (applyFilters) {
-            LOG.debug("restartScan: started scan for {} devices", scanFilters.size());
-            updateNotification(true, scanFilters.size());
+            LOG.debug("restartScan: started scan for {} devices with {} filters", scannedDeviceCount, scanFilters.size());
+            updateNotification(true, scannedDeviceCount);
             currentState = ScanningState.SCANNING_WITH_FILTERS;
         } else {
             LOG.debug("restartScan: started scan for all devices");
@@ -445,6 +470,21 @@ public class BLEScanService extends Service {
             currentState = ScanningState.SCANNING_WITHOUT_FILTERS;
         }
 
+    }
+
+    /**
+     * Returns the address of the device whose reconnect scan filter matches the result.
+     * <p>
+     * If none matches, returns the address of the result.
+     */
+    private String findDeviceAddress(final ScanResult result) {
+        for (Pair<ScanFilter, String> reconnectFilter : reconnectFilters) {
+            if (reconnectFilter.first.matches(result)) {
+                LOG.debug("{} matches {} with {}", result.getDevice().getAddress(), reconnectFilter.second, reconnectFilter.first);
+                return reconnectFilter.second;
+            }
+        }
+        return result.getDevice().getAddress();
     }
 
     @Override

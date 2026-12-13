@@ -216,6 +216,20 @@ public interface DeviceCoordinator {
     Collection<? extends ScanFilter> createBLEScanFilters();
 
     /**
+     * Returns the scan filters that find a given device for a reconnect.
+     * <p>
+     * Defaults to an empty list (device is connected directly by its address).
+     */
+    @NonNull
+    List<ScanFilter> createReconnectScanFilters(@NonNull GBDevice device);
+
+    /**
+     * Whether the BLE address of the device changes when power-cycled.
+     * For such devices, it will only be found with {@link #createReconnectScanFilters(GBDevice)}.
+     */
+    boolean usesRotatingAddress();
+
+    /**
      * Creates a GBDevice from a candidate device. This is used to create a device based on the
      * results of a device scan (bluetooth or otherwise).
      *
@@ -897,6 +911,14 @@ public interface DeviceCoordinator {
      * if the device is known to pair without issues even when already bound in Android bluetooth settings.
      */
     boolean suggestUnbindBeforePair();
+
+    /**
+     * Whether the device must be bonded in the Android Bluetooth settings before pairing, for example
+     * because it can only be found once it is connected to the phone there.
+     */
+    default boolean requiresBondBeforePair() {
+        return false;
+    }
 
     /**
      * Returns true if this device is in an experimental state / not tested.

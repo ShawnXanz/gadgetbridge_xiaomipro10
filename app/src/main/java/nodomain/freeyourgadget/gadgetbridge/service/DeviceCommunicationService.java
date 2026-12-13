@@ -142,6 +142,13 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
 
     private DeviceSupportFactory mFactory;
     private final ArrayList<DeviceStruct> deviceStructs = new ArrayList<>(1);
+
+    /**
+     * The running service, so that {@link BLEScanService} can see the devices it is waiting
+     * for, including those the DeviceManager does not know yet, such as one being paired.
+     */
+    @Nullable
+    private static volatile DeviceCommunicationService instance;
     private final HashMap<String, ArrayList<Intent>> cachedNotifications = new HashMap<>();
     private DeviceReceiversManager deviceReceiversManager;
 
@@ -297,13 +304,9 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
             } else if (BLEScanService.EVENT_DEVICE_FOUND.equals(action)) {
                 String deviceAddress = intent.getStringExtra(BLEScanService.EXTRA_DEVICE_ADDRESS);
 
-                GBDevice target = GBApplication
-                        .app()
-                        .getDeviceManager()
-                        .getDeviceByAddress(deviceAddress);
-
+                final GBDevice target = getScannedDevice(deviceAddress);
                 if (target == null) {
-                    LOG.error("onReceive: device not found");
+                    LOG.error("onReceive: device {} not found", deviceAddress);
                     return;
                 }
 
@@ -343,7 +346,13 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
                     return;
                 }
 
-                connectToDevice(target, false);
+                if (target.getDeviceCoordinator().usesRotatingAddress()) {
+                    final String foundAddress = intent.getStringExtra(BLEScanService.EXTRA_FOUND_ADDRESS);
+                    LOG.debug("Found {} at {}", deviceAddress, foundAddress);
+                    target.setVolatileAddress(foundAddress);
+                }
+
+                connectToDevice(target, false, true);
             }
         }
     };
@@ -417,6 +426,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
 
     @Override
     public void onCreate() {
+        instance = this;
         LOG.debug("DeviceCommunicationService is being created");
         super.onCreate();
         logLastExitReason();
@@ -509,7 +519,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
                 continue;
             }
             LOG.info("Reconnecting to {} after restart", device);
-            connectToDevice(device, false);
+            connectToDevice(device, false, false);
         }
     }
 
@@ -531,6 +541,43 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
         }
     }
 
+    /**
+     * The devices this service is waiting to find in a scan.
+     */
+    @NonNull
+    public static List<GBDevice> getDevicesWaitingForScan() {
+        final DeviceCommunicationService service = instance;
+        if (service == null) {
+            return Collections.emptyList();
+        }
+        final List<GBDevice> devices = new ArrayList<>();
+        for (final DeviceStruct struct : service.deviceStructs) {
+            final GBDevice device = struct.getDevice();
+            if (device != null && device.getState() == GBDevice.State.WAITING_FOR_SCAN) {
+                devices.add(device);
+            }
+        }
+        return devices;
+    }
+
+    /**
+     * Prefers this service's own copy of the device, the one it is connecting, over the
+     * DeviceManager's, which does not exist yet while the device is being paired.
+     */
+    @Nullable
+    private GBDevice getScannedDevice(@Nullable final String address) {
+        if (address == null) {
+            return null;
+        }
+        for (final DeviceStruct struct : deviceStructs) {
+            final GBDevice device = struct.getDevice();
+            if (device != null && device.getAddress().equals(address)) {
+                return device;
+            }
+        }
+        return GBApplication.app().getDeviceManager().getDeviceByAddress(address);
+    }
+
     private DeviceStruct createDeviceStruct(GBDevice target) {
         DeviceStruct registeredStruct = new DeviceStruct();
         registeredStruct.setDevice(target);
@@ -539,7 +586,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
         return registeredStruct;
     }
 
-    private void connectToDevice(@Nullable final GBDevice device, final boolean firstTime) {
+    private void connectToDevice(@Nullable final GBDevice device, final boolean firstTime, final boolean fromScan) {
         final List<GBDevice> gbDevs = new ArrayList<>(2);
         final boolean fromExtra;
 
@@ -629,6 +676,24 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
                 registeredStruct = createDeviceStruct(gbDevice);
             }
 
+            final DeviceCoordinator coordinator = gbDevice.getDeviceCoordinator();
+            if (coordinator.usesRotatingAddress() && !fromScan) {
+                // Also on the first connection: the address the device was paired with may
+                // already have rotated away.
+                final boolean hasReconnectFilters = !coordinator.createReconnectScanFilters(gbDevice).isEmpty();
+                if (hasReconnectFilters && !gbDevice.isConnected() && !gbDevice.isConnecting()) {
+                    LOG.debug("connectToDevice - {} uses a rotating address, waiting for scan (firstTime={})",
+                            deviceAddress, firstTime);
+                    gbDevice.setUpdateState(GBDevice.State.WAITING_FOR_SCAN, this);
+                    startService(new Intent(this, BLEScanService.class).setAction(BLEScanService.COMMAND_SCAN_DEVICE));
+                    continue;
+                }
+                if (!hasReconnectFilters) {
+                    LOG.warn("connectToDevice - {} uses a rotating address, but has no reconnect scan filters; connecting directly",
+                            deviceAddress);
+                }
+            }
+
             try {
                 DeviceSupport deviceSupport = registeredStruct.getDeviceSupport();
 
@@ -678,7 +743,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
                             connected = deviceSupport.connectFirstTime();
                         } else {
                             deviceSupport.setAutoReconnect(autoReconnect);
-                            deviceSupport.setScanReconnect(reconnectViaScan);
+                            deviceSupport.setScanReconnect(reconnectViaScan || coordinator.usesRotatingAddress());
                             if (BuildConfig.DEBUG) {
                                 connected = stressTestConnect(deviceSupport);
                             } else {
@@ -741,7 +806,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
         switch (action) {
             case ACTION_CONNECT:
                 boolean firstTime = intent.getBooleanExtra(EXTRA_CONNECT_FIRST_TIME, false);
-                connectToDevice(targetDevice, firstTime);
+                connectToDevice(targetDevice, firstTime, false);
                 break;
             default:
                 ArrayList<GBDevice> targetedDevices = new ArrayList<>();
@@ -1013,7 +1078,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
         if (!pendingSleepAsAndroidAction.store(intent, device.getAddress())) {
             if (!connectInFlight && pendingSleepAsAndroidAction.wakes(saaAction)) {
                 LOG.info("Connecting to {}, Sleep as Android is looking for it", device.getAliasOrName());
-                connectToDevice(device, false);
+                connectToDevice(device, false, false);
                 return;
             }
             LOG.debug("Dropping Sleep as Android action {}, {} is not connected", saaAction, device.getAliasOrName());
@@ -1026,7 +1091,7 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
         }
 
         LOG.info("Connecting to {} to replay Sleep as Android action {}", device.getAliasOrName(), saaAction);
-        connectToDevice(device, false);
+        connectToDevice(device, false, false);
     }
 
     private void sendPendingSleepAsAndroidAction(final GBDevice device) {
@@ -1052,6 +1117,9 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
 
     @Override
     public void onDestroy() {
+        if (instance == this) {
+            instance = null;
+        }
         if (hasPrefs()) {
             getPrefs().getPreferences().unregisterOnSharedPreferenceChangeListener(this);
         }
