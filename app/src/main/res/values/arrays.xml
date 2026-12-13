@@ -62,7 +62,7 @@
     <string-array name="jbl_tune_buds_2_call_voice_effect_entries">
         <item>@string/pref_title_equalizer_natural</item>
         <item>@string/pref_jbl_call_voice_effect_powerful</item>
-        <item>@string/pref_jbl_call_voice_effect_bright</item>
+        <item>@string/sony_equalizer_preset_bright</item>
     </string-array>
     <string-array name="jbl_tune_buds_2_call_voice_effect_values">
         <item>0</item>
@@ -81,8 +81,8 @@
 
     <string-array name="jbl_tune_buds_2_spatial_audio_entries">
         <item>@string/off</item>
-        <item>@string/pref_spatial_audio_music</item>
-        <item>@string/pref_spatial_audio_movie</item>
+        <item>@string/menuitem_music</item>
+        <item>@string/sennheiser_momentum_3_equalizer_movie</item>
         <item>@string/pref_spatial_audio_game</item>
     </string-array>
     <string-array name="jbl_tune_buds_2_spatial_audio_values">
@@ -115,9 +115,9 @@
     </string-array>
 
     <string-array name="jbl_tune_buds_2_gesture_entries">
-        <item>@string/pref_touch_ambient_sound_control</item>
-        <item>@string/pref_touch_playback_control</item>
-        <item>@string/pref_touch_volume_control</item>
+        <item>@string/sony_button_mode_ambient_sound_control</item>
+        <item>@string/sony_button_mode_playback_control</item>
+        <item>@string/sony_button_mode_volume_control</item>
         <item>@string/pref_title_touch_voice_assistant</item>
         <item>@string/off</item>
     </string-array>
@@ -143,7 +143,7 @@
     </string-array>
 
     <string-array name="jbl_tune_buds_2_voice_prompt_entries">
-        <item>@string/pref_voice_prompts_voice</item>
+        <item>@string/soundcore_voice_prompts</item>
         <item>@string/pref_voice_prompts_tone</item>
     </string-array>
     <string-array name="jbl_tune_buds_2_voice_prompt_values">

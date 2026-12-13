@@ -112,7 +112,7 @@ private fun jblTwsSettings(
     ) {
         list(
             key = JblTwsSupport.PREF_SPATIAL_AUDIO,
-            title = R.string.pref_spatial_audio,
+            title = R.string.nothing_prefs_spatial_audio_title,
             icon = R.drawable.ic_surround,
             entriesRes = R.array.jbl_tune_buds_2_spatial_audio_entries,
             entryValuesRes = R.array.jbl_tune_buds_2_spatial_audio_values,
@@ -267,7 +267,7 @@ private fun jblTwsSettings(
                 ListEntry.Res("0", R.string.never),
                 ListEntry.Res("15", R.string.minutes_15),
                 ListEntry.Res("30", R.string.minutes_30),
-                ListEntry.Res("60", R.string.hours_1),
+                ListEntry.Res("60", R.string.sony_automatic_power_off_1_hour),
                 ListEntry.Res("120", R.string.hours_2),
             ),
             defaultValue = "0",
@@ -289,14 +289,14 @@ private data class EqBand(val key: String, @StringRes val title: Int)
 private val EQ_BANDS = listOf(
     EqBand(JblTwsSupport.PREF_EQ_BAND_32, R.string.jbl_tune_buds_2_equalizer_band_32),
     EqBand(JblTwsSupport.PREF_EQ_BAND_64, R.string.jbl_tune_buds_2_equalizer_band_64),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_125, R.string.jbl_tune_buds_2_equalizer_band_125),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_250, R.string.jbl_tune_buds_2_equalizer_band_250),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_500, R.string.jbl_tune_buds_2_equalizer_band_500),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_1K, R.string.jbl_tune_buds_2_equalizer_band_1k),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_2K, R.string.jbl_tune_buds_2_equalizer_band_2k),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_4K, R.string.jbl_tune_buds_2_equalizer_band_4k),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_8K, R.string.jbl_tune_buds_2_equalizer_band_8k),
-    EqBand(JblTwsSupport.PREF_EQ_BAND_16K, R.string.jbl_tune_buds_2_equalizer_band_16k),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_125, R.string.redmi_buds_5_pro_equalizer_band_125),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_250, R.string.redmi_buds_5_pro_equalizer_band_250),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_500, R.string.redmi_buds_5_pro_equalizer_band_500),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_1K, R.string.redmi_buds_5_pro_equalizer_band_1k),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_2K, R.string.redmi_buds_5_pro_equalizer_band_2k),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_4K, R.string.redmi_buds_5_pro_equalizer_band_4k),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_8K, R.string.redmi_buds_5_pro_equalizer_band_8k),
+    EqBand(JblTwsSupport.PREF_EQ_BAND_16K, R.string.redmi_buds_5_pro_equalizer_band_16k),
 )
 
 private fun prefIs(key: String, value: String, fallback: String): (Prefs) -> Boolean =
