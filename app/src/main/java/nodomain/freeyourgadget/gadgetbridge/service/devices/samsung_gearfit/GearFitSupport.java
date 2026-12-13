@@ -37,6 +37,7 @@ import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.
 import static nodomain.freeyourgadget.gadgetbridge.model.ActivitySummaryEntries.UNIT_SECONDS;
 
 import android.Manifest;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
 import android.location.Location;
@@ -261,6 +262,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
                 new byte[]{GearFitConstants.STATUS_DEVICE_INFO_REQUEST}));
         builder.write(GearFitProtocol.setTime(is24Hour()));
         builder.queue();
+        sendStoredCannedMessages();
         handler.removeCallbacks(batteryRefresh);
         handler.postDelayed(batteryRefresh, GearFitConstants.BATTERY_REFRESH_INTERVAL_MILLIS);
     }
@@ -881,7 +883,10 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         }
         if (payload[1] == GearFitConstants.CALL_REJECT_WITH_MESSAGE && payload.length >= 6) {
             final int index = readInt(payload, 2);
-            if (index >= 0 && index < rejectedCallReplies.length && activeCallNumber != null) {
+            if (index < 0 || index >= rejectedCallReplies.length) {
+                LOG.warn("Gear Fit rejected the call with reply {}, but only {} replies are known",
+                        index, rejectedCallReplies.length);
+            } else if (activeCallNumber != null) {
                 final GBDeviceEventNotificationControl reply = new GBDeviceEventNotificationControl();
                 reply.handle = -1;
                 reply.phoneNumber = activeCallNumber;
@@ -1158,6 +1163,36 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
             sendCannedMessages(GearFitConstants.PORT_NOTIFICATION,
                     GearFitConstants.NOTIFICATION_QUICK_REPLY_MESSAGE, genericReplies);
         }
+    }
+
+    /**
+     * Sends the replies stored in the device settings, as OpenFit does on every connection,
+     * so that the indexes the watch reports match the replies known here. When none are
+     * stored, the watch keeps the ones it has.
+     */
+    private void sendStoredCannedMessages() {
+        rejectedCallReplies = readCannedMessages("canned_message_dismisscall_");
+        if (rejectedCallReplies.length > 0) {
+            sendCannedMessages(GearFitConstants.PORT_CALL, GearFitConstants.CALL_REJECT_MESSAGES,
+                    rejectedCallReplies);
+        }
+        genericReplies = readCannedMessages("canned_reply_");
+        if (genericReplies.length > 0) {
+            sendCannedMessages(GearFitConstants.PORT_NOTIFICATION,
+                    GearFitConstants.NOTIFICATION_QUICK_REPLY_MESSAGE, genericReplies);
+        }
+    }
+
+    private String[] readCannedMessages(final String prefix) {
+        final SharedPreferences prefs = GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress());
+        final List<String> messages = new ArrayList<>();
+        for (int i = 1; i <= GearFitConstants.MAX_CANNED_REPLY_MESSAGES; i++) {
+            final String message = prefs.getString(prefix + i, null);
+            if (message != null && !message.isEmpty()) {
+                messages.add(message);
+            }
+        }
+        return messages.toArray(new String[0]);
     }
 
     private static String[] copyMessages(final String[] messages, final int count) {

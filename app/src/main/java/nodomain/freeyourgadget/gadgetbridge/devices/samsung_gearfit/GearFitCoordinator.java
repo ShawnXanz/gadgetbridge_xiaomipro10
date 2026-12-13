@@ -32,6 +32,7 @@ import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.service.DeviceSupport;
+import nodomain.freeyourgadget.gadgetbridge.service.devices.samsung_gearfit.GearFitConstants;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.samsung_gearfit.GearFitSupport;
 
 public class GearFitCoordinator extends AbstractBLClassicDeviceCoordinator {
@@ -159,9 +160,16 @@ public class GearFitCoordinator extends AbstractBLClassicDeviceCoordinator {
     public int[] getSupportedDeviceSpecificSettings(@NonNull final GBDevice device) {
         return new int[]{
                 R.xml.devicesettings_find_phone,
+                R.xml.devicesettings_canned_dismisscall_16,
+                R.xml.devicesettings_canned_reply_16,
                 R.xml.devicesettings_sync_calendar,
                 R.xml.devicesettings_transliteration,
         };
+    }
+
+    @Override
+    public int getCannedRepliesSlotCount(final GBDevice device) {
+        return GearFitConstants.MAX_CANNED_REPLY_MESSAGES;
     }
 
     @Override
