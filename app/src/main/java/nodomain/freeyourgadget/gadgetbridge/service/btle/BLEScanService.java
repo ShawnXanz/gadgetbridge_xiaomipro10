@@ -58,6 +58,7 @@ import java.util.List;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.service.DeviceCommunicationService;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
 
 public class BLEScanService extends Service {
@@ -405,14 +406,23 @@ public class BLEScanService extends Service {
         }
         reconnectFilters.clear();
         int scannedDeviceCount = 0;
-        for (GBDevice device : GBApplication.app().getDeviceManager().getDevices()) {
-            if (device.getState() != GBDevice.State.WAITING_FOR_SCAN) {
+        int devicesWithoutFilters = 0;
+        // GBDevice equality is by address: the service's devices go first, so that a
+        // DeviceManager copy that is not waiting (yet) does not hide one that is.
+        final List<GBDevice> waitingDevices = new ArrayList<>(DeviceCommunicationService.getDevicesWaitingForScan());
+        for (final GBDevice device : GBApplication.app().getDeviceManager().getDevices()) {
+            if (device.getState() == GBDevice.State.WAITING_FOR_SCAN && !waitingDevices.contains(device)) {
+                waitingDevices.add(device);
+            }
+        }
+        for (final GBDevice device : waitingDevices) {
+            final List<ScanFilter> filters = device.getDeviceCoordinator().createReconnectScanFilters(device);
+            if (filters.isEmpty()) {
+                LOG.warn("restartScan: {} is waiting for a scan, but has no reconnect scan filters", device.getAddress());
+                devicesWithoutFilters++;
                 continue;
             }
-            final List<ScanFilter> filters = device.getDeviceCoordinator().createReconnectScanFilters(device);
-            if (!filters.isEmpty()) {
-                scannedDeviceCount++;
-            }
+            scannedDeviceCount++;
             for (ScanFilter filter : filters) {
                 reconnectFilters.add(Pair.create(filter, device.getAddress()));
             }
@@ -428,7 +438,12 @@ public class BLEScanService extends Service {
 
             if (scanFilters.isEmpty()) {
                 // no need to start scanning
-                LOG.debug("restartScan: stopping BLE scan, no devices");
+                if (devicesWithoutFilters > 0) {
+                    LOG.warn("restartScan: stopping BLE scan, none of the {} waiting devices has reconnect scan filters",
+                            devicesWithoutFilters);
+                } else {
+                    LOG.debug("restartScan: stopping BLE scan, no devices");
+                }
                 currentState = ScanningState.NOT_SCANNING;
                 updateNotification(false, 0);
                 return;
