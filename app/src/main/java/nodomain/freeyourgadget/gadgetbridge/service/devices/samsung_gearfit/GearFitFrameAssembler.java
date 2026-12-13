@@ -33,22 +33,26 @@ public final class GearFitFrameAssembler {
 
     public interface Listener {
         void onFrame(int port, byte[] payload);
+
+        /** Called when the stream can no longer be split into frames. */
+        default void onInvalidStream() {
+        }
     }
 
     private byte[] buffer = new byte[INITIAL_CAPACITY];
     private int size = 0;
 
-    public void reset() {
+    public synchronized void reset() {
         buffer = new byte[INITIAL_CAPACITY];
         size = 0;
     }
 
     /** Bytes received but not yet part of a complete frame. */
-    int pendingBytes() {
+    synchronized int pendingBytes() {
         return size;
     }
 
-    public void feed(final byte[] data, final Listener listener) {
+    public synchronized void feed(final byte[] data, final Listener listener) {
         append(data);
 
         int offset = 0;
@@ -65,6 +69,7 @@ public final class GearFitFrameAssembler {
                 LOG.warn("Invalid Gear Fit frame length {} on port {}, dropping {} buffered bytes",
                         length, port, size - offset);
                 size = 0;
+                listener.onInvalidStream();
                 return;
             }
 

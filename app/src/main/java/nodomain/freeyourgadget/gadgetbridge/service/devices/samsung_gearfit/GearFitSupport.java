@@ -133,7 +133,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         handler.postDelayed(batteryRefresh, GearFitConstants.BATTERY_REFRESH_INTERVAL_MILLIS);
     }
 
-    private boolean handshakeDone = false;
+    private volatile boolean handshakeDone = false;
     private String lastTrack = "";
     private int lastVolume = GearFitConstants.DEFAULT_MEDIA_VOLUME;
     private int activeAlarmNotificationId = GearFitConstants.NO_ACTIVE_ALARM_NOTIFICATION_ID;
@@ -179,6 +179,11 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     protected TransactionBuilder initializeDevice(final TransactionBuilder builder) {
         frameAssembler.reset();
         handshakeDone = false;
+        // A sync requested before the link was lost will not be answered on this connection.
+        handler.post(() -> {
+            handler.removeCallbacks(fetchTimeout);
+            fetching = false;
+        });
         builder.setDeviceState(GBDevice.State.INITIALIZED);
         return builder;
     }
@@ -200,16 +205,33 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     public void onSocketRead(final byte[] data) {
         // Runs on the socket read thread. Frames are handled on the main thread, where the GPS
         // location updates and all other callbacks arrive, so the driver state is single threaded.
-        frameAssembler.feed(data, (port, payload) -> handler.post(() -> {
-            if (disposed) {
-                return;
+        frameAssembler.feed(data, new GearFitFrameAssembler.Listener() {
+            @Override
+            public void onFrame(final int port, final byte[] payload) {
+                handler.post(() -> {
+                    if (disposed) {
+                        return;
+                    }
+                    try {
+                        handleMessage(port, payload);
+                    } catch (final Exception e) {
+                        LOG.error("Failed to handle Gear Fit message on port {}", port, e);
+                    }
+                });
             }
-            try {
-                handleMessage(port, payload);
-            } catch (final Exception e) {
-                LOG.error("Failed to handle Gear Fit message on port {}", port, e);
+
+            @Override
+            public void onInvalidStream() {
+                // The next read would start in the middle of a frame, so reconnect to start
+                // over at a frame boundary.
+                handler.post(() -> {
+                    if (!disposed) {
+                        LOG.warn("Reconnecting to resynchronize the Gear Fit stream");
+                        dropConnection();
+                    }
+                });
             }
-        }));
+        });
     }
 
     private void handleMessage(final int port, final byte[] payload) {
@@ -389,7 +411,8 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
      * {@code 04 000000}, {@code 0A 000000} and a {@code 0xFF} marker.
      */
     private static boolean isFitnessPayload(final byte[] payload) {
-        return payload.length > GearFitConstants.FITNESS_ENVELOPE_SIZE
+        // An envelope without records is an empty sync, which still finishes a requested fetch.
+        return payload.length >= GearFitConstants.FITNESS_ENVELOPE_SIZE
                 && readInt(payload, 0) == GearFitConstants.FITNESS_ENVELOPE_TYPE
                 && payload[GearFitConstants.FITNESS_ENVELOPE_SIZE - 1]
                 == GearFitConstants.FITNESS_ENVELOPE_MARKER;
