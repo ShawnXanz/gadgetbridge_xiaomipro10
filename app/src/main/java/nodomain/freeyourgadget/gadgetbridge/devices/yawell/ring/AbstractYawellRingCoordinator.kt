@@ -200,6 +200,16 @@ abstract class AbstractYawellRingCoordinator : AbstractBLEDeviceCoordinator() {
         return intArrayOf(1, 30, 60, 80)
     }
 
+    override fun getStressChartParameters(): IntArray {
+        // The stress history has one value per 30 minute slot: draw it as bars, and count each value as its slot
+        return intArrayOf(1800, 1800, 400)
+    }
+
+    override fun showStressLevelInPercents(): Boolean {
+        // Each value is a single reading for its slot, so show the share of readings per zone rather than a time
+        return true
+    }
+
     override fun getDeviceSettings(device: GBDevice): DeviceSettingsSpec = deviceSettings {
         if (hasButton(device)) {
             xmlScreen(
