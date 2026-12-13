@@ -38,17 +38,17 @@ public final class GearFitFrameAssembler {
     private byte[] buffer = new byte[INITIAL_CAPACITY];
     private int size = 0;
 
-    public void reset() {
+    public synchronized void reset() {
         buffer = new byte[INITIAL_CAPACITY];
         size = 0;
     }
 
     /** Bytes received but not yet part of a complete frame. */
-    int pendingBytes() {
+    synchronized int pendingBytes() {
         return size;
     }
 
-    public void feed(final byte[] data, final Listener listener) {
+    public synchronized void feed(final byte[] data, final Listener listener) {
         append(data);
 
         int offset = 0;

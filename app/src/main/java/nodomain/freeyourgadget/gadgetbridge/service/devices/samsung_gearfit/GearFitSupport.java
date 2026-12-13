@@ -133,7 +133,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         handler.postDelayed(batteryRefresh, GearFitConstants.BATTERY_REFRESH_INTERVAL_MILLIS);
     }
 
-    private boolean handshakeDone = false;
+    private volatile boolean handshakeDone = false;
     private String lastTrack = "";
     private int lastVolume = GearFitConstants.DEFAULT_MEDIA_VOLUME;
     private int activeAlarmNotificationId = GearFitConstants.NO_ACTIVE_ALARM_NOTIFICATION_ID;
