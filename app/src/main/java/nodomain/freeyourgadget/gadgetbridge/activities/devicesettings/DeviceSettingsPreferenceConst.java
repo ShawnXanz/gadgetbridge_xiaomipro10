@@ -634,6 +634,20 @@ public class DeviceSettingsPreferenceConst {
     public static final String PREF_SENNHEISER_MOMENTUM_3_HIGH_END = "pref_sennheiser_momentum_3_high_end";
     public static final String PREF_SENNHEISER_MOMENTUM_3_NOISE_CONTROL = "pref_sennheiser_momentum_3_noise_control";
     public static final String PREF_SENNHEISER_MOMENTUM_3_TRANSPARENT_PAUSE = "pref_sennheiser_momentum_3_transparent_pause";
+    public static final String PREF_SENNHEISER_GAIA_NOISE_CONTROL = "pref_sennheiser_gaia_noise_control";
+    public static final String PREF_SENNHEISER_GAIA_ANTI_WIND = "pref_sennheiser_gaia_anti_wind";
+    public static final String PREF_SENNHEISER_GAIA_TRANSPARENCY_LEVEL = "pref_sennheiser_gaia_transparency_level";
+    public static final String PREF_SENNHEISER_GAIA_EQUALIZER = "pref_sennheiser_gaia_equalizer";
+    public static final String PREF_SENNHEISER_GAIA_EQUALIZER_BAND_1 = "pref_sennheiser_gaia_equalizer_band_1";
+    public static final String PREF_SENNHEISER_GAIA_EQUALIZER_BAND_2 = "pref_sennheiser_gaia_equalizer_band_2";
+    public static final String PREF_SENNHEISER_GAIA_EQUALIZER_BAND_3 = "pref_sennheiser_gaia_equalizer_band_3";
+    public static final String PREF_SENNHEISER_GAIA_EQUALIZER_BAND_4 = "pref_sennheiser_gaia_equalizer_band_4";
+    public static final String PREF_SENNHEISER_GAIA_EQUALIZER_BAND_5 = "pref_sennheiser_gaia_equalizer_band_5";
+    public static final String PREF_SENNHEISER_GAIA_BASS_BOOST = "pref_sennheiser_gaia_bass_boost";
+    public static final String PREF_SENNHEISER_GAIA_SMART_PAUSE = "pref_sennheiser_gaia_smart_pause";
+    public static final String PREF_SENNHEISER_GAIA_CALL_TRANSPARENCY = "pref_sennheiser_gaia_call_transparency";
+    public static final String PREF_SENNHEISER_GAIA_AUTO_ANSWER = "pref_sennheiser_gaia_auto_answer";
+    public static final String PREF_SENNHEISER_GAIA_TOUCH_LOCK = "pref_sennheiser_gaia_touch_lock";
 
     public static final String PREF_SONY_AMBIENT_SOUND_CONTROL_BUTTON_MODE = "pref_sony_ambient_sound_control_button_mode";
     public static final String PREF_SONY_FOCUS_VOICE = "pref_sony_focus_voice";
