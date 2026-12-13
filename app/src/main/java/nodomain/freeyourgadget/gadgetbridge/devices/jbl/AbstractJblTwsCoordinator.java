@@ -149,6 +149,11 @@ public abstract class AbstractJblTwsCoordinator extends GenericHeadphonesCoordin
     }
 
     @Override
+    public boolean supportsFindDevicePerEarbud(@NonNull final GBDevice device) {
+        return true;
+    }
+
+    @Override
     public boolean supports(@NonNull final GBDeviceCandidate candidate) {
         // The manufacturer ID is shared by many JBL devices, and the Harman
         // service UUID is not model-specific. Match the product ID from the

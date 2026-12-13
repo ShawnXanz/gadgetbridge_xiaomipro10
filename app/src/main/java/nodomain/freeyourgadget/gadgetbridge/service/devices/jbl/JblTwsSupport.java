@@ -34,6 +34,7 @@ import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventBatteryInfo;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.BatteryState;
+import nodomain.freeyourgadget.gadgetbridge.model.FindDeviceTarget;
 import nodomain.freeyourgadget.gadgetbridge.service.btle.AbstractBTLESingleDeviceSupport;
 import nodomain.freeyourgadget.gadgetbridge.service.btle.TransactionBuilder;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
@@ -707,17 +708,27 @@ public class JblTwsSupport extends AbstractBTLESingleDeviceSupport {
 
     @Override
     public void onFindDevice(final boolean start) {
+        onFindDevice(start, FindDeviceTarget.ALL);
+    }
+
+    @Override
+    public void onFindDevice(final boolean start, @NonNull final FindDeviceTarget target) {
         final GBDevice device = getDevice();
         if (device == null || device.getState() != GBDevice.State.INITIALIZED) {
             LOG.warn("JBL TWS: ignoring find device request, the headset is not connected");
             GB.toast(getContext(), "Device is not connected", Toast.LENGTH_SHORT, GB.ERROR);
             return;
         }
-        LOG.info("JBL TWS: onFindDevice: {}", start);
+        LOG.info("JBL TWS: onFindDevice: {} {}", start, target);
         if (start) {
-            write(buildPacket(CMD_EAR_BEEPING, BEEP_START_LEFT));
-            write(buildPacket(CMD_EAR_BEEPING, BEEP_START_RIGHT));
+            if (target != FindDeviceTarget.RIGHT) {
+                write(buildPacket(CMD_EAR_BEEPING, BEEP_START_LEFT));
+            }
+            if (target != FindDeviceTarget.LEFT) {
+                write(buildPacket(CMD_EAR_BEEPING, BEEP_START_RIGHT));
+            }
         } else {
+            // Stop both, so that no earbud keeps beeping whatever was started.
             write(buildPacket(CMD_EAR_BEEPING, BEEP_STOP_LEFT));
             write(buildPacket(CMD_EAR_BEEPING, BEEP_STOP_RIGHT));
         }
