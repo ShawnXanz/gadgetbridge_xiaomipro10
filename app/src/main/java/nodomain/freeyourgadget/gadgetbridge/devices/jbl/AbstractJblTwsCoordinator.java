@@ -82,6 +82,14 @@ public abstract class AbstractJblTwsCoordinator extends GenericHeadphonesCoordin
     }
 
     @Override
+    public boolean requiresBondBeforePair() {
+        // The headset only advertises the phone name CRCs that the reconnect scan filters
+        // match while it is connected to the phone, which only the Android Bluetooth
+        // settings can start.
+        return true;
+    }
+
+    @Override
     public boolean usesRotatingAddress() {
         return true;
     }

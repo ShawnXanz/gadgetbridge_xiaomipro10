@@ -43,6 +43,7 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.ParcelUuid;
 import android.os.Parcelable;
+import android.provider.Settings;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.StyleSpan;
@@ -632,7 +633,17 @@ public class DiscoveryActivityV2 extends AbstractGBActivity implements AdapterVi
         final DeviceCoordinator coordinator = deviceType.getDeviceCoordinator();
         LOG.info("Using device candidate {} with coordinator {}", deviceCandidate, coordinator.getClass());
 
-        if (coordinator.suggestUnbindBeforePair() && deviceCandidate.isBonded()) {
+        if (coordinator.requiresBondBeforePair() && !deviceCandidate.isBonded()) {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.bond_before_pair_title)
+                    .setMessage(R.string.bond_before_pair_message)
+                    .setIcon(R.drawable.ic_warning_gray)
+                    .setPositiveButton(R.string.discovery_requirements_bluetooth_settings, (dialog, whichButton) -> {
+                        startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS));
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        } else if (coordinator.suggestUnbindBeforePair() && deviceCandidate.isBonded()) {
             new MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.unbind_before_pair_title)
                     .setMessage(R.string.unbind_before_pair_message)

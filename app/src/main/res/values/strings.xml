@@ -5240,6 +5240,8 @@ The result is the average of all the measurements.</string>
     <string name="scan_scanning_multiple_devices">Scanning %d devices</string>
     <string name="notification_channel_scan_service_name">Scan service</string>
     <string name="unbind_before_pair_title">Already bound</string>
+    <string name="bond_before_pair_title">Pair in Android first</string>
+    <string name="bond_before_pair_message">This device can only be added once it is paired and connected in the Android Bluetooth settings.\n\nPlease pair it there first, then add it again.</string>
     <string name="unbind_before_pair_message">This device is already bound in Android settings, which can make pairing fail for some devices.\n\nIf adding the device fails, please remove it in Android settings and try again.</string>
     <string name="companion_pairing_request_title">Companion device</string>
     <string name="companion_pairing_hint">This device is not paired as companion device. Pair it to improve the connection stability, let Gadgetbridge reconnect, and to enable background functions.</string>

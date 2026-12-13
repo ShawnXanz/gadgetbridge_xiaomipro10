@@ -913,6 +913,14 @@ public interface DeviceCoordinator {
     boolean suggestUnbindBeforePair();
 
     /**
+     * Whether the device must be bonded in the Android Bluetooth settings before pairing, for example
+     * because it can only be found once it is connected to the phone there.
+     */
+    default boolean requiresBondBeforePair() {
+        return false;
+    }
+
+    /**
      * Returns true if this device is in an experimental state / not tested.
      */
     boolean isExperimental();
