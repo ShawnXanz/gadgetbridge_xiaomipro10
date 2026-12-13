@@ -38,9 +38,20 @@ public class GearFitFrameAssemblerTest {
 
     private final GearFitFrameAssembler assembler = new GearFitFrameAssembler();
     private final List<Frame> frames = new ArrayList<>();
+    private int invalidStreams = 0;
 
     private void feed(final byte[] data) {
-        assembler.feed(data, (port, payload) -> frames.add(new Frame(port, payload)));
+        assembler.feed(data, new GearFitFrameAssembler.Listener() {
+            @Override
+            public void onFrame(final int port, final byte[] payload) {
+                frames.add(new Frame(port, payload));
+            }
+
+            @Override
+            public void onInvalidStream() {
+                invalidStreams++;
+            }
+        });
     }
 
     private static byte[] payload(final int length) {
@@ -136,6 +147,7 @@ public class GearFitFrameAssemblerTest {
 
         assertEquals(0, frames.size());
         assertEquals(0, assembler.pendingBytes());
+        assertEquals(1, invalidStreams);
 
         // The stream recovers once a well formed frame starts at a read boundary.
         feed(GearFitProtocol.frame(GearFitConstants.PORT_FIND, new byte[]{1, 1}));
