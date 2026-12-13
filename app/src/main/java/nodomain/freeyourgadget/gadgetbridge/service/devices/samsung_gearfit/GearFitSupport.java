@@ -179,6 +179,11 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     protected TransactionBuilder initializeDevice(final TransactionBuilder builder) {
         frameAssembler.reset();
         handshakeDone = false;
+        // A sync requested before the link was lost will not be answered on this connection.
+        handler.post(() -> {
+            handler.removeCallbacks(fetchTimeout);
+            fetching = false;
+        });
         builder.setDeviceState(GBDevice.State.INITIALIZED);
         return builder;
     }
