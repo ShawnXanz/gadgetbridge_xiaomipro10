@@ -68,6 +68,7 @@ import java.util.concurrent.TimeUnit;
 
 import lineageos.weather.util.TemperatureUtils;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
+import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.activities.SettingsActivity;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
@@ -120,6 +121,11 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     private final ExecutorService dbExecutor = Executors.newSingleThreadExecutor();
     private volatile boolean disposed = false;
     private final Runnable batteryRefresh = this::refreshBattery;
+    private final Runnable fetchTimeout = () -> {
+        LOG.warn("Gear Fit did not answer the fitness sync request");
+        finishFetch();
+    };
+    private boolean fetching = false;
 
     private void refreshBattery() {
         send(GearFitProtocol.frame(GearFitConstants.PORT_STATUS_MANAGER,
@@ -181,6 +187,10 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
     public void dispose() {
         disposed = true;
         handler.removeCallbacksAndMessages(null);
+        if (fetching && getDevice().isBusy()) {
+            getDevice().unsetBusyTask();
+        }
+        fetching = false;
         stopGpsTracking(false);
         dbExecutor.shutdown();
         super.dispose();
@@ -554,6 +564,7 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
         final GearFitFitnessParser.Result result = GearFitFitnessParser.parse(payload);
         if (result.isEmpty()) {
             LOG.debug("Fitness payload contained no usable records");
+            finishFetch();
             return;
         }
 
@@ -579,8 +590,43 @@ public class GearFitSupport extends AbstractBTBRDeviceSupport {
                 } else {
                     LOG.warn("Not acknowledging Gear Fit fitness sync, persisting failed");
                 }
+                finishFetch();
             });
         });
+    }
+
+    /**
+     * Asks the watch for its fitness data, as OpenFit's sync button does. The watch answers
+     * with the same sync it sends when it starts one itself.
+     */
+    @Override
+    public void onFetchRecordedData(final int dataTypes) {
+        if (!getDevice().isInitialized()) {
+            LOG.debug("Not requesting a Gear Fit fitness sync, the watch is not initialized");
+            return;
+        }
+        if (fetching) {
+            LOG.debug("Gear Fit fitness sync already requested");
+            return;
+        }
+        LOG.info("Requesting a Gear Fit fitness sync");
+        fetching = true;
+        getDevice().setBusyTask(R.string.busy_task_fetch_activity_data, getContext());
+        getDevice().sendDeviceUpdateIntent(getContext());
+        handler.postDelayed(fetchTimeout, GearFitConstants.FETCH_TIMEOUT_MILLIS);
+        send(GearFitProtocol.fitnessRequest());
+    }
+
+    private void finishFetch() {
+        handler.removeCallbacks(fetchTimeout);
+        if (!fetching) {
+            return;
+        }
+        fetching = false;
+        if (getDevice().isBusy()) {
+            getDevice().unsetBusyTask();
+            getDevice().sendDeviceUpdateIntent(getContext());
+        }
     }
 
     private List<GearFitActivitySample> buildSamples(final GearFitFitnessParser.Result result) {

@@ -59,6 +59,7 @@ public final class GearFitConstants {
     public static final int MAX_PENDING_GPS_TRACKS = 20;
     public static final int MAX_ACTIVE_NOTIFICATIONS = 100;
     public static final int MAX_CANNED_REPLY_MESSAGES = 10;
+    public static final long FETCH_TIMEOUT_MILLIS = 60_000L;
     public static final float MAX_GPS_POINT_DISTANCE_METERS = 5000f;
     public static final long GPS_TRACK_MATCH_WINDOW_MILLIS = TimeUnit.MINUTES.toMillis(5);
     public static final long MAX_SLEEP_WINDOW_MILLIS = TimeUnit.HOURS.toMillis(24);
