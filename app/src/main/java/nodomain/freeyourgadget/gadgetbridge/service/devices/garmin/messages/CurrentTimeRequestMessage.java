@@ -86,8 +86,8 @@ public class CurrentTimeRequestMessage extends GFDIMessage {
         writer.writeInt(referenceID);
         writer.writeInt(garminTimestamp);
         writer.writeInt(timeZoneOffset);
-        writer.writeInt(nextTransitionEndsGarminTs);
         writer.writeInt(nextTransitionStartsGarminTs);
+        writer.writeInt(nextTransitionEndsGarminTs);
         return true;
     }
 }
