@@ -371,7 +371,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
         }
 
         if (getDevicePrefs().getBoolean(PREF_ALLOW_HIGH_MTU, true)) {
-            builder.requestMtu(515);
+            builder.requestMtu(517);
         }
 
         final CommunicatorV2 communicatorV2 = new CommunicatorV2(this);
