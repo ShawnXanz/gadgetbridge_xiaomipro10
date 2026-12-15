@@ -4928,7 +4928,7 @@
     <string name="duration_short_three_months">3m</string>
     <string name="duration_short_year">1y</string>
     <string name="appmanager_watchapps_watchfaces_updates">Обновления</string>
-    <string name="pref_header_device_card">Карта устройства</string>
+    <string name="pref_header_device_card">Карточка устройства</string>
     <string name="pref_device_card_show_items_title">Показать элементы карточки</string>
     <string name="pref_device_card_items_title">Предметы на карте</string>
     <string name="pref_device_card_items_summary">Настройте элементы на карточке устройства</string>
