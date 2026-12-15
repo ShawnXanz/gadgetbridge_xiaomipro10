@@ -49,6 +49,7 @@ public enum ZeppOsActivityType {
     Chess(0xad, ActivityKind.CHESS),
     CoreTraining(0x32, ActivityKind.CORE_TRAINING),
     Cricket(0x4e, ActivityKind.CRICKET),
+    CrossCountrySkiing(0x2e, ActivityKind.CROSS_COUNTRY_SKIING),
     CrossTraining(0x82, ActivityKind.CROSS_TRAINING),
     Curling(0x29, ActivityKind.CURLING),
     Dance(0x4c, ActivityKind.DANCE),
