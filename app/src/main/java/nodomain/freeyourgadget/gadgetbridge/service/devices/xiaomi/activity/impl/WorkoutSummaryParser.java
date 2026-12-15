@@ -301,6 +301,7 @@ public class WorkoutSummaryParser extends XiaomiActivityParser implements Activi
                 headerSize = 6;
                 break;
             case 11:
+            case 12:  // Smart Band 11
                 headerSize = 7;
                 break;
             default:

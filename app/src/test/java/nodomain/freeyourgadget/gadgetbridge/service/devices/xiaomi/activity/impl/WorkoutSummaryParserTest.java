@@ -496,6 +496,12 @@ public class WorkoutSummaryParserTest {
             "AAkAAAAAAAAAAAAAAAAlALQAAAAAAAAAAQAAAAAANQEAAAAAAAAAAAUAAAIAAAAAAAAAAAAAAAAA" +
             "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYiQ/j";
 
+    /** Freestyle v12 (Smart Band 11), 8 Dec 2026, somatosensory game, 74 min. */
+    private static final String FREESTYLE_V12_SOMATOSENSORY =
+            "fm8Ya/QMoQD+Bv/3+4APfm8Ya9eAGGtYEQAAJgOHqVUAAAAAAABToTdAAwAUAAAAAABtAAAA9gkA" +
+            "ALYFAAD6AAAAAAAAAADGA1gRAAAAAAAAAQAAAAAAKgMAAIwKAAAAAFMAAi0AAAAAAAAAAAAAAAAA" +
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABunilQ";
+
     /** Jump rope v7 (Smart Band 10 Pro), 14 Nov 2026, 567 jumps in 5 sets, 7 trips. */
     private static final String JUMP_ROPE_V7_14NOV =
             "m6D4agQHuQD/v//Bfj+coPhqO6L4ap8BAABcAJyreM3MDEADAC8AEQAAADQBAABMAAAADgAAAAAA" +
@@ -550,6 +556,28 @@ public class WorkoutSummaryParserTest {
         assertEquals(9, num(data, ActivitySummaryEntries.HR_ZONE_FAT_BURN), 0.001);
         assertEquals(5, num(data, ActivitySummaryEntries.WORKOUT_LOAD), 0.001);
         assertEquals(2, num(data, ActivitySummaryEntries.VITALITY_GAIN), 0.001);
+    }
+
+    /** Expected values as shown on the band. */
+    @Test
+    public void freestyleV12_somatosensoryGame() {
+        final BaseActivitySummary summary = parseSummary(FREESTYLE_V12_SOMATOSENSORY);
+        assertEquals(ActivityKind.SOMATOSENSORY_GAME.getCode(), summary.getActivityKind());
+
+        final ActivitySummaryData data = ActivitySummaryData.fromJson(summary.getSummaryData());
+        assertEquals(4440, num(data, ActivitySummaryEntries.ACTIVE_SECONDS), 0.001);
+        assertEquals(806, num(data, ActivitySummaryEntries.CALORIES_BURNT), 0.001);
+        assertEquals(2700, num(data, ActivitySummaryEntries.TIME_GOAL), 0.001);
+        assertEquals(135, num(data, ActivitySummaryEntries.HR_AVG), 0.001);
+        assertEquals(169, num(data, ActivitySummaryEntries.HR_MAX), 0.001);
+        assertEquals(83, num(data, ActivitySummaryEntries.WORKOUT_LOAD), 0.001);
+        assertEquals(20, num(data, ActivitySummaryEntries.RECOVERY_TIME), 0.001);
+        assertEquals(45, num(data, ActivitySummaryEntries.VITALITY_GAIN), 0.001);
+        assertEquals(0, num(data, ActivitySummaryEntries.HR_ZONE_EXTREME), 0.001);
+        assertEquals(109, num(data, ActivitySummaryEntries.HR_ZONE_ANAEROBIC), 0.001);
+        assertEquals(2550, num(data, ActivitySummaryEntries.HR_ZONE_AEROBIC), 0.001);
+        assertEquals(1462, num(data, ActivitySummaryEntries.HR_ZONE_FAT_BURN), 0.001);
+        assertEquals(250, num(data, ActivitySummaryEntries.HR_ZONE_WARM_UP), 0.001);
     }
 
     @Test
