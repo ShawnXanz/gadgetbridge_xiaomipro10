@@ -23,6 +23,7 @@ import android.os.SystemClock
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
+import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.externalservices.ExternalServiceOAuthCallbackActivity
 import nodomain.freeyourgadget.gadgetbridge.externalservices.PkceHelper
 import nodomain.freeyourgadget.gadgetbridge.util.InternetUtils
@@ -126,7 +127,14 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                     // Default to local login on failure
                     localLoginEnabled = true
                     ssoEnabled = false
-                    callback(false, networkReason)
+                    // A server upgrading its data after an update to 0.22 answers 503 until it is
+                    // done, which is no reason to think it cannot be reached.
+                    val reason = if (client.isUpgrading()) {
+                        getApplication<Application>().getString(R.string.endurain_server_upgrading)
+                    } else {
+                        networkReason
+                    }
+                    callback(false, reason)
                 }
             } catch (e: Exception) {
                 LOG.error("Error fetching server capabilities", e)

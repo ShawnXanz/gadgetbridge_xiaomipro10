@@ -6454,6 +6454,7 @@ The result is the average of all the measurements.</string>
     <string name="service_logged_out_unconfirmed">Logged out on this phone, but %1$s did not confirm the end of the session</string>
     <string name="endurain_failed_to_open_browser">Failed to open browser: %1$s</string>
     <string name="endurain_failed_to_connect_to_server">Failed to connect to server</string>
+    <string name="endurain_server_upgrading">The Endurain server is finishing an update and is not available yet. Try again in a few minutes</string>
     <string name="prefs_online_fitness_trackers_title">Online fitness trackers</string>
     <string name="prefs_online_fitness_trackers_summary">Configure how to reach and use online fitness trackers</string>
     <string name="warning_network_required_title">Network required</string>
@@ -6511,6 +6512,7 @@ The result is the average of all the measurements.</string>
     <string name="auto_upload_failed_endurain">Endurain upload failed: %1$s</string>
     <string name="auto_upload_failed_wanderer">Wanderer upload failed: %1$s</string>
     <string name="auto_upload_endurain_remote_edited">The workout changed, but the activity on Endurain was edited there and was left untouched</string>
+    <string name="auto_upload_endurain_remote_merged">The workout changed, but the activity on Endurain also holds data from another source and was left untouched</string>
     <string name="workout_upload_status_title">Upload status</string>
     <string name="workout_upload_status_uploaded">Uploaded</string>
     <string name="workout_upload_status_partial">Partly uploaded</string>

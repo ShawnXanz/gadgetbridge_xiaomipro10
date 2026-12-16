@@ -266,6 +266,9 @@ object EndurainUploadTarget : WorkoutUploadTarget {
                 WorkoutUploader.RecreateRefusal.REMOTE_EDITED ->
                     context.getString(R.string.auto_upload_endurain_remote_edited)
 
+                WorkoutUploader.RecreateRefusal.REMOTE_MERGED ->
+                    context.getString(R.string.auto_upload_endurain_remote_merged)
+
                 else -> null
             }
         )

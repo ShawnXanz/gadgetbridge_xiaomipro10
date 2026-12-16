@@ -23,7 +23,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Bodies are the ones Endurain v0.19.3, v0.20.0 and v0.21 answer; each test names the version it covers. */
+/** Bodies are the ones Endurain v0.19.3, v0.20.0, v0.21 and v0.22 answer; each test names the version it covers. */
 class EndurainApiClientTest : TestBase() {
     private companion object {
         const val UUID = "3b241101-e2bb-4255-8caf-4136c566a962"
@@ -137,6 +137,7 @@ class EndurainApiClientTest : TestBase() {
         assertEquals(key, EndurainApiClient.idempotencyKeyHeaderOf(key, "v0.21.0"))
         assertEquals(key, EndurainApiClient.idempotencyKeyHeaderOf(key, null))
         assertEquals("\"$key\"", EndurainApiClient.idempotencyKeyHeaderOf(key, "v0.22.0-beta1"))
+        assertEquals("\"$key\"", EndurainApiClient.idempotencyKeyHeaderOf(key, "v0.22.1"))
         assertEquals("\"$key\"", EndurainApiClient.idempotencyKeyHeaderOf(key, "v1.0.0"))
     }
 
@@ -148,6 +149,18 @@ class EndurainApiClientTest : TestBase() {
         assertFalse(EndurainApiClient.isBusy(415))
         assertFalse(EndurainApiClient.isBusy(500))
         assertFalse(EndurainApiClient.isBusy(null))
+    }
+
+    @Test
+    fun anUploadRefusedWhileTheServerUpgradesItsDataIsRetriedQuietly022() {
+        val upgrading = """{"type":"urn:endurain:error:upgrade-in-progress","title":"Upgrade In Progress",""" +
+            """"status":503,"detail":"The server is upgrading its stored data; try again later"}"""
+        assertTrue(EndurainApiClient.isBusy(503, upgrading))
+        // Any other 503, such as a proxy whose server is down, is an outage the user is told about.
+        assertFalse(EndurainApiClient.isBusy(503, """{"type":"urn:endurain:error:service-unavailable"}"""))
+        assertFalse(EndurainApiClient.isBusy(503, "<html>Service Unavailable</html>"))
+        assertFalse(EndurainApiClient.isBusy(503))
+        assertFalse(EndurainApiClient.isBusy(500, upgrading))
     }
 
     @Test
@@ -328,6 +341,67 @@ class EndurainApiClientTest : TestBase() {
         assertEquals(3, details.version)
         assertEquals(mapOf("hide_map" to false), details.hideFlags)
         assertTrue(details.hasUserContent)
+    }
+
+    @Test
+    fun anActivityFrom022IsReadWithItsSourcesAndTheCaloriesFlag() {
+        val found = EndurainApiClient.activityLookupOf(
+            200,
+            """{"id":"$ACTIVITY_UUID","name":"Run","activity_type":"run","visibility":"public",""" +
+                """"hide_calories":true,"hide_map":false,"version":4,"calories_method":"heart_rate",""" +
+                """"parent_activity_id":null,"social":null,"sources":[{"kind":"file","external_id":null,""" +
+                """"channel":"upload","received_at":"2026-12-16T10:00:00Z"}]}"""
+        )
+        val details = (found as EndurainActivityLookup.Found).details
+        assertEquals(mapOf("hide_calories" to true, "hide_map" to false), details.hideFlags)
+        assertEquals(listOf(EndurainActivitySource("file", "upload")), details.sources)
+        assertFalse(details.holdsOtherData)
+        assertFalse(details.hasUserContent)
+    }
+
+    @Test
+    fun anActivityHoldsOtherSourcesOnlyWhenNotOneUpload022() {
+        fun holdsOther(sources: String?) = (EndurainApiClient.activityLookupOf(
+            200, """{"id":"$ACTIVITY_UUID","version":1""" + (sources?.let { ""","sources":$it""" } ?: "") + "}"
+        ) as EndurainActivityLookup.Found).details.holdsOtherData
+
+        // Up to 0.21 there are no sources: every activity is one upload, as before.
+        assertFalse(holdsOther(null))
+        assertFalse(holdsOther("[]"))
+        assertFalse(holdsOther("""[{"kind":"file","channel":"upload"}]"""))
+        // An upload added to an effort synced from Garmin Connect or Strava, or uploaded twice.
+        assertTrue(holdsOther("""[{"kind":"garmin","external_id":"123","channel":"garmin_sync"},""" +
+            """{"kind":"file","channel":"upload"}]"""))
+        assertTrue(holdsOther("""[{"kind":"file","channel":"upload"},{"kind":"file","channel":"upload"}]"""))
+        // A single source that is not an upload is not the workout's either.
+        assertTrue(holdsOther("""[{"kind":"strava","external_id":"9","channel":"strava_sync"}]"""))
+        assertTrue(holdsOther("""[{"kind":"file","channel":"bulk_import"}]"""))
+        assertTrue(holdsOther("""[{"kind":"unknown","channel":null}]"""))
+    }
+
+    @Test
+    fun aLegOfAMultisportActivityIsNotTheWorkoutsAlone022() {
+        fun details(parent: String) = (EndurainApiClient.activityLookupOf(
+            200, """{"id":"$ACTIVITY_UUID","version":2,"parent_activity_id":$parent,""" +
+                """"sources":[{"kind":"file","channel":"upload"}]}"""
+        ) as EndurainActivityLookup.Found).details
+
+        assertEquals(UUID, details("\"$UUID\"").parentActivityId)
+        assertTrue(details("\"$UUID\"").holdsOtherData)
+        assertEquals(null, details("null").parentActivityId)
+        assertFalse(details("null").holdsOtherData)
+    }
+
+    @Test
+    fun theUpgradeStatusSaysWhetherTheServerIsUpgrading022() {
+        assertTrue(EndurainApiClient.upgradeInProgressOf(
+            200, """{"in_progress":true,"step":"activity_reprocess","remaining":412}"""))
+        assertFalse(EndurainApiClient.upgradeInProgressOf(200, """{"in_progress":false,"step":null,"remaining":null}"""))
+        // Up to 0.21 there is no such route.
+        assertFalse(EndurainApiClient.upgradeInProgressOf(
+            404, """{"type":"urn:endurain:error:not-found","status":404,"detail":"Not Found"}"""))
+        assertFalse(EndurainApiClient.upgradeInProgressOf(200, "<html></html>"))
+        assertFalse(EndurainApiClient.upgradeInProgressOf(null, null))
     }
 
     @Test

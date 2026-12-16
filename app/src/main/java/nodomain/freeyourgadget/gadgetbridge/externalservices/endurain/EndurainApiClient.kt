@@ -125,6 +125,10 @@ data class EndurainRefreshTokenRequest(
  *
  * [hasUserContent] reports whether the user has written anything of their own on the activity,
  * which is the signal for refusing to destroy it.
+ *
+ * [sources] are where the activity's data came from, which servers report from 0.22 and null
+ * before, and [parentActivityId] the multisport activity it is a leg of (0.22 on); see
+ * [holdsOtherData].
  */
 data class EndurainActivityDetails(
     val name: String?,
@@ -134,10 +138,36 @@ data class EndurainActivityDetails(
     val gearId: String?,
     val visibility: String?,
     val hideFlags: Map<String, Boolean>,
-    val version: Int? = null
+    val version: Int? = null,
+    val sources: List<EndurainActivitySource>? = null,
+    val parentActivityId: String? = null
 ) {
     val hasUserContent: Boolean
         get() = !description.isNullOrBlank() || !privateNotes.isNullOrBlank() || gearId != null
+
+    /**
+     * Whether the activity is not the workout's alone. From 0.22 an upload of an effort the user
+     * already has (synced from Garmin Connect or Strava, or uploaded by hand) is added to that
+     * activity rather than stored as a second one, so the id an upload answers can name an
+     * activity that holds data from elsewhere; and a multisport file imported later makes the
+     * activities of its legs part of a multisport activity, which refuses the delete of a leg.
+     * Deleting either would take the other data with it, and its name and type are not the
+     * workout's to set. Always false before 0.22, whose activities are each one upload.
+     */
+    val holdsOtherData: Boolean
+        get() = parentActivityId != null ||
+            (sources != null && (sources.size > 1 || sources.any { !it.isUpload }))
+}
+
+/**
+ * One place an activity's data came from, as 0.22 reads it: [kind] is `file`, `garmin`, `strava` or
+ * `unknown`, and [channel] how it arrived (`upload`, `bulk_import`, `strava_sync`, `garmin_sync`),
+ * null when that is not known.
+ */
+data class EndurainActivitySource(val kind: String?, val channel: String?) {
+    /** Whether this is a file sent to the upload route, which is how every Gadgetbridge workout arrives. */
+    val isUpload: Boolean
+        get() = kind == "file" && channel == "upload"
 }
 
 /**
@@ -288,6 +318,24 @@ class EndurainApiClient(
             requestHeaders = buildHeaders(EndurainAuthType.NONE),
             onError = onError
         )
+    }
+
+    /**
+     * Whether the server is upgrading its stored data after an update to 0.22 or later, during
+     * which every route but `/about`, `/health` and `/public/upgrade` answers 503. A server before
+     * 0.22 has no such route and is not. Blocking.
+     */
+    fun isUpgrading(): Boolean = try {
+        val response = InternetUtils.doStringRequestWithStatus(
+            uri = "$baseUrl/api/v1/public/upgrade".toUri(),
+            requestHeaders = buildHeaders(EndurainAuthType.NONE)
+        )
+        upgradeInProgressOf(response.statusCode, response.body).also {
+            if (it) LOG.info("Endurain {} is upgrading its stored data", baseUrl)
+        }
+    } catch (e: Exception) {
+        LOG.warn("Could not ask Endurain whether it is upgrading", e)
+        false
     }
 
     /**
@@ -681,12 +729,13 @@ class EndurainApiClient(
                         detailOf(responseText) ?: reason)
                     val type = jsonObjectOrNull(responseText)?.optString("type")
                     keyRefused = statusCode == 400 && type == IDEMPOTENCY_KEY_INVALID_TYPE
-                    // Too many uploads open, the same one still running (409) or a rate limit
-                    // (429) pass on their own, so they fail without a reason: the next run tries
-                    // again without telling the user. Anything else, a file too large (413) or of
-                    // a type the server does not take (415) among them, says why.
+                    // Too many uploads open, the same one still running (409), a rate limit (429)
+                    // or a server upgrading its data (503) pass on their own, so they fail without
+                    // a reason: the next run tries again without telling the user. Anything else,
+                    // a file too large (413) or of a type the server does not take (415) among
+                    // them, says why.
                     failure = when {
-                        isBusy(statusCode) -> null
+                        isBusy(statusCode, responseText) -> null
                         type == MFA_ENROLMENT_REQUIRED_TYPE ->
                             GBApplication.getContext().getString(R.string.endurain_mfa_enrolment_required)
                         else -> detailOf(responseText) ?: reason ?: statusCode?.let { "HTTP $it" }
@@ -725,8 +774,8 @@ class EndurainApiClient(
                 requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
             )
             wait = retryAfterMillisOf(response.header("Retry-After")) ?: JOB_POLL_MILLIS
-            if (isBusy(response.statusCode)) {
-                // Rate limited: the job runs on regardless, so it is asked about again.
+            if (isBusy(response.statusCode, response.body)) {
+                // Rate limited or upgrading: the job runs on regardless, so it is asked about again.
                 LOG.info("Reading Endurain upload job {} was refused for now ({})", current.optString("id"),
                     response.statusCode)
                 continue
@@ -959,7 +1008,9 @@ class EndurainApiClient(
                 put(flag, value)
             }
         }
-        return writeActivity(activityId, fields)
+        // From 0.22 the re-upload may have been added to another activity of the same effort,
+        // whose fields are its own; see editActivity.
+        return writeActivity(activityId, fields) { it.holdsOtherData }
     }
 
     /**
@@ -968,11 +1019,19 @@ class EndurainApiClient(
      * refuses an `id` (or any other unknown key) in the body with a 422, and which from 0.21 has
      * to name the version it was made against (`If-Match`, else 428), read here first.
      */
-    private fun writeActivity(activityId: String, fields: JSONObject): Boolean {
+    private fun writeActivity(
+        activityId: String,
+        fields: JSONObject,
+        leaveAlone: (EndurainActivityDetails) -> Boolean = { false }
+    ): Boolean {
         try {
             val response = if (resourceRoutes()) {
                 val version = when (val read = getActivityDetails(activityId)) {
-                    is EndurainActivityLookup.Found -> read.details.version
+                    is EndurainActivityLookup.Found -> {
+                        // Not to be written, which is the outcome asked for, so it is not retried.
+                        if (leaveAlone(read.details)) return true
+                        read.details.version
+                    }
                     // Nothing left to set the fields on, and nothing a retry would change.
                     is EndurainActivityLookup.Gone -> return true
                     is EndurainActivityLookup.Failed -> return false
@@ -1056,13 +1115,22 @@ class EndurainApiClient(
         }
     }
 
-    /** Sets the activity type and, when [name] is not null, the name of [id]. */
+    /**
+     * Sets the activity type and, when [name] is not null, the name of [id]. An activity that also
+     * holds data from elsewhere (see [EndurainActivityDetails.holdsOtherData], 0.22 on) keeps
+     * the name and type it has: the workout was added to an effort the user already had there, and
+     * the answer is true as for a write that went through.
+     */
     fun editActivity(id: String, activityKind: ActivityKind, name: String?): Boolean {
         val fields = JSONObject().apply {
             put("activity_type", activityTypeOf(activityKind))
             displayNameOf(name)?.let { put("name", it) }
         }
-        return writeActivity(id, fields)
+        return writeActivity(id, fields) { details ->
+            details.holdsOtherData.also {
+                if (it) LOG.info("Endurain activity {} also holds data from elsewhere, keeping its name and type", id)
+            }
+        }
     }
 
     /**
@@ -1216,11 +1284,19 @@ class EndurainApiClient(
         private const val IDEMPOTENCY_KEY_INVALID_TYPE = "urn:endurain:error:idempotency-key-invalid"
 
         /**
+         * 0.22's answer to every route but `/about` while it recomputes the stored activities after
+         * the update, with a `Retry-After`.
+         */
+        private const val UPGRADE_IN_PROGRESS_TYPE = "urn:endurain:error:upgrade-in-progress"
+
+        /**
          * Per-activity display toggles the user can set. Listed so they survive an activity being
-         * re-created, since the new upload would otherwise reset them to their defaults.
+         * re-created, since the new upload would otherwise reset them to their defaults. Only the
+         * ones the server answered are written back, so `hide_calories`, which 0.22 added and
+         * older servers refuse in an edit, reaches only a server that has it.
          */
         private val HIDE_FLAGS = listOf(
-            "hide_start_time", "hide_location", "hide_map", "hide_hr", "hide_power",
+            "hide_start_time", "hide_location", "hide_map", "hide_hr", "hide_calories", "hide_power",
             "hide_cadence", "hide_elevation", "hide_speed", "hide_pace", "hide_laps",
             "hide_workout_sets_steps", "hide_gear"
         )
@@ -1262,9 +1338,22 @@ class EndurainApiClient(
                     gearId = idOf(json.opt("gear_id")),
                     visibility = scalarOf(json.opt("visibility")),
                     hideFlags = hideFlags,
-                    version = json.optIntOrNull("version")
+                    version = json.optIntOrNull("version"),
+                    sources = sourcesOf(json.optJSONArray("sources")),
+                    parentActivityId = idOf(json.opt("parent_activity_id"))
                 )
             )
+        }
+
+        /**
+         * Reads an activity's `sources` (0.22 on), null for a server that does not report them. An
+         * entry that is not an object is kept as a source of unknown kind, so it still counts.
+         */
+        private fun sourcesOf(array: JSONArray?): List<EndurainActivitySource>? = array?.let {
+            (0 until it.length()).map { index ->
+                val source = it.optJSONObject(index)
+                EndurainActivitySource(source?.optStringOrNull("kind"), source?.optStringOrNull("channel"))
+            }
         }
 
         private fun JSONObject.optStringOrNull(key: String): String? =
@@ -1441,11 +1530,19 @@ class EndurainApiClient(
         internal fun idempotencyKeyHeaderOf(key: String, version: String?): String =
             if (version != null && isAtLeast(version, 22)) "\"$key\"" else key
 
+        /** Reads `GET /public/upgrade` (0.22 on): `{"in_progress": true, ...}` while the upgrade runs. */
+        internal fun upgradeInProgressOf(statusCode: Int?, responseText: String?): Boolean =
+            statusCode in 200..299 && jsonObjectOrNull(responseText)?.optBoolean("in_progress", false) == true
+
         /**
          * Whether an upload refused with [statusCode] will go through on its own later: too many
-         * uploads open or one with the same key still running (409), or a rate limit (429).
+         * uploads open or one with the same key still running (409), a rate limit (429), or, from
+         * 0.22, a server still upgrading its stored data after the update (503 with the problem
+         * type in [responseText]), which asks clients to wait rather than report an outage.
          */
-        internal fun isBusy(statusCode: Int?): Boolean = statusCode == 409 || statusCode == 429
+        internal fun isBusy(statusCode: Int?, responseText: String? = null): Boolean =
+            statusCode == 409 || statusCode == 429 ||
+                (statusCode == 503 && jsonObjectOrNull(responseText)?.optString("type") == UPGRADE_IN_PROGRESS_TYPE)
 
         /**
          * [name] as 0.21 takes an activity name (`DisplayName`): without the text direction

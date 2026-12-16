@@ -734,7 +734,7 @@ object WorkoutUploader {
     /**
      * Why a re-create was not carried out, for the message shown to the user. Null means it was.
      */
-    enum class RecreateRefusal { REMOTE_EDITED, FAILED }
+    enum class RecreateRefusal { REMOTE_EDITED, REMOTE_MERGED, FAILED }
 
     /**
      * Re-creates the Endurain activity [remoteActivityId] from [fitFile], because Endurain has
@@ -744,7 +744,10 @@ object WorkoutUploader {
      * remove the need for the whole function.
      *
      * Refuses when the remote activity carries anything the user wrote there (a description,
-     * private notes or a gear assignment), since re-creating would destroy it. Whatever the API
+     * private notes or a gear assignment), since re-creating would destroy it, and, from Endurain
+     * 0.22, when it also holds data that did not come from this upload: 0.22 adds an upload of an
+     * effort the user already has (from Garmin Connect, Strava or another file) to that activity,
+     * so deleting it would delete that data too. Whatever the API
      * does let us carry over is read first and restored afterwards, but the activity id changes,
      * so links to it break and anything Endurain later attaches to an activity id would be lost.
      *
@@ -777,6 +780,10 @@ object WorkoutUploader {
             is EndurainActivityLookup.Gone -> null
 
             is EndurainActivityLookup.Found -> {
+                if (lookup.details.holdsOtherData) {
+                    LOG.info("Not re-creating Endurain activity {}, it also holds data from elsewhere", activityId)
+                    return null to RecreateRefusal.REMOTE_MERGED
+                }
                 if (lookup.details.hasUserContent) {
                     LOG.info("Not re-creating Endurain activity {}, it carries user edits", activityId)
                     return null to RecreateRefusal.REMOTE_EDITED
