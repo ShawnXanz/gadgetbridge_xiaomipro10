@@ -1086,7 +1086,7 @@
     <string name="active_calories">Calorías na actividade</string>
     <string name="active_calories_short">en activo</string>
     <string name="active_calories_goal">Obxectivo de actividade</string>
-    <string name="activity_prefs_goal_active_calories_burnt">Obxectivo diario: queimar calorías en actividades</string>
+    <string name="activity_prefs_goal_active_calories_burnt">Obxectivo diario: calorías durante actividades</string>
     <string name="calories_daily_active">Calorías diarias en actividades</string>
     <string name="menuitem_calories_active_goal">Obxectivo de calorías (en actividades)</string>
     <string name="hr_widget_active_minutes">Minutos de actividade</string>
@@ -1880,7 +1880,7 @@
     </plurals>
     <string name="workout_swim_stroke_choice">Opción</string>
     <string name="activity_prefs_target_weight_kg">Obxectivo de peso en kg</string>
-    <string name="activity_prefs_calories_burnt">Obxectivo diario: calorías queimadas</string>
+    <string name="activity_prefs_calories_burnt">Obxectivo diario: calorías gastadas</string>
     <string name="activity_prefs_goal_standing_hours">Obxectivo diario: horas de pé</string>
     <string name="activity_prefs_goal_standing_time_minutes">Obxectivo diario: tempo de pé en minutos</string>
     <string name="activity_prefs_goal_fat_burn_time_minutes">Obxectivo diario: tempo queimando graxas en minutos</string>
@@ -2100,4 +2100,10 @@
     <string name="title_activity_controlcenter_main_nopebble">Gadgetbridge Nightly sen Pebble</string>
     <string name="about_activity_title_main_nopebble">Sobre Gadgetbridge Nightly sen Pebble</string>
     <string name="appmanager_app_store">Repositorio de apps</string>
+    <string name="zetime_calories_type_active">Só calorias gastadas en actividades</string>
+    <string name="zetime_calories_type_all">Calorías gastadas tanto en actividades como en repouso</string>
+    <string name="total_calories_burnt">Total gastado</string>
+    <string name="activity_summary_yesterday">Onte</string>
+    <string name="yesterdays_activity">Actividade de onte</string>
+    <string name="widget_updated_yesterday_at">Actualizouse %s de onte</string>
 </resources>
