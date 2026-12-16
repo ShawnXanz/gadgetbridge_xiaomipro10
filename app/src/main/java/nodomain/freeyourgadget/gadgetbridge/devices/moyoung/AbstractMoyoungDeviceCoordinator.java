@@ -33,6 +33,7 @@ import nodomain.freeyourgadget.gadgetbridge.activities.HeartRateDialog;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCardAction;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSpecificSettings;
+import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSpecificSettingsCustomizer;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSpecificSettingsScreen;
 import nodomain.freeyourgadget.gadgetbridge.capabilities.HeartRateCapability;
 import nodomain.freeyourgadget.gadgetbridge.devices.AbstractBLEDeviceCoordinator;
@@ -337,6 +338,16 @@ public abstract class AbstractMoyoungDeviceCoordinator extends AbstractBLEDevice
 
     public boolean newAlarmProtocol() {
         return false;
+    }
+
+    /** The watch ignores face numbers above this, so the settings list is trimmed to it. */
+    public int getWatchFaceCount() {
+        return 11;
+    }
+
+    @Override
+    public DeviceSpecificSettingsCustomizer getDeviceSpecificSettingsCustomizer(@NonNull final GBDevice device) {
+        return new MoyoungSettingsCustomizer();
     }
 
     @Override

@@ -540,6 +540,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.moondrop.MoondropSpaceTravel
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.AdvanWatchSE1AICoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.AltVibeCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.Anko43725717Coordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.BSW037Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.BettdowFB051Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.BlackviewR60Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.moyoung.C20Coordinator;
@@ -1441,6 +1442,7 @@ public enum DeviceType {
     GARETT_EVA(GarettEvaCoordinator::new),
     ADVAN_WATCH_SE1_AI(AdvanWatchSE1AICoordinator::new),
     BETTDOW_FB051(BettdowFB051Coordinator::new),
+    BSW037(BSW037Coordinator::new),
     B_AND_W_P_SERIES(BandWPSeriesDeviceCoordinator::new),
     EARFUN_AIR_S(EarFunAirSCoordinator::new),
     EARFUN_AIR_PRO_4(EarFunAirPro4Coordinator::new),
