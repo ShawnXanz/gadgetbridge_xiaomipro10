@@ -1,14 +1,14 @@
 package nodomain.freeyourgadget.gadgetbridge.activities.multipoint
 
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.RecyclerView
-import android.graphics.ColorMatrix
-import android.graphics.ColorMatrixColorFilter
 import nodomain.freeyourgadget.gadgetbridge.R
 
 class MultipointDeviceAdapter(
@@ -30,6 +30,15 @@ class MultipointDeviceAdapter(
         val deviceAddress: TextView = itemView.findViewById(R.id.device_address)
         val connectionButton: Button = itemView.findViewById(R.id.connection_button)
         val forgetButton: Button = itemView.findViewById(R.id.forget_button)
+
+        val connectedIconContext = ContextThemeWrapper(
+            itemView.context,
+            R.style.ThemeOverlay_App_DeviceCardIcon_Connected,
+        )
+        val disconnectedIconContext = ContextThemeWrapper(
+            itemView.context,
+            R.style.ThemeOverlay_App_DeviceCardIcon,
+        )
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DeviceViewHolder {
@@ -49,15 +58,15 @@ class MultipointDeviceAdapter(
             device.address
         }
 
-        val (colorFilter, buttonText, action) = if (device.isConnected) {
+        val (iconContext, buttonText, action) = if (device.isConnected) {
             Triple(
-                null,
+                holder.connectedIconContext,
                 context.getString(R.string.controlcenter_disconnect),
                 Action.DISCONNECT
             )
         } else {
             Triple(
-                ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) }),
+                holder.disconnectedIconContext,
                 context.getString(R.string.connect),
                 Action.CONNECT
             )
@@ -66,7 +75,12 @@ class MultipointDeviceAdapter(
         val allowConnect = allowAction && devices.count { it.isConnected } < 2
         val allowDisconnect = allowAction
 
-        holder.deviceIcon.colorFilter = colorFilter
+        holder.deviceIcon.setImageDrawable(
+            AppCompatResources.getDrawable(iconContext, R.drawable.ic_multipoint_device)
+        )
+        holder.deviceIcon.setBackground(
+            AppCompatResources.getDrawable(iconContext, R.drawable.device_card_icon_bg)
+        )
         holder.connectionButton.text = buttonText
         holder.connectionButton.isEnabled = when (action) {
             Action.CONNECT -> allowConnect
