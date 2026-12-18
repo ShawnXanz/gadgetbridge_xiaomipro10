@@ -715,14 +715,7 @@
     <string name="dbmanagementactivity_error_exporting_db">Error exporting DB: %1$s</string>
     <string name="dbmanagementactivity_exported_to">Exported to: %1$s</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Cannot access export path. Please contact the developers.</string>
-    <string name="activity_db_management_import_export_explanation">The export/import operations use the following path (see below) to a directory on your device. This directory is accessible to other Android apps and your computer. Do note, that this directory and all containing files are deleted if you uninstall Gadgetbridge. The data includes:
-\n Export_preference - global settings
-\n Export_preference_MAC - device specific settings
-\n Gadgetbridge - device and activity database
-\n Gadgetbridge_date - database exported on a date
-\n *.gpx - GPS recordings
-\n *.log - log files
-\nExpect to find your exported files (or place the files you want to import) there:</string>
+    <string name="activity_db_management_import_export_explanation">The export/import operations use the following path (see below) to a directory on your device. This directory is accessible to other Android apps and your computer. Do note, that this directory and all containing files are deleted if you uninstall Gadgetbridge. The data includes: \n Export_preference - global settings \n Export_preference_MAC - device specific settings \n Gadgetbridge - device and activity database \n Gadgetbridge_date - database exported on a date \n *.gpx - GPS recordings \n *.log - log files \nExpect to find your exported files (or place the files you want to import) there:</string>
     <string name="title_activity_db_management">Database management</string>
     <string name="action_db_management">Data management</string>
     <string name="fw_multi_upgrade_notice">You are about to install the %1$s and %2$s firmware, instead of the ones currently on your Mi Band.</string>
