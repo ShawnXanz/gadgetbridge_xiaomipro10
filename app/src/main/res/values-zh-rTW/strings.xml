@@ -310,14 +310,7 @@
     <string name="mi2_prefs_inactivity_warnings_summary">手環將在您一段時間未活動時震動</string>
     <string name="mi2_prefs_inactivity_warnings_threshold">未活動閾值（分鐘）</string>
     <string name="mi2_prefs_inactivity_warnings_dnd_summary">在時間內停用久坐提醒</string>
-    <string name="activity_db_management_import_export_explanation">匯出/匯入動作將使用這些(見下方)在裝置上的路徑。此資料夾可供其他 Android 應用程式及您的電腦存取。請注意，如果您移除 Gadgetbridge，此目錄和所有內含檔案都會被刪除。這些資料包含：
-\n Export_preference - 全域設定
-\n Export_preference_MAC - 裝置額外設定
-\n Gadgetbridge - 裝置及活動的資料庫
-\n Gadgetbridge_date - 在某個日期匯出的資料庫
-\n *.gpx - GPS 紀錄
-\n *.log - 記錄檔
-\n您可以在那裏找到已匯出的檔案（或放入要匯入的檔案）：</string>
+    <string name="activity_db_management_import_export_explanation">匯出/匯入動作將使用這些(見下方)在裝置上的路徑。此資料夾可供其他 Android 應用程式及您的電腦存取。請注意，如果您移除 Gadgetbridge，此目錄和所有內含檔案都會被刪除。這些資料包含： \n Export_preference - 全域設定 \n Export_preference_MAC - 裝置額外設定 \n Gadgetbridge - 裝置及活動的資料庫 \n Gadgetbridge_date - 在某個日期匯出的資料庫 \n *.gpx - GPS 紀錄 \n *.log - 記錄檔 \n您可以在那裏找到已匯出的檔案（或放入要匯入的檔案）：</string>
     <string name="activity_DB_ExportButton">匯出資料</string>
     <string name="activity_DB_import_button">匯入資料</string>
     <string name="pref_title_setup_bt_pairing">啟用藍芽配對</string>
@@ -1909,9 +1902,7 @@
     <string name="activity_db_management_backup_restore_label">備份和還原</string>
     <string name="activity_db_management_export_to_zip">匯出壓縮檔</string>
     <string name="activity_db_management_import_from_zip">導入壓縮檔</string>
-    <string name="activity_db_management_backup_restore_explanation">進口/出口操作允許您將所有Gadgetbridge設置、設備和數據從zip文件中遷移或備份。
-\n
-\n導入文件將刪除所有現有數據、設備和偏好設置，並完全用備份替換它們。</string>
+    <string name="activity_db_management_backup_restore_explanation">進口/出口操作允許您將所有Gadgetbridge設置、設備和數據從zip文件中遷移或備份。 \n \n導入文件將刪除所有現有數據、設備和偏好設置，並完全用備份替換它們。</string>
     <string name="backup_restore_importing_files_i_of_n">正在匯入檔案… 第 %1$d 項，共 %2$d 項</string>
     <string name="backup_restore_export_complete">匯出完成</string>
     <string name="backup_restore_import_complete">導入完成</string>
