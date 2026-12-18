@@ -25,4 +25,12 @@ public abstract class Casio2C2DDeviceCoordinator extends CasioDeviceCoordinator 
         return false;
     }
 
+    /**
+     * Total number of clocks supported by the watch: the home time + the world times.
+     * FIXME: this should actually be getWorldClocksSlotCount once we support configuring
+     *  world clocks.
+     */
+    public int getClockCount() {
+        return 6;
+    }
 }

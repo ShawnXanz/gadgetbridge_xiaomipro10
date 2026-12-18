@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventFindPhone;
+import nodomain.freeyourgadget.gadgetbridge.devices.casio.Casio2C2DDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.casio.CasioConstants;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.service.btle.TransactionBuilder;
@@ -54,32 +55,30 @@ public abstract class BasicCasio2C2DSupport extends Casio2C2DSupport {
     protected void requestWorldClocks() {
         TransactionBuilder builder = createTransactionBuilder("requestWorldClocks");
         HashSet<FeatureRequest> requests = new HashSet();
+        final int clockCount = ((Casio2C2DDeviceCoordinator) getDevice().getDeviceCoordinator()).getClockCount();
 
-        for (byte i = 0; i < 6; i++) {
+        for (byte i = 0; i < clockCount; i++) {
             requests.addAll(CasioTimeZone.requests(i));
         }
 
         requestFeatures(builder, requests, responses -> {
             TransactionBuilder clockBuilder = createTransactionBuilder("setClocks");
-            setClocks(clockBuilder, responses);
+            setClocks(clockBuilder, responses, clockCount);
             clockBuilder.setDeviceState(GBDevice.State.INITIALIZED);
             clockBuilder.queue();
         });
         builder.queue();
     }
 
-    private void setClocks(TransactionBuilder builder, Map<FeatureRequest, byte[]> responses) {
-        ZoneId tz = ZoneId.systemDefault();
-        Instant now = Instant.now().plusSeconds(2);
-        CasioTimeZone[] timezones = {
-                CasioTimeZone.fromZoneId(tz, now, tz.getDisplayName(TextStyle.SHORT, Locale.getDefault())),
-                CasioTimeZone.fromWatchResponses(responses, 1),
-                CasioTimeZone.fromWatchResponses(responses, 2),
-                CasioTimeZone.fromWatchResponses(responses, 3),
-                CasioTimeZone.fromWatchResponses(responses, 4),
-                CasioTimeZone.fromWatchResponses(responses, 5),
-        };
-        for (int i = 5; i >= 0; i--) {
+    private void setClocks(final TransactionBuilder builder, final Map<FeatureRequest, byte[]> responses, final int clockCount) {
+        final ZoneId tz = ZoneId.systemDefault();
+        final Instant now = Instant.now().plusSeconds(2);
+        final CasioTimeZone[] timezones = new CasioTimeZone[clockCount];
+        timezones[0] = CasioTimeZone.fromZoneId(tz, now, tz.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
+        for (int i = 1; i < clockCount; i++) {
+            timezones[i] = CasioTimeZone.fromWatchResponses(responses, i);
+        }
+        for (int i = clockCount - 1; i >= 0; i--) {
             if (i%2 == 0)
                 writeAllFeatures(builder, CasioTimeZone.dstWatchStateBytes(i, timezones[i], i+1, timezones[i+1]));
             writeAllFeatures(builder, timezones[i].dstSettingBytes(i));

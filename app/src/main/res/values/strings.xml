@@ -2533,6 +2533,46 @@
     <string name="devicetype_casiogmwb5000" translatable="false">Casio GMW-B5000</string>
     <string name="devicetype_casiogbd200" translatable="false">Casio GBD-200</string>
     <string name="devicetype_casioggb100" translatable="false">Casio GG-B100</string>
+    <string name="devicetype_casiogwb5000" translatable="false">Casio GW-B5000</string>
+    <string name="devicetype_casiomrgb5000" translatable="false">Casio MRG-B5000</string>
+    <string name="devicetype_casiogwrb1000" translatable="false">Casio GWR-B1000</string>
+    <string name="devicetype_casiogwgb1000" translatable="false">Casio GWG-B1000</string>
+    <string name="devicetype_casiogwrb3000" translatable="false">Casio GWR-B3000</string>
+    <string name="devicetype_casiogcwb5000" translatable="false">Casio GCW-B5000</string>
+    <string name="devicetype_casiotrn50" translatable="false">Casio TRN-50</string>
+    <string name="devicetype_casioprjbw002" translatable="false">Casio PRJ-BW002</string>
+    <string name="devicetype_casiodwb5600" translatable="false">Casio DW-B5600</string>
+    <string name="devicetype_casioecb10" translatable="false">Casio ECB-10</string>
+    <string name="devicetype_casioecb20" translatable="false">Casio ECB-20</string>
+    <string name="devicetype_casioecb30" translatable="false">Casio ECB-30</string>
+    <string name="devicetype_casioecb30d" translatable="false">Casio ECB-30D</string>
+    <string name="devicetype_casioecb40" translatable="false">Casio ECB-40</string>
+    <string name="devicetype_casioecb800" translatable="false">Casio ECB-800</string>
+    <string name="devicetype_casiogab2100" translatable="false">Casio GA-B2100</string>
+    <string name="devicetype_casiogmb2100" translatable="false">Casio GM-B2100</string>
+    <string name="devicetype_casiogbm2100" translatable="false">Casio GBM-2100</string>
+    <string name="devicetype_casiogmcb2100" translatable="false">Casio GMC-B2100</string>
+    <string name="devicetype_casiomrgb2100" translatable="false">Casio MRG-B2100</string>
+    <string name="devicetype_casiogab001" translatable="false">Casio GA-B001</string>
+    <string name="devicetype_casiogab010" translatable="false">Casio GA-B010</string>
+    <string name="devicetype_casiogba800" translatable="false">Casio GBA-800</string>
+    <string name="devicetype_casiogba900" translatable="false">Casio GBA-900</string>
+    <string name="devicetype_casiogba950" translatable="false">Casio GBA-950</string>
+    <string name="devicetype_casiogstb100" translatable="false">Casio GST-B100</string>
+    <string name="devicetype_casiogstb200" translatable="false">Casio GST-B200</string>
+    <string name="devicetype_casiogstb300" translatable="false">Casio GST-B300</string>
+    <string name="devicetype_casiogstb400" translatable="false">Casio GST-B400</string>
+    <string name="devicetype_casiogstb500" translatable="false">Casio GST-B500</string>
+    <string name="devicetype_casiogstb600" translatable="false">Casio GST-B600</string>
+    <string name="devicetype_casiogstb1000" translatable="false">Casio GST-B1000</string>
+    <string name="devicetype_casiogstw1000" translatable="false">Casio GST-W1000</string>
+    <string name="devicetype_casioecb900" translatable="false">Casio ECB-900</string>
+    <string name="devicetype_casioecb950" translatable="false">Casio ECB-950</string>
+    <string name="devicetype_casiomsgb100" translatable="false">Casio MSG-B100</string>
+    <string name="devicetype_casiogb001" translatable="false">Casio G-B001</string>
+    <string name="devicetype_casioprjb001" translatable="false">Casio PRJ-B001</string>
+    <string name="devicetype_casiogprb1000" translatable="false">Casio GPR-B1000</string>
+    <string name="devicetype_casiogprh1000" translatable="false">Casio GPR-H1000</string>
     <string name="devicetype_mismartscale" translatable="false">Mi Smart Scale 2</string>
     <string name="devicetype_micompositionscale" translatable="false">Mi Body Composition Scale 2</string>
     <string name="devicetype_qnscale" translatable="false">QN-Scale (Chipsea CS20)</string>

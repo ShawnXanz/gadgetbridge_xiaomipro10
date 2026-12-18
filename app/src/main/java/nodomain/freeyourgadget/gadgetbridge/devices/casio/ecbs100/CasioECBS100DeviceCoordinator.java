@@ -38,6 +38,18 @@ public class CasioECBS100DeviceCoordinator extends Casio2C2DDeviceCoordinator {
         };
     }
 
+    @Override
+    public String[] getSupportedLanguageSettings(final GBDevice device) {
+        return new String[]{
+                "auto",
+                "en_US",
+                "es_ES",
+                "fr_FR",
+                "de_DE",
+                "it_IT",
+                "ru_RU",
+        };
+    }
 
     @Override
     public int getAlarmSlotCount(GBDevice device) {
