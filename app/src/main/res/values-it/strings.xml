@@ -342,14 +342,7 @@
     <string name="pref_summary_pebble_health_store_raw">Salva i dati \"as is\", aumentando l\'utilizzo del database in modo da permettere interrogazioni successive.</string>
     <string name="action_db_management">Gestione dei dati</string>
     <string name="title_activity_db_management">Gestione dei dati</string>
-    <string name="activity_db_management_import_export_explanation">Le operazioni di importazione/esportazione utilizzano questo percorso (vedi sotto) a una cartella sul tuo dispositivo. Questa cartella è accessibile da altre applicazioni Android e dal tuo computer. Nota che questa cartella e tutti i file in essa contenuti vengono eliminati quando disinstalli Gadgetbridge. Tra i dati sono inclusi:
-\nExport_preference - impostazioni globali
-\nExport_preference_MAC - impostazioni specifiche del dispositivo
-\nGadgetbridge - database del dispositivo e delle attività
-\nGadgetbridge_data - database esportato in una data particolare
-\n*.gpx - registrazioni del GPS
-\n*.log - file di log
-\nLa posizione dei file esportati (o quella da cui vuoi importare i file) è la seguente:</string>
+    <string name="activity_db_management_import_export_explanation">Le operazioni di importazione/esportazione utilizzano questo percorso (vedi sotto) a una cartella sul tuo dispositivo. Questa cartella è accessibile da altre applicazioni Android e dal tuo computer. Nota che questa cartella e tutti i file in essa contenuti vengono eliminati quando disinstalli Gadgetbridge. Tra i dati sono inclusi: \nExport_preference - impostazioni globali \nExport_preference_MAC - impostazioni specifiche del dispositivo \nGadgetbridge - database del dispositivo e delle attività \nGadgetbridge_data - database esportato in una data particolare \n*.gpx - registrazioni del GPS \n*.log - file di log \nLa posizione dei file esportati (o quella da cui vuoi importare i file) è la seguente:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Impossibile accedere al path esterno. Per cortesia contatta gli sviluppatori del progetto.</string>
     <string name="dbmanagementactivity_exported_to">Esportato su: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Errore esportando il DB: %1$s</string>
