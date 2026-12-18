@@ -681,17 +681,7 @@
     <string name="pref_disable_new_ble_scanning">Wyłącz nowe skanowania BLE</string>
     <string name="pref_summary_disable_new_ble_scanning">Zaznacz tę opcję, jeśli urządzenie nie może zostać znalezione podczas wykrywania</string>
     <string name="alarm_snooze">Drzemka</string>
-    <string name="activity_db_management_import_export_explanation">Działanie importu/eksportu używa następującej ścieżki (zobacz poniżej) do katalogu na urządzeniu. Katalog ten jest dostępny dla innych aplikacji Androida i twojego komputera. Należy pamiętać, że ten katalog i wszystkie zawarte w nim pliki zostaną usunięte, jeśli odinstalujesz Gadgetbridge.
-\n
-\nDane eksportu obejmują:
-\n • Export_preference – ustawienia globalne
-\n • Export_preference_MAC – ustawienia danego urządzenia
-\n • Gadgetbridge – baza danych urządzeń i aktywności
-\n • Gadgetbridge_date – baza danych wyeksportowana w danym dniu
-\n • Pliki z rozszerzeniem GPX – trasy GPS
-\n • Pliki z rozszerzeniem LOG – pliki rejestrów dziennika
-\n
-\nWyeksportowane pliki znajdziesz tutaj (jest to również katalog importu):</string>
+    <string name="activity_db_management_import_export_explanation">Działanie importu/eksportu używa następującej ścieżki (zobacz poniżej) do katalogu na urządzeniu. Katalog ten jest dostępny dla innych aplikacji Androida i twojego komputera. Należy pamiętać, że ten katalog i wszystkie zawarte w nim pliki zostaną usunięte, jeśli odinstalujesz Gadgetbridge. \n \nDane eksportu obejmują: \n • Export_preference – ustawienia globalne \n • Export_preference_MAC – ustawienia danego urządzenia \n • Gadgetbridge – baza danych urządzeń i aktywności \n • Gadgetbridge_date – baza danych wyeksportowana w danym dniu \n • Pliki z rozszerzeniem GPX – trasy GPS \n • Pliki z rozszerzeniem LOG – pliki rejestrów dziennika \n \nWyeksportowane pliki znajdziesz tutaj (jest to również katalog importu):</string>
     <string name="dbmanagementactivity_error_exporting_shared">Błąd podczas eksportowania preferencji: %1$s</string>
     <string name="dbmanagementactivity_error_importing_shared">Błąd podczas importowania preferencji: %1$s</string>
     <string name="discovery_bonding_failed_immediately">Wiązanie z %1$s natychmiast się nie powiodło.</string>
@@ -2822,9 +2812,7 @@
     <string name="devicetype_scannable">Skanowalne urządzenie</string>
     <string name="pref_dashboard_devices_to_include">Urządzenia do uwzględnienia</string>
     <string name="intent_api_broadcast_activity_sync_summary">Rozgłaszaj intencję po zakończeniu sychronizacji aktywności dla jakiegokolwiek urządzenia</string>
-    <string name="companion_pairing_request_description">Sparować to urządzenie jako towarzyszące?
-\n
-\nJest to rekomendowane dla takich funkcji, jak znajdź urządzenie oraz oferuje lepsze połączenie.</string>
+    <string name="companion_pairing_request_description">Sparować to urządzenie jako towarzyszące? \n \nJest to rekomendowane dla takich funkcji, jak znajdź urządzenie oraz oferuje lepsze połączenie.</string>
     <string name="state_scanned">Zeskanowano</string>
     <string name="pref_dashboard_widget_today_upside_down_summary">W trybie 24 godzinnym, rysuj północ na dole, a południe na górze wykresu</string>
     <string name="garmin_agps_local_file">Plik lokalny</string>
@@ -2957,9 +2945,7 @@
     <string name="backup_restore_exporting_files_i_of_n">Eksportowanie plików... %1$d z %2$d</string>
     <string name="backup_restore_import_complete">Import zakończony</string>
     <string name="backup_restore_abort_import_confirmation">Przerwać import? Może to spowodować uszkodzenie danych lub nieprawidłowości w bazie danych.</string>
-    <string name="activity_db_management_backup_restore_explanation">Operacje importu/eksportu pozwalają ci na zapisanie kopii zapasowej ustawień Gadgetbridge, urządzeń oraz danych w pliku zip, lub przywrócenie ich z takiego pliku.
-\n
-\nImport z pliku skasuje wszystkie dane, urządzenia i preferencje, zastępując je całkowicie danymi z kopii zapasowej.</string>
+    <string name="activity_db_management_backup_restore_explanation">Operacje importu/eksportu pozwalają ci na zapisanie kopii zapasowej ustawień Gadgetbridge, urządzeń oraz danych w pliku zip, lub przywrócenie ich z takiego pliku. \n \nImport z pliku skasuje wszystkie dane, urządzenia i preferencje, zastępując je całkowicie danymi z kopii zapasowej.</string>
     <string name="backup_restore_exporting">Eksportowanie do zip…</string>
     <string name="backup_restore_exporting_files">Eksportowanie plików…</string>
     <string name="backup_restore_importing">Importowanie z zip…</string>
