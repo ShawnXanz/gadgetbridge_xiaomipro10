@@ -2690,9 +2690,7 @@
     <string name="activity_type_jazz_dance">Jazzový tanec</string>
     <string name="activity_type_sailing">Jachting</string>
     <string name="activity_type_skateboarding">Skateboarding</string>
-    <string name="companion_pairing_request_description">Spárovat toto zařízení jako doprovodné?
-\n
-\nTato akce je doporučena pro některé funkce jako nalezení zařízení a poskytuje lepší spojení.</string>
+    <string name="companion_pairing_request_description">Spárovat toto zařízení jako doprovodné? \n \nTato akce je doporučena pro některé funkce jako nalezení zařízení a poskytuje lepší spojení.</string>
     <string name="devicesetting_scannable_rssi_summary">Minimální hranice RSSI pro detekci</string>
     <string name="dashboard_settings">Nastavení nástěnky</string>
     <string name="sleepasandroid_settings">Sleep As Android</string>
@@ -3048,9 +3046,7 @@
     <string name="backup_restore_importing">Importování ze souboru zip…</string>
     <string name="backup_restore_importing_files_i_of_n">Importování souborů… %1$d z %2$d</string>
     <string name="activity_db_management_import_from_zip">Importovat zip</string>
-    <string name="activity_db_management_backup_restore_explanation">Operace importu/exportu umožňují migrovat nebo zálohovat všechna nastavení Gadgetbridge, zařízení a data do a ze souboru zip.
-\n
-\nImportováním souboru odstraníte všechna existující data, zařízení a předvolby a kompletně je nahradíte zálohou.</string>
+    <string name="activity_db_management_backup_restore_explanation">Operace importu/exportu umožňují migrovat nebo zálohovat všechna nastavení Gadgetbridge, zařízení a data do a ze souboru zip. \n \nImportováním souboru odstraníte všechna existující data, zařízení a předvolby a kompletně je nahradíte zálohou.</string>
     <string name="backup_restore_exporting">Exportování do souboru zip…</string>
     <string name="backup_restore_exporting_preferences">Exportování předvoleb…</string>
     <string name="backup_restore_exporting_database">Exportování databáze…</string>
