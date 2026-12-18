@@ -23,8 +23,8 @@
         <group
             android:scaleX="0.015625"
             android:scaleY="0.015625"
-            android:translateX="7.4"
-            android:translateY="7.3">
+            android:translateX="7.25"
+            android:translateY="6.49">
 
             <path
                 android:fillColor="?attr/deviceIconOnPrimary"
