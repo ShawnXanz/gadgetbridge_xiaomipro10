@@ -2419,9 +2419,7 @@
 \n
 \nSi no se puede añadir el dispositivo, elimínelo de los ajustes de Android y vuelva a intentarlo.</string>
     <string name="companion_pairing_request_title">Dispositivo complementario</string>
-    <string name="companion_pairing_request_description">¿Empareje este dispositivo como complementario?
-\n
-\nSe recomienda para algunas funciones, como buscar dispositivo, y proporciona una mejor conexión.</string>
+    <string name="companion_pairing_request_description">¿Empareje este dispositivo como complementario? \n \nSe recomienda para algunas funciones, como buscar dispositivo, y proporciona una mejor conexión.</string>
     <string name="unbind_before_pair_title">Ya vinculado</string>
     <string name="devicesetting_scannable_rssi">Umbral mínimo de RSSI</string>
     <string name="devicesetting_scannable_minimum_unseen_summary">Después de ser escaneado, el dispositivo debe permanecer oculto durante este tiempo antes de ser registrado de nuevo</string>
