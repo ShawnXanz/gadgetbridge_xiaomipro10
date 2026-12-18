@@ -274,7 +274,7 @@ public class DeviceManager {
             sortKeys.put(device, new DeviceSortKey(device.getStateOrdinal(), lastConnectedTs, device.getAliasOrName()));
         }
 
-        Collections.sort(deviceList, (lhs, rhs) -> {
+        deviceList.sort((lhs, rhs) -> {
             final DeviceSortKey lhsKey = Objects.requireNonNull(sortKeys.get(lhs));
             final DeviceSortKey rhsKey = Objects.requireNonNull(sortKeys.get(rhs));
 
