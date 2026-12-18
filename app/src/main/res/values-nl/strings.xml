@@ -392,14 +392,7 @@
     <string name="pref_summary_pebble_health_store_raw">Slaat de data op \"zoals het binnenkomt\", dit vergroot het gebruik van de database om latere interpretatie mogelijk te maken.</string>
     <string name="action_db_management">Gegevensbeheer</string>
     <string name="title_activity_db_management">Gegevensbeheer</string>
-    <string name="activity_db_management_import_export_explanation">De export-/importbewerkingen gebruiken het volgende pad (zie hieronder) naar een map op uw apparaat. Deze map is toegankelijk voor andere Android-apps en uw computer. Houd er rekening mee dat deze map en alle bestanden erin, worden verwijderd als u Gadgetbridge verwijdert. De gegevens omvatten:
-\nExport_preference - globale instellingen
-\nExport_preference_MAC - apparaatspecifieke instellingen
-\nGadgetbridge - apparaat- en activiteitendatabase
-\nGadgetbridge_date - database geëxporteerd op een datum
-\n* .gpx - GPS-opnames
-\n* .log - logbestanden
-\nUw geëxporteerde bestanden kunt u hier vinden (of plaats de bestanden die u wilt importeren hier):</string>
+    <string name="activity_db_management_import_export_explanation">De export-/importbewerkingen gebruiken het volgende pad (zie hieronder) naar een map op uw apparaat. Deze map is toegankelijk voor andere Android-apps en uw computer. Houd er rekening mee dat deze map en alle bestanden erin, worden verwijderd als u Gadgetbridge verwijdert. De gegevens omvatten: \nExport_preference - globale instellingen \nExport_preference_MAC - apparaatspecifieke instellingen \nGadgetbridge - apparaat- en activiteitendatabase \nGadgetbridge_date - database geëxporteerd op een datum \n* .gpx - GPS-opnames \n* .log - logbestanden \nUw geëxporteerde bestanden kunt u hier vinden (of plaats de bestanden die u wilt importeren hier):</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Export pad is niet toegankelijk. Neem contact op met de ontwikkelaars.</string>
     <string name="dbmanagementactivity_exported_to">Geëxporteerd naar: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Fout bij het exporteren DB: %1$s</string>
@@ -2572,9 +2565,7 @@
     <string name="unbind_before_pair_message">Dit apparaat is al gekoppeld aan de Android-instellingen, waardoor het koppelen op sommige apparaten kan mislukken.
 \n
 \nAls het toevoegen van het apparaat mislukt, verwijder het dan in de Android-instellingen en probeer het opnieuw.</string>
-    <string name="companion_pairing_request_description">Koppel je dit apparaat als Companion?
-\n
-\nDit wordt aanbevolen voor sommige functies zoals zoeken naar apparaten en biedt een betere verbinding.</string>
+    <string name="companion_pairing_request_description">Koppel je dit apparaat als Companion? \n \nDit wordt aanbevolen voor sommige functies zoals zoeken naar apparaten en biedt een betere verbinding.</string>
     <string name="devicesetting_scannable_minimum_unseen_summary">Na te zijn gevonden, moet het apparaat deze tijd buiten bereik zijn om opnieuw gevonden te kunnen worden</string>
     <string name="devicetype_scannable">Scanbaar apparaat</string>
     <string name="state_scanned">Gescand</string>
@@ -3072,9 +3063,7 @@
     <string name="backup_restore_restart_summary">%1s zal nu herstarten.</string>
     <string name="activity_db_management_backup_restore_label">Back-up en herstel</string>
     <string name="activity_db_management_export_to_zip">Exporteer zip-bestand</string>
-    <string name="activity_db_management_backup_restore_explanation">De export- en import-functies maken het mogelijk om alle Gadgetbridge-instellingen, apparaten en data te back-uppen of te migreren via een zip-bestand.
-\n
-\nHet importeren van een zip-bestand zal alle bestaande data, apparaten en instellingen verwijderen, en volledig vervangen met de back-up.</string>
+    <string name="activity_db_management_backup_restore_explanation">De export- en import-functies maken het mogelijk om alle Gadgetbridge-instellingen, apparaten en data te back-uppen of te migreren via een zip-bestand. \n \nHet importeren van een zip-bestand zal alle bestaande data, apparaten en instellingen verwijderen, en volledig vervangen met de back-up.</string>
     <string name="backup_restore_restart_title">Herstart</string>
     <string name="menuitem_map">Kaart</string>
     <string name="menuitem_night_display">Nachtstand</string>
