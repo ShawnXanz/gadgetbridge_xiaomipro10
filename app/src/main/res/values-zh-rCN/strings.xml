@@ -6251,4 +6251,19 @@
     <string name="sennheiser_gaia_percent_format">%1$.0f %%</string>
     <string name="sennheiser_gaia_db_format">%1$+.1f dB</string>
     <string name="sennheiser_gaia_auto_answer_summary">把耳塞从盒子取出时接听来电</string>
+    <string name="service_sso_error_failed">身份提供商无法让你登录</string>
+    <string name="service_sso_error_email_missing">身份提供商未分享电子邮件地址</string>
+    <string name="service_sso_error_email_unverified">身份提供商尚未验证你的电子邮件地址</string>
+    <string name="service_sso_error_auto_create_disabled">无账户匹配，服务器未通过单点登录创建账户</string>
+    <string name="service_sso_error_link_by_email_disabled">已经存在这个邮件的账户，但服务器未通过单点登录关联它</string>
+    <string name="service_sso_error_approval_pending">你的账户正等待管理员批准</string>
+    <string name="service_sso_error_account_disabled">你的账户被禁用</string>
+    <string name="service_sso_not_completed">单点登录未完成，必须通过 HTTPS 从服务器自己的地址开始。</string>
+    <string name="endurain_mfa_enrolment_required">你的 Endurain 账户必须先在 web 应用中设置两步验证</string>
+    <string name="service_sso_redirect_not_allowed_title">不允许单点登录</string>
+    <string name="service_sso_redirect_not_allowed">服务器不让单点登录回到 Gadgetbridge。请求其管理员添加 %1$s 到 ALLOWED_REDIRECT_URIS。</string>
+    <string name="service_password_change_required_title">需要更改密码</string>
+    <string name="service_password_change_required">你的账户必须先选一个密码才能登录。在 Endurain web 界面上更改它，然后再次在这里登录。</string>
+    <string name="endurain_server_upgrading">Endurain 服务器正在完成更新，尚不可用。请几分钟后再试</string>
+    <string name="auto_upload_endurain_remote_merged">锻炼已更改，但 Endurain 上的活动也有来自其他源的数据，未进行改动</string>
 </resources>
