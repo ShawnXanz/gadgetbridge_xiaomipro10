@@ -346,9 +346,7 @@
     <string name="pref_summary_pebble_health_store_raw">データを「そのまま」格納し、あとで解釈できるようにデータベースの使用量を増やします。</string>
     <string name="action_db_management">データの管理</string>
     <string name="title_activity_db_management">データの管理</string>
-    <string name="activity_db_management_import_export_explanation">データベース操作は、デバイスの次のパスを使用します。
-\nこのパスは、他の Android アプリケーションやお使いのコンピュータがアクセス可能です。
-\nエクスポートされたデータベースが見つかります (またはインポートしたいデータベースを配置します):</string>
+    <string name="activity_db_management_import_export_explanation">データベース操作は、デバイスの次のパスを使用します。 \nこのパスは、他の Android アプリケーションやお使いのコンピュータがアクセス可能です。 \nエクスポートされたデータベースが見つかります (またはインポートしたいデータベースを配置します):</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">エクスポート パスにアクセスできません。開発者に連絡してください。</string>
     <string name="dbmanagementactivity_exported_to">エクスポートしました: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">データベースのエクスポートエラー : %1$s</string>
