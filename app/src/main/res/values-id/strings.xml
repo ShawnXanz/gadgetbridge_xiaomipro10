@@ -794,7 +794,7 @@
         <item quantity="other">Hapus %d aktivitas</item>
     </plurals>
     <plurals name="sports_activity_confirm_delete_description">
-        <item quantity="other">Apakah Anda yakin ingin menghapus %d aktivitas\?</item>
+        <item quantity="other">Apakah Anda yakin ingin menghapus %d aktivitas?</item>
     </plurals>
     <string name="watchface_dialog_widget_background">Latar belakang</string>
     <string name="hybridhr_widget_bg_thin_circle">Lingkaran tipis</string>
@@ -1873,14 +1873,7 @@
     <string name="permission_location">%1$s memerlukan akses ke lokasi Anda di latar belakang agar tetap dapat terhubung ke jam tangan Anda meskipun layar Anda mati.\n\nSilakan pilih \"%2$s\" pada layar berikut, lalu ketuk \"Kembali\" untuk kembali ke %1$s.</string>
     <string name="permission_notification_listener">%1$s memerlukan akses ke Notifikasi agar dapat menampilkannya di jam tangan Anda saat layar ponsel Anda mati.\n\nSilakan ketuk \"%2$s\" lalu \"%1$s\" dan aktifkan \"Izinkan Akses Notifikasi\", lalu ketuk \"Kembali\" untuk kembali ke %1$s.</string>
     <string name="permission_display_over_other_apps">%1$s memerlukan izin untuk tampil di atas aplikasi lain agar jam tangan Bangle.js dapat memulai aktivitas melalui intent saat %1$s berjalan di latar belakang.\n\nIni dapat digunakan untuk memulai aplikasi musik dan memutar lagu, serta banyak hal lainnya.\n\nSilakan ketuk \"%2$s\" lalu \"%1$s\" dan aktifkan \"Izinkan tampil di atas aplikasi lain\", lalu ketuk \"Kembali\" untuk kembali ke %1$s.\n\nUntuk menghentikan %1$s meminta izin, buka \"Pengaturan\" dan hapus centang \"Periksa status izin\".\n\nPastikan Anda memberikan izin yang dibutuhkan %1$s agar dapat berfungsi sesuai harapan Anda.</string>
-    <string name="activity_db_management_import_export_explanation">Operasi ekspor/impor menggunakan jalur berikut (lihat di bawah) ke sebuah direktori di perangkat Anda. Direktori ini dapat diakses oleh aplikasi Android lain dan komputer Anda. Dicatat, bahwa direktori dan semua berkas yang berisi akan dihapus jika Anda menghapus Gadgetbridge. Data berisi: 
-\n Export_preference - pengaturan global 
-\n Export_preference_MAC - pengaturan spesifik perangkat
-\n Gadgetbridge - basis data perangkat dan aktivitas
-\n Gadgetbridge_date - basis data yang diekspor pada sebuah tanggal 
-\n *.gpx - rekaman GPS 
-\n *.log - berkas catatan
-\nPastikan Anda sudah tahu tempat untuk mencari berkas yang telah diekspor (atau tempatkan berkas yang Anda ingin impor) di situ:</string>
+    <string name="activity_db_management_import_export_explanation">Operasi ekspor/impor menggunakan jalur berikut (lihat di bawah) ke sebuah direktori di perangkat Anda. Direktori ini dapat diakses oleh aplikasi Android lain dan komputer Anda. Dicatat, bahwa direktori dan semua berkas yang berisi akan dihapus jika Anda menghapus Gadgetbridge. Data berisi: \n Export_preference - pengaturan global \n Export_preference_MAC - pengaturan spesifik perangkat \n Gadgetbridge - basis data perangkat dan aktivitas \n Gadgetbridge_date - basis data yang diekspor pada sebuah tanggal \n *.gpx - rekaman GPS \n *.log - berkas catatan \nPastikan Anda sudah tahu tempat untuk mencari berkas yang telah diekspor (atau tempatkan berkas yang Anda ingin impor) di situ:</string>
     <string name="function_enabled">Diaktifkan</string>
     <string name="world_clock_code">Kode</string>
     <string name="pref_title_touch_spotify_galaxy_app">Spotify (aplikasi Galaxy Wearable saja</string>
@@ -2567,9 +2560,7 @@
     <string name="weeksleepchart_sleep_a_week_or_month">Tidur per minggu/bulan</string>
     <string name="busy_task_fetch_sports_details_interrupted">Pengambilan detail olahraga ditunda</string>
     <string name="companion_pairing_request_title">Perangkat pendamping</string>
-    <string name="companion_pairing_request_description">Sandingkan perangkat ini sebagai pendamping?
-\n
-\nIni disarankan untuk beberapa fungsi seperti cari perangkat, dan menyediakan koneksi yang lebih baik.</string>
+    <string name="companion_pairing_request_description">Sandingkan perangkat ini sebagai pendamping? \n \nIni disarankan untuk beberapa fungsi seperti cari perangkat, dan menyediakan koneksi yang lebih baik.</string>
     <string name="unbind_before_pair_title">Sudah tersanding</string>
     <string name="unbind_before_pair_message">Perangkat ini sudah disandingkan dalam pengaturan Android yang dapat membuat penyandingan gagal untuk beberapa perangkat.
 \n
