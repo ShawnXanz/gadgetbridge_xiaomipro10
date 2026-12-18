@@ -350,14 +350,7 @@
     <string name="pref_summary_pebble_health_store_raw">Armazena os dados \"como estão\", a aumentar o uso da base de dados para permitir interpretação posterior.</string>
     <string name="action_db_management">Gestão de dados</string>
     <string name="title_activity_db_management">Gestão de dados</string>
-    <string name="activity_db_management_import_export_explanation">As operações de exportação/importação usam o seguinte caminho (veja abaixo) para um diretório no seu aparelho. Este diretório é acessível a outras apps Android e o seu computador. Observe que este diretório e todos os ficheiros que contêm são apagados se desinstalar o Gadgetbridge. Os dados incluem:
-\n Export_preference - configurações globais
-\n Export_preference_MAC - configurações específicas do aparelho
-\n Gadgetbridge - banco de dados de aparelhos e atividades
-\n Gadgetbridge_date - banco de dados exportado numa data
-\n *.gpx - gravações deGPS
-\n *.log - ficheiros de log
-\nEspere encontrar os seus ficheiros exportados (ou pôr os ficheiros que deseja importar) lá:</string>
+    <string name="activity_db_management_import_export_explanation">As operações de exportação/importação usam o seguinte caminho (veja abaixo) para um diretório no seu aparelho. Este diretório é acessível a outras apps Android e o seu computador. Observe que este diretório e todos os ficheiros que contêm são apagados se desinstalar o Gadgetbridge. Os dados incluem: \n Export_preference - configurações globais \n Export_preference_MAC - configurações específicas do aparelho \n Gadgetbridge - banco de dados de aparelhos e atividades \n Gadgetbridge_date - banco de dados exportado numa data \n *.gpx - gravações deGPS \n *.log - ficheiros de log \nEspere encontrar os seus ficheiros exportados (ou pôr os ficheiros que deseja importar) lá:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Não foi possível aceder ao caminho de exportação. Por favor contacte os programadores.</string>
     <string name="dbmanagementactivity_exported_to">Exportado para: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Erro ao exportar a Base de Dados: %1$s</string>
