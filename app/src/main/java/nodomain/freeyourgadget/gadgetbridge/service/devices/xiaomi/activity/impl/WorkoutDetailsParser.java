@@ -72,6 +72,8 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
             (byte) 0xFF, (byte) 0xFF, (byte) 0x8B, (byte) 0xFF, (byte) 0xBB, (byte) 0xBF};
     private static final byte[] JUMP_ROPE_V6_BITMAP = {(byte) 0xFF, (byte) 0xFB, (byte) 0xFF};
     private static final byte[] OUTDOOR_WALKING_V1_BITMAP = {(byte) 0xEC, (byte) 0xFC};
+    private static final byte[] WALKING_V9_BITMAP = {
+            (byte) 0xFF, (byte) 0xFF, (byte) 0xF8, (byte) 0xBF, (byte) 0xFB, (byte) 0xBB, (byte) 0xBF};
     private static final byte[] INDOOR_CYCLING_V6_BITMAP = {(byte) 0xDF, (byte) 0xBB, (byte) 0xBB, (byte) 0xBF};
 
     /** Per-record output of {@link #parseBytes}. Fields are nullable when the version
@@ -799,20 +801,21 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                     recordSize = 18;
                     tsPosition = 4;
                     nrPosition = 0;
-                    break;
+                } else if (matchesBitmap(fileId, bytes, XiaomiActivityFileId.Subtype.SPORTS_OUTDOOR_WALKING_V2, WALKING_V9_BITMAP)) {
+                    // SPORTS_OUTDOOR_WALKING_V2 v9: 27-byte segment header like v8 (see
+                    // parseRunWalkRecords), but 25-byte records that the v8 group sizes do not
+                    // account for, so the layout is keyed by the field groups of this bitmap.
+                    expectedSignature = Arrays.copyOfRange(bytes, 8, 8 + WALKING_V9_BITMAP.length);
+                    segmentHeaderSize = 27;
+                    recordSize = 25;
+                    tsPosition = 8;
+                    nrPosition = 4;
+                    layoutCode = 109;
+                } else {
+                    LOG.warn("Unknown v9 DETAILS signature: {}",
+                            GB.hexdump(bytes, 8, Math.min(WALKING_V9_BITMAP.length, bytes.length - 8)));
+                    return null;
                 }
-                // SPORTS_OUTDOOR_WALKING_V2 v9: 27-byte segment header like v8 (see
-                // parseRunWalkRecords), but 25-byte records that the v8 group sizes do not
-                // account for, so this bitmap is matched as a fixed signature.
-                expectedSignature = new byte[]{
-                        (byte) 0xFF, (byte) 0xFF, (byte) 0xF8, (byte) 0xBF,
-                        (byte) 0xFB, (byte) 0xBB, (byte) 0xBF
-                };
-                segmentHeaderSize = 27;
-                recordSize = 25;
-                tsPosition = 8;
-                nrPosition = 4;
-                layoutCode = 109;
                 break;
             default:
                 LOG.warn("Unable to parse workout details version {}", version);

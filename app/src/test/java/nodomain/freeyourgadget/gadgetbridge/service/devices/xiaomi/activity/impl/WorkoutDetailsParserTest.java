@@ -1018,6 +1018,45 @@ public class WorkoutDetailsParserTest {
         assertEquals(1787401876, records.get(3).ts);
     }
 
+    /// The Smart Band 11 records outdoor walks as version 9 with the bitmap FF BF F8 BF FB BB BF,
+    /// which flags the same field groups as the Watch 5 and uses the same layout.
+    @Test
+    public void testWalkingV9SmartBand11() {
+        final byte[] bytes = buildBytes(9,
+                new Segment(1787401873, new int[][]{{3, 111}, {2, 107}}),
+                new Segment(1787402000, new int[][]{{4, 90}}));
+        bytes[9] = (byte) 0xBF;
+
+        final List<WorkoutDetailRecord> records = WorkoutDetailsParser.parseBytes(
+                makeFileId(SUBTYPE_OUTDOOR_WALKING_V2, 9), bytes);
+
+        assertNotNull(records);
+        assertEquals(3, records.size());
+        assertEquals(111, records.get(0).hr);
+        assertEquals(107, records.get(1).hr);
+        assertEquals(90, records.get(2).hr);
+        assertEquals(3, records.get(0).steps.intValue());
+        assertEquals(1787402000, records.get(2).ts);
+    }
+
+    @Test
+    public void testWalkingV9MissingFieldGroupIsRejected() {
+        final byte[] bytes = buildBytes(9, new Segment(1787401873, new int[][]{{3, 111}}));
+        bytes[9] = (byte) 0x7F; // high bit of the first nibble clear: that group is absent
+
+        assertNull(WorkoutDetailsParser.parseBytes(makeFileId(SUBTYPE_OUTDOOR_WALKING_V2, 9), bytes));
+    }
+
+    /// Field groups alone are matched only for the walking subtype, since other sports can flag
+    /// the same groups with a different layout.
+    @Test
+    public void testWalkingV9FieldGroupsFromAnotherSubtypeAreRejected() {
+        final byte[] bytes = buildBytes(9, new Segment(1787401873, new int[][]{{3, 111}}));
+        bytes[9] = (byte) 0xBF;
+
+        assertNull(WorkoutDetailsParser.parseBytes(makeFileId(9), bytes));
+    }
+
     // ---- outdoor run/walk (subtype 0x16) v5 and v8, records sized from the bitmap ----
 
     private static final int SUBTYPE_OUTDOOR_WALKING_V2 = 0x16;
