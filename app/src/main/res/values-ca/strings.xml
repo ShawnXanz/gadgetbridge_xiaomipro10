@@ -426,14 +426,7 @@
     <string name="pref_summary_pebble_health_store_raw">Desa les dades \"tal qual\", tot augmentant l\'ús de la base de dades per tal de permetre possibles interpretacions més tard.</string>
     <string name="action_db_management">Gestió de dades</string>
     <string name="title_activity_db_management">Gestió de dades</string>
-    <string name="activity_db_management_import_export_explanation">Les operacions d\'exportació/importació fan servir el següent camí (vegeu a sota) cap a un directori al vostre aparell. Aquest directori és accessible des d\'altres aparells Android i des del vostre ordinador. Tingueu en compte que aquest directori i tots els seus fitxers seran esborrats si desinstal·leu Gadgetbridge. Les dades inclouen:
-\n Export_preference - configuració global
-\n Export_preference_MAC - configuració específica de l\'aparell
-\n Gadgetbridge - base de dades d\'activitat i aparell
-\n Gadgetbridge_date - base de dades exportada en una data
-\n *.gpx - gravacions GPS
-\n *.log - fitxers de registre
-\nTrobeu els vostres fitxers exportats (o deseu els fitxers que volgueu importar) aquí:</string>
+    <string name="activity_db_management_import_export_explanation">Les operacions d\'exportació/importació fan servir el següent camí (vegeu a sota) cap a un directori al vostre aparell. Aquest directori és accessible des d\'altres aparells Android i des del vostre ordinador. Tingueu en compte que aquest directori i tots els seus fitxers seran esborrats si desinstal·leu Gadgetbridge. Les dades inclouen: \n Export_preference - configuració global \n Export_preference_MAC - configuració específica de l\'aparell \n Gadgetbridge - base de dades d\'activitat i aparell \n Gadgetbridge_date - base de dades exportada en una data \n *.gpx - gravacions GPS \n *.log - fitxers de registre \nTrobeu els vostres fitxers exportats (o deseu els fitxers que volgueu importar) aquí:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">No es pot accedir al camí d\'exportació. Si us plau, contacteu els desenvolupadors.</string>
     <string name="dbmanagementactivity_exported_to">S\'ha exportat a: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Hi ha hagut un error en esborrar la base de dades: %1$s</string>
