@@ -173,26 +173,13 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
                 connectedOnly = false,
             )
 
-            // TODO: better way to add extra options to Connection settings screen
-            if (supportsLowLatency() && supportsDualConnection()) {
+            if (supportsLowLatency() || supportsDualConnection()) {
                 xmlScreen(
                     DeviceSpecificSettingsScreen.CONNECTION,
-                    R.xml.devicesettings_headphones_low_latency, R.xml.devicesettings_headphones_dual_connection,
-                    connectedOnly = false,
-                )
-            }
-            else if (supportsDualConnection()) {
-                xmlScreen(
-                    DeviceSpecificSettingsScreen.CONNECTION,
+                    if (supportsLowLatency()) R.xml.devicesettings_headphones_low_latency else null,
+                    if (supportsDualConnection()) R.xml.devicesettings_headphones_dual_connection else null,
                     R.xml.devicesettings_headphones_dual_connection,
-                    connectedOnly = false
-                )
-            }
-            else if (supportsLowLatency()) {
-                xmlScreen(
-                    DeviceSpecificSettingsScreen.CONNECTION,
-                    R.xml.devicesettings_headphones_low_latency,
-                    connectedOnly = false
+                    connectedOnly = false,
                 )
             }
 
