@@ -327,14 +327,7 @@
     <string name="pref_summary_pebble_health_store_raw">Сохранять данные как есть, увеличивая использование базы данных для последующей интерпретации.</string>
     <string name="action_db_management">Управление данными</string>
     <string name="title_activity_db_management">Управление данными</string>
-    <string name="activity_db_management_import_export_explanation">Для операций экспорта/импорта используется следующий путь (см. ниже) к директории на вашем устройстве. Эта директория доступна другим приложениям Android и вашему компьютеру. Обратите внимание, что эта директория и все содержащиеся в ней файлы удаляются при удалении Gadgetbridge. Данные включают в себя:
-\n Export_preference - глобальные настройки
-\n Export_preference_MAC - настройки для конкретного устройства
-\n Gadgetbridge - база данных устройств и активностей
-\n Gadgetbridge_date - база данных, экспортированная в определенную дату
-\n *.gpx - записи GPS
-\n *.log - файлы журнала
-\nОжидайте найти экспортированные файлы (или поместить файлы, которые вы хотите импортировать) там:</string>
+    <string name="activity_db_management_import_export_explanation">Для операций экспорта/импорта используется следующий путь (см. ниже) к директории на вашем устройстве. Эта директория доступна другим приложениям Android и вашему компьютеру. Обратите внимание, что эта директория и все содержащиеся в ней файлы удаляются при удалении Gadgetbridge. Данные включают в себя: \n Export_preference - глобальные настройки \n Export_preference_MAC - настройки для конкретного устройства \n Gadgetbridge - база данных устройств и активностей \n Gadgetbridge_date - база данных, экспортированная в определенную дату \n *.gpx - записи GPS \n *.log - файлы журнала \nОжидайте найти экспортированные файлы (или поместить файлы, которые вы хотите импортировать) там:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Нет доступа к пути экспорта. Обратитесь, пожалуйста, к разработчикам.</string>
     <string name="dbmanagementactivity_exported_to">Экспортировано в: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Ошибка экспорта базы данных: %1$s</string>
@@ -2547,9 +2540,7 @@
     <string name="pref_dashboard_all_devices_title">Все устройства</string>
     <string name="pref_dashboard_widget_double_size_title">Двойной размер</string>
     <string name="watchface_resolution_doesnt_match">Размер циферблата не совпадает с размером экрана. Разрешение циферблата: %1$s, разрешение экрана: %2$s</string>
-    <string name="companion_pairing_request_description">Привязать устройство как сопутствующее?
-\n
-\nЭто рекомендуется для работы функции поиска устройства и улучшения качества соединения.</string>
+    <string name="companion_pairing_request_description">Привязать устройство как сопутствующее? \n \nЭто рекомендуется для работы функции поиска устройства и улучшения качества соединения.</string>
     <string name="devicesetting_scannable_minimum_unseen">Мин. время отсутствия (в сек.)</string>
     <string name="unbind_before_pair_title">Уже привязано</string>
     <string name="pref_dashboard_widget_today_title">График активности</string>
