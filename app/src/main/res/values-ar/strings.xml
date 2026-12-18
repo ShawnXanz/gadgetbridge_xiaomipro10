@@ -832,14 +832,7 @@
     <string name="pref_summary_pebble_forceprotocol">يفرض هذا الخيار استخدام أحدث بروتوكول اشعار بناءً على إصدار البرنامج الثابت. لابد ان تعرف ما تقوم به!</string>
     <string name="pref_summary_pebble_gatt_clientonly">هذا لـ Pebble 2 فقط و تجريبي ، جرب هذا إذا كانت لديك مشاكل في الاتصال</string>
     <string name="pref_summary_pebble_enable_bgjs">عند التمكين ، يسمح لواجهات الساعة بإظهار الطقس ومعلومات البطارية وما إلى ذلك.</string>
-    <string name="activity_db_management_import_export_explanation">تستخدم عمليات التصدير / الاستيراد المسار التالي (انظر أدناه) إلى دليل على جهازك. هذا الدليل متاح لتطبيقات Android الأخرى وجهاز الكمبيوتر الخاص بك. لاحظ أن هذا الدليل وجميع الملفات التي تحتوي عليها يتم حذفها إذا قمت بإلغاء تثبيت Gadgetbridge. تشمل البيانات:
-\n Export_preference - إعدادات عامة
-\n Export_preference_MAC - إعدادات خاصة بالجهاز
-\n Gadgetbridge - قاعدة بيانات الجهاز والنشاط
-\n Gadgetbridge_date - تم تصدير قاعدة البيانات في تاريخ
-\n * .gpx - تسجيلات GPS
-\n * .log - ملفات السجل
-\nتوقع العثور على الملفات التي تم تصديرها (أو ضع الملفات التي تريد استيرادها) هناك:</string>
+    <string name="activity_db_management_import_export_explanation">تستخدم عمليات التصدير / الاستيراد المسار التالي (انظر أدناه) إلى دليل على جهازك. هذا الدليل متاح لتطبيقات Android الأخرى وجهاز الكمبيوتر الخاص بك. لاحظ أن هذا الدليل وجميع الملفات التي تحتوي عليها يتم حذفها إذا قمت بإلغاء تثبيت Gadgetbridge. تشمل البيانات: \n Export_preference - إعدادات عامة \n Export_preference_MAC - إعدادات خاصة بالجهاز \n Gadgetbridge - قاعدة بيانات الجهاز والنشاط \n Gadgetbridge_date - تم تصدير قاعدة البيانات في تاريخ \n * .gpx - تسجيلات GPS \n * .log - ملفات السجل \nتوقع العثور على الملفات التي تم تصديرها (أو ضع الملفات التي تريد استيرادها) هناك:</string>
     <string name="fossil_hr_button_config_info">لا يمكن تكوين بعض الأزرار لأن وظائفها مشفرة بشكل ثابت في البرنامج الثابت للساعة.
 \n
 \nتحذير: سيؤدي الضغط لفترة طويلة على الزر العلوي عند تثبيت خلفية شاشة من تطبيق Fossil الرسمي إلى التبديل بين إظهار / إخفاء الأدوات.</string>
@@ -2570,9 +2563,7 @@
     <string name="weeksleepchart_sleep_a_week_or_month">النوم في الأسبوع/الشهر</string>
     <string name="busy_task_fetch_sports_details_interrupted">تمت مقاطعة جلب التفاصيل الرياضية</string>
     <string name="unbind_before_pair_title">مرتبط بالفعل</string>
-    <string name="companion_pairing_request_description">إقران هذا الجهاز كمرافق؟.
-\n
-\nيوصى بهذا لبعض الوظائف مثل البحث عن الجهاز، ويوفر اتصالاً أفضل.</string>
+    <string name="companion_pairing_request_description">إقران هذا الجهاز كمرافق؟. \n \nيوصى بهذا لبعض الوظائف مثل البحث عن الجهاز، ويوفر اتصالاً أفضل.</string>
     <string name="companion_pairing_request_title">جهاز مرافق</string>
     <string name="unbind_before_pair_message">هذا الجهاز مرتبط بالفعل بإعدادات Android، مما قد يؤدي إلى فشل الاقتران لبعض الأجهزة.
 \n
