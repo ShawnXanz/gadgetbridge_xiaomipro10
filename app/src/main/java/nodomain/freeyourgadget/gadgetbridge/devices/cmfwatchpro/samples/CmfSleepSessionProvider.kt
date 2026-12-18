@@ -67,6 +67,7 @@ class CmfSleepSessionProvider(
                 1 -> ActivityKind.DEEP_SLEEP
                 2 -> ActivityKind.LIGHT_SLEEP
                 3 -> ActivityKind.REM_SLEEP
+                4 -> ActivityKind.AWAKE_SLEEP
                 else -> ActivityKind.UNKNOWN
             }
         }

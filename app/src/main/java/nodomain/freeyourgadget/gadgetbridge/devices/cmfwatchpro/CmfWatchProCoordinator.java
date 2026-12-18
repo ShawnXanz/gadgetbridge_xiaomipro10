@@ -279,6 +279,11 @@ public class CmfWatchProCoordinator extends AbstractBLEDeviceCoordinator {
     }
 
     @Override
+    public boolean supportsAwakeSleep(@NonNull final GBDevice device) {
+        return true;
+    }
+
+    @Override
     public boolean supportsWeather(@NonNull final GBDevice device) {
         return true;
     }
