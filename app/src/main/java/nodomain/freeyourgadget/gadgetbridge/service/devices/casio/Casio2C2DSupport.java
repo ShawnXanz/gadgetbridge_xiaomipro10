@@ -1079,7 +1079,7 @@ public abstract class Casio2C2DSupport extends CasioSupport {
         { feature = FEATURE_SETTING_FOR_BASIC; }
         { index = 5; }
 
-        String[] languages = { "en_US", "es_ES", "fr_FR"," de_DE", "it_IT", "ru_RU" };
+        String[] languages = { "en_US", "es_ES", "fr_FR", "de_DE", "it_IT", "ru_RU" };
 
         @Override
         public int getDevicePrefsValue() {
