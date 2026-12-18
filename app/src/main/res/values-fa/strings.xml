@@ -3679,7 +3679,7 @@
     <string name="scan_not_scanning">پویش انجام نمی‌شود</string>
     <string name="scan_scanning_all_devices">پویش همه دستگاه‌ها</string>
     <plurals name="scan_scanning_devices">
-        <item quantity="one">پویش 1 دستگاه</item>
+        <item quantity="one">پویش %1$d دستگاه</item>
         <item quantity="other">پویش %d دستگاه</item>
     </plurals>
     <string name="notification_channel_scan_service_name">سرویس پویش</string>

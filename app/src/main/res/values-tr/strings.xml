@@ -4004,7 +4004,9 @@
     <string name="casio_location_indicator_use_current">Mevcut konumu kullan</string>
     <string name="casio_location_indicator_import_gpx">GPX dosyasını içe aktar</string>
     <string name="casio_location_indicator_export_gpx">GPX dosyasını dışa aktar</string>
-    <string name="casio_location_indicator_imported">%1$d adet yol noktası içe aktarıldı</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">%1$d adet yol noktası içe aktarıldı</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">Dosyada hiçbir yol noktası bulunamadı</string>
     <string name="casio_location_indicator_import_failed">GPX dosyası içe aktarılamadı</string>
     <string name="casio_location_indicator_exported">GPX dosyası dışa aktarıldı</string>

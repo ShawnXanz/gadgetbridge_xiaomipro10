@@ -4453,7 +4453,9 @@
     <string name="casio_location_indicator_use_current">Aktuellen Standort benutzen</string>
     <string name="casio_location_indicator_import_gpx">GPX importieren</string>
     <string name="casio_location_indicator_export_gpx">GPX exportieren</string>
-    <string name="casio_location_indicator_imported">%1$d Wegpunkte importiert</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">%1$d Wegpunkte importiert</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">Keine Wegpunkte in der Datei gefunden</string>
     <string name="casio_location_indicator_import_failed">GPX-Datei konnte nicht importiert werden</string>
     <string name="casio_location_indicator_exported">GPX exportiert</string>
@@ -4681,7 +4683,9 @@
     <string name="hrv_status_daily_range_legend">Tagesbereich</string>
     <string name="training_optimal_load">Optimale Belastung</string>
     <string name="medium_amount">Mittel</string>
-    <string name="seconds_value_unit">%1$d Sekunden</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d Sekunden</item>
+    </plurals>
     <string name="solar_charging_lux_hours">Lux-Stunden</string>
     <string name="solar_charging_peak_intensity">Spitzenintensität</string>
     <string name="solar_charging_battery_gain">Akkugewinn</string>
@@ -4697,7 +4701,9 @@
     <string name="devicetype_ls2_4x">LS2-4X</string>
     <string name="vo2max_any_sport">Jede Sportart</string>
     <string name="generic_watch_measured_metrics">Messwerte</string>
-    <string name="number_of_generic_metrics">%1$d Messwerte</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d Messwerte</item>
+    </plurals>
     <string name="generic_metric_samples">Messpunkte</string>
     <string name="generic_metric_chart_label_with_unit">%1$s (%2$s)</string>
     <string name="metric_garmin_functional_threshold_power">Funktionelle Schwellenleistung (FTP)</string>
@@ -5654,7 +5660,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Tippe hier, um den Wanderer-Server und das API-Token einzugeben</string>
     <string name="pref_wanderer_log_out_title">Von Wanderer abmelden</string>
     <string name="activity_detail_upload_to_wanderer">GPX zu Wanderer hochladen</string>
-    <string name="select_at_least_option">Bitte wähle mindestens %1$d Option aus</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Bitte wähle mindestens %1$d Option aus</item>
+    </plurals>
     <string name="pref_endurain_auto_upload_title">Automatischer Upload zu Endurain</string>
     <string name="pref_endurain_auto_upload_summary">Neu synchronisierte Trainings automatisch zu Endurain hochladen</string>
     <string name="pref_wanderer_auto_upload_title">Automatischer Upload zu Wanderer</string>
@@ -6040,7 +6048,9 @@
     <string name="vendor_data_import_scanning">Exportdatei wird gelesen…</string>
     <string name="vendor_data_import_scan_failed">Datei konnte nicht gelesen werden. Stelle sicher, dass du die ZIP-Datei des Herstellers ausgewählt und nicht entpackt hast.</string>
     <string name="vendor_data_import_no_devices">Die Datei enthält keine Daten, die Gadgetbridge importieren kann.</string>
-    <string name="vendor_data_import_select_device">Der Hersteller-Datenexport enthält %1$d Geräte. Wähle das Gerät aus, dessen Daten du in %2$s importieren möchtest.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">Der Hersteller-Datenexport enthält %1$d Geräte. Wähle das Gerät aus, dessen Daten du in %2$s importieren möchtest.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Ein Import in %1$s wird bereits ausgeführt.</string>
     <string name="vendor_data_import_model_mismatch">%1$s ist nicht dasselbe Modell wie %2$s.</string>
     <string name="vendor_data_import_categories">Zu importierende Daten</string>

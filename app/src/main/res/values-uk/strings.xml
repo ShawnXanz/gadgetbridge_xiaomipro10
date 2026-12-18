@@ -2956,7 +2956,7 @@
     <string name="huawei_reparse_workout_data">Повторно обробляти дані тренування</string>
     <string name="pref_test_features_summary">Увімкнені функції для цього перевірочного пристрою</string>
     <plurals name="scan_scanning_devices">
-        <item quantity="one">Виявлення 1 пристрою</item>
+        <item quantity="one">Виявлення %1$d пристрою</item>
         <item quantity="other">Виявлення %d пристроїв</item>
     </plurals>
     <string name="unbind_before_pair_message">Цей пристрій уже пов\'язано в налаштуваннях Android, що може призвести до невдалого сполучення для певних пристроїв.\n\nЯкщо додати пристрій не вдається, видаліть його в налаштуваннях Android та спробуйте знову.</string>

@@ -2695,7 +2695,7 @@
     <string name="scan_not_scanning">Не сканируется</string>
     <string name="scan_scanning_all_devices">Сканирование всех устройств</string>
     <plurals name="scan_scanning_devices">
-        <item quantity="one">Сканирование 1 устройства</item>
+        <item quantity="one">Сканирование %1$d устройства</item>
         <item quantity="other">Сканирование %d устройств</item>
     </plurals>
     <string name="pref_dashboard_cards_title">Показывайте виджеты на карточках</string>

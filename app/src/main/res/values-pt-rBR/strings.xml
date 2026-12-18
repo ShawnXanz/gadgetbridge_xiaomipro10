@@ -3478,7 +3478,7 @@
     <string name="scan_not_scanning">Sem varredura</string>
     <string name="scan_scanning_all_devices">Varrendo todos os dispositivos</string>
     <plurals name="scan_scanning_devices">
-        <item quantity="one">Varrendo 1 dispositivo</item>
+        <item quantity="one">Varrendo %1$d dispositivo</item>
         <item quantity="other">Varrendo %d dispositivos</item>
     </plurals>
     <string name="notification_channel_scan_service_name">Serviço de varredura</string>

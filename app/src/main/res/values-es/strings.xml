@@ -4702,7 +4702,9 @@
     <string name="casio_location_indicator_use_current">Usar ubicación actual</string>
     <string name="casio_location_indicator_import_gpx">Importar GPX</string>
     <string name="casio_location_indicator_export_gpx">Exportar GPX</string>
-    <string name="casio_location_indicator_imported">Se importaron %1$d puntos de referencia</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">Se importaron %1$d puntos de referencia</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">No se encontraron puntos de referencia en el archivo</string>
     <string name="casio_location_indicator_import_failed">No se pudo importar el archivo GPX</string>
     <string name="casio_location_indicator_exported">GPX exportado</string>
@@ -4898,7 +4900,9 @@
     <string name="calories_daily_active">Calorías activas diarias</string>
     <string name="race_prediction_trend">Tendencia de tiempo de carrera</string>
     <string name="medium_amount">Media</string>
-    <string name="seconds_value_unit">%1$d segundos</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
     <string name="solar_charging_lux_hours">Horas de lux</string>
     <string name="solar_charging_battery_gain">Ganancia de batería</string>
     <string name="solar_charging_lux_hours_avg">Media de horas de lux</string>
@@ -4912,7 +4916,9 @@
     <string name="devicetype_ls2_4x">LS2-4X</string>
     <string name="vo2max_any_sport">Cualquier deporte</string>
     <string name="generic_watch_measured_metrics">Métricas</string>
-    <string name="number_of_generic_metrics">%1$d métricas</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d métricas</item>
+    </plurals>
     <string name="metric_garmin_dive_readiness">Preparación para el buceo</string>
     <string name="metric_garmin_training_status">Estado de entrenamiento</string>
     <string name="training_status_productive">Productivo</string>
@@ -6073,7 +6079,9 @@
     <string name="vendor_data_import_scanning">Leyendo el archivo de exportación…</string>
     <string name="vendor_data_import_scan_failed">No se pudo leer el archivo. Asegúrate de haber seleccionado el archivo ZIP del fabricante y de no haberlo descomprimido.</string>
     <string name="vendor_data_import_no_devices">El archivo no contiene datos que Gadgetbridge pueda importar.</string>
-    <string name="vendor_data_import_select_device">La exportación de datos del fabricante contiene %1$d dispositivos; selecciona el dispositivo cuyos datos quieres importar a %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">La exportación de datos del fabricante contiene %1$d dispositivos; selecciona el dispositivo cuyos datos quieres importar a %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Ya hay una importación en curso en %1$s.</string>
     <string name="vendor_data_import_model_mismatch">%1$s no es el mismo modelo que %2$s.</string>
     <string name="vendor_data_import_categories">Datos para importar</string>

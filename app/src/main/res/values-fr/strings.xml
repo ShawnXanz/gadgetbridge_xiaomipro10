@@ -2559,7 +2559,7 @@
     <string name="pref_touch_tone">Tonalité tactile</string>
     <string name="pref_wearing_tone">Tonalité lors du port</string>
     <plurals name="scan_scanning_devices">
-        <item quantity="one">Scan d\'un appareil</item>
+        <item quantity="one">Scan de %1$d appareil</item>
         <item quantity="other">Scan de %d appareils</item>
     </plurals>
     <string name="prompt_restart_gadgetbridge">Merci de redémarrer GB pour que cela soit effectif.</string>
