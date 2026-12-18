@@ -342,14 +342,7 @@
     <string name="pref_summary_pebble_health_store_raw">Stocke les données « brutes », augmentant la taille de la base de données pour permettre une interprétation ultérieure.</string>
     <string name="action_db_management">Gestion des données</string>
     <string name="title_activity_db_management">Gestion des données</string>
-    <string name="activity_db_management_import_export_explanation">Les opérations d\'Import/Export utilisent le répertoire suivant (voir ci-dessous) sur votre appareil. Ce répertoire est accessible à d\'autres applications Android et depuis votre ordinateur. Merci de prendre note que ce répertoire et tout son contenu seront effacés si vous désinstallez Gadgetbridge. Cela inclut :
-\n Export_preference - réglages généraux
-\n Export_preference_MAC - réglages spécifiques à l\'appareil
-\n Gadgetbridge - base de données des appareils et activités
-\n Gadgetbridge_date - export de la base de données sur une date
-\n *.gpx - enregistrements GPS
-\n *.log - fichiers de log
-\nAttendez-vous à trouver vos fichiers exportés (ou à placer là les fichiers que vous voulez importer) à cet endroit :</string>
+    <string name="activity_db_management_import_export_explanation">Les opérations d\'Import/Export utilisent le répertoire suivant (voir ci-dessous) sur votre appareil. Ce répertoire est accessible à d\'autres applications Android et depuis votre ordinateur. Merci de prendre note que ce répertoire et tout son contenu seront effacés si vous désinstallez Gadgetbridge. Cela inclut : \n Export_preference - réglages généraux \n Export_preference_MAC - réglages spécifiques à l\'appareil \n Gadgetbridge - base de données des appareils et activités \n Gadgetbridge_date - export de la base de données sur une date \n *.gpx - enregistrements GPS \n *.log - fichiers de log \nAttendez-vous à trouver vos fichiers exportés (ou à placer là les fichiers que vous voulez importer) à cet endroit :</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Impossible d\'accéder au fichier d\'export. Merci de contacter les développeurs.</string>
     <string name="dbmanagementactivity_exported_to">Exporter vers : %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Erreur d\'exportation de la base de données : %1$s</string>
@@ -3059,9 +3052,7 @@
     <string name="prefs_summary_gatt_client_allow_gatt_interactions">Autoriser l’envoi de commandes de lecture/écriture et de connexion des caractéristiques BLE</string>
     <string name="prefs_summary_gatt_client_api_package">Restreindre la communication API d’intention BLE à ce paquet</string>
     <string name="backup_restore_importing_files_i_of_n">Importation de fichiers... %1$d de %2$d</string>
-    <string name="activity_db_management_backup_restore_explanation">Les opérations d’importation/exportation vous permettent de migrer ou de sauvegarder tous les paramètres, périphériques et données de Gadgetbridge vers et à partir d’un fichier Zip.
-\n
-\nImporter un fichier supprimera toutes les données, les périphériques et les préférences existants, en les remplaçant complètement par la sauvegarde.</string>
+    <string name="activity_db_management_backup_restore_explanation">Les opérations d’importation/exportation vous permettent de migrer ou de sauvegarder tous les paramètres, périphériques et données de Gadgetbridge vers et à partir d’un fichier Zip. \n \nImporter un fichier supprimera toutes les données, les périphériques et les préférences existants, en les remplaçant complètement par la sauvegarde.</string>
     <string name="backup_restore_importing_loading">Chargement du fichier…</string>
     <string name="backup_restore_importing_preferences">Importation des préférences…</string>
     <string name="backup_restore_exporting_finishing">Finition exportation…</string>
@@ -5971,7 +5962,9 @@
     <string name="vendor_data_import_scanning">Lecture du fichier d\'exportation…</string>
     <string name="vendor_data_import_scan_failed">Échec de lecture du fichier. Assurez-vous que vous avez sélectionné le fichier zip d\'origine, et que vous ne l\'avez pas extrait.</string>
     <string name="vendor_data_import_no_devices">Le fichier ne contient aucune donnée que Gadgetbridge peut importer.</string>
-    <string name="vendor_data_import_select_device">L\'export de données de fournisseur contient %1$d appareils, sélectionnez l\'appareil dont vous souhaitez importer les données dans %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="one">L\'export de données de fournisseur contient %1$d appareils, sélectionnez l\'appareil dont vous souhaitez importer les données dans %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Une importation dans %1$s est déjà en cours.</string>
     <string name="vendor_data_import_category_count">%1$s (%2$d)</string>
     <string name="vendor_data_import_app_category_count">%1$s, entrées manuelles de l\'application (%2$d)</string>
