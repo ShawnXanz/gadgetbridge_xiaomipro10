@@ -10,15 +10,17 @@
 * Initial support for Garmin Montana 700
 * Initial support for Huawei Band A2, TalkBand B7
 * Initial support for iGPSPORT BSC300T
+* Initial support for JBL Tune Buds 2 / Tune Flex 2
 * Initial support for Liu Jo Energy (MoYoung / Da Fit)
 * Initial support for Mijia Smart Neck and Shoulder Massager
 * Initial support for Realme Watch 5 (VeryFit)
 * Initial support for Redmi Buds 8 Lite
 * Initial support for Redmi Watch 6 Active
 * Initial support for Samsung Gear Fit
-* Initial support for Sennheiser MOMENTUM 3
+* Initial support for Sennheiser MOMENTUM 3, MOMENTUM True Wireless 4
 * Initial support for Shokz OpenFit Pro
 * Initial support for Soundpeats Q3 Pro
+* Initial support for Swiss Military DOM 4 (FitCloud)
 * Initial support for Withings ScanWatch / ScanWatch Light / ScanWatch 2
 * Initial support for X9 Ultra (Wearfit)
 * Experimental support for Nothing Ear (open)
@@ -26,20 +28,27 @@
 * 1MORE SonoFlow (SE): Add noise control quick actions
 * Add automatic sync of loyalty cards
 * Amazfit Band 7: Map default watchface names
+* Amazfit Bip: Improve experimental sleep estimation from HR samples
 * Avoid sending stale media state
 * Bangle.js: Add support for heart rate variance
 * Bangle.js: Fix health connect trigger on activity sync finish
+* Bangle.js: Reorganize device settings
 * Bangle.js: Send calendar reminders
 * Casio GBD-200: Migrate old paired devices to new implementation
 * Charts: Use material dropdown for generic metric selector
+* CMF Buds 2 Plus: Enable LDAC support
+* CMF Buds 2 Plus: Find individual earbuds
+* CMF Buds Pro 2: Enable LDAC support
 * CMF Buds Pro 2: Enable low latency, ANC medium/adaptive
 * CMF Buds Pro 2: Enable spatial audio support
 * CMF Buds Pro 2: Find individual earbuds
 * CMF Buds: Custom equalizer bands
 * CMF Watch Pro 2/3: Fix auth key negotiation
+* CMF Watch Pro: Fix awake-sleep
 * Coospo: Expose live heart rate
 * Debug: Add database vacuum/defragmentation
 * Enable predictive back gesture
+* Endurain: Support v0.21 / v0.22
 * Find phone: Show the alert over the lock screen
 * FIT export: Ensure activity summary data is populated
 * Fix BLE scan termination when closing Gadgetbridge
@@ -56,7 +65,11 @@
 * Garmin: Fix accelerometer on some devices
 * Garmin: Fix conection on some older devices
 * Garmin: Fix custom target pace
+* Garmin: Fix DST transition information
+* Garmin: Fix text input being cut-off on some aspect ratios
 * Garmin: Generate turns from points in GPX track
+* Garmin: Improve sync on older devices
+* Garmin: Re-enable Sleep as Android sensors after a reconnect
 * H59: Add button action support
 * H59: Fix connection getting stuck due to MTU change
 * Health Connect: Fix heart rate synced twice on sync boundaries
@@ -74,6 +87,7 @@
 * Huawei: Sync altitude data (no UI)
 * ID115: Add alarms
 * Mi Band 6: Improve workout details parsing
+* Mi Watch Color Sport: Fix stress and body energy
 * Nothing Ear/CMF Buds: Add noise control quick actions
 * Pebble: Add SpO2 support
 * Pebble: Fix connection sequence number reset
@@ -83,10 +97,12 @@
 * Test Device: Add ECG support
 * UNA Watch: Persist full workout FIT files
 * Update minSdk to 24 (Android 7 / Nougat)
+* Use sleep session midpoint for day assignment
 * Withings Steel HR: Bug fixes and improvements
 * Xiaomi-protobuf: Fix altitude decoding for some devices
 * Xiaomi-protobuf: Ignore invalid daily samples sent by the watch
 * Xiaomi-protobuf: Improve activity and workout sync
+* Yawell: Fix stress slots sizes
 * Zepp OS: Allow forwarding assistant voice to an external voice service
 * Zepp OS: Disable screenshots for Zepp OS 1.0 devices
 * Zepp OS: Fix display items on recent watches
