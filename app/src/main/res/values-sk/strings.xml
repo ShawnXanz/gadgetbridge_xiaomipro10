@@ -392,9 +392,7 @@
     <string name="pref_summary_pebble_health_store_raw">Ak je zaškrtnuté, tak sú dáta uložené v pôvodnej podobe pre neskoršie vyhodnotenie. Databáza bude v tom prípade väčšia!</string>
     <string name="action_db_management">Správa databázy</string>
     <string name="title_activity_db_management">Správa databázy</string>
-    <string name="activity_db_management_import_export_explanation">Pre operácie s databázou sa použije nasledujúca cesta v zariadení.
-\nTáto cesta je dostupná aj pre ostatné aplikácie Androidu a aj váš počítač.
-\nExportovanú databázu (alebo miesto pre importovanú databázu) nájdete tu:</string>
+    <string name="activity_db_management_import_export_explanation">Pre operácie s databázou sa použije nasledujúca cesta v zariadení. \nTáto cesta je dostupná aj pre ostatné aplikácie Androidu a aj váš počítač. \nExportovanú databázu (alebo miesto pre importovanú databázu) nájdete tu:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Nemožno pristúpiť na zadanú cestu. Kontaktujte vývojárov.</string>
     <string name="dbmanagementactivity_exported_to">Exportované do: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Chyba pri exporte DB: %1$s</string>
