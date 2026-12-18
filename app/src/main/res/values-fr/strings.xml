@@ -5977,4 +5977,15 @@
     <string name="magic_touch_jj02_battery_title">Batterie</string>
     <string name="magic_touch_control_title">Contrôle du masseur</string>
     <string name="magic_touch_heat_low">Faible (40°C)</string>
+    <string name="pref_header_watch_apps">Applications de montre</string>
+    <string name="magic_touch_heat_high">Élevée (45°C)</string>
+    <string name="magic_touch_turn_on_first">Allumez d\'abord le masseur</string>
+    <string name="magic_touch_jj02_heating_title">Chauffage</string>
+    <string name="magic_touch_default_mode_title">Mode par défaut</string>
+    <string name="magic_touch_beep_title">Bip</string>
+    <string name="magic_touch_unplug_charger">Débranchez le chargeur pour contrôler le masseur</string>
+    <string name="hours_2">2 heures</string>
+    <string name="zepp_os_watchface_band7_big_digits">Grands chiffres</string>
+    <string name="zepp_os_watchface_band7_italic_digits">Chiffres italiques</string>
+    <string name="zepp_os_watchface_band7_color_bars">Barres de couleur</string>
 </resources>
