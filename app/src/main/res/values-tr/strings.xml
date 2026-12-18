@@ -27,14 +27,7 @@
     <string name="activity_DB_test_export_message">Veri tabanı dışa aktarılıyor…</string>
     <string name="activity_db_management_empty_DB">Veri tabanını boşalt</string>
     <string name="activity_db_management_empty_db_warning">Dikkat! Bu düğmeye basarak veri tabanınızı silecek ve sıfırdan başlayacaksınız.</string>
-    <string name="activity_db_management_import_export_explanation">Dışa/içe aktarma işlemleri, aygıtınızdaki bir dizine giden aşağıdaki yolu kullanır. Bu dizine diğer Android uygulamaları ve bilgisayarınız tarafından erişilebilir. Gadgetbridge\'i kaldırırsanız, bu dizinin ve içerdiği tüm dosyaların silineceğini unutmayın. Veriler şunları içerir:
-\n Export_preference - genel ayarlar
-\n Export_preference_MAC - aygıta özel ayarlar
-\n Gadgetbridge - aygıt ve etkinlik veri tabanı
-\n Gadgetbridge_date - bir tarihte dışa aktarılan veri tabanı
-\n * .gpx - GPS kayıtları
-\n * .log - günlük dosyaları
-\nDışa aktarılan dosyalarınızı orada bulmayı (veya içe aktarmak istediğiniz dosyaları oraya yerleştirmeyi) bekleyin:</string>
+    <string name="activity_db_management_import_export_explanation">Dışa/içe aktarma işlemleri, aygıtınızdaki bir dizine giden aşağıdaki yolu kullanır. Bu dizine diğer Android uygulamaları ve bilgisayarınız tarafından erişilebilir. Gadgetbridge\'i kaldırırsanız, bu dizinin ve içerdiği tüm dosyaların silineceğini unutmayın. Veriler şunları içerir: \n Export_preference - genel ayarlar \n Export_preference_MAC - aygıta özel ayarlar \n Gadgetbridge - aygıt ve etkinlik veri tabanı \n Gadgetbridge_date - bir tarihte dışa aktarılan veri tabanı \n * .gpx - GPS kayıtları \n * .log - günlük dosyaları \nDışa aktarılan dosyalarınızı orada bulmayı (veya içe aktarmak istediğiniz dosyaları oraya yerleştirmeyi) bekleyin:</string>
     <string name="activity_error_no_app_for_gpx">Etkinlik izlemesini görüntülemek için GPX dosyalarını işleyebilen bir uygulama kurun.</string>
     <string name="activity_prefs_about_you">Hakkınızda</string>
     <string name="activity_prefs_activetime_minutes">Günlük hedef: dakika cinsinden etkin zaman</string>
@@ -2569,9 +2562,7 @@
     <string name="weeksleepchart_sleep_a_week_or_month">Haftalık/aylık uyku</string>
     <string name="busy_task_fetch_sports_details_interrupted">Spor bilgilerinin getirilmesi yarıda kesildi</string>
     <string name="companion_pairing_request_title">Yardımcı aygıt</string>
-    <string name="companion_pairing_request_description">Bu aygıt yardımcı olarak eşleştirilsin mi?
-\n
-\nBu, aygıt bulma gibi bazı işlevler için tavsiye edilir ve daha iyi bir bağlantı sağlar.</string>
+    <string name="companion_pairing_request_description">Bu aygıt yardımcı olarak eşleştirilsin mi? \n \nBu, aygıt bulma gibi bazı işlevler için tavsiye edilir ve daha iyi bir bağlantı sağlar.</string>
     <string name="unbind_before_pair_title">Zaten bağlı</string>
     <string name="unbind_before_pair_message">Bu aygıt Android ayarlarında zaten bağlı, bu da bazı aygıtlar için eşleştirmenin başarısız olmasına neden olabilir.
 \n
@@ -3063,9 +3054,7 @@
     <string name="activity_db_management_backup_restore_label">Yedekle ve Geri Yükle</string>
     <string name="activity_db_management_export_to_zip">Zip olarak dışa aktar</string>
     <string name="activity_db_management_import_from_zip">Zip dosyasından içe aktar</string>
-    <string name="activity_db_management_backup_restore_explanation">İçe/dışa aktarma işlemleri, tüm Gadgetbridge ayarlarını, aygıtlarını ve verilerini bir zip dosyasına taşımanıza veya bu dosyadan yedeklemenize olanak tanır.
-\n
-\nBir dosyayı içe aktarmak, var olan tüm verileri, aygıtları ve tercihleri kaldıracak ve bunları tamamen yedekle değiştirecektir.</string>
+    <string name="activity_db_management_backup_restore_explanation">İçe/dışa aktarma işlemleri, tüm Gadgetbridge ayarlarını, aygıtlarını ve verilerini bir zip dosyasına taşımanıza veya bu dosyadan yedeklemenize olanak tanır. \n \nBir dosyayı içe aktarmak, var olan tüm verileri, aygıtları ve tercihleri kaldıracak ve bunları tamamen yedekle değiştirecektir.</string>
     <string name="backup_restore_importing_files_i_of_n">Dosyalar içe aktarılıyor… %1$d / %2$d</string>
     <string name="backup_restore_importing_database">Veri tabanı içe aktarılıyor…</string>
     <string name="backup_restore_importing_preferences">Tercihler içe aktarılıyor…</string>
