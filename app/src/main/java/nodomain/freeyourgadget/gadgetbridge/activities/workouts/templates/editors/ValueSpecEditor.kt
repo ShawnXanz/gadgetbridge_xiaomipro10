@@ -12,6 +12,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.NumberPicker
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -328,7 +329,7 @@ fun showTextPicker(context: Context, hint: CharSequence, initial: String?, maxLe
     editText.setSelection(editText.text?.length ?: 0)
     textLayout.addView(editText)
 
-    val container = FrameLayout(context)
+    val container = ScrollView(context)
     container.setPadding(dp(context, 24), dp(context, 16), dp(context, 24), dp(context, 0))
     container.addView(
         textLayout,
