@@ -1,0 +1,10 @@
+• Support for 25 new + 43 experimental devices
+• Remove startup permissions, request them as they are needed
+• Automatic sync of loyalty cards
+• CMF Buds: Custom equalizer bands, LDAC, find individual buds (supported models)
+• Garmin: ECG charts, sync improvements, new dashboard widgets
+• Health Connect: Sync fixes
+• Huawei: ECG charts, Sync improvements
+• Multiple fixes for Bangle.js, Pebble, Withings, Xiaomi, Zepp OS, and more
+
+Read the full changelog in the project repository.

@@ -2,7 +2,7 @@
 
 <!-- For contributors: do not modify this file - the project maintainers will update it as needed -->
 
-#### Next release (WIP)
+#### 2026.12.0
 
 * Initial support for Anko 43721177 and 43725717
 * Initial support for Baseus Bowie MC1
@@ -23,6 +23,7 @@
 * Initial support for Swiss Military DOM 4 (FitCloud)
 * Initial support for Withings ScanWatch / ScanWatch Light / ScanWatch 2
 * Initial support for X9 Ultra (Wearfit)
+* Experimental support for 40 new Casio watches
 * Experimental support for Nothing Ear (open)
 * Experimental support for Realme Buds Air 6, T500 Pro
 * 1MORE SonoFlow (SE): Add noise control quick actions
@@ -92,6 +93,7 @@
 * Pebble: Add SpO2 support
 * Pebble: Fix connection sequence number reset
 * Pebble: Fix keyboard in app config
+* Refresh design for multipoint pairing
 * Replace initial permissions request with per-device permissions
 * Respect system animations being disabled
 * Test Device: Add ECG support

@@ -1,6 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
     <!-- For contributors: do not modify this file - the project maintainers will update it as needed -->
+    <release version="2026.12.0" versioncode="258">
+        <change>Initial support for Anko 43721177 and 43725717</change>
+        <change>Initial support for Baseus Bowie MC1</change>
+        <change>Initial support for Coospo H808S</change>
+        <change>Initial support for Garmin Montana 700</change>
+        <change>Initial support for Huawei Band A2, TalkBand B7</change>
+        <change>Initial support for iGPSPORT BSC300T</change>
+        <change>Initial support for JBL Tune Buds 2 / Tune Flex 2</change>
+        <change>Initial support for Liu Jo Energy (MoYoung / Da Fit)</change>
+        <change>Initial support for Mijia Smart Neck and Shoulder Massager</change>
+        <change>Initial support for Realme Watch 5 (VeryFit)</change>
+        <change>Initial support for Redmi Buds 8 Lite</change>
+        <change>Initial support for Redmi Watch 6 Active</change>
+        <change>Initial support for Samsung Gear Fit</change>
+        <change>Initial support for Sennheiser MOMENTUM 3, MOMENTUM True Wireless 4</change>
+        <change>Initial support for Shokz OpenFit Pro</change>
+        <change>Initial support for Soundpeats Q3 Pro</change>
+        <change>Initial support for Swiss Military DOM 4 (FitCloud)</change>
+        <change>Initial support for Withings ScanWatch / ScanWatch Light / ScanWatch 2</change>
+        <change>Initial support for X9 Ultra (Wearfit)</change>
+        <change>Experimental support for 40 new Casio watches</change>
+        <change>Experimental support for Nothing Ear (open)</change>
+        <change>Experimental support for Realme Buds Air 6, T500 Pro</change>
+        <change>1MORE SonoFlow (SE): Add noise control quick actions</change>
+        <change>Add automatic sync of loyalty cards</change>
+        <change>Amazfit Band 7: Map default watchface names</change>
+        <change>Amazfit Bip: Improve experimental sleep estimation from HR samples</change>
+        <change>Avoid sending stale media state</change>
+        <change>Bangle.js: Add support for heart rate variance</change>
+        <change>Bangle.js: Fix health connect trigger on activity sync finish</change>
+        <change>Bangle.js: Reorganize device settings</change>
+        <change>Bangle.js: Send calendar reminders</change>
+        <change>Casio GBD-200: Migrate old paired devices to new implementation</change>
+        <change>Charts: Use material dropdown for generic metric selector</change>
+        <change>CMF Buds 2 Plus: Enable LDAC support</change>
+        <change>CMF Buds 2 Plus: Find individual earbuds</change>
+        <change>CMF Buds Pro 2: Enable LDAC support</change>
+        <change>CMF Buds Pro 2: Enable low latency, ANC medium/adaptive</change>
+        <change>CMF Buds Pro 2: Enable spatial audio support</change>
+        <change>CMF Buds Pro 2: Find individual earbuds</change>
+        <change>CMF Buds: Custom equalizer bands</change>
+        <change>CMF Watch Pro 2/3: Fix auth key negotiation</change>
+        <change>CMF Watch Pro: Fix awake-sleep</change>
+        <change>Coospo: Expose live heart rate</change>
+        <change>Debug: Add database vacuum/defragmentation</change>
+        <change>Enable predictive back gesture</change>
+        <change>Endurain: Support v0.21 / v0.22</change>
+        <change>Find phone: Show the alert over the lock screen</change>
+        <change>FIT export: Ensure activity summary data is populated</change>
+        <change>Fix BLE scan termination when closing Gadgetbridge</change>
+        <change>Fix companion pairing from device card for some devices</change>
+        <change>Fix crash on Amazon Fire</change>
+        <change>Fix first heart rate sample not being used for average</change>
+        <change>Fix occasional crash when pairing new device</change>
+        <change>Fix zip backup metadata in release builds</change>
+        <change>Garmin CIRQA: Fix wear location configuration</change>
+        <change>Garmin Forerunner 235: Fix ML initialization</change>
+        <change>Garmin: Add charts for training status</change>
+        <change>Garmin: Add new dashboard widgets for ascent, descent, and dive readiness</change>
+        <change>Garmin: Enable ECG charts</change>
+        <change>Garmin: Fix accelerometer on some devices</change>
+        <change>Garmin: Fix conection on some older devices</change>
+        <change>Garmin: Fix custom target pace</change>
+        <change>Garmin: Fix DST transition information</change>
+        <change>Garmin: Fix text input being cut-off on some aspect ratios</change>
+        <change>Garmin: Generate turns from points in GPX track</change>
+        <change>Garmin: Improve sync on older devices</change>
+        <change>Garmin: Re-enable Sleep as Android sensors after a reconnect</change>
+        <change>H59: Add button action support</change>
+        <change>H59: Fix connection getting stuck due to MTU change</change>
+        <change>Health Connect: Fix heart rate synced twice on sync boundaries</change>
+        <change>Health Connect: Fix recording mode for some data types</change>
+        <change>Health Connect: Fix syncing multiple sleep sessions on the same hour</change>
+        <change>Health Connect: Sync basal metabolic rate</change>
+        <change>Huami: Fix activity parsing crash when trace logs are enabled</change>
+        <change>Huawei Band 10: Fix battery level</change>
+        <change>Huawei FreeBuds 6: Enable noise cancelling and ANC levels</change>
+        <change>Huawei: Enable ECG charts</change>
+        <change>Huawei: Fix automatic HR and SpO2 settings when forced</change>
+        <change>Huawei: Fix TruSleep PPG peak deltas decoding</change>
+        <change>Huawei: Fix workout sync on some watches</change>
+        <change>Huawei: Include capabilities in zip export / import</change>
+        <change>Huawei: Sync altitude data (no UI)</change>
+        <change>ID115: Add alarms</change>
+        <change>Mi Band 6: Improve workout details parsing</change>
+        <change>Mi Watch Color Sport: Fix stress and body energy</change>
+        <change>Nothing Ear/CMF Buds: Add noise control quick actions</change>
+        <change>Pebble: Add SpO2 support</change>
+        <change>Pebble: Fix connection sequence number reset</change>
+        <change>Pebble: Fix keyboard in app config</change>
+        <change>Refresh design for multipoint pairing</change>
+        <change>Replace initial permissions request with per-device permissions</change>
+        <change>Respect system animations being disabled</change>
+        <change>Test Device: Add ECG support</change>
+        <change>UNA Watch: Persist full workout FIT files</change>
+        <change>Update minSdk to 24 (Android 7 / Nougat)</change>
+        <change>Use sleep session midpoint for day assignment</change>
+        <change>Withings Steel HR: Bug fixes and improvements</change>
+        <change>Xiaomi-protobuf: Fix altitude decoding for some devices</change>
+        <change>Xiaomi-protobuf: Ignore invalid daily samples sent by the watch</change>
+        <change>Xiaomi-protobuf: Improve activity and workout sync</change>
+        <change>Yawell: Fix stress slots sizes</change>
+        <change>Zepp OS: Allow forwarding assistant voice to an external voice service</change>
+        <change>Zepp OS: Disable screenshots for Zepp OS 1.0 devices</change>
+        <change>Zepp OS: Fix display items on recent watches</change>
+    </release>
     <release version="2026.11.1" versioncode="257">
         <change>Charts: Show sleep period chart total last, below a divider</change>
         <change>Dashboard: Center axis labels under their bars</change>
