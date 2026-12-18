@@ -195,14 +195,7 @@
     <string name="pref_chart_heartrate_color_red">Crvena</string>
     <string name="activity_prefs_chart_min_steps_per_minute_for_run">Minimalni broj koraka u minuti za otkrivanje trčanja</string>
     <string name="title_activity_db_management">Upravljanje podacima</string>
-    <string name="activity_db_management_import_export_explanation">Operacije izvoza/uvoza koriste sljedeći put (pogledajte dolje) do direktorija na vašem uređaju. Ovaj direktorij je dostupan drugim Android aplikacijama i vašem računalu. Imajte na umu da se ovaj direktorij i sve datoteke u njemu brišu ako deinstalirate Gadgetbridge. Podaci uključuju:
-\n Export_preference - globalne postavke
-\n Export_preference_MAC - postavke specifične za uređaj
-\n Gadgetbridge - bazu podataka uređaja i aktivnosti
-\n Gadgetbridge_date - baza podataka izvezena na datum
-\n *.gpx - GPS zapise
-\n *.log - datoteke zapisa
-\nOčekujte da ćete tamo pronaći svoje izvezene datoteke (ili smjestiti datoteke koje želite uvesti).:</string>
+    <string name="activity_db_management_import_export_explanation">Operacije izvoza/uvoza koriste sljedeći put (pogledajte dolje) do direktorija na vašem uređaju. Ovaj direktorij je dostupan drugim Android aplikacijama i vašem računalu. Imajte na umu da se ovaj direktorij i sve datoteke u njemu brišu ako deinstalirate Gadgetbridge. Podaci uključuju: \n Export_preference - globalne postavke \n Export_preference_MAC - postavke specifične za uređaj \n Gadgetbridge - bazu podataka uređaja i aktivnosti \n Gadgetbridge_date - baza podataka izvezena na datum \n *.gpx - GPS zapise \n *.log - datoteke zapisa \nOčekujte da ćete tamo pronaći svoje izvezene datoteke (ili smjestiti datoteke koje želite uvesti).:</string>
     <string name="dbmanagementactivity_error_exporting_db">Pogreška pri izvozu baze podataka: %1$s</string>
     <string name="dbmanagementactivity_error_cleaning_export_directory">Pogreška prilikom brisanja datoteka iz direktorija za izvoz %1$s</string>
     <string name="dbmanagementactivity_export_data_title">Izvesti podatke\?</string>
