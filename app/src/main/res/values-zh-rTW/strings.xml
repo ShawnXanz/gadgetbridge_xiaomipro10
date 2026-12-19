@@ -82,7 +82,7 @@
     <string name="pref_title_auto_export_enabled">啟用自動匯出</string>
     <string name="pref_title_auto_export_interval">匯出間隔</string>
     <plurals name="pref_summary_auto_export_interval">
-        <item quantity="other">每 %d 小時匯出一次</item>
+        <item quantity="other">每 %1$d 小時匯出一次</item>
     </plurals>
     <string name="not_connected">未連線</string>
     <string name="connected">已連線</string>
@@ -149,7 +149,7 @@
     <string name="pref_auto_fetch_summary">在螢幕解鎖時提取。僅在已設定鎖定機制時才有效！</string>
     <string name="pref_auto_fetch_limit_fetches">最低提取間隔</string>
     <plurals name="pref_auto_fetch_limit_fetches_summary">
-        <item quantity="other">每 %d 分鐘提取一次</item>
+        <item quantity="other">每 %1$d 分鐘提取一次</item>
     </plurals>
     <string name="connecting">連線中</string>
     <string name="unknown_state">未知狀態</string>
@@ -714,10 +714,10 @@
     <string name="addto_filter">添加到篩選器</string>
     <string name="activity_summaries_statistics">統計</string>
     <plurals name="sports_activity_confirm_delete_title">
-        <item quantity="other">刪除 %d 個活動</item>
+        <item quantity="other">刪除 %1$d 個活動</item>
     </plurals>
     <plurals name="sports_activity_confirm_delete_description">
-        <item quantity="other">您確定要刪除 %d 項活動嗎？</item>
+        <item quantity="other">您確定要刪除 %1$d 項活動嗎？</item>
     </plurals>
     <string name="backstroke">仰泳</string>
     <string name="medley">混合曲</string>
@@ -771,7 +771,7 @@
     <string name="loyalty_cards_sync_groups">同步的群組</string>
     <string name="loyalty_cards">忠誠卡</string>
     <plurals name="loyalty_cards_syncing">
-        <item quantity="other">正在將 %d 張忠誠卡同步到設備</item>
+        <item quantity="other">正在將 %1$d 張忠誠卡同步到設備</item>
     </plurals>
     <string name="withings_calibration_text_hours">請使用下面的刻度盤將時針對準12點。</string>
     <string name="purple">紫色</string>
@@ -1824,7 +1824,7 @@
     <string name="scan_not_scanning">未掃描</string>
     <plurals name="scan_scanning_devices">
         <item quantity="one">掃描 1 個設備</item>
-        <item quantity="other">掃描 %d 台設備</item>
+        <item quantity="other">掃描 %1$d 台設備</item>
     </plurals>
     <string name="notification_channel_scan_service_name">掃描服務</string>
     <string name="state_scanned">掃描</string>
@@ -2923,7 +2923,7 @@
     <string name="num_min">%d 分鐘</string>
     <string name="title_activity_musicmanager">音樂管理器</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">同步最多 %1s 天的日曆事件</item>
+        <item quantity="other">同步最多 %1$d 天的日曆事件</item>
     </plurals>
     <string name="reminder_time_every_week">%1$s，每週</string>
     <string name="notif_battery_full">%1$s 電池已充飽</string>
