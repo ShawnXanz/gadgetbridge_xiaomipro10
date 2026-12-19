@@ -440,7 +440,7 @@
     <string name="pref_title_auto_export_location">导出位置</string>
     <string name="pref_title_auto_export_interval">导出间隔</string>
     <plurals name="pref_summary_auto_export_interval">
-        <item quantity="other">每%d小时导出一次</item>
+        <item quantity="other">每%1$d小时导出一次</item>
     </plurals>
     <string name="tap_connected_device_for_app_mananger">点按为已连接的设备管理应用</string>
     <string name="notif_export_failed_title">数据库导出失败！ 请检查您的设置。</string>
@@ -477,7 +477,7 @@
     <string name="pref_auto_fetch_summary">屏幕解锁时会自动获取。仅在设置了锁定机制才会有效！</string>
     <string name="pref_auto_fetch_limit_fetches">刷新最小间隔</string>
     <plurals name="pref_auto_fetch_limit_fetches_summary">
-        <item quantity="other">每隔 %d 分钟刷新</item>
+        <item quantity="other">每隔 %1$d 分钟刷新</item>
     </plurals>
     <string name="horizontal">横向</string>
     <string name="vertical">纵向</string>
@@ -1542,7 +1542,7 @@
     <string name="quick_alarm_description">从小工具发出的闹钟</string>
     <string name="info_no_devices_connected">未连接任何设备</string>
     <plurals name="info_connected_count">
-        <item quantity="other">%d 设备已连接</item>
+        <item quantity="other">%1$d 设备已连接</item>
     </plurals>
     <string name="pref_title_banglejs_webview_url">应用加载程序网址</string>
     <string name="pref_summary_banglejs_webview_url">如果您想要一个自定义的应用程序加载器，请将您的 https://…/android.html 网址放在这里。留空的话则为： https://banglejs.com/apps</string>
@@ -1748,10 +1748,10 @@
     <string name="abstract_chart_fragment_kind_rem_sleep">快速眼动睡眠</string>
     <string name="pref_header_authentication">认证</string>
     <plurals name="sports_activity_confirm_delete_title">
-        <item quantity="other">删除 %d 活动</item>
+        <item quantity="other">删除 %1$d 活动</item>
     </plurals>
     <plurals name="sports_activity_confirm_delete_description">
-        <item quantity="other">确定要删除 %d 活动吗？</item>
+        <item quantity="other">确定要删除 %1$d 活动吗？</item>
     </plurals>
     <string name="supercars_lights_blinking_label">闪烁</string>
     <string name="HeartRateZones">心率区</string>
@@ -2082,7 +2082,7 @@
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards_catima_permissions_title">缺少权限</string>
     <plurals name="loyalty_cards_syncing">
-        <item quantity="other">正在将 %d 张会员卡同步到设备</item>
+        <item quantity="other">正在将 %1$d 张会员卡同步到设备</item>
     </plurals>
     <string name="loyalty_cards">会员卡</string>
     <string name="pref_title_mb_intents">广播媒体按钮直接广播意图</string>
@@ -2536,7 +2536,7 @@
     <string name="scan_scanning_all_devices">扫描所有设备</string>
     <plurals name="scan_scanning_devices">
         <item quantity="one">正在扫描一个设备</item>
-        <item quantity="other">正在扫描 %d 个设备</item>
+        <item quantity="other">正在扫描 %1$d 个设备</item>
     </plurals>
     <string name="notification_channel_scan_service_name">扫描服务</string>
     <string name="pref_wide_area_tap_summary">识别脸颊和耳朵之间的轻拍</string>
@@ -3087,7 +3087,7 @@
     <string name="pref_dashboard_widget_today_time_indicator_title">当前时间指示器</string>
     <string name="pref_title_calendar_lookahead">提前天数</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">同步最多 %1s 天的日历事件</item>
+        <item quantity="other">同步最多 %1$d 天的日历事件</item>
     </plurals>
     <string name="workout_set_reps">重复次数</string>
     <string name="hrZoneEasy">容易</string>
@@ -3592,7 +3592,7 @@
     <string name="menuitem_watch_storage_space">手表存储空间</string>
     <string name="menuitem_water_time">水上时间</string>
     <string name="menuitem_bluetooth_scale_assistant">蓝牙量表助手</string>
-    <string name="ultrahuman_unhandled_operation_response">未处理的操作响应 %s</string>
+    <string name="ultrahuman_unhandled_operation_response">未处理的操作响应 %1$s</string>
     <string name="pref_display_enabled_title">已启用显示</string>
     <string name="pref_display_enabled_summary">启用戒指上的显示屏</string>
     <string name="pref_display_enabled_all_day_title">全天开启</string>
@@ -4183,13 +4183,13 @@
     <string name="pref_even_realities_g1_screen_activation_angle_enable_title">抬头时显示</string>
     <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">穿戴者向上看时自动显示面板</string>
     <string name="pref_even_realities_g1_touch_double_left_title">轻按左边两次</string>
-    <string name="pref_even_realities_g1_touch_double_left_summary">轻按两次左触控板时，采取操作：%s</string>
+    <string name="pref_even_realities_g1_touch_double_left_summary">轻按两次左触控板时，采取操作：%1$s</string>
     <string name="pref_even_realities_g1_touch_double_right_title">轻按右边两次</string>
-    <string name="pref_even_realities_g1_touch_double_right_summary">轻按右触控板两次时，采取此操作：%s</string>
+    <string name="pref_even_realities_g1_touch_double_right_summary">轻按右触控板两次时，采取此操作：%1$s</string>
     <string name="pref_even_realities_g1_touch_long_left_title">长按左边</string>
-    <string name="pref_even_realities_g1_touch_long_left_summary">长按左触控板时，采取该操作：%s</string>
+    <string name="pref_even_realities_g1_touch_long_left_summary">长按左触控板时，采取该操作：%1$s</string>
     <string name="pref_even_realities_g1_touch_long_right_title">长按右边</string>
-    <string name="pref_even_realities_g1_touch_long_right_summary">长按右触控板两次时，采取该操作：%s</string>
+    <string name="pref_even_realities_g1_touch_long_right_summary">长按右触控板两次时，采取该操作：%1$s</string>
     <string name="even_realities_no_calendar_events">无即将来临的活动</string>
     <string name="average_ascent_velocity">平均上升速度</string>
     <string name="calories_consumed">消耗的热量</string>
@@ -4218,7 +4218,7 @@
     <string name="internet_firewall_action">操作</string>
     <string name="internet_firewall_allow">允许</string>
     <string name="internet_firewall_block">拦截</string>
-    <string name="internet_firewall_no_domains">未找到域名规则。默认操作：%s</string>
+    <string name="internet_firewall_no_domains">未找到域名规则。默认操作：%1$s</string>
     <string name="internet_firewall_add_domain">添加域名</string>
     <string name="internet_firewall_edit_domain">编辑域名</string>
     <string name="max_vertical_oscillation">最大垂直振荡</string>
@@ -4261,7 +4261,7 @@
     <string name="blood_pressure_export_date">日期</string>
     <string name="blood_pressure_export_dob">出生日期：%s</string>
     <string name="blood_pressure_avg_format">%1$d/%2$d</string>
-    <string name="auto_export_invalid_location">无效的导出位置：%s</string>
+    <string name="auto_export_invalid_location">无效的导出位置：%1$s</string>
     <string name="activity_type_floorball">地板球</string>
     <string name="pref_summary_supported_devices">不是所有设备都支持此功能。单击此处获得更多信息。</string>
     <string name="pref_title_supported_devices">支持的设备</string>
@@ -4279,7 +4279,7 @@
     <string name="redmi_buds_6_active_equalizer_preset_volume">提高音量</string>
     <string name="kind_waypoints">停留处</string>
     <plurals name="waypoint_count">
-        <item quantity="other">%d 个停留处</item>
+        <item quantity="other">%1$d 个停留处</item>
     </plurals>
     <string name="kind_segments">段</string>
     <string name="pref_title_qhybrid_top_button_function">顶部按钮功能</string>
@@ -4388,7 +4388,7 @@
     <string name="nothing_equalizer_dirac">Dirac</string>
     <string name="activity_send_waypoint_device">设备</string>
     <string name="activity_send_waypoint_elevation">海拔</string>
-    <string name="activity_send_waypoint_elevation_label">海拔（%s）</string>
+    <string name="activity_send_waypoint_elevation_label">海拔（%1$s）</string>
     <string name="activity_send_waypoint_elevation_number">海拔必需为空或是一个数字</string>
     <string name="activity_send_waypoint_elevation_range_imperial">海拔须在 -1\'600 ft 和 +38\'713 ft 之间</string>
     <string name="activity_send_waypoint_elevation_range_metric">海拔须在 -500m 和 +11\'800m 之间</string>
@@ -4544,7 +4544,7 @@
     <string name="service_setup_mfa_code">MFA 码</string>
     <string name="service_setup_next">下一步</string>
     <string name="activity_detail_upload_to_endurain">上传到 Endurian</string>
-    <string name="service_logged_in_to">已登录到 %s</string>
+    <string name="service_logged_in_to">已登录到 %1$s</string>
     <string name="service_setup_missing_information">请填充两个字段</string>
     <string name="wanderer_toast_successfully_uploaded">成功上传到 Wanderer</string>
     <string name="wanderer_toast_upload_error">Wanderer 上传错误：%1$s</string>
@@ -4627,7 +4627,7 @@
     <string name="qs_tile_setting">设置</string>
     <string name="qs_tile_no_device_selected">无</string>
     <string name="qs_tile_no_preferences_supported">此设备没有快捷设置支持的首选项</string>
-    <string name="qs_tile_not_connected">%s 未连接</string>
+    <string name="qs_tile_not_connected">%1$s 未连接</string>
     <string name="qs_tile_add_to_quick_settings">添加到快捷设置</string>
     <string name="qs_tile_already_in_quick_settings">图块已在快捷设置中</string>
     <string name="qs_tile_label_1">Gadgetbridge 1</string>
