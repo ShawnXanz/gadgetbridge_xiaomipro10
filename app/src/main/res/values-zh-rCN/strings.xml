@@ -810,7 +810,7 @@
     <string name="about_additional_device_support">额外设备支持</string>
     <string name="about_contributors">贡献者</string>
     <string name="about_core_team_title">核心成员 （以第一次提交代码排序）</string>
-    <string name="about_description_generic">用于替代供应商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。</string>
+    <string name="about_description_generic">替代厂商闭源穿戴设备 Android 应用程序的脱机、自由、无版权的方案。</string>
     <string name="about_activity_title_generic">关于 Gadgetbridge</string>
     <string name="about_title">关于</string>
     <string name="pref_title_weather_summary">由 LineageOS 天气服务提供，其它 Android 版本需要使用类似 Breezy Weather 等应用。更多信息请查阅 Gadgetbridge 的网站。</string>
@@ -1430,12 +1430,12 @@
     <string name="title_activity_controlcenter_main_nopebble">Gadgetbridge 每夜编译版本，无 Pebble</string>
     <string name="gadgetbridge_running_main_nopebble">无 Pebble 的每夜编译版 GB 正在运行</string>
     <string name="about_activity_title_main_nopebble">关于 Gadgetbridge 每夜编译版本，无 Pebble</string>
-    <string name="about_description_main_nopebble">用于替代供应商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。 该程序为 Gadgetbridge 的每夜编译版本。此版本重命名了 Pebble 提供程序以防止冲突，因此某些与 Pebble 相关的集成将不起作用，但它可以与现有的 Gadgetbridge 安装一起安装。</string>
+    <string name="about_description_main_nopebble">替代厂商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。 该程序为 Gadgetbridge 的每夜编译版本。此版本重命名了 Pebble 提供程序以防止冲突，因此某些与 Pebble 相关的集成将不起作用，但它可以与现有的 Gadgetbridge 安装一起安装。</string>
     <string name="application_name_main_nopebble">Gadgetbridge （每夜编译版本，无 Pebble 提供程序）</string>
     <string name="application_name_banglejs_main">Bangle.js Gadgetbridge</string>
     <string name="about_activity_title_banglejs_main">关于 Bangle.js Gadgetbridge</string>
     <string name="title_activity_controlcenter_banglejs_main">Bangle.js Gadgetbridge</string>
-    <string name="about_description_main_nightly">用于替代供应商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。 该程序为 Gadgetbridge 的每夜编译版本。 如果您已经安装了 Gadgetbridge 或 Pebble 应用程序，则无法安装它，因为 Pebble 提供程序存在冲突。</string>
+    <string name="about_description_main_nightly">替代厂商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。 该程序为 Gadgetbridge 的每夜编译版本。 如果您已经安装了 Gadgetbridge 或 Pebble 应用程序，则无法安装它，因为 Pebble 提供程序存在冲突。</string>
     <string name="prefs_activate_display_on_lift_sensitivity">敏感度</string>
     <string name="normal">正常</string>
     <string name="sensitive">敏感</string>
@@ -1588,9 +1588,9 @@
     <string name="open_fw_installer_info_text_title">文件安装程序</string>
     <string name="open_fw_installer_select_file">选择您想上传到设备的文件： %s</string>
     <string name="open_fw_installer_info_text">固件/表盘/应用程序/文件安装程序允许您将支持的文件（固件，表盘，应用程序，GPS，资源，字体等）上传/安装到设备。在网站查看更多信息： https://gadgetbridge.org/internals/features/installer/</string>
-    <string name="open_fw_installer_warning_text">此功能有可能使您的设备变砖。尽管如此，但是这从未发生在任何开发人员身上，但请记住，这样做需要您自担风险。</string>
+    <string name="open_fw_installer_warning_text">此功能有可能使您的设备变砖。使用自担风险。没有开发者在刷入时遇到过这种情况，但风险任然存在。</string>
     <string name="open_fw_installer_getting_files_title">获取固件/应用程序文件</string>
-    <string name="open_fw_installer_getting_files_text">由于我们可能不会提供固件文件，因此您必须自己获取文件。这意味着您将需要在 apk 文件中提取固件，使用搜索引擎查找、或者在论坛搜索（如 Amazfitwatchfaces，适用于小米手环/ 跃我设备）对应的固件等。</string>
+    <string name="open_fw_installer_getting_files_text">因我们无法分发固件文件，你必须自行获取它们。比如，在 APK 文件内提取，在线上论坛，或者在 Amazfitwatchfaces （针对小米手环/Amazfit 设备）上搜索。</string>
     <string name="open_fw_installer_ensure_device_connected">请确保设备 %s 已经连接</string>
     <string name="open_fw_installer_connect_minimum_one_device">请至少连接一个设备，以便将文件进行发送到设备上。</string>
     <string name="open_fw_installer_connect_maximum_one_device">请只连接一个设备，以便将文件发送到该设备上。</string>
@@ -1960,9 +1960,9 @@
     <string name="pref_pair_bluetooth_calls_help_2">2. 转到手机的蓝牙设置，并与将显示的新设备配对（与您当前手表的名称相似，但带有后缀，例如 Amazfit GTR 4 - AFC8。</string>
     <string name="pref_pair_bluetooth_calls_help_3">3. 启用下方的蓝牙通话设置。</string>
     <string name="pref_summary_receive_calls_watch">直接在手表上接打电话</string>
-    <string name="pref_pair_bluetooth_calls_help_warning">警告：如果在未与第二个实例配对的情况下启用蓝牙通话，来电通知可能无法按预期工作。</string>
-    <string name="pref_pair_bluetooth_calls_summary">单击此处开始配对过程</string>
-    <string name="pref_pair_bluetooth_calls_help_summary">为了接听蓝牙通话，您需要将手机与手表的第二个实例配对。</string>
+    <string name="pref_pair_bluetooth_calls_help_warning">警告：如果在未与第二个蓝牙连接配对的情况下启用蓝牙通话，来电通知可能无法按预期工作。</string>
+    <string name="pref_pair_bluetooth_calls_summary">轻按此处开始配对过程</string>
+    <string name="pref_pair_bluetooth_calls_help_summary">要接听蓝牙通话，您需要将手机与手表的第二个蓝牙连接配对。</string>
     <string name="pref_switch_controls_anc_ambient_off">降噪 ↔ 环境音 ↔ 关闭</string>
     <string name="sony_button_mode_help_title">按钮模式 - 帮助</string>
     <string name="long_press">长按</string>
@@ -3326,7 +3326,7 @@
     <string name="workout_revolutions">旋转</string>
     <string name="swim_avg_cadence">平均游泳节奏</string>
     <string name="strokes_per_length">划动/长度</string>
-    <string name="fw_upgrade_notice_huawei">您即将在您的 %1$s 上上传 %2$s 固件。\n\n您当前的固件是 %3$s\n\n上传后您的设备将重新启动。\n\n风险自担！</string>
+    <string name="fw_upgrade_notice_huawei">您即将上传 %1$s 固件到你的 %2$s。\n\n您当前的固件是 %3$s\n\n上传后您的设备将重新启动。\n\n风险自担！</string>
     <string name="view_file">查看</string>
     <string name="reset">重置</string>
     <string name="activity_detail_inspect_file">检查文件</string>
