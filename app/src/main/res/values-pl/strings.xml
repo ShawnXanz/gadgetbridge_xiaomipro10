@@ -3608,7 +3608,7 @@
     <string name="menuitem_watch_storage_space">Przestrzeń dyskowa zegarka</string>
     <string name="menuitem_water_time">Czas wody</string>
     <string name="menuitem_bluetooth_scale_assistant">Asystent wagi Bluetooth</string>
-    <string name="ultrahuman_unhandled_operation_response">nieobsługiwana operacja odpowiedź %s</string>
+    <string name="ultrahuman_unhandled_operation_response">nieobsługiwana operacja odpowiedź %1$s</string>
     <string name="pref_display_enabled_title">Wyświetlacz włączony</string>
     <string name="pref_display_enabled_summary">Włącz wyświetlacz na pierścieniu</string>
     <string name="pref_display_enabled_all_day_title">Włączony przez cały dzień</string>
@@ -4199,13 +4199,13 @@
     <string name="pref_even_realities_g1_screen_activation_angle_enable_title">Pokazuj na wyświetlaczu okularów</string>
     <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">Automatycznie pokazuj panel główny, gdy użytkownik spojrzy w górę</string>
     <string name="pref_even_realities_g1_touch_double_left_title">Dwukrotne dotknięcie (lewa strona)</string>
-    <string name="pref_even_realities_g1_touch_double_left_summary">Po dwukrotnym dotknięciu lewego panelu dotykowego wykonaj akcję: %s</string>
+    <string name="pref_even_realities_g1_touch_double_left_summary">Po dwukrotnym dotknięciu lewego panelu dotykowego wykonaj akcję: %1$s</string>
     <string name="pref_even_realities_g1_touch_double_right_title">Dwukrotne dotknięcie (prawa strona)</string>
-    <string name="pref_even_realities_g1_touch_double_right_summary">Po dwukrotnym dotknięciu prawego panelu wykonaj akcję: %s</string>
+    <string name="pref_even_realities_g1_touch_double_right_summary">Po dwukrotnym dotknięciu prawego panelu wykonaj akcję: %1$s</string>
     <string name="pref_even_realities_g1_touch_long_left_title">Długie naciśnięcie (lewa strona)</string>
-    <string name="pref_even_realities_g1_touch_long_left_summary">Po długim naciśnięciu lewego panelu dotykowego wykonaj akcję: %s</string>
+    <string name="pref_even_realities_g1_touch_long_left_summary">Po długim naciśnięciu lewego panelu dotykowego wykonaj akcję: %1$s</string>
     <string name="pref_even_realities_g1_touch_long_right_title">Długie naciśnięcie (prawa strona)</string>
-    <string name="pref_even_realities_g1_touch_long_right_summary">Po długim naciśnięciu prawego panelu wykonaj akcję: %s</string>
+    <string name="pref_even_realities_g1_touch_long_right_summary">Po długim naciśnięciu prawego panelu wykonaj akcję: %1$s</string>
     <string name="even_realities_no_calendar_events">Brak nadchodzących wydarzeń</string>
     <string name="average_ascent_velocity">Śr. prędkość wznoszenia</string>
     <string name="calories_consumed">Spożyte kalorie</string>
@@ -4234,7 +4234,7 @@
     <string name="internet_firewall_action">Akcja</string>
     <string name="internet_firewall_allow">Zezwalaj</string>
     <string name="internet_firewall_block">Zablokuj</string>
-    <string name="internet_firewall_no_domains">Nie znaleziono reguł dla domen. Domyślna akcja: %s</string>
+    <string name="internet_firewall_no_domains">Nie znaleziono reguł dla domen. Domyślna akcja: %1$s</string>
     <string name="internet_firewall_add_domain">Dodaj domenę</string>
     <string name="internet_firewall_edit_domain">Edytuj domenę</string>
     <string name="busy_task_fetch_blood_pressure_data">Pobieranie danych o ciśnieniu krwi</string>
@@ -4277,7 +4277,7 @@
     <string name="blood_pressure_export_date">Data</string>
     <string name="blood_pressure_export_dob">DOB: %s</string>
     <string name="blood_pressure_avg_format">%1$d/%2$d</string>
-    <string name="auto_export_invalid_location">Nieprawidłowa lokalizacja eksportu: %s</string>
+    <string name="auto_export_invalid_location">Nieprawidłowa lokalizacja eksportu: %1$s</string>
     <string name="activity_type_floorball">Unihokej</string>
     <string name="pref_summary_supported_devices">Ta funkcja nie jest obsługiwana przez wszystkie urządzenia. Kliknij tutaj, aby uzyskać więcej informacji.</string>
     <string name="pref_title_supported_devices">Wspierane urządzenia</string>
@@ -4492,7 +4492,7 @@
     <string name="service_setup_mfa_code">Kod MFA</string>
     <string name="service_setup_next">Dalej</string>
     <string name="activity_detail_upload_to_endurain">Prześlij do Endurain</string>
-    <string name="service_logged_in_to">Zalogowano do %s</string>
+    <string name="service_logged_in_to">Zalogowano do %1$s</string>
     <string name="service_setup_missing_information">Proszę wypełnić oba pola</string>
     <string name="wanderer_toast_successfully_uploaded">Pomyślnie przesłano do Wanderer</string>
     <string name="wanderer_toast_upload_error">Błąd przesyłania do Wanderer: %1$s</string>
@@ -4536,7 +4536,7 @@
     <string name="preference_force_disabled">Wymuszone wyłączenie</string>
     <string name="activity_send_waypoint_device">Urządzenie</string>
     <string name="activity_send_waypoint_elevation">Wysokość</string>
-    <string name="activity_send_waypoint_elevation_label">Wysokość (%s)</string>
+    <string name="activity_send_waypoint_elevation_label">Wysokość (%1$s)</string>
     <string name="activity_send_waypoint_elevation_number">wysokość musi być pusta lub być liczbą</string>
     <string name="activity_send_waypoint_elevation_range_imperial">wysokość musi mieścić się w przedziale od -1\'600 stóp do +38\'713 stóp</string>
     <string name="activity_send_waypoint_elevation_range_metric">wysokość musi mieścić się w przedziale od -500 m do +11\'800 m</string>
@@ -4630,7 +4630,7 @@
     <string name="qs_tile_setting">Ustawienie</string>
     <string name="qs_tile_no_device_selected">Brak</string>
     <string name="qs_tile_no_preferences_supported">To urządzenie nie obsługuje żadnych opcji dostępnych w szybkich ustawieniach</string>
-    <string name="qs_tile_not_connected">%s nie jest podłączone</string>
+    <string name="qs_tile_not_connected">%1$s nie jest podłączone</string>
     <string name="qs_tile_allow_lockscreen">Zezwól z poziomu ekranu blokady</string>
     <string name="qs_tile_allow_lockscreen_summary">Włącz lub wyłącz to ustawienie bez odblokowywania urządzenia</string>
     <string name="qs_tile_add_to_quick_settings">Dodaj do Szybkich ustawień</string>
