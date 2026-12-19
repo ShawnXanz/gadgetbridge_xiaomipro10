@@ -454,7 +454,7 @@
     <string name="pref_title_auto_export_location">Position de l\'exportation</string>
     <string name="pref_title_auto_export_interval">Intervalle d\'exportation</string>
     <plurals name="pref_summary_auto_export_interval">
-        <item quantity="other">Exporter toutes les %d heures</item>
+        <item quantity="other">Exporter toutes les %1$d heures</item>
     </plurals>
     <string name="notif_export_failed_title">L\'exportation de la base de données a échoué ! Veuillez vérifier vos paramètres.</string>
     <string name="choose_auto_export_location">Choisissez l\'emplacement d\'exportation</string>
@@ -501,7 +501,7 @@
     <string name="pref_auto_fetch_summary">Récupération au déverrouillage de l\'écran. Fonctionne uniquement si un mécanisme de verrouillage est configuré !</string>
     <string name="pref_auto_fetch_limit_fetches">Temps minimum entre synchronisations</string>
     <plurals name="pref_auto_fetch_limit_fetches_summary">
-        <item quantity="other">Synchronisation toutes les %d minutes</item>
+        <item quantity="other">Synchronisation toutes les %1$d minutes</item>
     </plurals>
     <string name="horizontal">Horizontal</string>
     <string name="vertical">Vertical</string>
@@ -1552,7 +1552,7 @@
     <string name="pref_summary_banglejs_webview_url">Si vous souhaitez utiliser un chargeur d\'app spécifique mettre votre URL https://…/android.html ici. Sinon, laissez blanc pour https://banglejs.com/apps</string>
     <string name="info_no_devices_connected">Aucun appareil connecté</string>
     <plurals name="info_connected_count">
-        <item quantity="other">%d appareils connectés</item>
+        <item quantity="other">%1$d appareils connectés</item>
     </plurals>
     <string name="ukranian">Ukrainien</string>
     <string name="estonian">Estonien</string>
@@ -1755,10 +1755,10 @@
     <string name="abstract_chart_fragment_kind_rem_sleep">Sommeil REM</string>
     <string name="pref_header_authentication">Identification</string>
     <plurals name="sports_activity_confirm_delete_title">
-        <item quantity="other">Activités %d supprimées</item>
+        <item quantity="other">Activités %1$d supprimées</item>
     </plurals>
     <plurals name="sports_activity_confirm_delete_description">
-        <item quantity="other">Etes-vous sûr de vouloir effacer ces %d activités \?</item>
+        <item quantity="other">Etes-vous sûr de vouloir effacer ces %1$d activités ?</item>
     </plurals>
     <string name="supercars_lights_blinking_label">Clignotant</string>
     <string name="pref_chart_sleep_lines_limit">Combien de lignes de sommeil doivent être affichées avant de les faire défiler</string>
@@ -2089,7 +2089,7 @@
     <string name="loyalty_cards_sync_starred">Synchroniser uniquement les cartes étoilées</string>
     <string name="loyalty_cards_sync_title">Synchroniser les cartes de fidélité</string>
     <plurals name="loyalty_cards_syncing">
-        <item quantity="other">Synchronisation de %d des cartes de fidélité dans l\'appareil</item>
+        <item quantity="other">Synchronisation de %1$d des cartes de fidélité dans l\'appareil</item>
     </plurals>
     <string name="loyalty_cards">Cartes de fidélité</string>
     <string name="pref_title_mb_intents">Diffuser les annonces Media directement</string>
@@ -2553,7 +2553,7 @@
     <string name="pref_wearing_tone">Tonalité lors du port</string>
     <plurals name="scan_scanning_devices">
         <item quantity="one">Scan de %1$d appareil</item>
-        <item quantity="other">Scan de %d appareils</item>
+        <item quantity="other">Scan de %1$d appareils</item>
     </plurals>
     <string name="prompt_restart_gadgetbridge">Merci de redémarrer GB pour que cela soit effectif.</string>
     <string name="notification_channel_scan_service_name">Service de scan</string>
@@ -3114,7 +3114,7 @@
     <string name="pref_dashboard_widget_today_yesterday_data_summary">Afficher les données d’hier qui sont entre l’heure actuelle et minuit</string>
     <string name="pref_title_calendar_lookahead">Nombre de jours à venir</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Synchroniser jusqu’à %1s jours d’événements du calendrier</item>
+        <item quantity="other">Synchroniser jusqu’à %1$d jours d’événements du calendrier</item>
     </plurals>
     <string name="app_crash_notification_title">%1s a planté</string>
     <string name="app_crash_share_stacktrace">Erreur de partage</string>
@@ -3452,7 +3452,7 @@
     <string name="ultrahuman_breathing_title">Respiration</string>
     <string name="ultrahuman_breathing_start">Commencer</string>
     <string name="ultrahuman_unhandled_error_response">réponse non gérée %2$#02x %3$#02x pour l’opération %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">réponse d’opération non gérée %s</string>
+    <string name="ultrahuman_unhandled_operation_response">réponse d’opération non gérée %1$s</string>
     <string name="huawei_stress_test_enable">Test de résistance automatique</string>
     <string name="huawei_stress_test_enable_summary">Activer ou désactiver le test de stress automatique</string>
     <string name="huawei_stress_no_calibration_data">Pas de données initiales - à calibrer d’abord</string>
@@ -3863,13 +3863,13 @@
     <string name="pref_even_realities_g1_screen_activation_angle_enable_title">Montrer sur tête haute</string>
     <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">Permettre l’affichage automatique du tableau de bord lorsque le porteur regarde en haut</string>
     <string name="pref_even_realities_g1_touch_double_left_title">Double tape gauche</string>
-    <string name="pref_even_realities_g1_touch_double_left_summary">Lorsque le pavé tactile gauche est tapé deux fois, exécuter cette action : %s</string>
+    <string name="pref_even_realities_g1_touch_double_left_summary">Lorsque le pavé tactile gauche est tapé deux fois, exécuter cette action : %1$s</string>
     <string name="pref_even_realities_g1_touch_double_right_title">Double tape droite</string>
-    <string name="pref_even_realities_g1_touch_double_right_summary">Lorsque le pavé tactile droit est tapé deux fois, effectuer cette action : %s</string>
+    <string name="pref_even_realities_g1_touch_double_right_summary">Lorsque le pavé tactile droit est tapé deux fois, effectuer cette action : %1$s</string>
     <string name="pref_even_realities_g1_touch_long_left_title">Pression longue à gauche</string>
     <string name="pref_even_realities_g1_touch_long_right_title">Pression longue à droite</string>
-    <string name="pref_even_realities_g1_touch_long_left_summary">Lorsque le pavé tactile gauche est enfoncé longtemps, exécuter cette action : %s</string>
-    <string name="pref_even_realities_g1_touch_long_right_summary">Lorsque le pavé tactile droit est enfoncé longtemps, effectuer cette action : %s</string>
+    <string name="pref_even_realities_g1_touch_long_left_summary">Lorsque le pavé tactile gauche est enfoncé longtemps, exécuter cette action : %1$s</string>
+    <string name="pref_even_realities_g1_touch_long_right_summary">Lorsque le pavé tactile droit est enfoncé longtemps, effectuer cette action : %1$s</string>
     <string name="even_realities_left_lens">Lentille gauche</string>
     <string name="even_realities_right_lens">Lentille droite</string>
     <string name="even_realities_no_calendar_events">Pas d\'événement à venir</string>
@@ -4138,14 +4138,14 @@
     <string name="internet_firewall_domain">Domaine</string>
     <string name="internet_firewall_allow">Autoriser</string>
     <string name="internet_firewall_block">Interdire</string>
-    <string name="internet_firewall_no_domains">Pas de règles de domaine trouvées. Action par défaut : %s</string>
+    <string name="internet_firewall_no_domains">Pas de règles de domaine trouvées. Action par défaut : %1$s</string>
     <string name="internet_firewall_note_subdomain">Les domaines doivent comporter le sous-domaine complet, sans le protocole. Par exemple : \"sousdomaine.exemple.org\".</string>
     <string name="internet_firewall_edit_domain">Modifier le domaine</string>
     <string name="internet_firewall_blacklisted_domains_title">Domaines bloqués</string>
     <string name="internet_firewall_blacklisted_domains_summary">Les domaines suivants et leurs sous-domaines ignoreront le réglage ci-dessus et seront toujours bloqués.</string>
     <string name="activity_send_waypoint_device">Appareil</string>
     <string name="activity_send_waypoint_elevation">Altitude</string>
-    <string name="activity_send_waypoint_elevation_label">Altitude (%s)</string>
+    <string name="activity_send_waypoint_elevation_label">Altitude (%1$s)</string>
     <string name="activity_send_waypoint_elevation_number">l\'altitude doit être vide ou un nombre</string>
     <string name="activity_send_waypoint_elevation_range_imperial">l\'altitude doit être comprise entre - 1 600 pieds et + 38 713 pieds</string>
     <string name="activity_send_waypoint_elevation_range_metric">l\'altitude doit être comprise entre - 500 m et + 11 800 m</string>
@@ -4233,7 +4233,7 @@
     <string name="sleep_restless_moments">Sommeil agité</string>
     <string name="kind_waypoints">Points de passage</string>
     <plurals name="waypoint_count">
-        <item quantity="other">%d points de passage</item>
+        <item quantity="other">%1$d points de passage</item>
     </plurals>
     <string name="battery_status_ok">OK</string>
     <string name="body_energy_at_end">Énergie corporelle finale</string>
@@ -4278,7 +4278,7 @@
     <string name="antplus_summary">Les appareils compatibles ANT+ proches peuvent capter votre fréquence cardiaque.</string>
     <string name="activity_type_track_run">Course sur piste</string>
     <string name="pref_title_third_party_app_device_alarms">Permettre aux applications tierces de mettre des alarmes en place</string>
-    <string name="auto_export_invalid_location">Emplacement d\'exportation incorrect : %s</string>
+    <string name="auto_export_invalid_location">Emplacement d\'exportation incorrect : %1$s</string>
     <string name="pref_log_level_trace_title">Journalisation niveau trace</string>
     <string name="pref_log_level_trace_summary">Mettre la journalisation au niveau TRACE</string>
     <string name="internet_helper_pref_intercept_supported_summary">Il est possible d\'intercepter et gérer localement certaines requêtes sans les envoyer sur Internet.</string>
@@ -4393,7 +4393,7 @@
     <string name="qs_tile_setting">Paramètre</string>
     <string name="qs_tile_no_device_selected">Aucun</string>
     <string name="qs_tile_no_preferences_supported">Cet appareil n’a pas de préférences prises en charge par les paramètres rapides</string>
-    <string name="qs_tile_not_connected">%s non connecté</string>
+    <string name="qs_tile_not_connected">%1$s non connecté</string>
     <string name="qs_tile_allow_lockscreen">Autoriser depuis l’écran de verrouillage</string>
     <string name="qs_tile_allow_lockscreen_summary">Bascule ce paramètre sans déverrouiller l’appareil</string>
     <string name="qs_tile_add_to_quick_settings">Ajout aux paramètres rapides</string>
@@ -4499,7 +4499,7 @@
     <string name="sinilink_prompt_tone">Tonalité d\'invite</string>
     <string name="service_sso_login_successful">Connexion SSO réussie</string>
     <string name="service_logged_in_refresh_token">Connecté à %1$s\nLe jeton d’actualisation expire : %2$s</string>
-    <string name="service_logged_in_to">Connecté à %s</string>
+    <string name="service_logged_in_to">Connecté à %1$s</string>
     <string name="wanderer_toast_successfully_uploaded">Téléversé avec succès vers Wanderer</string>
     <string name="wanderer_toast_upload_error">Erreur de téléversement Wanderer : %1$s</string>
     <plurals name="select_at_least_option">
