@@ -203,12 +203,12 @@
     <string name="pref_title_auto_export_location">Път за съхранение на експорта</string>
     <string name="pref_title_auto_export_interval">Интервал</string>
     <plurals name="pref_summary_auto_export_interval">
-        <item quantity="other">Експорт на всеки %d час</item>
+        <item quantity="other">Експорт на всеки %1$d час</item>
     </plurals>
     <string name="pref_auto_fetch">Автоматично извличане на данните за активност</string>
     <string name="not_connected">Няма връзка</string>
     <plurals name="pref_auto_fetch_limit_fetches_summary">
-        <item quantity="other">Синхронизиране на всеки %d минути</item>
+        <item quantity="other">Синхронизиране на всеки %1$d минути</item>
     </plurals>
     <string name="connecting">Свързване</string>
     <string name="connected">Свързан</string>
