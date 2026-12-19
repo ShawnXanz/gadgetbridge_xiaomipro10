@@ -2753,7 +2753,7 @@
     <string name="body_energy_legend_level">Livello Energia del Corpo</string>
     <string name="pref_title_calendar_lookahead">Numero di giorni di anticipo</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Sincronizza fino a %1s giorni di eventi del calendario</item>
+        <item quantity="other">Sincronizza fino a %1$d giorni di eventi del calendario</item>
     </plurals>
     <string name="sleep_colored_stats_deep_avg">AVG Profonda</string>
     <string name="sleep_colored_stats_light_avg">AVG Leggera</string>
