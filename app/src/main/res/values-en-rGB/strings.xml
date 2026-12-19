@@ -5,8 +5,8 @@
     <string name="controlcenter_change_led_color">Change LED colour</string>
     <string name="notif_battery_low_percent">%1$s battery left: %2$s%%</string>
     <plurals name="widget_alarm_target_hours">
-        <item quantity="one">%d hour</item>
-        <item quantity="other">%d hours</item>
+        <item quantity="one">%1$d:%2$02d hour</item>
+        <item quantity="other">%1$d:%2$02d hours</item>
     </plurals>
     <string name="pbwinstallhandler_app_item">%1$s (%2$s)</string>
     <string name="installhandler_firmware_name">%1$s: %2$s %3$s</string>
@@ -252,7 +252,7 @@
     <string name="prefs_screen_orientation">Screen orientation</string>
     <string name="russian">Russian</string>
     <plurals name="pref_auto_fetch_limit_fetches_summary">
-        <item quantity="other">Fetches every %d minutes</item>
+        <item quantity="other">Fetches every %1$d minutes</item>
     </plurals>
     <string name="pref_auto_fetch_limit_fetches">Minimum time between fetches</string>
     <string name="pref_auto_fetch_summary">Fetch happens upon screen unlock. Only works if a lock mechanism is set!</string>
@@ -303,7 +303,7 @@
     <string name="choose_auto_export_location">Choose export location</string>
     <string name="notif_export_failed_title">Export database failed! Please check your settings.</string>
     <plurals name="pref_summary_auto_export_interval">
-        <item quantity="other">Export every %d hour</item>
+        <item quantity="other">Export every %1$d hour</item>
     </plurals>
     <string name="pref_title_auto_export_interval">Export interval</string>
     <string name="pref_title_auto_export_location">Export location</string>
