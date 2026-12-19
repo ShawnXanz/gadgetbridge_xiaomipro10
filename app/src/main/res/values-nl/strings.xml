@@ -3095,7 +3095,7 @@
     <string name="pref_dashboard_widget_today_time_indicator_summary">Toon een indicator op de huidige tijd, als visuele scheiding tussen de gegevens van gisteren en vandaag</string>
     <string name="pref_title_calendar_lookahead">Aantal toekomstige dagen</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Synchroniseer %1s dagen aan kalenderevenementen</item>
+        <item quantity="other">Synchroniseer %1$d dagen aan kalenderevenementen</item>
     </plurals>
     <string name="workout_set_reps">Herhalingen</string>
     <string name="hrZoneEasy">Makkelijk</string>
