@@ -256,6 +256,42 @@ public class WorkoutUploadStoreTest extends TestBase {
     }
 
     @Test
+    public void testTrackHashIgnoresNameAndType() {
+        final BaseActivitySummary summary = newSummary();
+        final String base = WorkoutUploadStore.INSTANCE.trackHashOf(summary);
+
+        summary.setName("Evening run");
+        summary.setActivityKind(ActivityKind.CYCLING.getCode());
+        assertEquals("a rename or a new type is not a new track",
+                base, WorkoutUploadStore.INSTANCE.trackHashOf(summary));
+    }
+
+    @Test
+    public void testTrackHashFollowsTheTrack() throws Exception {
+        final BaseActivitySummary summary = newSummary();
+        final String base = WorkoutUploadStore.INSTANCE.trackHashOf(summary);
+
+        summary.setSummaryData("{\"a\":1}");
+        final String resummarised = WorkoutUploadStore.INSTANCE.trackHashOf(summary);
+        assertNotEquals("a reparsed summary changes the exported figures", base, resummarised);
+
+        final File gpx = writeTempFile("track", "<gpx/>");
+        summary.setGpxTrack(gpx.getAbsolutePath());
+        final String withTrack = WorkoutUploadStore.INSTANCE.trackHashOf(summary);
+        assertNotEquals("an attached gpx track must be detected", resummarised, withTrack);
+
+        final File raw = writeTempFile("raw", "fit bytes");
+        summary.setRawDetailsPath(raw.getAbsolutePath());
+        final String withRaw = WorkoutUploadStore.INSTANCE.trackHashOf(summary);
+        assertNotEquals("a repointed rawDetailsPath must be detected", withTrack, withRaw);
+
+        final File photo = writeTempFile("photo", "not really a jpeg");
+        summary.setHeaderPhoto(photo.getAbsolutePath());
+        assertEquals("the header photo is not part of the track",
+                withRaw, WorkoutUploadStore.INSTANCE.trackHashOf(summary));
+    }
+
+    @Test
     public void testFileAndPhotoHashes() throws Exception {
         final File a = writeTempFile("file-a", "identical");
         final File b = writeTempFile("file-b", "identical");

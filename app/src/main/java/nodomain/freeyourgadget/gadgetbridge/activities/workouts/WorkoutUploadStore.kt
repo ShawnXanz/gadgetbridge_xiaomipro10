@@ -16,7 +16,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.activities.workouts
 
-import nodomain.freeyourgadget.gadgetbridge.BuildConfig
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.entities.BaseActivitySummary
 import nodomain.freeyourgadget.gadgetbridge.entities.BaseActivitySummaryDao
@@ -215,12 +214,6 @@ object WorkoutUploadStore {
      * A device reprocess is caught because every reprocess path rewrites at least one of these:
      * Garmin repoints rawDetailsPath, Xiaomi and Huawei rewrite summaryData.
      *
-     * [BuildConfig.VERSION_CODE] is part of the fingerprint so that an improved exporter or track
-     * parser is picked up too. Those change the exported file without touching the database, and
-     * no fingerprint over stored fields could ever see them. Folding the version in invalidates
-     * every row once per app update, after which the payload hash decides whether the change is
-     * real; the cost is bounded by the caller's export budget.
-     *
      * The summary data folded in is the stored one, not whatever [summary] carries; see
      * [storedSummaryDataOf]. A caller fingerprinting a list passes it in [storedSummaryData] to
      * save a read per workout.
@@ -228,13 +221,33 @@ object WorkoutUploadStore {
     @JvmOverloads
     fun sourceHashOf(summary: BaseActivitySummary, storedSummaryData: String? = null): String {
         val parts = listOf(
-            BuildConfig.VERSION_CODE.toString(),
             fileStamp(summary.gpxTrack),
             fileStamp(summary.rawDetailsPath),
             fileStamp(summary.headerPhoto),
             storedSummaryData ?: storedSummaryDataOf(summary),
             summary.name ?: "",
             summary.activityKind.toString(),
+            summary.endTime.time.toString()
+        )
+        return sha256Hex(parts.joinToString("\u0000").toByteArray())
+    }
+
+    /**
+     * Fingerprint of what the remote activity's track was built from, as stored in `payloadHash`:
+     * the recorded track and the figures the exported file carries. The name and the type are
+     * left out although the exported file carries them too, so renaming a workout or changing its
+     * type does not read as a new track, which a service that can only replace a track answers by
+     * re-creating the activity or refusing.
+     *
+     * The app version stays out of it: a workout whose recording did not change keeps its track
+     * across updates.
+     */
+    @JvmOverloads
+    fun trackHashOf(summary: BaseActivitySummary, storedSummaryData: String? = null): String {
+        val parts = listOf(
+            fileStamp(summary.gpxTrack),
+            fileStamp(summary.rawDetailsPath),
+            storedSummaryData ?: storedSummaryDataOf(summary),
             summary.endTime.time.toString()
         )
         return sha256Hex(parts.joinToString("\u0000").toByteArray())

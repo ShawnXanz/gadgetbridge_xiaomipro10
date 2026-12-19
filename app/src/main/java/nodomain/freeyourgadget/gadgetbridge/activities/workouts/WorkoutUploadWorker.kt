@@ -223,8 +223,8 @@ class WorkoutUploadWorker(
         private const val RECENT_WINDOW_MS = 14L * 24 * 60 * 60 * 1000
 
         /**
-         * Payload rebuilds allowed in one run. An app update invalidates every fingerprint at
-         * once, so without a cap a single run could re-export the whole upload history; the
+         * Payload rebuilds allowed in one run. A device reprocess can rewrite many old workouts
+         * at once, so without a cap a single run could re-export the whole upload history; the
          * remainder is picked up by the retry.
          */
         private const val MAX_PAYLOAD_REBUILDS_PER_RUN = 50

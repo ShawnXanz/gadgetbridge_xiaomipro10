@@ -173,6 +173,33 @@ class WandererApiClient(
     }
 
     /**
+     * Writes [fields] onto the trail [trailId] without sending a track. The form endpoint takes
+     * the fields on their own, needs the trail id in the body as [updateActivityFile] does, and
+     * leaves everything it is not given alone. Blocking; answers whether the write went through.
+     */
+    fun updateTrailFields(trailId: String, fields: Map<String, String>): Boolean {
+        var updated = false
+        try {
+            InternetUtils.sendMultipartForm(
+                uri = "$baseUrl/api/v1/trail/form/$trailId".toUri(),
+                formFields = mapOf("id" to trailId) + fields,
+                requestHeaders = buildHeaders()
+            ) { success, statusCode, responseText, reason ->
+                updated = success && statusCode != null && statusCode in 200..299
+                if (updated) {
+                    LOG.info("Updated fields of Wanderer trail {}", trailId)
+                } else {
+                    LOG.error("Updating fields of trail {} failed (status {}): {}", trailId, statusCode,
+                        responseText ?: reason)
+                }
+            }
+        } catch (e: Exception) {
+            LOG.error("Error updating fields of trail {}", trailId, e)
+        }
+        return updated
+    }
+
+    /**
      * Whether the trail [trailId] still exists: true or false, or null when the request failed.
      * Blocking. Wanderer answers 404 both for a deleted trail and for one this account cannot
      * see, which for a trail it uploaded itself means the same thing.

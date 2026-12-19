@@ -225,7 +225,7 @@ object WorkoutUploader {
             if (photoLanded) WorkoutUploadStore.photoHashOf(summary.headerPhoto) else null,
             result.photoMediaId,
             if (inStep) sourceHash else null,
-            WorkoutUploadStore.fileHashOf(payload),
+            WorkoutUploadStore.trackHashOf(summary),
             summaryHasTrack(summary)
         )
         return SyncOutcome.Uploaded
@@ -314,7 +314,10 @@ object WorkoutUploader {
         }
         var photoHash = row.photoHash
         var photoMediaId = row.remotePhotoMediaId
-        var payloadHash = row.payloadHash
+        val newPayloadHash = WorkoutUploadStore.trackHashOf(summary)
+        // A row with no track fingerprint is taken to hold the track as it is: there is nothing
+        // to tell an unchanged track from a changed one by.
+        var payloadHash = row.payloadHash ?: newPayloadHash
         var hadTrack = row.hadTrack
         var refusal: String? = null
         // Set when something the service could have taken did not get through, so the fingerprint
@@ -325,14 +328,13 @@ object WorkoutUploader {
         // gives back a new activity id, and the photo and metadata belong on the replacement.
         var recreated = false
         var recreatedWithMetadata = true
-        // A service with no way to change a track is not asked to build a payload it cannot use.
-        val payload = if (target.capabilities.activity.canChange()) {
+        // A payload is built only for a track that changed, and only for a service that can take it.
+        val payload = if (target.capabilities.activity.canChange() && newPayloadHash != payloadHash) {
             buildPayload(context, gbDevice, provider, target, summary, summaryData)
         } else {
             null
         }
-        val newPayloadHash = payload?.let { WorkoutUploadStore.fileHashOf(it) }
-        if (payload != null && newPayloadHash != row.payloadHash) {
+        if (payload != null) {
             when (val update = target.updateTrack(context, remoteId, payload, summary, row)) {
                 is TrackUpdateResult.Updated -> {
                     payloadHash = newPayloadHash
