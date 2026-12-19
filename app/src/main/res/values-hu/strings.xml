@@ -2209,7 +2209,7 @@
     </plurals>
     <string name="pref_title_calendar_lookahead">Hátralévő napok száma</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Az elkövetkezendő %1s nap naptárbejegyzéseinek szinkronizálása</item>
+        <item quantity="other">Az elkövetkezendő %1$d nap naptárbejegyzéseinek szinkronizálása</item>
     </plurals>
     <string name="minutes_15">15 perc</string>
     <string name="minutes_240">240 perc</string>
