@@ -2765,7 +2765,7 @@
     <string name="minutes_240">240 menit</string>
     <string name="pref_title_calendar_lookahead">Jumlah hari berikut</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Sinkronkan sampai dengan %1s hari dari acara kalender</item>
+        <item quantity="other">Sinkronkan sampai dengan %1$d hari dari acara kalender</item>
     </plurals>
     <string name="minutes_255">255 menit</string>
     <string name="pref_time_sync">Sinkronisasi waktu otomatis</string>
