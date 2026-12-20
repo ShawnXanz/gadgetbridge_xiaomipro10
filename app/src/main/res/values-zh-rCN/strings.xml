@@ -128,9 +128,9 @@
     <string name="pref_title_location_latitude">纬度</string>
     <string name="pref_title_location_longitude">经度</string>
     <string name="pref_title_location_keep_uptodate">保持位置更新</string>
-    <string name="pref_summary_location_keep_uptodate">尝试在运行时获取当前位置, 使用存储的位置作为后备</string>
+    <string name="pref_summary_location_keep_uptodate">尝试在运行时获取当前位置；使用存储的位置作为后备。</string>
     <string name="toast_enable_networklocationprovider">请启用网络位置</string>
-    <string name="toast_aqurired_networklocation">位置已确定</string>
+    <string name="toast_aqurired_networklocation">位置已获取</string>
     <string name="pref_title_pebble_forceprotocol">强制通知协议</string>
     <string name="pref_summary_pebble_forceprotocol">此选项强制使用最新的通知协议, 具体取决于固件版本。请确保知道您自己知道您在做什么！</string>
     <string name="pref_title_pebble_forceuntested">启用未经测试的功能</string>
@@ -244,7 +244,7 @@
     <string name="alarm_fri_short">周五</string>
     <string name="alarm_sat_short">周六</string>
     <string name="alarm_smart_wakeup">智能唤醒</string>
-    <string name="user_feedback_miband_set_alarms_failed">设置闹钟时出现错误, 请重试。</string>
+    <string name="user_feedback_miband_set_alarms_failed">设置闹钟时出现错误。请重试。</string>
     <string name="user_feedback_miband_set_alarms_ok">闹钟已发送到设备。</string>
     <string name="chart_no_data_synchronize">没有数据。立即同步？</string>
     <string name="user_feedback_miband_activity_data_transfer">即将从 %2$s 开始传输 %1$s 数据</string>
@@ -256,7 +256,7 @@
     <string name="pbw_install_handler_unable_to_install">无法安装指定的文件: %1$s</string>
     <string name="pbw_install_handler_hw_revision_mismatch">无法安装指定的固件: 它与您的 Pebble 硬件版本不符。</string>
     <string name="installer_activity_wait_while_determining_status">正在确定安装状态, 请稍候…</string>
-    <string name="notif_battery_low_title">穿戴设备电量不足！</string>
+    <string name="notif_battery_low_title">设备电量不足！</string>
     <string name="notif_battery_low_percent">%1$s 剩余电量：%2$s%%</string>
     <string name="notif_battery_low_bigtext_last_charge_time">上次充电：%s 
 \n</string>
@@ -316,7 +316,7 @@
     <string name="mi2_prefs_button_actions">按钮操作</string>
     <string name="mi2_prefs_button_actions_summary">指定按钮按下时的操作</string>
     <string name="mi2_prefs_button_press_count">按钮按下计数</string>
-    <string name="mi2_prefs_button_press_count_summary">触发事件的按钮按下按数 1.后续相同数量的按下创建事件 2.以此类推。</string>
+    <string name="mi2_prefs_button_press_count_summary">触发事件 1 需要的按按钮次数。将按下动作重复这些次数来触发事件 2，以此类推。</string>
     <string name="mi2_prefs_button_action">启用按钮操作</string>
     <string name="mi2_prefs_button_action_summary">对按下指定次数的按钮启用相应的操作</string>
     <string name="mi2_prefs_button_action_vibrate">启用手环震动</string>
@@ -411,7 +411,7 @@
     <string name="discovery_enable_bluetooth">启用蓝牙以发现设备。</string>
     <string name="discovery_successfully_bonded">已成功与 %1$s 绑定。</string>
     <string name="discovery_pair_title">与 %1$s 配对？</string>
-    <string name="discovery_pair_question">选择设备以进行配对。如果失败，请重试未能配对的设备。</string>
+    <string name="discovery_pair_question">选择“配对”和设备进行配对。如配对失败，在不配对情况下再试。</string>
     <string name="discovery_yes_pair">配对</string>
     <string name="discovery_dont_pair">不配对</string>
     <string name="_pebble_watch_open_on_phone">在 Android 设备上打开</string>
@@ -464,17 +464,17 @@
 \n风险自担！</string>
     <string name="pref_title_notifications_timeout">通知间隔最短时间</string>
     <string name="pref_title_rtl">从右到左</string>
-    <string name="pref_summary_rtl">如果您的设备无法显示从右到左的语言，请选中此选项</string>
+    <string name="pref_summary_rtl">如果您的设备无法显示从右到左的语言，请启用此选项</string>
     <string name="pref_rtl_max_line_length">从右到左最长字数</string>
-    <string name="pref_rtl_max_line_length_summary">延长或缩短行从右到左文本分割</string>
+    <string name="pref_rtl_max_line_length_summary">调整每行显示的从右到左文本的字符数</string>
     <string name="pref_title_canned_reply_suffix">常见后缀</string>
     <string name="pref_title_pebble_mtu_limit">Pebble 2/LE GATT MTU 限制</string>
     <string name="pref_title_pebble_gatt_clientonly">仅限 GATT 客户端</string>
-    <string name="pref_summary_pebble_gatt_clientonly">这是仅为 Pebble 2 的选项，且为试验性质，如果您遇到连接性问题，请尝试</string>
+    <string name="pref_summary_pebble_gatt_clientonly">此功能为实验性且只针对 Pebble 2。如果有连接性问题可以尝试。</string>
     <string name="pref_title_pebble_always_ack_pebblekit">提前 ACK PebbleKit</string>
     <string name="prefs_screen_orientation">屏幕朝向</string>
     <string name="pref_auto_fetch">自动获取活动数据</string>
-    <string name="pref_auto_fetch_summary">屏幕解锁时会自动获取。仅在设置了锁定机制才会有效！</string>
+    <string name="pref_auto_fetch_summary">解锁屏幕时获取活动数据。需要屏幕锁。</string>
     <string name="pref_auto_fetch_limit_fetches">刷新最小间隔</string>
     <plurals name="pref_auto_fetch_limit_fetches_summary">
         <item quantity="other">每隔 %1$d 分钟刷新</item>
@@ -557,7 +557,7 @@
     <string name="pref_summary_contextual_arabic">启用此项以支持阿拉伯语语境</string>
     <string name="preferences_rtl_settings">从右到左支持</string>
     <string name="share_log">分享日志</string>
-    <string name="share_log_warning">请记住，Gadgetbridge 的日志文件包含许多个人信息，包括但不限于健康信息、独有身份（包括设备的 MAC 地址），音乐首选项等等。请在将日志发送到公共列表前仔细修改和删除这些信息。</string>
+    <string name="share_log_warning">请记住，Gadgetbridge 日志文件包含个人信息，包括健康信息、唯一标识符（比如设备的 MAC 地址），音乐首选项等等。请在将日志附加到公开的 issue 报告前编辑文件来删除此类信息。</string>
     <string name="warning">警告！</string>
     <string name="no_data">没有数据</string>
     <string name="preferences_led_color">LED 颜色</string>
@@ -583,7 +583,7 @@
     <string name="zetime_analog_mode_hands">仅指针</string>
     <string name="zetime_analog_mode_handsandsteps">指针和走动</string>
     <string name="zetime_activity_tracking">激活跟踪</string>
-    <string name="zetime_activity_tracking_summary">打开运动跟踪，将计算您的步数等。</string>
+    <string name="zetime_activity_tracking_summary">打开运动跟踪计算步数和其他活动。</string>
     <string name="zetime_handmove_display">指针走动</string>
     <string name="zetime_handmove_display_summary">转动手腕可亮屏或熄屏。</string>
     <string name="zetime_calories_type">热量类型</string>
@@ -624,7 +624,7 @@
     <string name="pref_title_support_voip_calls">启用 VoIP 应用呼叫</string>
     <string name="title_activity_device_specific_settings">设备特殊设置</string>
     <string name="pref_title_authkey">认证密钥</string>
-    <string name="pref_summary_authkey">将您想要连接的所有 Android 设备上的认证密钥更改为通用的密钥。默认所有设备的密钥是 0123456789@ABCDE</string>
+    <string name="pref_summary_authkey">在每台你想发起连接的安卓设备上设置相同的 common auth key。所有设备之前的默认 key 是 0123456789@ABCDE</string>
     <string name="fw_upgrade_notice_amazfitcor2">您即将在跃我手环2(Amazfit Cor 2)上安装 %s 版本的固件。 \n \n请确保先安装 .fw 文件，再安装 .res 文件。您的手环将会在安装了 .fw 文件后重启。 \n \n备注：如果您安装的 .res 文件和之前相同，则无需安装 .res 文件。 \n \n风险自担！ \n \n此功能完全未经测试，如果您的设备名为 Amazfit Band 2，可能需要刷入 BEATS_W 固件</string>
     <string name="dutch">荷兰语</string>
     <string name="turkish">土耳其语</string>
@@ -676,7 +676,7 @@
     <plurals name="widget_alarm_target_hours">
         <item quantity="other">%1$d:%2$02d 小时</item>
     </plurals>
-    <string name="activity_error_no_app_for_gpx">若需要查看活动轨迹，请安装一个能查看 GPX 文件的应用。</string>
+    <string name="activity_error_no_app_for_gpx">若需要查看活动轨迹，请安装能处理 GPX 文件的应用。</string>
     <string name="preferences_makibes_hr3_settings">Makibes HR3 设置</string>
     <string name="prefs_find_phone">查找手机</string>
     <string name="prefs_enable_find_phone">启用查找手机</string>
@@ -712,7 +712,7 @@
     <string name="mi2_prefs_button_press_broadcast_default_value" translatable="false">nodomain.freeyourgadget.gadgetbridge.ButtonPressed</string>
     <string name="watch_not_connected">手表未连接</string>
     <string name="qhybrid_time_shift">时移</string>
-    <string name="qhybrid_second_timezone_offset_relative_to_utc">相对于协调世界时的第二个时区偏移</string>
+    <string name="qhybrid_second_timezone_offset_relative_to_utc">相对 UTC 的第二个时区偏移</string>
     <string name="qhybrid_use_activity_hand_as_notification_counter">使用活动手作为通知计数</string>
     <string name="qhybrid_buttons_overwrite_success">按钮覆盖</string>
     <string name="qhybrid_buttons_overwrite_error">覆盖按钮时出错</string>
@@ -741,11 +741,11 @@
     <string name="hr_widget_nothing">无</string>
     <string name="find_lost_device_you_found_it">找到它了！</string>
     <string name="pref_title_force_white_color_scheme">当处于白色方案时始终使用黑色</string>
-    <string name="pref_summary_force_white_color_scheme">如果您双手颜色较深，将会有帮助</string>
+    <string name="pref_summary_force_white_color_scheme">如果表针颜色较深，将会有帮助</string>
     <string name="find_my_phone_notification">查找我的手机</string>
     <string name="notification_channel_high_priority_name">高优先级</string>
     <string name="pref_title_custom_deviceicon">显示设备特定的通知图标</string>
-    <string name="pref_summary_custom_deviceicon">显示设备指定的 Android 通知图标以替代已连接时的 Gadgetbridge 图标</string>
+    <string name="pref_summary_custom_deviceicon">连接时显示设备指定的 Android 通知图标替代 Gadgetbridge 图标</string>
     <string name="hr_appname_wellness">健康</string>
     <string name="hr_appname_workout">健身</string>
     <string name="hr_appname_stopwatch">秒表</string>
@@ -768,7 +768,7 @@
     <string name="prefs_notifications_and_calls_reject">按钮忽略或拒接来电</string>
     <string name="pref_header_notifications_and_calls_callhandling">来电处理</string>
     <string name="pref_title_notifications_and_calls_repeat_on_misscall">X 分钟重复一次</string>
-    <string name="pref_summary_notifications_and_calls_enable_misscall">每分钟重复</string>
+    <string name="pref_summary_notifications_and_calls_enable_misscall">每分钟重复一次</string>
     <string name="pref_notifications_and_calls_enable_misscall">通知未接来电</string>
     <string name="prefs_notifications_and_calls_continious_ring">响铃时通知</string>
     <string name="pref_title_notifications_and_calls_repeat_on_call">重复来电通知</string>
@@ -810,7 +810,7 @@
     <string name="about_additional_device_support">额外设备支持</string>
     <string name="about_contributors">贡献者</string>
     <string name="about_core_team_title">核心成员 （以第一次提交代码排序）</string>
-    <string name="about_description_generic">替代厂商闭源穿戴设备 Android 应用程序的脱机、自由、无版权的方案。</string>
+    <string name="about_description_generic">厂商闭源穿戴设备 Android 应用程序的脱机、自由、无版权的替代。</string>
     <string name="about_activity_title_generic">关于 Gadgetbridge</string>
     <string name="about_title">关于</string>
     <string name="pref_title_weather_summary">由 LineageOS 天气服务提供，其它 Android 版本需要使用类似 Breezy Weather 等应用。更多信息请查阅 Gadgetbridge 的网站。</string>
@@ -832,7 +832,7 @@
     <string name="error_location_enabled_mandatory">必须打开定位才能扫描设备</string>
     <string name="error_retrieving_devices_database">从数据库中获取设备出错</string>
     <string name="error_setting_alias">错误设置别名：</string>
-    <string name="error_exporting_device_preferences">导出设备特定首选项时遇到错误</string>
+    <string name="error_exporting_device_preferences">导出设备特定首选项出错</string>
     <string name="pref_check_permission_status_summary">检查并要求尚未获得的权限即使并非立刻需要。若您的设备的确不支持此类功能，也可禁用。不进行授权可能会导致问题！</string>
     <string name="pref_check_permission_status">检查权限状态</string>
     <string name="device_is_currently_bonded">已经绑定过了</string>
@@ -961,8 +961,8 @@
     <string name="sonyswr12_settings_stamina">省电模式已开启</string>
     <string name="sonyswr12_settings_alarm_interval">智能警报间隔（以分钟为单位）</string>
     <string name="sonyswr12_settings_low_vibration_summary">降低频带上的振动强度</string>
-    <string name="sonyswr12_settings_stamina_summary">省电模式会关闭定期自动测量心率，从而增加工作时间</string>
-    <string name="sonyswr12_settings_alarm_interval_summary">智能警报间隔是安装警报之前的间隔。 在此间隔内，设备尝试检测最轻的睡眠阶段以唤醒用户</string>
+    <string name="sonyswr12_settings_stamina_summary">省电模式会关闭定期自动心率测量，从而延长电池寿命。</string>
+    <string name="sonyswr12_settings_alarm_interval_summary">智能闹铃间隔是设好的闹铃时间响起前的一段时间。 在此时间段内，设备尝试检测最轻的睡眠阶段以唤醒用户。</string>
     <string name="activity_error_no_app_for_png">若需要分享此截图，请安装一个图片查看软件。</string>
     <string name="pref_title_lower_button_function_double">底部按钮双击</string>
     <string name="pref_title_middle_button_function_double">中间按钮双击</string>
@@ -1179,7 +1179,7 @@
     <string name="prefs_autoheartrate_interval">测量频率</string>
     <string name="prefs_autoheartrate_sleep">在睡眠中进行测量</string>
     <string name="prefs_autoheartrate_measurement">自动测量心率</string>
-    <string name="prefs_autoheartrate_summary">在白天和睡眠时定期测量心率</string>
+    <string name="prefs_autoheartrate_summary">白天和睡眠时定期测量心率</string>
     <string name="prefs_autoheartrate">自动心率</string>
     <string name="enable_notifications_summary">为来电、消息和其他启用通知</string>
     <string name="enable_vibrations_summary">为来电、信息、通知以及其他进行震动</string>
@@ -1226,9 +1226,9 @@
     <string name="battery_case">充电盒</string>
     <string name="pref_title_equalizer_normal">普通</string>
     <string name="prefs_active_noise_cancelling">主动降噪</string>
-    <string name="prefs_active_noise_cancelling_summary">阻止周围的环境噪音</string>
+    <string name="prefs_active_noise_cancelling_summary">拦截周围的环境噪音</string>
     <string name="prefs_pressure_relief">带环境音的释压</string>
-    <string name="pressure_relief_summary">当不使用主动降噪时，防止耳朵感到压力。</string>
+    <string name="pressure_relief_summary">不使用主动降噪时，防止耳朵感到压力。</string>
     <string name="pref_header_sony_ambient_sound_control">环境音控制</string>
     <string name="sony_ambient_sound_off">关</string>
     <string name="sony_ambient_sound_noise_cancelling">降噪</string>
@@ -1300,7 +1300,7 @@
     <string name="watchface_dialog_widget_timeout_hide_text">隐藏文字超时</string>
     <string name="watchface_dialog_widget_timeout_show_circle">显示圆圈超时</string>
     <string name="qhybrid_title_on_device_confirmation">启用设备侧的配对确认</string>
-    <string name="qhybrid_summary_on_device_confirmation">设备侧配对确认可能会有些恼人。禁用它可能会失去部分功能。</string>
+    <string name="qhybrid_summary_on_device_confirmation">设备侧配对确认可能会有些恼人。禁用可能导致失去一些功能。</string>
     <string name="title_activity_set_reminders">配置提醒</string>
     <string name="reminder_date">日期</string>
     <string name="reminder_time">时间</string>
@@ -1343,7 +1343,7 @@
     <string name="activity_prefs_discovery_pairing">发现和配对选项</string>
     <string name="add_test_device">添加测试设备</string>
     <string name="discover_unsupported_devices">发现未支持的设备</string>
-    <string name="discover_unsupported_devices_description">启用该选项将会显示扫描时所有已发现的蓝牙设备。短按将会复制设备名称和MAC地址到剪切板。长按将会显示“添加测试设备”对话框。可能导致潜在的应用程序冻结问题。</string>
+    <string name="discover_unsupported_devices_description">启用该选项将会显示扫描时所有已发现的蓝牙设备。短按将会复制设备名称和MAC地址到剪切板。长按将会打开“添加测试设备”对话框。启用此选项可能导致应用卡住不动。</string>
     <string name="sony_button_mode_off">关</string>
     <string name="sony_pause_when_taken_off">当摘下耳机时暂停</string>
     <string name="sony_button_mode_left">按钮模式（左）</string>
@@ -1397,13 +1397,13 @@
     <string name="pref_header_sony_device_info">设备信息</string>
     <string name="start">开始</string>
     <string name="sony_anc_optimize_confirmation_title">降噪优化</string>
-    <string name="sony_anc_optimize_confirmation_description">请正常使用耳机，如果感觉到耳道气压变化，请再次运行优化。</string>
+    <string name="sony_anc_optimize_confirmation_description">请正常使用耳机，如果你戴耳机方式发生变化或气压发生变化，请再次运行优化。</string>
     <string name="sony_anc_optimizer_status_wearing_condition">正在测量佩戴环境…</string>
     <string name="sony_anc_optimizer_status_atmospheric_pressure">正在测量大气压力…</string>
     <string name="sony_anc_optimizer_status_analyzing">分析中…</string>
     <string name="pref_anc_optimizer_state_pressure">大气压力</string>
     <string name="pref_header_sony_anc_optimizer">降噪优化</string>
-    <string name="sony_anc_optimize_description">点击开始降噪优化。</string>
+    <string name="sony_anc_optimize_description">单击开始降噪优化。</string>
     <string name="unknown">未知</string>
     <string name="sony_anc_optimize_title">优化</string>
     <string name="sony_anc_optimizer_status_not_running">没有运行</string>
@@ -1416,8 +1416,8 @@
     <string name="pref_device_action_fitness_app_control_stop">Fitness 应用追踪结束</string>
     <string name="pref_title_notifications_generic_settings">Android 通知设置</string>
     <string name="activity_db_management_autoexport_scheduled_yes">为 %1$s 自动导出（原始的）已经启用计划</string>
-    <string name="activity_db_management_autoexport_scheduled_no">尚未计划自动导出。</string>
-    <string name="activity_db_management_autoexport_location">位置无法理解。 可能是较新的 Android 权限系统的问题。 最有可能的是，自动导出现在不起作用。</string>
+    <string name="activity_db_management_autoexport_scheduled_no">尚未安排自动导出的时间。</string>
+    <string name="activity_db_management_autoexport_location">无法确定导出位置。这可能是因为 Android 系统的权限系统，自动导出可能不工作。</string>
     <string name="watchface_dialog_pre_setting_position">预设位置为 %s</string>
     <string name="watchface_setting_light_up_on_notification">有新通知时亮起</string>
     <string name="menuitem_email">电子邮件</string>
@@ -1430,12 +1430,12 @@
     <string name="title_activity_controlcenter_main_nopebble">Gadgetbridge 每夜编译版本，无 Pebble</string>
     <string name="gadgetbridge_running_main_nopebble">无 Pebble 的每夜编译版 GB 正在运行</string>
     <string name="about_activity_title_main_nopebble">关于 Gadgetbridge 每夜编译版本，无 Pebble</string>
-    <string name="about_description_main_nopebble">替代厂商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。 该程序为 Gadgetbridge 的每夜编译版本。此版本重命名了 Pebble 提供程序以防止冲突，因此某些与 Pebble 相关的集成将不起作用，但它可以与现有的 Gadgetbridge 安装一起安装。</string>
+    <string name="about_description_main_nopebble">厂商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的替代。 该程序为 Gadgetbridge 的每夜编译版本。此版本重命名了 Pebble 提供程序以防止冲突，因此某些与 Pebble 相关的集成将不起作用，但它可以与现有的 Gadgetbridge 安装一起安装。</string>
     <string name="application_name_main_nopebble">Gadgetbridge （每夜编译版本，无 Pebble 提供程序）</string>
     <string name="application_name_banglejs_main">Bangle.js Gadgetbridge</string>
     <string name="about_activity_title_banglejs_main">关于 Bangle.js Gadgetbridge</string>
     <string name="title_activity_controlcenter_banglejs_main">Bangle.js Gadgetbridge</string>
-    <string name="about_description_main_nightly">替代厂商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的方案。 该程序为 Gadgetbridge 的每夜编译版本。 如果您已经安装了 Gadgetbridge 或 Pebble 应用程序，则无法安装它，因为 Pebble 提供程序存在冲突。</string>
+    <string name="about_description_main_nightly">厂商闭源穿戴设备 Android 应用程序的脱机、无版权、自由的替代。 该程序为 Gadgetbridge 的每夜编译版本。 如果您已经安装了 Gadgetbridge 或 Pebble 应用程序，则无法安装它，因为 Pebble 提供程序存在冲突。</string>
     <string name="prefs_activate_display_on_lift_sensitivity">敏感度</string>
     <string name="normal">正常</string>
     <string name="sensitive">敏感</string>
@@ -1473,7 +1473,7 @@
     <string name="prefs_seamless_connection_switch_summary">在配对设备之间自动切换耳机</string>
     <string name="prefs_ambient_volume_left">左侧环境音量</string>
     <string name="prefs_ambient_sound_during_call_title">通话期间的环境音</string>
-    <string name="prefs_active_noise_cancelling_level">主动消噪级别</string>
+    <string name="prefs_active_noise_cancelling_level">主动降噪级别</string>
     <string name="prefs_active_noise_cancelling_level_high">高</string>
     <string name="prefs_active_noise_cancelling_level_low">低</string>
     <string name="prefs_switch_control_left">左侧开关控制</string>
@@ -1492,7 +1492,7 @@
     <string name="pref_switch_controls_ambient_off">环境音 ↔ 关闭</string>
     <string name="prefs_voice_detect_summary">启用环境音，并在检测到语音后自动降低播放音量</string>
     <string name="prefs_double_tap_edge">双击边缘</string>
-    <string name="prefs_double_tap_edge_summary">即使没有触摸板上按下也进行双击检测</string>
+    <string name="prefs_double_tap_edge_summary">即使没有直接碰触摸板时也检测连续轻触两次的动作。</string>
     <string name="pref_balance">平衡</string>
     <string name="pref_switch_controls_anc_ambient">降噪 ↔ 环境</string>
     <string name="pref_switch_controls_anc_off">降噪 ↔ 关闭</string>
@@ -1533,7 +1533,7 @@
     <string name="pref_workout_send_gps_summary">锻炼时将当前的GPS位置发送到手环上</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
     <plurals name="notification_gps_text">
-        <item quantity="other">将 GPS 位置发送到 %1$d 设备</item>
+        <item quantity="other">正将 GPS 位置发送到 %1$d 设备</item>
     </plurals>
     <string name="pref_device_action_phone_gps_location_listener_stop">GPS 位置监听器停止</string>
     <string name="portuguese_br">葡萄牙语(巴西)</string>
@@ -1545,7 +1545,7 @@
         <item quantity="other">%1$d 设备已连接</item>
     </plurals>
     <string name="pref_title_banglejs_webview_url">应用加载程序网址</string>
-    <string name="pref_summary_banglejs_webview_url">如果您想要一个自定义的应用程序加载器，请将您的 https://…/android.html 网址放在这里。留空的话则为： https://banglejs.com/apps</string>
+    <string name="pref_summary_banglejs_webview_url">如果您想要一个自定义的应用程序加载器，请在此输入其 URL。留空的话则为： https://banglejs.com/apps</string>
     <string name="permission_location">%1$s 需要在后台访问您的位置，以使其即使在屏幕关闭时也能与您的手表保持连接。 \n \n请在之后的屏幕中选择 %2$s ，然后点击返回回到 %1$s 。</string>
     <string name="lithuanian">立陶宛语</string>
     <string name="persian">波斯语</string>
@@ -1556,7 +1556,7 @@
     <string name="ukranian">乌克兰语</string>
     <string name="bengali">孟加拉语</string>
     <string name="icelandic">冰岛语</string>
-    <string name="pref_explanation_authkey">有些设备在第一次初始化时需要一个特殊的配对密钥。点击此处在网站上获取更多细节。</string>
+    <string name="pref_explanation_authkey">一些设备在首次初始化时需要特殊的配对密钥。轻按此处在网站上获取更多信息。</string>
     <string name="pref_explanation_authkey_new_protocol">如果您在手环上看到“更新应用至最新版本”的提示，请确保选中上方的“新认证协议”。点击这里在网站上获得更多信息。</string>
     <string name="prefs_password">密码</string>
     <string name="prefs_password_summary">从手腕上取下时，用密码锁定手环</string>
@@ -1611,10 +1611,10 @@
     <string name="steps_streaks_since_date">自 %s 起</string>
     <string name="step_streak_average_steps_hint">连续每天的平均步数</string>
     <string name="steps_streaks_total_steps_hint_totals">记录的总步数</string>
-    <string name="steps_streaks_total_days_hint_totals">已实现目标的天数与具有步数的所有天数的百分比</string>
+    <string name="steps_streaks_total_days_hint_totals">达到步数目标天数占记录步数的天数的百分比</string>
     <string name="steps_streaks_total_steps_average_hint">每天平均总步数 %d</string>
     <string name="steps_streaks">步数条纹</string>
-    <string name="steps_streaks_hint">连续几天不间断地达到步数目标</string>
+    <string name="steps_streaks_hint">连续几天达到步数目标</string>
     <string name="step_streak_ongoing">进行中</string>
     <string name="step_streak_longest">最长</string>
     <string name="steps_streaks_streak_days">连续
@@ -1632,7 +1632,7 @@
     <string name="watchface_setting_button_toggle_backlight">开启背光灯</string>
     <string name="watchface_setting_title_custom_events">自定义事件</string>
     <string name="controlcenter_get_heartrate_measurement">获取心率测量值</string>
-    <string name="pref_write_logfiles_not_available">文件日志初始化失败，写日志文件目前不可用。请尝试重新启动应用程序，然诺再次初始化日志文件。</string>
+    <string name="pref_write_logfiles_not_available">文件日志记录初始化失败，因此写日志文件目前不可用。重新启动应用尝试再次初始化日志文件。</string>
     <string name="devicetype_binary_sensor">二进制传感器</string>
     <string name="application_name_banglejs_nightly">Bangle.js Gadgetbridge (每夜编译版)</string>
     <string name="title_activity_controlcenter_banglejs_nightly">Bangle.js Gadgetbridge (每夜编译版)</string>
@@ -1802,7 +1802,7 @@
     <string name="pref_workout_detection_title">锻炼检测</string>
     <string name="pref_workout_detection_summary">自动检测锻炼情况</string>
     <string name="pref_workout_detection_categories_title">锻炼类别</string>
-    <string name="pref_workout_detection_categories_summary">自动检测锻炼类别</string>
+    <string name="pref_workout_detection_categories_summary">要自动检测的锻炼类别</string>
     <string name="pref_workout_detection_alert_title">提醒</string>
     <string name="pref_workout_detection_alert_summary">检测到锻炼时通知</string>
     <string name="pref_workout_detection_sensitivity">敏感度</string>
@@ -1916,7 +1916,7 @@
     <string name="pref_workout_detection_ask_first">先询问我</string>
     <string name="pref_workout_detection_ask_first_summary">检测到该锻炼时，需要在手表上进行确认</string>
     <string name="pref_workout_detection_time">检测前几分钟的活动</string>
-    <string name="pref_workout_detection_time_summary">锻炼必须持续多少分钟才能检测到它</string>
+    <string name="pref_workout_detection_time_summary">锻炼必须持续多少分钟才进行检测</string>
     <string name="activity_type_rowing">赛艇</string>
     <string name="georgian">乔治亚</string>
     <string name="pref_title_lock_unlock">锁定</string>
@@ -2007,9 +2007,9 @@
     <string name="fossil_hr_confirmation_timeout">确认超时，正在继续</string>
     <string name="debug_companion_pair_current">将当前设备配对为配套设备</string>
     <string name="debug_companion_show_associated">显示关联的配套设备</string>
-    <string name="gpx_route_upload_complete">GPX路径上传完成</string>
-    <string name="gpx_route_upload_in_progress">正在上传GPX路径</string>
-    <string name="gpx_route_upload_failed">GPX 路径上传失败</string>
+    <string name="gpx_route_upload_complete">GPX 路线上传完成</string>
+    <string name="gpx_route_upload_in_progress">正在上传 GPX 路线</string>
+    <string name="gpx_route_upload_failed">GPX 路线上传失败</string>
     <string name="kind_gpx_route">GPX路径</string>
     <string name="activity_error_share_failed">共享文件失败。</string>
     <string name="activity_detail_share_raw_summary">分享原始摘要</string>
@@ -2050,7 +2050,7 @@
     <string name="stress_moderate">适度</string>
     <string name="stress_relaxed">放松</string>
     <string name="watchface_widget_type_uv_index">紫外线指数</string>
-    <string name="pref_summary_banglejs_phone_gps_update_interval">GPS 位置更新频率的间隔（以毫秒为单位）</string>
+    <string name="pref_summary_banglejs_phone_gps_update_interval">GPS 位置更新频率（以毫秒为单位）</string>
     <string name="pref_title_banglejs_phone_gps_update_interval">GPS 数据更新间隔</string>
     <string name="title">标题</string>
     <string name="status_icon">状态图标</string>
@@ -2169,7 +2169,7 @@
     <string name="french_fr">法语 （法国）</string>
     <string name="updatefirmwareoperation_updateproblem_free_space">设备没有足够的可用空间</string>
     <string name="text_receiver_activity_title">发送文本到设备</string>
-    <string name="updatefirmwareoperation_failed_low_mtu">%1$d 的当前 MTU 太低，请在设备设置中启用高 MTU 并断开/重新连接设备。</string>
+    <string name="updatefirmwareoperation_failed_low_mtu">当前 MTU( %1$d)太低。请在设备设置中启用高 MTU，然后断开并重新连接设备。</string>
     <string name="prefs_wena3_receive_calls_title">来电设置</string>
     <string name="prefs_wena3_button_action_name_start_timer">启动活动计时器</string>
     <string name="prefs_wena3_menu_icon_hint">设置图标始终显示在末尾</string>
@@ -2529,7 +2529,7 @@
     <string name="auto_reconnect_ble_scan_title">通过低功耗蓝牙扫描重新连接</string>
     <string name="device_state_waiting_scan">正在等待设备扫描</string>
     <string name="auto_reconnect_ble_scan_summary">等待设备扫描而不是盲目连接尝试</string>
-    <string name="prompt_restart_gadgetbridge">请重新启动 Gadgetbridge 才能生效。</string>
+    <string name="prompt_restart_gadgetbridge">重新启动 Gadgetbridge 才能生效。</string>
     <string name="waiting_for_bluetooth">等待蓝牙中…</string>
     <string name="error_scan_failed">扫描失败： %d</string>
     <string name="scan_not_scanning">不扫描</string>
@@ -2565,8 +2565,8 @@
     <string name="devicesetting_scannable_rssi_summary">检测的最小 RSSI 阈值</string>
     <string name="devicesetting_scannable_debounce">可扫描的去抖动超时（秒）</string>
     <string name="devicesetting_scannable_minimum_unseen">最短未发现时间（秒）</string>
-    <string name="devicesetting_scannable_debounce_summary">扫描后，设备将保持扫描状态并在指定时间内被忽略</string>
-    <string name="devicesetting_scannable_minimum_unseen_summary">扫描后，设备必须在这段时间内不可见，然后才能再次注册</string>
+    <string name="devicesetting_scannable_debounce_summary">扫描后，设备在指定时间内仍将被标记为已扫描并忽略。</string>
+    <string name="devicesetting_scannable_minimum_unseen_summary">被扫描后，设备在这段时间内必须不被检测到，然后才能再次注册。</string>
     <string name="swolfAvg">平均 Swolf</string>
     <string name="swolfMax">最大 Swolf</string>
     <string name="swolfMin">最小 Swolf</string>
@@ -2578,7 +2578,7 @@
     <string name="impactMax">最大影响</string>
     <string name="swingAngleAvg">平均摆角</string>
     <string name="foreFootLandings">前脚落地</string>
-    <string name="midFootLandings">中足落地</string>
+    <string name="midFootLandings">足中段落地</string>
     <string name="backFootLandings">后脚落地</string>
     <string name="eversionAngleAvg">平均外翻角度</string>
     <string name="eversionAngleMax">最大外翻角度</string>
@@ -2621,7 +2621,7 @@
     <string name="pref_dashboard_widget_double_size_summary">允许小组件占据仪表板上的两列</string>
     <string name="pref_dashboard_all_devices_summary">将所有添加设备的活动数据合并到仪表板上的总计中</string>
     <string name="pref_dashboard_widget_today_hr_interval_title">心率区间</string>
-    <string name="pref_dashboard_widget_today_hr_interval_summary">每次成功测量心率后图表显示的佩戴分钟数</string>
+    <string name="pref_dashboard_widget_today_hr_interval_summary">每次成功测量心率后，图表将设备标记为“已佩戴”的分钟数。</string>
     <string name="pref_auto_reply_calls_summary">手机将自动接听来电</string>
     <string name="pref_auto_reply_calls_title">自动接听电话</string>
     <string name="pref_auto_reply_calls_delay_summary">自动接听电话之前的秒数</string>
@@ -2656,11 +2656,11 @@
     <string name="alarm_slot_reset">闹钟槽已设置为默认值</string>
     <string name="pref_sleepasandroid_feat_notifications">通知</string>
     <string name="sleepasandroid_settings">Sleep As Android</string>
-    <string name="pref_summary_huawei_account">配对过程中使用的华为帐号。 设置它以允许在不恢复出厂设置的情况下进行配对。</string>
+    <string name="pref_summary_huawei_account">配对过程中使用的华为账户允许在不恢复出厂设置的情况下进行配对。</string>
     <string name="pref_title_huawei_account">华为账号</string>
     <string name="serbian">塞尔维亚语</string>
     <string name="pref_sleepasandroid_enable_summary">启用 Sleep As Android 集成</string>
-    <string name="watchface_resolution_doesnt_match">表盘分辨率与设备屏幕不匹配。表盘为 %1$s 设备屏幕为 %2$s</string>
+    <string name="watchface_resolution_doesnt_match">表盘分辨率与设备屏幕不匹配。表盘为 %1$s 设备屏幕为 %2$s。</string>
     <string name="cyclingPowerMin">最小骑行功率</string>
     <string name="cyclingPowerAverage">平均骑行功率</string>
     <string name="cyclingPowerMax">最大骑行功率</string>
@@ -2697,7 +2697,7 @@
     <string name="copied_to_clipboard">已复制到剪贴板</string>
     <string name="pref_title_garmin_default_reply_suffix">使用预定义的回复后缀</string>
     <string name="pref_garmin_agps_help">下面的列表包含手表请求的 AGPS 更新的所有网址。 您可以从手机存储中选择一个文件，当手表请求更新时，该文件将发送到手表。\n\n只需配置其中一个文件。</string>
-    <string name="pref_summary_garmin_default_reply_suffix">添加到 Gadgetbridge 中设置的后缀之外</string>
+    <string name="pref_summary_garmin_default_reply_suffix">在 Gadgetbridge 中设好这个预定义的后缀后才添加它。</string>
     <string name="no_folder_selected">未选择文件夹</string>
     <string name="none">无</string>
     <string name="garmin_agps_url_i">AGPS %1$d 网址</string>
@@ -2715,9 +2715,9 @@
     <string name="unsupported">不支持</string>
     <string name="max_val">最 大值： %d</string>
     <string name="min_val">最小值： %d</string>
-    <string name="notif_battery_full_title">穿戴设备电量充足！</string>
+    <string name="notif_battery_full_title">设备电量已满！</string>
     <string name="notif_battery_full">%1$s 电池已满</string>
-    <string name="authentication_failed_check_key">身份验证失败，请检查身份验证密钥</string>
+    <string name="authentication_failed_check_key">身份验证失败，请检查 auth key。</string>
     <string name="notification_channel_full_battery_name">满电</string>
     <string name="battery_i">电量 %d</string>
     <string name="show_in_notification">在通知中显示</string>
@@ -2728,7 +2728,7 @@
     <string name="default_percentage">默认（%1$d%%）</string>
     <string name="battery_percentage_str">%1$s%%</string>
     <string name="pref_fetch_unknown_files_title">获取未知文件</string>
-    <string name="dashboard_calendar_month_goals_reached_title">% 每日达标步数</string>
+    <string name="dashboard_calendar_month_goals_reached_title">步数达标百分比</string>
     <string name="pref_fetch_unknown_files_summary">从手表中获取未知的活动文件。 它们不会被处理，但会保存在手机中。</string>
     <plurals name="amount_of_days">
         <item quantity="other">%d 天</item>
@@ -2750,7 +2750,7 @@
     <string name="pref_battery_polling_interval">电池轮询间隔</string>
     <string name="proprietary_app_warning">此功能需要安装专有应用程序</string>
     <string name="pref_battery_polling_configuration">电池轮询配置</string>
-    <string name="pref_battery_polling_summary">这是尽力而为，可能会因多种原因而延迟</string>
+    <string name="pref_battery_polling_summary">尽力而为，可能会因多种原因而延迟。</string>
     <string name="pref_battery_polling_enable">启用电池轮询</string>
     <string name="battery_polling_failed_start">无法启动电池轮询</string>
     <string name="activity_type_beach_soccer">沙滩足球</string>
@@ -2792,7 +2792,7 @@
     <string name="gps_glonass">GPS + 格洛纳斯</string>
     <string name="minutes_20">20 分钟</string>
     <string name="minutes_60">60 分钟</string>
-    <string name="soundcore_ldac_mode_summary">启用 LDAC 将缩短电池寿命并可能导致连接不稳定</string>
+    <string name="soundcore_ldac_mode_summary">启用 LDAC 将缩短电池寿命并可能导致连接不稳定。</string>
     <string name="soundcore_adaptive_direction_title">自适应方向</string>
     <string name="soundcore_equalizer_preset_signature">声阔签名</string>
     <string name="soundcore_equalizer_custom_summary">配置参数均衡器设置</string>
@@ -3021,7 +3021,7 @@
     <string name="activity_prefs_date_birth">生日</string>
     <string name="prefs_summary_gatt_client_notification_intents">通过低功耗蓝牙接收意图特性变化</string>
     <string name="prefs_title_gatt_client_allow_gatt_interactions">允许通过低功耗蓝牙意图 API 进行 GATT 交互</string>
-    <string name="prefs_summary_gatt_client_allow_gatt_interactions">允许发送低功耗蓝牙特性读/写和连接命令</string>
+    <string name="prefs_summary_gatt_client_allow_gatt_interactions">允许命令读写低功耗蓝牙特性并连接。</string>
     <string name="prefs_summary_gatt_client_device_state_updates">通过低功耗蓝牙接收意图连接状态变化</string>
     <string name="prefs_summary_gatt_client_api_package">限制低功耗蓝牙意图 API 通信至此包</string>
     <string name="pref_continuous_skin_temperature_measurement_title">连续皮肤温度测量</string>
@@ -3083,7 +3083,7 @@
     <string name="app_crash_share_stacktrace">分享错误</string>
     <string name="pref_dashboard_widget_today_yesterday_data_title">昨天的数据</string>
     <string name="pref_dashboard_widget_today_yesterday_data_summary">在当前时间和午夜之间显示昨日数据</string>
-    <string name="pref_dashboard_widget_today_time_indicator_summary">显示当前时间的指标，以直观地区分昨天和今天的数据</string>
+    <string name="pref_dashboard_widget_today_time_indicator_summary">显示当前时间的标示，以直观地区分昨天和今天的数据</string>
     <string name="pref_dashboard_widget_today_time_indicator_title">当前时间指示器</string>
     <string name="pref_title_calendar_lookahead">提前天数</string>
     <plurals name="pref_summary_calendar_lookahead">
@@ -3118,7 +3118,7 @@
     <string name="pref_dnd_follow_phone_summary">当手机上启用或禁用免打扰时，也会在设备上自动切换</string>
     <string name="breaths_per_min">呼吸/分钟</string>
     <string name="milliseconds_ms">毫秒</string>
-    <string name="inactivity_warnings_minimum_steps_summary">在阈值分钟内需要采取的最少步数</string>
+    <string name="inactivity_warnings_minimum_steps_summary">在阈值分钟内必须走的最低步数</string>
     <string name="prefs_hrv_monitoring_title">心率监控</string>
     <string name="prefs_hrv_monitoring_description">自动监测全天心率变异性</string>
     <string name="idasen_control_button_sit">坐</string>
@@ -3143,13 +3143,13 @@
     <string name="music_all_songs">所有歌曲</string>
     <string name="music_new_playlist">新播放列表</string>
     <string name="music_rename_playlist">重命名播放列表</string>
-    <string name="music_error">发生错误</string>
+    <string name="music_error">出错了</string>
     <string name="music_huawei_device_info">支持的格式：%1$s\n手表空间：%2$d MB</string>
     <string name="title_activity_musicmanager">音乐管理器</string>
     <string name="pref_music_management_summary">管理手表上的音乐</string>
     <string name="music_add_to_playlist">添加到播放列表</string>
     <string name="music_delete">删除歌曲</string>
-    <string name="activity_prefs_goal_active_calories_burnt">每日目标：消耗动态卡路里</string>
+    <string name="activity_prefs_goal_active_calories_burnt">每日目标：消耗的运动卡路里</string>
     <string name="first_start_welcome_title">欢迎</string>
     <string name="first_start_intro_welcome_to">欢迎来到</string>
     <string name="first_start_intro_tag_line">摆脱穿戴设备供应商的专有应用程序和云服务。</string>
@@ -3176,11 +3176,11 @@
     <string name="first_start_permissions_title">权限</string>
     <string name="active_calories_short">动态</string>
     <string name="active_calories_goal">动态卡路里目标</string>
-    <string name="total_calories_burnt">总计燃烧</string>
+    <string name="total_calories_burnt">总消耗</string>
     <string name="menuitem_calories_active_goal">卡路里目标（动态）</string>
     <string name="first_start_get_started_add_first_device_button">添加第一台设备</string>
     <string name="permission_manage_dnd_title">管理请勿打扰</string>
-    <string name="first_start_overview_desc">Gadgetbridge 有两个主要视图，每个视图都有自己的作用。</string>
+    <string name="first_start_overview_desc">Gadgetbridge 有两个主要视图，每个都有自己的目的。</string>
     <string name="first_start_overview_dashboard">仪表板可让您快速了解您今天的表现。日历视图显示您整个月的目标达成状态。</string>
     <string name="first_start_permissions_desc">Gadgetbridge 需要大量权限才能执行其所有功能。在下方查看所需的权限及其用途。</string>
     <string name="first_start_get_started_restore_button">恢复备份</string>
@@ -3200,7 +3200,7 @@
     <string name="permission_bluetooth_admin_summary">发现并配对蓝牙设备</string>
     <string name="permission_answer_phone_calls_title">接听电话</string>
     <string name="permission_post_notification_title">发布通知</string>
-    <string name="permission_post_notification_summary">发布持续通知以保持服务运行</string>
+    <string name="permission_post_notification_summary">发布保持服务运行的持久性通知</string>
     <string name="permission_internet_access_title">互联网访问</string>
     <string name="permission_internet_access_summary">与在线资源同步</string>
     <string name="permission_bluetooth_connect_summary">连接到已配对的蓝牙设备</string>
@@ -3338,7 +3338,7 @@
     <string name="pairing_even_realities_g1_working">正在与 %1s 进行配对…</string>
     <string name="pairing_even_realities_g1_find_both_fail">未能找到左右镜片。请再次扫描。</string>
     <string name="pairing_even_realities_g1_bottom_hint">您的安卓设备上会弹出多个配对对话框。如果没有，请在推送通知中查找并接受蓝牙配对请求。需要配对左、右两个镜片。</string>
-    <string name="pairing_even_realities_g1_select_next_lens">已为配对选择 %1$s 镜片。找到适合 %2$s 镜片的多个候选。请从下方列表中选择 %2$s 镜片。</string>
+    <string name="pairing_even_realities_g1_select_next_lens">已为配对选择了 %1$s 镜片。找到适合 %2$s 镜片的多个候选。请从下方列表中选择 %2$s 镜片。</string>
     <string name="pairing_even_realities_g1_invalid_device">Even G1 设备畸变：%1$s。</string>
     <string name="gree_pair_info">您将与 %1$s（%2$s）配对。请输入Wi-Fi和主机服务器信息以进行配对。请参阅网站以获取更多信息。</string>
     <string name="gree_pair_status_success">配对成功。\n\n绑定密钥：%s</string>
@@ -3402,8 +3402,8 @@
     <string name="spo2_perc_75">75%</string>
     <string name="pref_heart_rate_realtime_mode">实时自动心率测量模式</string>
     <string name="pref_heart_rate_high_alert">高心率警报</string>
-    <string name="pref_workout_send_gps_timeout_summary">当设备未发送锻炼数据时停止发送 GPS（毫秒）</string>
-    <string name="pref_heart_rate_realtime_mode_summary">如果启用，请使用实时模式，否则使用智能模式。此模式消耗更多的电能。</string>
+    <string name="pref_workout_send_gps_timeout_summary">设备连续多少毫秒没有报告活动的锻炼就停止发送 GPS</string>
+    <string name="pref_heart_rate_realtime_mode_summary">如启用，这使用实时模式，否则使用智能模式。实时模式更耗电。</string>
     <string name="pref_workout_send_gps_timeout_title">发送 GPS 超时</string>
     <string name="pref_spo_low_alert">低血氧警告</string>
     <string name="pref_heart_rate_low_alert">低心率警报</string>
@@ -3424,7 +3424,7 @@
     <string name="earfun_anc_mode_balanced">平衡降噪</string>
     <string name="earfun_tap_action_noise_control_all_modes">噪音控制（所有模式）</string>
     <string name="earfun_anc_mode_ai_ear_adaptive">AI耳朵自适应降噪</string>
-    <string name="earfun_anc_mode_wind_noise_cancelling">风噪抵消</string>
+    <string name="earfun_anc_mode_wind_noise_cancelling">风噪消减</string>
     <string name="earfun_tap_action_noise_control_wind_ambient">噪音控制（风噪，环境声）</string>
     <string name="earfun_tap_action_noise_control_normal_wind">噪音控制（普通，风噪）</string>
     <string name="dual_device_mode_summary">允许同时将耳机连接到两个设备</string>
@@ -3502,7 +3502,7 @@
     <string name="maps_not_found">未找到地图 - 请在设置中选择一个有效的地图文件夹</string>
     <string name="maps_settings">地图设置</string>
     <string name="maps_download_title">下载地图</string>
-    <string name="maps_download_summary">单击此处下载地图文件。它们应保存到下面首选项中选择的文件夹中。</string>
+    <string name="maps_download_summary">单击此处下载地图文件。它们会保存到下方首选项中选择的文件夹中。</string>
     <string name="maps_track_color_title">轨迹颜色</string>
     <string name="maps">地图</string>
     <string name="weather_condition_very_heavy_rain">大暴雨</string>
@@ -3540,7 +3540,7 @@
     <string name="weather_condition_heavy_shower_snow">重度阵雪</string>
     <string name="weather_condition_mist">薄雾</string>
     <string name="weather_condition_smoke">雾</string>
-    <string name="weather_condition_sandcase_dust_whirls">沙尘旋</string>
+    <string name="weather_condition_sandcase_dust_whirls">沙旋/尘旋</string>
     <string name="weather_condition_fog">雾</string>
     <string name="weather_condition_sand">沙尘</string>
     <string name="weather_condition_dust">尘</string>
@@ -3570,7 +3570,7 @@
     <string name="weather_condition_clear_sky">晴朗</string>
     <string name="weather_condition_calm">寒冷</string>
     <string name="weather_condition_fresh_breeze">清新微风</string>
-    <string name="weather_condition_high_windcase_near_gale">大风附近高气旋</string>
+    <string name="weather_condition_high_windcase_near_gale">大风，接近狂风</string>
     <string name="weather_condition_ragged_thunderstorm">雷雨</string>
     <string name="weather_condition_extreme_rain">极雨</string>
     <string name="weather_condition_light_breeze">微风</string>
@@ -3625,14 +3625,14 @@
     <string name="pref_huawei_activity_reminder_progress_summary">获取活动环进度提醒</string>
     <string name="pref_huawei_activity_reminder_goal_reached_title">目标达成</string>
     <string name="pref_huawei_activity_reminder_stand_title">站立</string>
-    <string name="pref_huawei_activity_reminder_stand_summary">如果您 1 小时未站立，则会收到提醒</string>
+    <string name="pref_huawei_activity_reminder_stand_summary">如果您 1 小时未站立会收到提醒</string>
     <string name="even_realities_right_lens">右镜片</string>
     <string name="silent_mode">静音模式</string>
     <string name="even_realities_frame_description">%1$s %2$s (%3$s: %4$s)</string>
     <string name="active_calories_total">动态卡路里总计</string>
     <string name="pairing_even_realities_g1_final_connect">正在设置设备，请稍候…</string>
     <string name="huawei_better_audio_quality_summary">启用更好的音频编解码（LDAC），这会改善音质，但会增加功耗并可能导致延迟。</string>
-    <string name="huawei_better_audio_quality_title">优先考虑更好的音频质量。</string>
+    <string name="huawei_better_audio_quality_title">优先使用更好的音质。</string>
     <string name="body_energy_legend_average">30 天平均</string>
     <string name="pref_even_realities_g1_screen_activation_angle_title">激活角度</string>
     <string name="zepp_os_sun_moon_utc_title">以 UTC 时间发送日/月时间</string>
@@ -3659,7 +3659,7 @@
     <string name="even_realities_frame_shape_G1B">G1B/方形</string>
     <string name="even_realities_left_lens">左镜片</string>
     <string name="gatt_synchronous_writes_summary">如果特性支持同步和异步写入，优先选择同步 GATT 写入。</string>
-    <string name="pairing_bonding_under_way">请允许配对过程完成几秒钟。</string>
+    <string name="pairing_bonding_under_way">请等待一会儿以完成绑定过程。</string>
     <string name="busy_task_fetch_training_data_finished">训练数据已接收！</string>
     <string name="workout_active_score">活跃评分</string>
     <string name="pref_even_realities_g1_screen_location_summary">更改显示屏的垂直位置</string>
@@ -3699,7 +3699,7 @@
     <string name="pref_aawireless_passthrough_title">直通</string>
     <string name="pref_aawireless_prefer_last">优先连接最后一次连接的手机</string>
     <string name="pref_aawireless_remove_tap_restriction_summary">允许连续超过 6 次点击。可能会影响 GPS 精度。</string>
-    <string name="pref_aawireless_vag_crash_fix_summary">修复 VAG Technisat 设备在歌曲跳过/暂停时崩溃。请勿在其他汽车上启用，可能会导致故障。</string>
+    <string name="pref_aawireless_vag_crash_fix_summary">修复 VAG Technisat 设备在歌曲跳过/暂停时的崩溃。请勿在其他汽车上启用，可能会导致故障。</string>
     <string name="pref_aawireless_vag_crash_fix_title">VAG 崩溃修复</string>
     <string name="single_click">单击</string>
     <string name="switch_to_phone">切换到 %1$s</string>
@@ -3721,7 +3721,7 @@
     <string name="device_support_can_reconnect_title">复用设备支持</string>
     <string name="device_support_can_reconnect_summary">重新连接穿戴设备时复用设备支持实例。</string>
     <string name="menuitem_zepp_flow">Zepp Flow</string>
-    <string name="pref_calendar_amount_events_to_sync_title">同步的日历事件数量</string>
+    <string name="pref_calendar_amount_events_to_sync_title">要同步的日历活动数</string>
     <string name="pref_calendar_maximum_title_characters_title">事件标题最大字符数</string>
     <string name="pref_calendar_maximum_description_characters_title">事件描述最大字符数</string>
     <string name="pref_calendar_target_app_title">手表日历事件的目标应用</string>
@@ -3809,7 +3809,7 @@
     <string name="pref_title_time_interval">时间间隔</string>
     <string name="pref_summary_time_interval">限制为特定间隔</string>
     <string name="prefs_key_enable_deprecated_notificationcollectormonitor_title">启用已弃用的通知收集监视服务</string>
-    <string name="prefs_key_enable_deprecated_notificationcollectormonitor_summary">强制使用第二个前台服务保持通知监视器运行，如果 Gadgetbridge 停止接收通知请启用此选项。\n注意：可能会显示第二个持续通知。\n切换后需重启应用。</string>
+    <string name="prefs_key_enable_deprecated_notificationcollectormonitor_summary">强制使用第二个前台服务保持通知监视器运行，如果 Gadgetbridge 停止收到通知请启用此选项。注意：可能会显示第二个持久性通知。\n更改后需重启应用。</string>
     <string name="pref_printer_print_received_text">打印分享到 Gadgetbridge 的文本</string>
     <string name="devicetype_generic_headphones">耳机</string>
     <string name="devicetype_generic_heart_rate_sensor">心率传感器</string>
@@ -3867,7 +3867,7 @@
     <string name="activityTotalAscent">总爬升</string>
     <string name="activityTotalDescent">总下降</string>
     <string name="manual_measurements">手动测量</string>
-    <string name="huawei_sleep_breath_summary">在安静的环境中评估你的呼吸。可能会影响电池续航。\n警告：目前还不能同步到Gadgetbridge。</string>
+    <string name="huawei_sleep_breath_summary">在安静的环境中评估你的呼吸。可能会影响电池续航。\n警告：还没有同步到 Gadgetbridge。</string>
     <string name="unset">未设置</string>
     <string name="intent_api_allow_trigger_zip_export_title">允许导出为zip</string>
     <string name="intent_api_allow_trigger_zip_export_summary">允许通过Intent API触发zip导出</string>
@@ -3895,7 +3895,7 @@
     <string name="workout_power">功率</string>
     <string name="Other">其它</string>
     <string name="soundcore_auto_power_off_title">自动关机</string>
-    <string name="soundcore_auto_power_off_summary">断开和手机连接后，设备将在指定超时时间后关机</string>
+    <string name="soundcore_auto_power_off_summary">断开和手机连接后，设备将在指定超时时间后关机。</string>
     <string name="soundcore_battery_low_tone_title">低电量提示音</string>
     <string name="soundcore_battery_low_tone_summary" formatted="false">当电量低于20%和10%时听到提示音</string>
     <string name="soundcore_gaming_mode_title">游戏模式</string>
@@ -3911,7 +3911,7 @@
     <string name="weight_scale_stone_format">%1$d st %2$d lb</string>
     <string name="weight_scale_unknown">\???.??? ??</string>
     <string name="record_data">保存</string>
-    <string name="pref_new_sync_protocol_summary">如果某些信息无法获取，请启用此选项。实验性功能，可能不稳定。</string>
+    <string name="pref_new_sync_protocol_summary">如果某些信息未获取，请启用此选项。实验性功能，可能不稳定。</string>
     <string name="auto_export_last_execution">上次执行</string>
     <string name="auto_export_next_execution">下次执行</string>
     <string name="work_info_status_running">运行中</string>
@@ -3967,7 +3967,7 @@
     <string name="activity_type_virtual_run">虚拟跑</string>
     <string name="activity_type_xc_skate_ski">XC 滑板滑雪</string>
     <string name="huawei_send_gps_and_time_title">发送 GPS 和时间到设备上</string>
-    <string name="huawei_send_gps_and_time_summary">发送 GPS 和时间到设备进行天气和星星搜索优化。应在设置中设定位置</string>
+    <string name="huawei_send_gps_and_time_summary">发送 GPS 和时间到设备进行天气和星星搜索优化。在设置中设定位置。</string>
     <string name="garmin_mlr_protocol">多链路可靠协议</string>
     <string name="feature_experimental_unstable">实验性，可能不稳定</string>
     <string name="heart_rate_settings">心率设置</string>
@@ -3987,14 +3987,14 @@
     <string name="pref_huawei_health_features_config_title">健康功能配置</string>
     <string name="pref_huawei_health_features_config_summary">配置扩展的健康功能。</string>
     <string name="pref_huawei_features_config_info_title">启用附加的健康功能</string>
-    <string name="pref_huawei_features_config_info_summary">启用下列设置会激活设备上附加的健康功能。比如情绪或心电图。\n注：可用功能取决于设备。</string>
-    <string name="pref_huawei_features_config_warning_summary">警告：Gadgetbridge 和厂商应用同时使用时开启这些设置可能导致厂商应用或设备功能问题或者完全无法影响但概念设备功能。设置错误的国家/地区可能会影响其他设备设置，例如基于区域的频率配置等。自行承担开启风险。\n需要重连设备。</string>
+    <string name="pref_huawei_features_config_info_summary">启用下列设置会激活设备上附加的健康功能。比如情绪监测或心电图。\n注：可用功能取决于设备。</string>
+    <string name="pref_huawei_features_config_warning_summary">警告：如果 Gadgetbridge 和厂商应用你都用，开启这些设置可能导致厂商应用问题或影响设备功能。一些设置可能在你的设备上无效。设置错误的国家/地区可能会影响其他设备设置，例如基于区域的频率配置等。自行承担开启风险。\n需要重连设备。</string>
     <string name="pref_huawei_send_country_code_title">发送国家/地区码</string>
-    <string name="pref_huawei_send_country_code_summary">发送国家/地区码到设备上。\n 注意:应当设置国家/地区码</string>
+    <string name="pref_huawei_send_country_code_summary">发送国家/地区码到设备上。\n 注意：确保已设置国家/地区码。</string>
     <string name="pref_huawei_country_code_title">国家/地区码</string>
     <string name="pref_huawei_features_config_warning_title">发送国家/地区码和功能配置文件到该设备。</string>
     <string name="pref_huawei_force_features_settings_title">强制显示国家/地区限制设置</string>
-    <string name="pref_huawei_force_features_settings_summary">强制在 Gadgetbridge 应用中显示特定国家/地区的设置。\n警告：Gadgetbridge 将显示您设备报告的支持设置。请注意，某些设置可能受到您设备上供应商应用的限制，可能不工作或无法正确地工作。</string>
+    <string name="pref_huawei_force_features_settings_summary">强制在 Gadgetbridge 中显示特定国家/地区的设置。\n警告：Gadgetbridge 将显示您的设备所支持的设置。请注意，某些设置可能受到厂商应用的限制，可能用不了或无法正确地工作。</string>
     <string name="pref_huawei_pulse_wave_arrhythmia">脉搏波心律失常</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_enable_title">开启脉搏波心律失常</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_enable_summary">在设备上激活脉冲波心律失常</string>
@@ -4108,7 +4108,7 @@
     <string name="pref_title_calendar_sync_focus_time">同步专注时间活动</string>
     <string name="pref_summary_calendar_sync_all_day">被标记为“全天”的日历活动会同步到设备</string>
     <string name="pref_title_calendar_sync_all_day">同步全天活动</string>
-    <string name="pref_summary_calendar_sync_working_location">特殊“工作地点”的日历活动会同步到设备</string>
+    <string name="pref_summary_calendar_sync_working_location">被标记为“工作地点”的日历活动将被同步到此设备</string>
     <string name="pref_title_calendar_sync_working_location">同步工作地点活动</string>
     <string name="done">完成</string>
     <string name="pref_header_sync">同步</string>
@@ -4117,10 +4117,10 @@
     <string name="pref_health_connect_manual_settings">管理 Health Connect 数据</string>
     <string name="pref_health_connect_settings">Health Connect 设置</string>
     <string name="pref_health_connect_settings_summary">打开安卓 Health Connect 设置</string>
-    <string name="pref_health_connect_disable_notice">要禁用 Health Connect 导出，从 Health Connect 应用删除 Gadgetbridge 的全部权限</string>
+    <string name="pref_health_connect_disable_notice">要禁用 Health Connect 导出，在 Health Connect 应用禁用 Gadgetbridge 的全部权限</string>
     <string name="pref_health_connect_sync_notice">根据数据量多少，Health Connect 同步可能花上几分钟。</string>
     <string name="pref_health_connect_device_selection">选择设备</string>
-    <string name="pref_health_connect_device_selection_summary">选择与 Health Connect 分享来自哪些设备的数据</string>
+    <string name="pref_health_connect_device_selection_summary">选择与 Health Connect 分享哪些设备的数据</string>
     <string name="health_connect_unsupported">Health Connect 在这个安卓版本上不受支持</string>
     <string name="health_connect_update_required">需更新 Health Connect 提供者</string>
     <string name="health_connect_settings_open_error">打不开 Health Connect 的设置屏幕。请尝试手动打开 Health Connect 应用。</string>
@@ -4162,7 +4162,7 @@
     <string name="health_connect_sync_now_message">是否要立刻开始同步数据到 Health Connect？</string>
     <string name="health_connect_sync_now">立刻同步</string>
     <string name="health_connect_sync_later">稍后同步</string>
-    <string name="health_connect_prompt_full_dao_reset">Gadgetbridge 的全部 Health Connect 权限已被撤销。也要删除所有数据吗？如果是，重置同步历史会允许重新同步全部旧数据，如果你再次给予权限。</string>
+    <string name="health_connect_prompt_full_dao_reset">Gadgetbridge 的全部 Health Connect 权限已被撤销。也从 Health Connect 删除了所有数据吗？假如删了，如果你再次授予权限，重置同步历史允许重新同步全部旧数据。</string>
     <string name="health_connect_reset_sync_history">重置同步历史</string>
     <string name="health_connect_keep_sync_history">保留同步历史</string>
     <string name="health_connect_exception">Health Connect 数据同步：</string>
@@ -4181,7 +4181,7 @@
     <string name="device_deleted_successfully">成功删除了设备</string>
     <string name="pref_header_dashboard">面板</string>
     <string name="pref_even_realities_g1_screen_activation_angle_enable_title">抬头时显示</string>
-    <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">穿戴者向上看时自动显示面板</string>
+    <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">穿戴者向上看时自动显示仪表板</string>
     <string name="pref_even_realities_g1_touch_double_left_title">轻按左边两次</string>
     <string name="pref_even_realities_g1_touch_double_left_summary">轻按两次左触控板时，采取操作：%1$s</string>
     <string name="pref_even_realities_g1_touch_double_right_title">轻按右边两次</string>
@@ -4231,7 +4231,7 @@
     <string name="internet_firewall_blacklisted_domains_title">拦截的域名</string>
     <string name="internet_firewall_blacklisted_domains_summary">下列域名和它们所有的子域名会忽略上方设置，始终被拦截。</string>
     <string name="pref_restart_logging_title">初始化日志记录</string>
-    <string name="pref_restart_logging_summary">单击此处尝试初始化日志文件</string>
+    <string name="pref_restart_logging_summary">轻按此处尝试初始化日志文件</string>
     <string name="menuitem_audio_control">音频控制</string>
     <string name="menuitem_diary">日记</string>
     <string name="menuitem_calorie_intake_record">热量摄入记录</string>
@@ -4342,7 +4342,7 @@
     <string name="install_app_fail">打开应用商店安装 %s 失败</string>
     <string name="loyalty_cards_app_not_installed">管理会员卡需要会员卡应用。请安装下方支持的应用中的一个。</string>
     <string name="loyalty_cards_app_not_compatible">已安装的版本 %1$s 不兼容 Gadgetbridge0。请更新 %1$s 和 Gadgetbrige 到最新版。</string>
-    <string name="loyalty_cards_app_permissions_summary">Gadgetbridge 需要读取 %1s 张卡片的权限来同步它们。轻触此按钮授予权限。</string>
+    <string name="loyalty_cards_app_permissions_summary">Gadgetbridge 需要读取 %1s 中卡片的权限来同步它们。轻触此按钮授予权限。</string>
     <string name="weight_scale_gram_format">%1$d 克</string>
     <string name="internet_firewall_note_subdomain">域名必须包含完整子域，不带协议。如 “subdomain.example.org”。</string>
     <string name="gymlink_title">GymLink</string>
@@ -4374,8 +4374,8 @@
     <string name="diving_tank">气罐</string>
     <string name="diving_tank_used">已用</string>
     <string name="diving_hang_time">滞留时间</string>
-    <string name="prefs_active_noise_cancelling_medium">中度活跃噪声消除</string>
-    <string name="prefs_active_noise_cancelling_adaptive">自适应噪声消除</string>
+    <string name="prefs_active_noise_cancelling_medium">中度主动降噪</string>
+    <string name="prefs_active_noise_cancelling_adaptive">自适应降噪</string>
     <string name="nothing_prefs_ultra_bass_title">Ultra Bass</string>
     <string name="nothing_prefs_ultra_bass_summary">提振低频获得更强劲的低音回响</string>
     <string name="nothing_prefs_ultra_bass_level_title">Ultra Bass 级别</string>
@@ -4390,8 +4390,8 @@
     <string name="activity_send_waypoint_elevation">海拔</string>
     <string name="activity_send_waypoint_elevation_label">海拔（%1$s）</string>
     <string name="activity_send_waypoint_elevation_number">海拔必需为空或是一个数字</string>
-    <string name="activity_send_waypoint_elevation_range_imperial">海拔须在 -1\'600 ft 和 +38\'713 ft 之间</string>
-    <string name="activity_send_waypoint_elevation_range_metric">海拔须在 -500m 和 +11\'800m 之间</string>
+    <string name="activity_send_waypoint_elevation_range_imperial">海拔须在 -1,600 ft 和 +38,713 ft 之间</string>
+    <string name="activity_send_waypoint_elevation_range_metric">海拔须在 -500m 和 +11,800m 之间</string>
     <string name="activity_send_waypoint_feet">英尺</string>
     <string name="activity_send_waypoint_latitude_missing">纬度为空</string>
     <string name="activity_send_waypoint_latitude_number">纬度须为一个数字</string>
@@ -4402,7 +4402,7 @@
     <string name="activity_send_waypoint_meter">米</string>
     <string name="activity_send_waypoint_name">名称</string>
     <plurals name="activity_send_waypoint_name_length">
-        <item quantity="other">名称为 %d 个字符太长</item>
+        <item quantity="other">名称为 %d 个字符，太长</item>
     </plurals>
     <string name="activity_send_waypoint_name_missing">名称为空</string>
     <string name="activity_send_waypoint_paste">粘贴</string>
@@ -4438,7 +4438,7 @@
     <string name="soundcore_equalizer_preset_spoken_word">口语</string>
     <string name="soundcore_equalizer_preset_treble_reducer">高音减弱</string>
     <string name="encryption">加密</string>
-    <string name="development_preference_do_not_change">没有指导或者非开发者请不要更改</string>
+    <string name="development_preference_do_not_change">没有指导或者非开发者请不要更改。</string>
     <string name="preference_force_enabled">已强制启用</string>
     <string name="preference_force_disabled">已强制禁用</string>
     <string name="equalizer_preset_country">区域</string>
@@ -4729,7 +4729,7 @@
     <string name="xiaomi_scooter_ambient_light_title">环境光</string>
     <string name="xiaomi_scooter_ambient_light_summary">同时打开环境灯、头灯和尾灯。</string>
     <string name="xiaomi_scooter_smart_energy_recovery_title">智能能量回收</string>
-    <string name="xiaomi_scooter_smart_energy_recovery_summary">当滑板车在坡道上行驶时自动将能量回收强度调低。离开坡道后，能量回收强度会自动恢复到之前的设置。</string>
+    <string name="xiaomi_scooter_smart_energy_recovery_summary">当滑板车在坡道上行驶时能量回收强度会自动设为低。离开坡道后，能量回收强度会自动恢复到之前的设置。</string>
     <string name="xiaomi_scooter_slope_parking_title">坡道停车</string>
     <string name="xiaomi_scooter_slope_parking_summary">滑板车停在坡道上时，捏住刹车3秒锁定电机。踩下油门可解锁电机。</string>
     <string name="xiaomi_scooter_tcs_anti_slip_title">牵引力控制系统</string>
@@ -4753,7 +4753,7 @@
     <string name="huawei_adaptive_volume_title">自适应音量</string>
     <string name="huawei_adaptive_volume_summary">根据环境自动调整音量。（增加电量使用）</string>
     <string name="huawei_extra_media_volume_title">附加的媒体音量</string>
-    <string name="huawei_extra_media_volume_summary">提高最大媒体音量。这可能影响音质。可能伤害听力。</string>
+    <string name="huawei_extra_media_volume_summary">提高最大媒体音量。这可能影响音质，伤害听力。</string>
     <string name="toast_error_could_not_reach_server">连不上 %1$s。</string>
     <string name="toast_error_server_unreachable">服务器不可达</string>
     <string name="toast_error_could_not_resolve_host">无法解析服务器地址。检查 URL 和你的连接。</string>
@@ -4783,7 +4783,7 @@
     <string name="xiaomi_scooter_tire_pressure_interval_180">180 天</string>
     <string name="xiaomi_scooter_tire_pressure_remaining_title">剩余天数</string>
     <string name="xiaomi_scooter_tire_pressure_reset_title">重置提醒</string>
-    <string name="xiaomi_scooter_tire_pressure_reset_summary">单击次按钮重启胎压维护计时器。</string>
+    <string name="xiaomi_scooter_tire_pressure_reset_summary">单击此按钮重启胎压维护计时器。</string>
     <string name="xiaomi_scooter_tire_pressure_reset_confirmation">重置胎压维护提醒？</string>
     <string name="notification_channel_device_warnings">设备警告</string>
     <string name="pref_casio_interval_timer_title">间隔计时器</string>
@@ -4810,7 +4810,7 @@
     <string name="appmanager_app_store">应用商店</string>
     <string name="refresh">刷新</string>
     <string name="pref_title_notifications_ignore_other_users">忽略其他用户配置文件</string>
-    <string name="pref_summary_notifications_ignore_other_users">不发送手表上其他用户配置文件的通知</string>
+    <string name="pref_summary_notifications_ignore_other_users">不把其他用户配置文件的通知发送到手表上</string>
     <string name="create_watchface">创建表盘</string>
     <string name="add_reminder">添加提醒</string>
     <string name="add_contact">添加联系人</string>
@@ -4830,7 +4830,7 @@
     <string name="url_stable">稳定</string>
     <string name="url_development">开发</string>
     <string name="pref_title_xiaomi_device_id">设备 ID</string>
-    <string name="pref_summary_xiaomi_device_id">手机的标识符，该标识符是在手表与厂商应用配对时在手表上注册的。运行 Wear OS 的手表除了需要身份认证密钥，也需要这个。</string>
+    <string name="pref_summary_xiaomi_device_id">注册手表的手机和厂商应用配对时的标识符。运行 Wear OS 的手表除了 auth key 外还需要这个。</string>
     <string name="pref_summary_opentracks_packagename_not_installed">安装 OpenTracks 从 Gadgetbridge 启动/停止 GPS 轨迹记录。</string>
     <string name="subtitle_list_custom_value_required">值不能为空</string>
     <string name="gpx_include_navigation">包含逐向导航</string>
@@ -4939,7 +4939,7 @@
     <string name="pref_roidmi_f8_standard_gear_title">标准档位</string>
     <string name="pref_roidmi_f8_standard_gear_summary">开始清理时的默认功率</string>
     <string name="pref_roidmi_f8_dust_reminder_title">灰尘已满提醒</string>
-    <string name="pref_roidmi_f8_dust_reminder_summary">关闭时禁用灰尘指示器和灰尘传感器</string>
+    <string name="pref_roidmi_f8_dust_reminder_summary">关闭时会禁用灰尘指示器和灰尘传感器</string>
     <string name="pref_roidmi_f8_reset_filter_title">重置过滤器使用时间</string>
     <string name="pref_roidmi_f8_reset_filter_confirm">重置过滤器使用时间为 0？</string>
     <string name="pref_roidmi_f8_filter_used_time_title">过滤器使用时间（预估）</string>
@@ -4990,7 +4990,7 @@
     <string name="auto_upload_timed_out">上传超时</string>
     <string name="auto_upload_failed_endurain">上传 Endurain 失败：%1$s</string>
     <string name="auto_upload_failed_wanderer">Wanderer 上传失败： %1$s</string>
-    <string name="auto_upload_endurain_remote_edited">锻炼已更改，但 Endurain 上的活动此前在 Endurain 上编辑，因此未更改上面的数据</string>
+    <string name="auto_upload_endurain_remote_edited">该锻炼已变化，但 Endurain 上编辑过的活动没变。</string>
     <string name="workout_upload_status_title">上传状态</string>
     <string name="workout_upload_status_uploaded">已上传</string>
     <string name="workout_upload_status_partial">部分上传</string>
@@ -5214,8 +5214,8 @@
     <string name="workout_pool_length_25m">25 米</string>
     <string name="workout_pool_length_25yd">25 码</string>
     <string name="workout_pool_length_50m">50 米</string>
-    <string name="workout_pool_length_33_1_3m">33 1/3 米</string>
-    <string name="workout_pool_length_33_1_3yd">33 1/3 码</string>
+    <string name="workout_pool_length_33_1_3m">33 ⅓ m</string>
+    <string name="workout_pool_length_33_1_3yd">33 ⅓ 码</string>
     <string name="workout_field_step_type">步数类型</string>
     <string name="workout_field_secondary_target">次要目标</string>
     <string name="workout_field_action_name">动作名称</string>
@@ -5360,7 +5360,7 @@
     <string name="wifi_ftp_state_starting_ftp_server">正在设备上启动 FTP 文件服务器…</string>
     <string name="wifi_ftp_state_connected">已连接</string>
     <string name="wifi_ftp_explainer_title">Wi-Fi 文件传输</string>
-    <string name="wifi_ftp_explainer">要传输文件，Gadgetbridge 在设备上启动一个 Wi-Fi 热点， Internet Helper 应用将手机连接到该热点。Android 系统请求确认此连接。\n\n当连接开放时，手机可以断开与其他 Wi-Fi 网络连接，设备消耗更多电量。离开屏幕时连接会自动关闭。也可以从通知关闭它。</string>
+    <string name="wifi_ftp_explainer">要传输文件，Gadgetbridge 在设备上启动一个 Wi-Fi 热点， Internet Helper 应用将手机连接到该热点。Android 系统请求确认此连接。\n\n当连接时，手机可以断开与其他 Wi-Fi 网络连接，充当热点的设备消耗更多电量。离开屏幕时连接会自动关闭。也可以从通知关闭它。</string>
     <string name="wifi_ftp_turn_on_wifi">打开 Wi-Fi</string>
     <string name="wifi_ftp_progress_step">%1$s (%2$d/%3$d)</string>
     <string name="health_connect_workout_sync_failed">Health Connect 同步失败</string>
@@ -5513,7 +5513,7 @@
     <string name="stratos4pro_pref_light_strobe_off">关 — 稳定光</string>
     <string name="stratos4pro_pref_light_strobe_summary">%1$d 毫秒开 / %1$d 毫秒关</string>
     <string name="stratos4pro_pref_brightness_schedule_summary">手机第一次设置最高级别，第二次设置最低级别，每个一次。连接断开时错过的次数在重新连接时被发送。</string>
-    <string name="stratos4pro_brightness_schedule_inexact">在系统设置，闹铃和提醒下允许 Gadgetbridge，否则亮度更改可能最多晚一个小时</string>
+    <string name="stratos4pro_brightness_schedule_inexact">在系统设置，闹铃和提醒下允许 Gadgetbridge，否则亮度更改可能最多晚一个小时。</string>
     <string name="stratos4pro_pref_light_keepalive_title">稳定光持续时长（s)</string>
     <string name="stratos4pro_pref_light_keepalive_off">关 - 灯光和屏幕一起关闭</string>
     <string name="stratos4pro_pref_light_keepalive_summary">每 %1$d 秒重发</string>
@@ -5563,7 +5563,7 @@
         <item quantity="other">%d 步</item>
     </plurals>
     <string name="dji_wifi_state_opening_control_channel">正在连接到相机…</string>
-    <string name="dji_wifi_error_credentials">相机未发送其 Wi-Fi 的名称和密码</string>
+    <string name="dji_wifi_error_credentials">相机未发送其 Wi-Fi 名称和密码</string>
     <string name="dji_wifi_error_control_channel">相机未通过 Wi-Fi 进行回应</string>
     <string name="photo_gallery">图库</string>
     <string name="gallery_filter_all">所有</string>
@@ -5761,12 +5761,12 @@
     <string name="elevation_correction">海拔更正</string>
     <string name="elevation_correction_summary">用存储在这台手机上的 SRTM 海拔图块的值替换锻炼的海拔。这么做可以修复漂移的气压计读数或嘈杂的 GPS 海拔值，上升值从更正的图表重新计算。</string>
     <string name="pref_elevation_correction_enabled_title">更正来自图块的海拔值</string>
-    <string name="pref_elevation_correction_enabled_summary">这台设备的锻炼从海拔图块获取它们的海拔和上升值。但下列情况会保留自己的海拔值：图块未完全涵盖，地形过于陡峭导致 GPS 精度不足，水上运动，空中运动或楼梯运动</string>
-    <string name="elevation_correction_per_device_summary">需每台设备进行开启，位于设置 › 锻炼。通常而言，有气压计的设备录得的图表好于图块</string>
+    <string name="pref_elevation_correction_enabled_summary">此设置将海拔图块的值用于设备录得的海拔和坡度值。但下列情况会使用设备记录的值：图块未完全涵盖锻炼；地形过于陡峭，水上，空中或楼梯运动导致 GPS 精度不足。</string>
+    <string name="elevation_correction_per_device_summary">需每台设备单独开启，位于设置 › 锻炼。通常而言，有气压计的设备录得的海拔图比图块更精确。</string>
     <string name="elevation_tiles_download_title">去哪里获得图块</string>
     <string name="elevation_tiles_download_summary">1 或 3 角秒的 SRTM 高度图块，每个 1 度单元一个，名称类似 N45E007.hgt</string>
     <string name="elevation_tiles_import_title">导入海拔图块</string>
-    <string name="elevation_tiles_import_summary">一个 .hgt 文件，或者其中有一个或多个这样文件的 .zip 压缩包</string>
+    <string name="elevation_tiles_import_summary">选择 .hgt 文件，或者其中有一个或多个这样文件的 .zip 压缩包</string>
     <string name="elevation_tiles">海拔图块</string>
     <string name="elevation_tiles_empty">还没有海拔图块。Gadgetbridge 不下载它们：获取你所在区域的图块或在这里导入它们。</string>
     <string name="elevation_tile_delete_message">它涵盖的锻炼再次显示它们的设备记录的海拔。对于 Garmin 锻炼，统计数字中的总上升在活动文件被重新处理前保留已更正的值。</string>
@@ -5919,7 +5919,7 @@
     <string name="vendor_data_import_notification_title">正导入厂商数据</string>
     <string name="vendor_data_import_finished">已完成导入</string>
     <string name="vendor_data_import_failed">导入失败</string>
-    <string name="vendor_data_import_cancelled">导入已取消</string>
+    <string name="vendor_data_import_cancelled">已取消导入</string>
     <string name="vendor_data_import_result">%1$s： %2$d 已导入, %3$d 已跳过, %4$d 失败</string>
     <string name="vendor_data_import_garmin_step_1">在 Garmin 网站上登录你的 Garmin 账户。</string>
     <string name="vendor_data_import_garmin_step_2">转到账户 › 数据管理 › 导出你的数据，选择\"请求数据导出\"。</string>
@@ -6120,8 +6120,8 @@
     <string name="ecg_classification_sinus_rhythm">窦性心律</string>
     <string name="ecg_classification_inconclusive_hr_under_50">非结论性：心率不到 50</string>
     <string name="ecg_wrist">手腕</string>
-    <string name="withings_calibration_crown_text_hours">使用手表的表冠将小时指针移动到 12。</string>
-    <string name="withings_calibration_crown_text_minutes">现在用表冠将分钟指针移到 12.</string>
+    <string name="withings_calibration_crown_text_hours">使用手表的表冠将时针移动到 12。</string>
+    <string name="withings_calibration_crown_text_minutes">现在用表冠将分针移到 12.</string>
     <string name="withings_calibration_crown_text_activity_target">最后，用表冠将活动指针移到 100%。</string>
     <string name="withings_calibration_mode_app">应用程序表盘</string>
     <string name="withings_calibration_mode_crown">表冠</string>
@@ -6144,7 +6144,7 @@
     <string name="withings_scanwatch_pref_afib_day_summary">启用日间房颤检测</string>
     <string name="withings_scanwatch_pref_afib_night_title">AFib 检测 (夜间)</string>
     <string name="withings_scanwatch_pref_afib_night_summary">启用夜间房颤检测</string>
-    <string name="withings_scanwatch_alarm_smart_wakeup_description">基于你的睡眠周期，手表会在智能苏醒窗口启动时间和你的闹铃时间之间寻找最佳时刻来叫醒你。将窗口设为 0 会精确地在闹铃时间叫醒你。</string>
+    <string name="withings_scanwatch_alarm_smart_wakeup_description">基于你的睡眠周期，手表会在闹铃时间前的智能唤醒窗口期内寻找最佳时刻来叫醒你。将窗口期设为 0 会在闹铃时间叫醒你。</string>
     <string name="withings_scanwatch_pref_quicklook_title">快速查看</string>
     <string name="withings_scanwatch_pref_quicklook_summary">抬起手腕时显示时间</string>
     <string name="withings_scanwatch_pref_auto_brightness_summary">自动调整屏幕亮度</string>
