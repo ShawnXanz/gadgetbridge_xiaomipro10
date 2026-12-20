@@ -586,7 +586,7 @@
     <string name="zetime_analog_mode_hands">Aiguilles seulement</string>
     <string name="zetime_analog_mode_handsandsteps">Aiguilles et Pas</string>
     <string name="zetime_activity_tracking">Suivi des Activités</string>
-    <string name="zetime_activity_tracking_summary">Activer le suivi des activités : comptera vos pas, etc.</string>
+    <string name="zetime_activity_tracking_summary">Activer le suivi des activités : comptera vos pas et d\'autres activités.</string>
     <string name="zetime_handmove_display_summary">Tourner le poignet pour activer ou désactiver l\'écran.</string>
     <string name="zetime_calories_type">Type de calories</string>
     <string name="zetime_calories_type_active">Seulement les calories brûlées activement</string>
@@ -626,7 +626,7 @@
     <string name="pref_title_support_voip_calls">Activer les applications d\'appel VoIP</string>
     <string name="title_activity_device_specific_settings">Paramètres spécifiques de l\'appareil</string>
     <string name="pref_title_authkey">Clé d\'autorisation</string>
-    <string name="pref_summary_authkey">Changez la clé d\'autorisation pour une clé commune à tous vos appareils Android sur lesquels vous souhaitez vous connecter. La précédente clé par défaut est 0123456789@ABCDE</string>
+    <string name="pref_summary_authkey">Définir la même clé auth commune sur chaque appareil Android que vous voulez connecter. La clé par défaut précédente pour tous les appareils est 0123456789@ABCDE</string>
     <string name="fw_upgrade_notice_amazfitcor2">Vous êtes sur le point d\'installer le micrologiciel %s sur votre Amazfit Cor 2. \n \nVeuillez installer le fichier .fw, puis le fichier .res. Votre montre redémarrera après installation du fichier .fw. \n \nNote : il n\'est pas nécessaire d\'installer le fichier .res si celui-ci est identique à celui installé précédemment. \n \nCONTINUEZ À VOS RISQUES ET PÉRILS ! \n \nNON TESTÉ, IL PEUT ÊTRE NÉCESSAIRE DE FLASHER UN MICROLOGICIEL BEATS_W SI LE NOM DE L\'APPAREIL EST \"Amazfit Band 2\"</string>
     <string name="dutch">Néerlandais</string>
     <string name="turkish">Turc</string>
@@ -636,7 +636,7 @@
     <string name="thai">Thaï</string>
     <string name="vietnamese">Vietnamien</string>
     <string name="portuguese">Portugais</string>
-    <string name="pref_rtl_max_line_length_summary">Allonge ou raccourcis les lignes dans les textes écrits de droite à gauche</string>
+    <string name="pref_rtl_max_line_length_summary">Ajuste le nombre de caratère dans les textes écrits de droite à gauche</string>
     <string name="zetime_handmove_display">Mouvement de la main</string>
     <string name="fw_upgrade_notice_miband4">Vous êtes sur le point d\'installer le firmware %s sur votre Mi Band 4.
 \n
@@ -1549,7 +1549,7 @@
     <string name="pref_device_action_fitness_app_control_toggle">Basculer d\'app de suivi sportif</string>
     <string name="pref_title_banglejs_webview_url">URL de chargement de l\'app</string>
     <string name="permission_location">%1$s a besoin d’accéder à votre position en arrière-plan pour rester connecté à votre montre, même lorsque l’écran de votre téléphone est éteint.\n\nVeuillez sélectionner « %2$s » dans l’écran suivant, puis appuyez sur « Retour » pour revenir à %1$s.</string>
-    <string name="pref_summary_banglejs_webview_url">Si vous souhaitez utiliser un chargeur d\'app spécifique mettre votre URL https://…/android.html ici. Sinon, laissez blanc pour https://banglejs.com/apps</string>
+    <string name="pref_summary_banglejs_webview_url">Si vous souhaitez utiliser un chargeur d\'app spécifique mettre votre URL ici. Sinon, laissez blanc pour utiliser https://banglejs.com/apps</string>
     <string name="info_no_devices_connected">Aucun appareil connecté</string>
     <plurals name="info_connected_count">
         <item quantity="other">%1$d appareils connectés</item>
@@ -1596,10 +1596,10 @@
     <string name="open_fw_installer_select_file">Sélectionner un fichier à envoyer à votre appareil : %s</string>
     <string name="open_fw_installer_warning_title">Avertissement</string>
     <string name="open_fw_installer_info_text">L\'installateur de firmware/cadran de montre/application/fichier vous permet d\'envoyer/installer des fichiers compatibles (firmwares, cadrans de montre, applications, GPS, ressources, polices…) dans l\'appareil. Pour plus d\'informations, reportez-vous au site web : https://gadgetbridge.org/internals/features/installer/</string>
-    <string name="open_fw_installer_warning_text">Cette fonction a la capacité de rendre inopérant/endommager votre appareil. Cela étant dit, cela ne s\'est jamais produit pour aucun des développeurs, mais rappelez-vous que vous faites cela à vos risques et périls.</string>
+    <string name="open_fw_installer_warning_text">Cette fonction a la capacité de rendre inopérant/endommager votre appareil. Vous faites cela à vos risques et périls. Cela ne s\'est jamais produit pour aucun des développeurs, mais le risque reste.</string>
     <string name="open_fw_installer_ensure_device_connected">Assurez-vous que l\'appareil %s est bien connecté</string>
     <string name="open_fw_installer_connect_maximum_one_device">Merci de connecter UN SEUL appareil vers lequel vous souhaitez envoyer le fichier.</string>
-    <string name="open_fw_installer_getting_files_text">Comme nous ne pouvons pas distribuer les fichiers de firmware, vous devrez les obtenir par vous-même. Cela signifie que vous devrez chercher les fichiers dans des fichiers apk, en ligne, dans des forums, sur Amazfitwatchfaces (pour les appareils Miband/Amazfit) et ainsi de suite.</string>
+    <string name="open_fw_installer_getting_files_text">Comme nous ne pouvons pas distribuer les fichiers de firmware, vous devrez les obtenir par vous-même. Par exemple chercher les fichiers dans des fichiers apk, en ligne, dans des forums, sur Amazfitwatchfaces (pour les appareils Miband/Amazfit).</string>
     <string name="open_fw_installer_connect_minimum_one_device">Merci de connecter AU MOINS UN appareil vers lequel vous voulez envoyer le fichier.</string>
     <string name="appmanager_item_outdated">(obsolète)</string>
     <string name="appmanager_app_share">Partager</string>
@@ -1964,12 +1964,12 @@
     <string name="pref_pair_bluetooth_calls_help_title">Comment recevoir des appels Bluetooth</string>
     <string name="pref_pair_bluetooth_calls_help_1">1. Appuyer sur le bouton ci-dessous pour commencer le processus d\'appairage.</string>
     <string name="pref_pair_bluetooth_calls_help_3">3. Activer les réglages « d\'appel en Bluetooth » ci-dessous.</string>
-    <string name="pref_pair_bluetooth_calls_help_warning">AVERTISSEMENT : Si vous activez les appels Bluetooth sans faire d\'appairage avec la seconde instance, les notifications d\'appel pourraient ne pas marcher comme prévu.</string>
+    <string name="pref_pair_bluetooth_calls_help_warning">AVERTISSEMENT : Si vous activez les appels Bluetooth sans faire d\'appairage avec la seconde connexion bluetooth, les notifications d\'appel pourraient ne pas marcher comme prévu.</string>
     <string name="bluetooth_calls">Appels Bluetooth</string>
     <string name="pref_summary_receive_calls_watch">Passer et recevoir des appels directement depuis la montre</string>
     <string name="pref_pair_bluetooth_calls_title">Appairage pour les appels Bluetooth</string>
-    <string name="pref_pair_bluetooth_calls_help_summary">Afin de recevoir les appels en Bluetooth, vous devez appairer votre téléphone avec une seconde instance de la montre.</string>
-    <string name="pref_pair_bluetooth_calls_help_2">2. Rendez-vous dans les réglages Bluetooth de votre téléphone, et appairez-le avec le nouvel appareil qui apparaîtra (nom similaire à votre montre existante, mais avec un suffixe, du genre \"Amazfit GTR 4 - AFC8\".</string>
+    <string name="pref_pair_bluetooth_calls_help_summary">Pour recevoir les appels en Bluetooth, vous devez appairer votre téléphone avec une seconde connexion bluetooth de la montre.</string>
+    <string name="pref_pair_bluetooth_calls_help_2">2. Rendez-vous dans les réglages Bluetooth de votre téléphone, et appairez-le avec le nouvel appareil qui apparaîtra (nom similaire à votre montre existante, mais avec un suffixe, du genre \"Amazfit GTR 4 - AFC8\").</string>
     <string name="pref_title_notification_cache_while_disconnected">Garder en cache lorsque hors de portée</string>
     <string name="pref_summary_notification_cache_while_disconnected">Envoyer les notifications manquées lorsqu\'un appareil se reconnecte après avoir été hors de portée</string>
     <string name="pref_switch_controls_anc_ambient_off">Annulation de bruit ↔ Ambiance ↔ Off</string>
@@ -2062,7 +2062,7 @@
     <string name="pref_summary_banglejs_phone_gps_network_only">Utiliser uniquement le réseau pour déterminer la position. Cela réduit la consommation d\'énergie au prix de la précision. Une reconnexion est nécessaire.</string>
     <string name="pref_summary_banglejs_phone_gps_enbale">Utiliser les données GPS du téléphone à la place des données de l\'appareil bangle</string>
     <string name="pref_title_banglejs_phone_gps_update_interval">Intervalle de mise à jour du GPS</string>
-    <string name="pref_summary_banglejs_phone_gps_update_interval">Intervalle de mise à jour de la position GPS, en ms</string>
+    <string name="pref_summary_banglejs_phone_gps_update_interval">Combien de fois la position GPS est mise à jour en millisecondes</string>
     <string name="preview_image">Aperçu</string>
     <string name="changelog_title">Quoi de neuf</string>
     <string name="description">Description</string>
@@ -3275,7 +3275,7 @@
     <string name="activity_type_lower_body">Bas du corps</string>
     <string name="totalJumps">Total de sauts</string>
     <string name="charts_show_balance_sleep_title">Afficher équilibre sommeil</string>
-    <string name="fw_upgrade_notice_huawei">Vous êtes sur le point de télécharger le micrologiciel %1$s sur votre %2$s.\n\nVotre micrologiciel actuel est %3$s\n\nVotre appareil va redémarrer après le téléchargement.\n\nCONTINUEZ À VOS RISQUES ET PÉRILS !</string>
+    <string name="fw_upgrade_notice_huawei">Vous êtes sur le point de télécharger le micrologiciel %1$s vers votre %2$s.\n\nVotre micrologiciel actuel est %3$s\n\nVotre appareil va redémarrer après le téléchargement.\n\nCONTINUEZ À VOS RISQUES ET PÉRILS !</string>
     <string name="remote_control">Commande à distance</string>
     <string name="charts_show_balance_sleep_summary">Afficher excès/manque de sommeil dans des graphiques hebdomadaires et mensuels</string>
     <string name="charts_show_balance_steps_title">Afficher le solde de pas</string>
@@ -5458,7 +5458,7 @@
     <string name="solar_charging_daily_battery_gain">Gain quotidien de la batterie</string>
     <string name="metric_garmin_training_status">Statut d\'entraînement</string>
     <string name="training_status_productive">Productif</string>
-    <string name="training_status_maintaining"/>
+    <string name="training_status_maintaining">Maintenance</string>
     <string name="training_status_recovery">Récupération</string>
     <string name="training_status_detraining">Post-entraînement</string>
     <string name="training_status_peaking">Plafonnement</string>
@@ -5988,4 +5988,13 @@
     <string name="zepp_os_watchface_band7_big_digits">Grands chiffres</string>
     <string name="zepp_os_watchface_band7_italic_digits">Chiffres italiques</string>
     <string name="zepp_os_watchface_band7_color_bars">Barres de couleur</string>
+    <string name="activity_type_trolling_motor">Moteur électrique</string>
+    <string name="solar_charging_daily_lux_hours">Heures de luminosité quotidiennes</string>
+    <string name="solar_charging_lux_hours">Heures de luminosité</string>
+    <string name="solar_charging_lux_hours_avg">Heures de luminosité moyenne</string>
+    <string name="solar_charging_lux_hours_total">Heures de luminosité total</string>
+    <string name="training_status_strained">Tendu</string>
+    <string name="zepp_os_watchface_band7_colorful_analog">Analogique coloré</string>
+    <string name="zepp_os_watchface_band7_sport_big_digits">Sport gros chiffres</string>
+    <string name="zepp_os_watchface_band7_graphene">Graphene</string>
 </resources>
