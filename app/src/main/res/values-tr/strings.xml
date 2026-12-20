@@ -3095,7 +3095,7 @@
     <string name="pref_dashboard_widget_today_time_indicator_title">Geçerli zaman göstergesi</string>
     <string name="pref_dashboard_widget_today_time_indicator_summary">Dün ve bugüne ait verileri görsel olarak ayırmak için geçerli zamanda bir gösterge göster</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">%1s güne kadar takvim etkinliklerini eşzamanla</item>
+        <item quantity="other">%1$d güne kadar takvim etkinliklerini eşzamanla</item>
     </plurals>
     <string name="pref_title_calendar_lookahead">Gelecek gün sayısı</string>
     <string name="hrZoneEasy">Kolay</string>
