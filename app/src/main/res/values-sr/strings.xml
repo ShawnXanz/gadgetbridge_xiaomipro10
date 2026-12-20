@@ -1899,7 +1899,7 @@
     <string name="activity_prefs_date_birth">Дан рођења</string>
     <string name="pref_title_calendar_lookahead">Број надолазећих дана</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Усклади до %1s</item>
+        <item quantity="other">Усклади до %1$d</item>
     </plurals>
     <string name="activity_type_back">Леђа</string>
     <string name="pref_vibration_intensity">Силина трешње</string>
