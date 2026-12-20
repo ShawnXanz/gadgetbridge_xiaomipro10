@@ -731,7 +731,7 @@
     <string name="pref_title_pebble_reconnect_attempts">Số lần thử kết nối lại</string>
     <string name="pref_title_calendar_lookahead">Số ngày tới</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Đồng bộ sự kiện lịch trong tối đa %1s ngày tới</item>
+        <item quantity="other">Đồng bộ sự kiện lịch trong tối đa %1$d ngày tới</item>
     </plurals>
     <string name="pref_title_overwrite_settings_on_connection">Ghi đè cài đặt khi kết nối</string>
     <string name="pref_summary_overwrite_settings_on_connection">Khi kết nối với vòng đeo tay, ghi đè toàn bộ cài đặt trên đó.</string>
