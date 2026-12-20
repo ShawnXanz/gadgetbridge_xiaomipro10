@@ -2487,7 +2487,7 @@
     <string name="zepp_os_install_map_instructions">スマートフォンでインストールが始まり次第、ウォッチでも承認が必要です。</string>
     <string name="pref_summary_notification_media_ignores_application_list">メディア通知をアプリ一覧より先に処理します。この設定がオフの場合、デバイスでメディアコントールを利用するには、メディアアプリをアプリ一覧で許可する必要があります。</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">最大%1s日分のカレンダーのイベントを同期する</item>
+        <item quantity="other">最大%1$d日分のカレンダーのイベントを同期する</item>
     </plurals>
     <string name="pref_title_stable_connection">安定接続</string>
     <string name="pref_title_notification_media_ignores_application_list">メディア通知を無視するアプリ一覧</string>
