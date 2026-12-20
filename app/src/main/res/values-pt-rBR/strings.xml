@@ -2253,7 +2253,7 @@
     <string name="pref_summary_screen_on_on_notifications_timeout">Atraso de %s antes de desligar o visor após uma notificação</string>
     <string name="pref_title_calendar_lookahead">Número de dias pela frente</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Sincronizar até %1s dias de eventos do calendário</item>
+        <item quantity="other">Sincronizar até %1$d dias de eventos do calendário</item>
     </plurals>
     <string name="pref_summary_overwrite_settings_on_connection">Ao conectar-se à pulseira, substitua todas as configurações nela.</string>
     <string name="pref_title_stable_connection">Conexão estável</string>
