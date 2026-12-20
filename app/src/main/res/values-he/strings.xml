@@ -2736,7 +2736,7 @@
     <string name="milliseconds_ms">מ״ש</string>
     <string name="prefs_hrv_monitoring_description">למדוד שונות קצב לב במהלך היום</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">לסנכרן עד %1s ימים של אירועי לוח שנה</item>
+        <item quantity="other">לסנכרן עד %1$d ימים של אירועי לוח שנה</item>
     </plurals>
     <string name="pref_title_calendar_lookahead">מספר הימים מראש</string>
     <string name="notif_battery_full">הסוללה של %1$s מלאה</string>
