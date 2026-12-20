@@ -1935,7 +1935,7 @@
     <string name="pref_summary_pebble_enable_bgjs">இயக்கப்பட்டால், வானிலை, பேட்டரி செய்தி போன்றவற்றைக் காட்ட வாட்ச்ஃபேச்களை அனுமதிக்கிறது.</string>
     <string name="pref_title_expose_hr">3 வது தரப்பு நிகழ்நேர மனிதவள அணுகல்</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">காலண்டர் நிகழ்வுகளின் %1s நாட்கள் வரை ஒத்திசைக்கவும்</item>
+        <item quantity="other">காலண்டர் நிகழ்வுகளின் %1$d நாட்கள் வரை ஒத்திசைக்கவும்</item>
     </plurals>
     <string name="pref_title_device_internet_access">இணைய அணுகலை அனுமதிக்கவும்</string>
     <string name="pref_summary_sync_calendar">துண்டிக்கப்பட்டாலும் கூட, காலண்டர் விழிப்பூட்டல்களை இயக்குகிறது</string>
