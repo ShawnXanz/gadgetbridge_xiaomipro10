@@ -2907,7 +2907,7 @@
     <string name="pref_dnd_follow_phone_summary">عند تمكين وضع عدم الإزعاج أو تعطيله على الهاتف، قم بتبديله تلقائيًا على الجهاز أيضًا</string>
     <string name="pref_title_calendar_lookahead">عدد الأيام المقبلة</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">مزامنة ما يصل إلى %1s أيام من أحداث التقويم</item>
+        <item quantity="other">مزامنة ما يصل إلى %1$d أيام من أحداث التقويم</item>
     </plurals>
     <string name="pref_crash_notification_summary">عند تعطل التطبيق، اعرض إشعارًا يحتوي على الخطأ</string>
     <string name="miscale_weight_unit_summary">تعيين وحدة الوزن للقياسات المعروضة</string>
