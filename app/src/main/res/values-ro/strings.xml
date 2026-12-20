@@ -1199,7 +1199,7 @@
     <string name="dialog_open_url">Deschide URL</string>
     <string name="pref_summary_sync_birthdays">Sincronizați zilele de naștere ale persoanelor de contact alături de evenimentele din calendar</string>
     <plurals name="pref_summary_calendar_lookahead">
-        <item quantity="other">Sincronizați până la %1s zile de evenimente calendaristice</item>
+        <item quantity="other">Sincronizați până la %1$d zile de evenimente calendaristice</item>
     </plurals>
     <string name="pref_title_stable_connection">Conexiune Stabilă</string>
     <string name="remote_control">Telecomandă</string>
