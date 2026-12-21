@@ -2768,7 +2768,9 @@
     <string name="pref_header_calls_and_notifications">Połączenia i powiadomienia</string>
     <string name="pref_sleepasandroid_feat_notifications">Powiadomienia</string>
     <plurals name="scan_scanning_devices">
-        <item quantity="one">Skanowanie 1 urządzenia</item>
+        <item quantity="one">Skanowanie %1$d urządzenia</item>
+        <item quantity="few">Skanowanie %1$d urządzeń</item>
+        <item quantity="many">Skanowanie %1$d urządzeń</item>
         <item quantity="other">Skanowanie %d urządzeń</item>
     </plurals>
     <string name="pref_sleepasandroid_feat_alarms">Alarmy</string>
@@ -3144,7 +3146,7 @@
     <string name="pref_developer_add_test_activities_summary">Wypełnij bazę danych testami pozornymi</string>
     <string name="music_delete">Usuń piosenkę</string>
     <string name="music_all_songs">Wszystkie piosenki</string>
-    <string name="music_error">Wystąpił błąd</string>
+    <string name="music_error">Wystąpił błąd.</string>
     <string name="activity_type_flying">Flying</string>
     <string name="midFootLandings">Lądowania na śródstopiu</string>
     <string name="foreFootLandings">Lądowania na przedstopiu</string>
@@ -5705,7 +5707,7 @@
     <string name="sports_activity_confirm_single_delete_description">Czy na pewno chcesz usunąć tę aktywność?</string>
     <string name="prefs_active_noise_cancelling_effective_level">Skuteczny poziom redukcji szumów</string>
     <string name="sony_ambient_sound_noise_cancelling_short">NC (Redukcja szumów)</string>
-    <string name="sony_ambient_sound_wind_noise_reduction_short">Redukcja szumu wiatru</string>
+    <string name="sony_ambient_sound_wind_noise_reduction_short">Wiatr</string>
     <string name="sony_ambient_sound_ambient_sound_short">Dźwięki otoczenia</string>
     <string name="soundcore_colorful_lights">Kolorowe światła</string>
     <string name="soundcore_light_mode">Tryb oświetlenia</string>
