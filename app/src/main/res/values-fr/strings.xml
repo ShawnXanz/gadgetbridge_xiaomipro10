@@ -4978,7 +4978,7 @@
     <string name="gallery_download_summary">%1$d reçus, %2$d sautés, %3$d en échec</string>
     <string name="gallery_download_failed">Échec de réception</string>
     <string name="gallery_download_error_storage_permission">Autorisation de stockage non accordée</string>
-    <string name="gallery_favorite"/>
+    <string name="gallery_favorite">Favori</string>
     <plurals name="gallery_delete_confirm">
         <item quantity="one">Supprimer %d fichier de l\'appareil photo ?</item>
         <item quantity="many">Supprimer %d fichiers de l\'appareil photo ?</item>
@@ -6011,4 +6011,12 @@
     <string name="service_password_change_required_title">Changement de mot de passe requis</string>
     <string name="service_password_change_required">Votre compte doit choisir un nouveau mot de passe avant de pouvoir vous connecter. Changez-le sur l\'interface web Endurain, puis enregistrez-vous ici.</string>
     <string name="endurain_server_upgrading">Le serveur Endurain termine une mise à jour et n\'est pas encore disponible. Essayez à nouveau dans quelques minutes</string>
+    <string name="notification_pebble_js_service_text">Exécution de l’app Pebble/watchface JavaScript</string>
+    <string name="internet_helper_error_old_version">Cette fonctionnalité nécessite une version plus récente de l’assistant Internet</string>
+    <string name="gallery_unfavorite">Non favori</string>
+    <string name="device_kind_head_mounted">Dispositif monté sur tête</string>
+    <string name="device_kind_speaker">Haut-parleur</string>
+    <string name="device_kind_camera">Caméra</string>
+    <string name="device_kind_pulse_oximeter">Oxymètre de pouls</string>
+    <string name="debug_selected_device">Dispositif de débogage</string>
 </resources>
