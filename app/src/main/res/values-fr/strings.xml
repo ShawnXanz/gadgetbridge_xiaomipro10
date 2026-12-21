@@ -2553,6 +2553,7 @@
     <string name="pref_wearing_tone">Tonalité lors du port</string>
     <plurals name="scan_scanning_devices">
         <item quantity="one">Scan de %1$d appareil</item>
+        <item quantity="many">Scan de %1$d appareils</item>
         <item quantity="other">Scan de %1$d appareils</item>
     </plurals>
     <string name="prompt_restart_gadgetbridge">Merci de redémarrer GB pour que cela soit effectif.</string>
@@ -5997,4 +5998,17 @@
     <string name="zepp_os_watchface_band7_colorful_analog">Analogique coloré</string>
     <string name="zepp_os_watchface_band7_sport_big_digits">Sport gros chiffres</string>
     <string name="zepp_os_watchface_band7_graphene">Graphene</string>
+    <string name="service_sso_error_failed">Le fournisseur d\'identité n\'a pas réussi à vous enregistrer</string>
+    <string name="service_sso_error_email_missing">Le fournisseur d\'identité n\'a pas partagé d\'adresse email</string>
+    <string name="service_sso_error_email_unverified">Le fournisseur d\'identité n\'a pas vérifié votre adresse email</string>
+    <string name="service_sso_error_auto_create_disabled">Aucun compte ne correspond, et le serveur ne crée pas de comptes via un enregistrement simple</string>
+    <string name="service_sso_error_link_by_email_disabled">Un compte avec cet email existe, mais le serveur ne le relie pas à travers un enregistrement simple</string>
+    <string name="service_sso_error_approval_pending">Votre compte attend qu\'un administrateur l\'approuve</string>
+    <string name="service_sso_error_account_disabled">Votre compte est désactivé</string>
+    <string name="endurain_mfa_enrolment_required">Votre compte Endurain doit d\'abord mettre en place une vérification en deux étapes dans l\'application web</string>
+    <string name="service_sso_redirect_not_allowed_title">L\'enregistrement simple n\'est pas autorisé</string>
+    <string name="service_sso_redirect_not_allowed">Le serveur ne laisse pas un seul signe-on revenir à Gadgetbridge. Demandez à son administrateur d\'ajouter %1$s à ALLOWED REDIRECT URIS.</string>
+    <string name="service_password_change_required_title">Changement de mot de passe requis</string>
+    <string name="service_password_change_required">Votre compte doit choisir un nouveau mot de passe avant de pouvoir vous connecter. Changez-le sur l\'interface web Endurain, puis enregistrez-vous ici.</string>
+    <string name="endurain_server_upgrading">Le serveur Endurain termine une mise à jour et n\'est pas encore disponible. Essayez à nouveau dans quelques minutes</string>
 </resources>
