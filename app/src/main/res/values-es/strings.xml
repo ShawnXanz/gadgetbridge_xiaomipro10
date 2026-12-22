@@ -2531,7 +2531,7 @@
     <string name="pref_title_huawei_account">Cuenta de Huawei</string>
     <string name="pref_summary_huawei_account">Usar una cuenta de Huawei durante el emparejamiento te permite emparejar el dispositivo sin restablecerlo de fábrica.</string>
     <string name="serbian">Serbio</string>
-    <string name="watchface_resolution_doesnt_match">La resolución de la esfera del reloj no coincide con la pantalla del dispositivo. La esfera es de %1$s y la pantalla del dispositivo es de %2$s</string>
+    <string name="watchface_resolution_doesnt_match">La resolución de la esfera (%1$s) no coincide con la resolución de la pantalla del dispositivo (%2$s).</string>
     <string name="cyclingPowerMin">Potencia mínima de ciclismo</string>
     <string name="cyclingPowerAverage">Potencia media de ciclismo</string>
     <string name="cyclingPowerMax">Potencia máxima de ciclismo</string>
@@ -2544,10 +2544,10 @@
     <string name="pref_adaptive_noise_cancelling_summary">Establece la intensidad de la cancelación activa de ruido (ANC) automáticamente según el nivel de sonido ambiente</string>
     <string name="device_name_bicycle_sensor">Sensor para bicicletas</string>
     <string name="devicetype_cycling_sensor">Sensor de velocidad de la bicicleta</string>
-    <string name="title_cycling">Ciclo indoor</string>
+    <string name="title_cycling">Ciclismo</string>
     <string name="pref_summary_wheel_diameter">Diámetro de la rueda en pulgadas. Normalmente 29, 27,5 o 26.</string>
     <string name="pref_title_wheel_diameter">Diámetro de la rueda</string>
-    <string name="pref_title_cycling_persistence_interval">Ecualizador de intervalos</string>
+    <string name="pref_title_cycling_persistence_interval">Intervalo de guardado</string>
     <string name="chart_cycling_point_label_distance">Hoy: %1$.1f km\nTotal: %2$.1f km</string>
     <string name="chart_cycling_point_label_speed">%.1f km/h</string>
     <string name="device_name_cycling_sensor">Sensor de bicicleta</string>
@@ -2580,7 +2580,7 @@
     <string name="intent_api_broadcast_activity_sync_title">Emitir un intent cuando finalice la sincronización de actividades</string>
     <string name="activity_prefs_height_inches">Altura en pulgadas</string>
     <string name="loading">Cargando…</string>
-    <string name="toggle_debug_mode">Conmutar el modo de depuración</string>
+    <string name="toggle_debug_mode">Alternar el modo de depuración</string>
     <string name="share_debug_info">Compartir información de depuración</string>
     <string name="realtime_settings">Ajustes en tiempo real</string>
     <string name="unsupported">No compatible</string>
@@ -2604,8 +2604,8 @@
         <item quantity="many">%d días</item>
         <item quantity="other">%d días</item>
     </plurals>
-    <string name="pref_fetch_unknown_files_title">Recuperar archivos desconocidos</string>
-    <string name="pref_fetch_unknown_files_summary">Obtiene archivos de actividad desconocidos del reloj. No se procesan sino que se almacenan en el teléfono.</string>
+    <string name="pref_fetch_unknown_files_title">Obtener archivos desconocidos</string>
+    <string name="pref_fetch_unknown_files_summary">Obtiene archivos de actividad desconocidos del reloj. No se procesarán, sino que se guardarán en el teléfono.</string>
     <string name="moondrop_equalizer_preset_reference">Referencia</string>
     <string name="moondrop_equalizer_preset_monitor">Monitor</string>
     <string name="moondrop_touch_trigger">Activador</string>
@@ -2876,7 +2876,7 @@
     <string name="pref_deprecated_media_control_title">Control multimedia obsoleto</string>
     <string name="pref_header_deprecated_functionalities">Funciones obsoletas</string>
     <string name="pref_header_deprecated_functionalities_warning">Las siguientes funcionalidades han quedado obsoletas y pronto se eliminarán del software.\nSi necesitas activar alguna de las siguientes opciones, ponte en contacto con el equipo del proyecto.</string>
-    <string name="pref_deprecated_media_control_summary">Enviar comandos de control de medios como eventos clave en lugar del controlador de medios.</string>
+    <string name="pref_deprecated_media_control_summary">Enviar comandos de control multimedia como eventos de tecla en lugar del controlador multimedia.</string>
     <string name="pref_title_nagivation_apps">Aplicaciones de navegación</string>
     <string name="pref_header_external_integrations">Integraciones externas</string>
     <string name="pref_header_automations">Automatizaciones</string>
@@ -2893,7 +2893,7 @@
     <string name="pref_description_about_you">Fecha de nacimiento, género, altura, peso, objetivos</string>
     <string name="pref_continuous_skin_temperature_measurement_title">Medición continua de la temperatura de la piel</string>
     <string name="prefs_summary_gatt_client_notification_intents">Recibir cambios de características de BLE a través de Intents</string>
-    <string name="prefs_title_gatt_client_allow_gatt_interactions">Permitir la interacción de GATT a través de la API BLE Intent</string>
+    <string name="prefs_title_gatt_client_allow_gatt_interactions">Permitir la interacción GATT a través de la API Intent de BLE</string>
     <string name="prefs_summary_gatt_client_device_state_updates">Recibir los cambios de estado de la conexión BLE a través de Intents</string>
     <string name="prefs_title_gatt_client_api_package">Paquete de la API BLE</string>
     <string name="prefs_title_ble_intent_api">API BLE Intent</string>
@@ -2904,8 +2904,8 @@
     <string name="activity_db_management_import_from_zip">Importar zip</string>
     <string name="backup_restore_exporting">Exportando a zip…</string>
     <string name="backup_restore_exporting_preferences">Exportando preferencias…</string>
-    <string name="backup_restore_exporting_database">Exportar base de datos…</string>
-    <string name="backup_restore_exporting_files">Exportar archivos…</string>
+    <string name="backup_restore_exporting_database">Exportando base de datos…</string>
+    <string name="backup_restore_exporting_files">Exportando archivos…</string>
     <string name="backup_restore_exporting_files_i_of_n">Exportando archivos… %1$d de %2$d</string>
     <string name="backup_restore_error_import">Error al importar desde zip</string>
     <string name="backup_restore_abort_title">Abortar</string>
@@ -2918,7 +2918,7 @@
     <string name="backup_restore_exporting_finishing">Terminando la exportación…</string>
     <string name="backup_restore_importing_validating">Validando el archivo…</string>
     <string name="backup_restore_importing">Importando desde zip…</string>
-    <string name="backup_restore_do_not_exit">%s Mantenga esta pantalla abierta hasta que finalice la operación.</string>
+    <string name="backup_restore_do_not_exit">%s Mantén esta pantalla abierta hasta que finalice la operación.</string>
     <string name="backup_restore_importing_loading">Cargando el archivo…</string>
     <string name="backup_restore_importing_files_i_of_n">Importando archivos… %1$d de %2$d</string>
     <string name="backup_restore_export_complete">Exportación finalizada</string>
@@ -5557,7 +5557,7 @@
     <string name="pref_sleepasandroid_alarm_max_minutes">Vibración máxima de la alarma (minutos)</string>
     <string name="pref_sleepasandroid_feat_heart_rr_intervals">Intervalos R-R</string>
     <string name="pref_sleepasandroid_feat_spo2_autofetch_only_summary">Este dispositivo solo proporciona datos de SpO₂ mediante obtención automática periódica, no lecturas en tiempo real</string>
-    <string name="pref_sleepasandroid_spo2_autofetch">Ajustes de obtención automática de SpO2</string>
+    <string name="pref_sleepasandroid_spo2_autofetch">Ajustes de obtención automática de SpO₂</string>
     <string name="pref_sleepasandroid_spo2_autofetch_interval">Intervalo de obtención (segundos)</string>
     <string name="no_delay">Sin retraso</string>
     <string name="body_energy_percentage">%1$d %%</string>
