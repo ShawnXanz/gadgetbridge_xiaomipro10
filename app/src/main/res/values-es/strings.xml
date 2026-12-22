@@ -1081,7 +1081,7 @@
     <string name="qhybrid_calibration_counterclockwise">En sentido antihorario</string>
     <string name="gpx_receiver_overwrite_some_files">Algunos archivos ya existen. ¿Sobrescribir?</string>
     <plurals name="gpx_receiver_files_received">
-        <item quantity="one">Archivo GPX recibido: %</item>
+        <item quantity="one">Archivo GPX recibido: %1$d</item>
         <item quantity="many">Archivos GPX recibidos: %1$d</item>
         <item quantity="other">Archivos GPX recibidos: %1$d</item>
     </plurals>
