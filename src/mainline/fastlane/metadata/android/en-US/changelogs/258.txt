@@ -1,4 +1,4 @@
-• Support for 25 new + 43 experimental devices
+• Support for 25 new + 44 experimental devices
 • Remove startup permissions, request them as they are needed
 • Automatic sync of loyalty cards
 • CMF Buds: Custom equalizer bands, LDAC, find individual buds (supported models)

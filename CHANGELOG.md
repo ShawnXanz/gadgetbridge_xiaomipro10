@@ -24,6 +24,7 @@
 * Initial support for Withings ScanWatch / ScanWatch Light / ScanWatch 2
 * Initial support for X9 Ultra (Wearfit)
 * Experimental support for 40 new Casio watches
+* Experimental support for Coros Nomad
 * Experimental support for Nothing Ear (open)
 * Experimental support for Realme Buds Air 6, T500 Pro
 * 1MORE SonoFlow (SE): Add noise control quick actions
