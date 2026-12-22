@@ -124,6 +124,9 @@ public abstract class AbstractGBActivity extends AppCompatActivity implements GB
     @Override
     protected void onDestroy() {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(mReceiver);
+        if (barShades != null) {
+            barShades.detach();
+        }
         super.onDestroy();
     }
 

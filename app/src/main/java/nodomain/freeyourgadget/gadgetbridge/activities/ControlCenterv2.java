@@ -600,6 +600,7 @@ public class ControlCenterv2 extends AppCompatActivity
     protected void onDestroy() {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(mReceiver);
         GBApplication.getPrefs().getPreferences().unregisterOnSharedPreferenceChangeListener(prefListener);
+        barShades.detach();
         super.onDestroy();
     }
 
