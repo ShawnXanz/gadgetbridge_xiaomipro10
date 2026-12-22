@@ -10,12 +10,6 @@ import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 
 public class GarminInstinct3SolarCoordinator extends GarminWatchCoordinator {
     @Override
-    public boolean isExperimental() {
-        // Not tested, and the supported device name below is unconfirmed
-        return true;
-    }
-
-    @Override
     protected Pattern getSupportedDeviceName() {
         // TODO: unconfirmed device name
         return Pattern.compile("^Instinct 3 Solar( - \\d+mm)?$");
