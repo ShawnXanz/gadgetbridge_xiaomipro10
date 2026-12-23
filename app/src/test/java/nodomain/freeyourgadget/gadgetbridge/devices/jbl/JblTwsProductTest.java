@@ -20,14 +20,19 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.regex.Pattern;
 
+import nodomain.freeyourgadget.gadgetbridge.devices.MockCoordinatorDependencies;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.jbl.JblProtocol;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.jbl.JblTwsProduct;
 
 public class JblTwsProductTest {
+    @Rule
+    public final MockCoordinatorDependencies coordinatorDependencies = new MockCoordinatorDependencies();
+
     @Test
     public void testProductIds() {
         assertEquals(JblProtocol.TUNE_BUDS_2_PRODUCT_ID,

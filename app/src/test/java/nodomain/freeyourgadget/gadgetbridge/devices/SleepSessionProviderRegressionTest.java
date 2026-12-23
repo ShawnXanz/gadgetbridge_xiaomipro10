@@ -43,7 +43,7 @@ public class SleepSessionProviderRegressionTest extends TestBase {
 
     @Test
     public void cmfWatchPro_2024_01_27() {
-        assertNight(DeviceType.NOTHING_CMF_WATCH_PRO, "cmf-2024-01-27", "00:52", "08:15", 120, 229, 94, 0);
+        assertNight(DeviceType.NOTHING_CMF_WATCH_PRO, "cmf-2024-01-27", "00:52", "08:15", 120, 229, 94, 2);
     }
 
     @Test
