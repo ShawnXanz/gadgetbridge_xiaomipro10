@@ -239,6 +239,7 @@ public class PebbleHardware {
         // Pebble Round 2 (GABBRO) - unreleased, BLE only
         register(19, "getafix_evt", Platform.GABBRO);
         register(20, "getafix_dvt", Platform.GABBRO);
+        register(21, "getafix_dvt2", Platform.GABBRO);
 
         // Build the array for PebbleProtocol compatibility
         int maxId = 0;
