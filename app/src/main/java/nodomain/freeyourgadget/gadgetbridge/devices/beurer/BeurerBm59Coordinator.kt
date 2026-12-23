@@ -39,6 +39,10 @@ class BeurerBm59Coordinator : AbstractBLEDeviceCoordinator() {
         return 0 // unconfirmed
     }
 
+    override fun getDefaultIconResource(): Int {
+        return R.drawable.ic_device_lovetoy
+    }
+
     override fun suggestUnbindBeforePair(): Boolean {
         return false
     }

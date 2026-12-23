@@ -16,6 +16,7 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.devices.sbm_67
 
+import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.DeviceSettingsSpec
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.components.bloodPressureActiveUser
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.deviceSettings
@@ -41,6 +42,10 @@ abstract class AbstractSBM67Coordinator : AbstractBLEDeviceCoordinator() {
 
     override fun getBatteryCount(device: GBDevice): Int {
         return 0 // it does not report battery %
+    }
+
+    override fun getDefaultIconResource(): Int {
+        return R.drawable.ic_device_lovetoy
     }
 
     override fun suggestUnbindBeforePair(): Boolean {

@@ -64,6 +64,11 @@ public class BraunBPW4500DeviceCoordinator extends AbstractBLEDeviceCoordinator 
     }
 
     @Override
+    public int getDefaultIconResource() {
+        return R.drawable.ic_device_lovetoy;
+    }
+
+    @Override
     public boolean suggestUnbindBeforePair() {
         return false;
     }

@@ -39,8 +39,7 @@ class OneTouchCoordinator : AbstractBLEDeviceCoordinator() {
     }
 
     override fun getDefaultIconResource(): Int {
-        // TODO dedicated icon
-        return R.drawable.ic_device_default
+        return R.drawable.ic_device_lovetoy
     }
 
     override fun getSupportedDeviceName(): Pattern? {

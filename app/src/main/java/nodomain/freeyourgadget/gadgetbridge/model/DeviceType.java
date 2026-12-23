@@ -617,6 +617,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.roidmi.Roidmi3Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.roidmi.RoidmiF8Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.sbm_67.SanitasSBM67Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.sbm_67.SilverCrestSBM67Coordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.sbm_67.SensiplastSBM70Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.scannable.ScannableDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.sennheiser.SennheiserMomentum3WirelessCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.sennheiser.SennheiserMomentumInEarWirelessCoordinator;
@@ -1471,6 +1472,7 @@ public enum DeviceType {
     SOLARFLOW(SolarFlowDeviceCoordinator::new),
     SANITAS_SBM_67(SanitasSBM67Coordinator::new),
     SILVERCREST_SBM_67(SilverCrestSBM67Coordinator::new),
+    SENSIPLAST_SBM_70(SensiplastSBM70Coordinator::new),
     BEURER_BM_59(BeurerBm59Coordinator::new),
     BEURER_BM_69(BeurerBm69Coordinator::new),
     BRAUN_BPW4500(BraunBPW4500DeviceCoordinator::new),
