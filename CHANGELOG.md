@@ -18,6 +18,7 @@
 * Initial support for Redmi Watch 6 Active
 * Initial support for Samsung Gear Fit
 * Initial support for Sennheiser MOMENTUM 3, MOMENTUM True Wireless 4
+* Initial support for Sensiplast SBM70 blood pressure monitor
 * Initial support for Shokz OpenFit Pro
 * Initial support for Soundpeats Q3 Pro
 * Initial support for Swiss Military DOM 4 (FitCloud)
@@ -58,6 +59,7 @@
 * Fix companion pairing from device card for some devices
 * Fix crash on Amazon Fire
 * Fix first heart rate sample not being used for average
+* Fix memory leak
 * Fix occasional crash when pairing new device
 * Fix zip backup metadata in release builds
 * Garmin CIRQA: Fix wear location configuration
@@ -79,6 +81,8 @@
 * Health Connect: Fix recording mode for some data types
 * Health Connect: Fix syncing multiple sleep sessions on the same hour
 * Health Connect: Sync basal metabolic rate
+* Pebble Round 2: Add support for DVT2 hardware revision
+* Pebble Round 2: Fix app install
 * Huami: Fix activity parsing crash when trace logs are enabled
 * Huawei Band 10: Fix battery level
 * Huawei FreeBuds 6: Enable noise cancelling and ANC levels
