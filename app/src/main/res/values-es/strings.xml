@@ -1148,7 +1148,7 @@
     <string name="left_earbud">Auricular izquierdo</string>
     <string name="pref_header_equalizer">Ecualizador</string>
     <string name="pref_title_equalizer_normal">Normal</string>
-    <string name="prefs_active_noise_cancelling">Cancelación de ruido activa</string>
+    <string name="prefs_active_noise_cancelling">Cancelación activa de ruido</string>
     <string name="prefs_pressure_relief">Alivio de la presión con sonido ambiente</string>
     <string name="pressure_relief_summary">Evita la sensación de presión en los oídos cuando no se usa la cancelación de ruido activa.</string>
     <string name="pref_header_sony_ambient_sound_control">Control del sonido ambiente</string>
@@ -1190,7 +1190,7 @@
     <string name="sony_automatic_power_off_3_hour">3 horas</string>
     <string name="watchface_widget_type_custom">Widget personalizado</string>
     <string name="pref_header_system">Sistema</string>
-    <string name="prefs_active_noise_cancelling_summary">Bloquea los ruidos del entorno</string>
+    <string name="prefs_active_noise_cancelling_summary">Bloquea el ruido del entorno</string>
     <string name="sony_sound_position_off">Apagado</string>
     <string name="sony_warn_sbc_codec">Advertencia: Los ajustes del ecualizador, posición de audio y sonido envolvente solo funcionan con el códec de audio SBC.</string>
     <string name="sony_equalizer_preset_off">Apagado</string>
@@ -1729,7 +1729,7 @@
     <string name="prefs_ambient_sound_during_call_title">Sonido ambiente durante la llamada</string>
     <string name="prefs_ambient_sound_during_call_summary">Escuchar claramente tu propia voz durante las llamadas</string>
     <string name="prefs_ambient_settings_title">Opciones de sonido ambiente</string>
-    <string name="prefs_active_noise_cancelling_level">Nivel de cancelación activa del ruido</string>
+    <string name="prefs_active_noise_cancelling_level">Nivel de cancelación activa de ruido</string>
     <string name="pref_title_touch_anc">Cancelación activa del ruido</string>
     <string name="pref_switch_noise_control">Interruptor de control de ruido</string>
     <string name="prefs_noise_control_with_one_earbud">Control de ruido con un solo auricular</string>
@@ -2115,7 +2115,7 @@
     <string name="prefs_wena3_notification_vibration_repetition_4">4 veces</string>
     <string name="temperature_scale_fahrenheit">Fahrenheit</string>
     <string name="prefs_wena3_vibration_strength_item">Fuerza de vibración</string>
-    <string name="prefs_wena3_receive_calls_hint">está desactivado, no recibirás notificaciones de las llamadas entrantes en el Wena</string>
+    <string name="prefs_wena3_receive_calls_hint">Si está desactivado, no recibirás notificaciones de las llamadas entrantes en el Wena</string>
     <string name="prefs_wena3_button_action_item_long">Pulsación larga</string>
     <string name="prefs_wena3_menu_icon_name_payment">Formas de pago</string>
     <string name="prefs_wena3_status_page_title">Orden de las páginas de estado</string>
@@ -2263,7 +2263,7 @@
     <string name="pref_summary_fossil_hr_nav_vibrate">Si el reloj debe vibrar con cada instrucción de navegación nueva o modificada (solo cuando la aplicación está en primer plano)</string>
     <string name="notification_channel_connection_status_name">Estado de la conexión</string>
     <string name="prefs_active_noise_cancelling_transparency">Transparencia</string>
-    <string name="prefs_active_noise_cancelling_light">Cancelación activa del ruido ligera</string>
+    <string name="prefs_active_noise_cancelling_light">Cancelación activa de ruido ligera</string>
     <string name="pref_do_not_disturb_not_wear">No molestar cuando no se lleva puesto</string>
     <string name="manual">Manual</string>
     <string name="pref_force_dnd_support">Forzar la función No molestar</string>
@@ -2896,10 +2896,10 @@
     <string name="prefs_title_gatt_client_allow_gatt_interactions">Permitir la interacción GATT a través de la API Intent de BLE</string>
     <string name="prefs_summary_gatt_client_device_state_updates">Recibir los cambios de estado de la conexión BLE a través de Intents</string>
     <string name="prefs_title_gatt_client_api_package">Paquete de la API BLE</string>
-    <string name="prefs_title_ble_intent_api">API BLE Intent</string>
+    <string name="prefs_title_ble_intent_api">API Intent de BLE</string>
     <string name="prefs_title_gatt_client_notification_intents">Transmitir Intents de notificación GATT a través de la API Intent de BLE</string>
     <string name="prefs_summary_gatt_client_allow_gatt_interactions">Permite enviar comandos para leer y escribir características BLE y conectarse.</string>
-    <string name="prefs_summary_gatt_client_api_package">Restringir la comunicación de la API BLE Intent a este paquete</string>
+    <string name="prefs_summary_gatt_client_api_package">Restringir la comunicación de la API Intent de BLE a este paquete</string>
     <string name="activity_db_management_export_to_zip">Exportar zip</string>
     <string name="activity_db_management_import_from_zip">Importar zip</string>
     <string name="backup_restore_exporting">Exportando a zip…</string>
@@ -2925,14 +2925,16 @@
     <string name="backup_restore_importing_database">Importando base de datos…</string>
     <string name="backup_restore_importing_preferences">Importando preferencias…</string>
     <plurals name="backup_restore_warning_files">
-        <item quantity="other">No se pudieron restaurar %1$d archivos: \n%2$s</item>
+        <item quantity="one">%1$d archivo no se pudo restaurar: \n%2$s</item>
+        <item quantity="many">%1$d archivos no se pudieron restaurar: \n%2$s</item>
+        <item quantity="other">%1$d archivos no se pudieron restaurar: \n%2$s</item>
     </plurals>
     <string name="backup_restore_import_complete">Importación finalizada</string>
     <string name="backup_restore_error_export">Falló la exportación a zip</string>
     <string name="menuitem_map">Mapa</string>
     <string name="menuitem_heart_rate_push">Transmisión de frecuencia cardíaca</string>
     <string name="menuitem_night_display">Pantalla nocturna</string>
-    <string name="label_distance_trip">Viaje: %.1f kilómetros</string>
+    <string name="label_distance_trip">Viaje: %.1f km</string>
     <string name="label_distance_trip_mph">Viaje: %.1f mi</string>
     <string name="label_distance_total_mph">Total: %.1f mi</string>
     <string name="error_no_cycling_sensor_found">Sensor de ciclismo no encontrado</string>
@@ -2981,9 +2983,9 @@
     <string name="date_placeholders__date__time">%1$s, %2$s</string>
     <string name="date_placeholders__start_time__end_time">%1$s – %2$s</string>
     <string name="pref_dnd_follow_phone_title">Seguir el ajuste «No molestar» del teléfono</string>
-    <string name="inactivity_warnings_minimum_steps_title">Cantidad mínima de pasos</string>
-    <string name="inactivity_warnings_minimum_steps_summary">Cantidad mínima de pasos que se deben realizar durante los minutos límite</string>
-    <string name="prefs_hrv_monitoring_title">Monitoreo de VFC</string>
+    <string name="inactivity_warnings_minimum_steps_title">Número mínimo de pasos</string>
+    <string name="inactivity_warnings_minimum_steps_summary">Número mínimo de pasos que se deben realizar durante el periodo límite.</string>
+    <string name="prefs_hrv_monitoring_title">Monitorización de VFC</string>
     <string name="busy_task_fetch_hrv_data">Obteniendo datos HRV</string>
     <string name="pref_dnd_follow_phone_summary">Cuando «No molestar» está activado o desactivado en el teléfono, también se alterna automáticamente en el dispositivo</string>
     <string name="prefs_hrv_monitoring_description">Monitoriza automáticamente la variabilidad de la frecuencia cardíaca a lo largo del día</string>
@@ -3015,10 +3017,10 @@
     <string name="pref_music_management_summary">Gestionar la música en el reloj</string>
     <string name="music_add_to_playlist">Añadir a la lista de reproducción</string>
     <string name="music_delete_from_playlist">Borrar de la lista de reproducción</string>
-    <string name="music_all_songs">Toda las canciones</string>
+    <string name="music_all_songs">Todas las canciones</string>
     <string name="music_rename_playlist">Renombrar la lista de reproducción</string>
     <string name="title_activity_musicmanager">Gestor de música</string>
-    <string name="music_error">Ocurrió un error</string>
+    <string name="music_error">Ocurrió un error.</string>
     <string name="music_delete_confirm_description">¿Seguro que quieres eliminar «%1$s»?</string>
     <string name="music_delete">Borrar la canción</string>
     <string name="music_new_playlist">Nueva lista de reproducción</string>
@@ -3034,7 +3036,7 @@
     <string name="first_start_overview_desc">Gadgetbridge tiene dos vistas principales, cada una con su propio propósito.</string>
     <string name="first_start_permissions_request_button">Solicitar</string>
     <string name="first_start_get_started_title">Comenzar</string>
-    <string name="first_start_get_started_restore_button">Restaurar copia de respaldo</string>
+    <string name="first_start_get_started_restore_button">Restaurar copia de seguridad</string>
     <string name="permission_internet_access_summary">Sincronización con recursos en línea</string>
     <string name="permission_contacts_title">Contactos</string>
     <string name="permission_calendar_title">Calendario</string>
@@ -3050,9 +3052,9 @@
     <string name="permission_answer_phone_calls_summary">Responder llamadas telefónicas desde los dispositivos</string>
     <string name="permission_external_storage_title">Almacenamiento externo</string>
     <string name="permission_external_storage_summary">Uso de imágenes, tonos de llamada, archivos de aplicaciones y más</string>
-    <string name="first_start_open_source_text">Gadgetbridge es una aplicación de código abierto. Está desarrollada por la comunidad, para la comunidad.\n\nCualquiera puede contribuir mediante código, documentación, pruebas y donaciones.\n\nGadgetbridge no contiene anuncios ni rastreo. Mantiene sus datos localmente en su dispositivo Android, por lo que es 100 % respetuosa con la privacidad.\n\nVisite nuestro sitio web para obtener más información, documentación y enlaces a nuestros canales de comunicación.</string>
-    <string name="first_start_welcome_title">Bienvenidos</string>
-    <string name="first_start_intro_tag_line">Libérese de las aplicaciones privativas y los servicios en la nube de los proveedores de dispositivos.</string>
+    <string name="first_start_open_source_text">Gadgetbridge es una aplicación de código abierto. Está desarrollada por la comunidad, para la comunidad.\n\nCualquiera puede contribuir mediante código, documentación, pruebas y donaciones.\n\nGadgetbridge no contiene anuncios ni rastreo. Mantiene tus datos localmente en tu dispositivo Android, por lo que es 100 % respetuosa con la privacidad.\n\nVisita nuestro sitio web para obtener más información, documentación y enlaces a nuestros canales de comunicación.</string>
+    <string name="first_start_welcome_title">Te damos la bienvenida</string>
+    <string name="first_start_intro_tag_line">Libérate de las aplicaciones privativas y los servicios en la nube de los proveedores de dispositivos.</string>
     <string name="permission_bluetooth_connect_title">Conexión Bluetooth</string>
     <string name="permission_bluetooth_connect_summary">Conexión a dispositivos Bluetooth ya emparejados</string>
     <string name="permission_contacts_summary">Envío de contactos a los dispositivos</string>
@@ -3062,7 +3064,7 @@
     <string name="permission_read_call_log_summary">Reenvío del registro de llamadas a dispositivos</string>
     <string name="permission_receive_sms_summary">Reenvío de mensajes SMS a los dispositivos</string>
     <string name="permission_query_all_packages_summary">Leer nombres e iconos de todas las aplicaciones instaladas</string>
-    <string name="first_start_intro_welcome_to">Bienvenidos a</string>
+    <string name="first_start_intro_welcome_to">Te damos la bienvenida a</string>
     <string name="first_start_open_source_title">Código abierto</string>
     <string name="first_start_overview_dashboard">El panel de control te permite obtener una idea rápida de cómo te está yendo hoy. La vista de calendario muestra el estado de tus objetivos durante todo un mes.</string>
     <string name="first_start_overview_devices">La vista de dispositivos muestra todos los dispositivos que has configurado y su estado, y da acceso a funciones específicas de cada dispositivo, como gráficos detallados, ajustes, aplicaciones y alarmas.</string>
@@ -3072,7 +3074,7 @@
     <string name="first_start_get_started_desc">Para comenzar, añade tu primer dispositivo directamente desde esta pantalla, restaura una copia de seguridad o comienza con una base de datos limpia.</string>
     <string name="first_start_get_started_add_first_device_button">Añadir el primer dispositivo</string>
     <string name="permission_notifications_summary">Reenvío de notificaciones a dispositivos conectados</string>
-    <string name="permission_manage_dnd_summary">Cambiando directiva de notificaciones en modo No molestar</string>
+    <string name="permission_manage_dnd_summary">Cambio de la directiva de notificaciones del modo «No molestar»</string>
     <string name="first_start_get_started_go_to_app_button">Ir a la aplicación</string>
     <string name="permission_manage_dnd_title">Gestionar modo No molestar</string>
     <string name="permission_fine_location_title">Ubicación precisa</string>
@@ -3088,7 +3090,7 @@
     <string name="permission_bluetooth_admin_summary">Detectar y emparejar dispositivos Bluetooth</string>
     <string name="permission_bluetooth_scan_summary">Escaneando nuevos dispositivos Bluetooth</string>
     <string name="permission_post_notification_title">Publicar notificaciones</string>
-    <string name="permission_post_notification_summary">Publicación de una notificación persistente que mantiene el servicio en ejecución</string>
+    <string name="permission_post_notification_summary">Publicar una notificación persistente que mantiene el servicio en ejecución</string>
     <string name="permission_internet_access_title">Acceso a Internet</string>
     <string name="permission_query_all_packages_title">Consultar todos los paquetes</string>
     <string name="redmi_buds_5_pro_transparency_strength">Intensidad de la transparencia</string>
@@ -3169,8 +3171,8 @@
     <string name="manual_discharge_summary">Cuando está desactivada, se presupone que un medidor de energía externo controla la descarga inteligente (no compatible con Gadgetbridge).</string>
     <string name="summary_battery_discharge_intervals_set">Enviar la siguiente configuración al dispositivo</string>
     <string name="battery_minimum_charge">Carga mínima de la batería en %</string>
-    <string name="battery_allow_pass_through">Permitir el paso de la batería</string>
-    <string name="gree_pair_status_success">Emparejamiento exitoso.\n\nClave de vinculación: %s</string>
+    <string name="battery_allow_pass_through">Permitir bypass de batería</string>
+    <string name="gree_pair_status_success">Emparejamiento correcto.\n\nClave de vinculación: %s</string>
     <string name="fw_upgrade_notice_huawei">Estás a punto de cargar el firmware %1$s en tu %2$s.\n\nTu firmware actual es %3$s\n\nTras la carga, tu dispositivo se reiniciará.\n\n¡PROCEDE BAJO TU RESPONSABILIDAD!</string>
     <string name="pairing_even_realities_g1_working">Emparejando con %1s…</string>
     <string name="gree_pair_status_failure">Emparejamiento fallido: %s</string>
@@ -3214,7 +3216,7 @@
     <string name="activity_type_abs">Abdominales</string>
     <string name="activity_type_back">Espalda</string>
     <string name="activity_type_athletics">Atletismo</string>
-    <string name="pref_garmin_fake_oauth_summary">Soluciona problemas en algunas funciones, como la actualización del clima y del AGPS, sin necesidad de conectarse a la aplicación oficial cada 90 días.</string>
+    <string name="pref_garmin_fake_oauth_summary">Soluciona problemas en algunas funciones, como la actualización del tiempo y del AGPS, sin necesidad de conectarse a la aplicación oficial cada 90 días.</string>
     <string name="gree_pair_info">Estás a punto de emparejar con %1$s (%2$s). Introduce la información del Wi‑Fi y del servidor anfitrión para completar el emparejamiento. Consulta el sitio web para obtener más información.</string>
     <string name="range_percentage">%1$d%% – %2$d%%</string>
     <string name="range_degrees">%1$dº – %2$dº</string>
@@ -3370,7 +3372,7 @@
     <string name="workout_intervals">Intervalos</string>
     <string name="huawei_stress_calibrate_finish">Finalizar</string>
     <string name="huawei_stress_calibrate_adjust_score">Ajustar puntuación</string>
-    <string name="maps_track_color_title">Color de trayecto</string>
+    <string name="maps_track_color_title">Color de la ruta</string>
     <string name="pref_display_enabled_all_day_title">Activado todo el día</string>
     <string name="earfun_header_connectivity">Calidad de audio y conectividad</string>
     <string name="banglejs_notification_missed_call_title">Llamada perdida</string>
@@ -3402,19 +3404,19 @@
     <string name="aqi_level_very_unhealthy">muy insalubre</string>
     <string name="weather_condition_mist">neblina</string>
     <string name="aqi_level_unhealthy">insalubre</string>
-    <string name="pref_huawei_activity_reminder_stand_summary">Recordar cuando no se haya puesto en pie en 1 hora</string>
+    <string name="pref_huawei_activity_reminder_stand_summary">Recibe un recordatorio para ponerte de pie si no lo has hecho en una hora.</string>
     <string name="weather_condition_volcanic_ash">ceniza volcánica</string>
     <string name="weather_condition_squalls">borrascas</string>
     <string name="weather_condition_cold">frío</string>
     <string name="weather_condition_hot">cálido</string>
     <string name="weather_condition_windy">ventoso</string>
     <string name="weather_condition_calm">bonancible</string>
-    <string name="pref_huawei_activity_reminder_goal_reached_summary">Obtener recordatorios al completar círculos</string>
+    <string name="pref_huawei_activity_reminder_goal_reached_summary">Recibir recordatorios al completar los anillos</string>
     <string name="weather_condition_sandcase_dust_whirls">tolvaneras</string>
     <string name="weather_condition_freezing_rain">lluvia engelante</string>
     <string name="weather_condition_fog">niebla</string>
     <string name="weather_condition_smoke">humo</string>
-    <string name="pref_huawei_activity_reminder_progress_summary">Obtener recordatorios de progreso de círculos de actividad</string>
+    <string name="pref_huawei_activity_reminder_progress_summary">Recibir recordatorios sobre el progreso de los anillos de actividad</string>
     <string name="metabolic_rate">Tasa metabólica</string>
     <string name="restingCalories">Calorías en reposo</string>
     <string name="weather_condition_few_clouds">pocas nubes</string>
@@ -3722,7 +3724,7 @@
     <string name="soundcore_battery_low_tone_summary">Escucha el tono de aviso cuando el nivel de batería esté por debajo del 20% y del 10%</string>
     <string name="soundcore_gaming_mode_title">Modo de juego</string>
     <string name="soundcore_gaming_mode_summary">Reduce la latencia y mejora los sonidos de pasos y voces. Puede reducir la estabilidad de la conexión.</string>
-    <string name="huawei_sleep_breath_summary">Evalúa tu respiración en un entorno silencioso. Puede afectar a la duración de la batería.\nAdvertencia: aún no se sincroniza con Gadgetbridge.</string>
+    <string name="huawei_sleep_breath_summary">Evalúa tu respiración en un entorno silencioso. Puede afectar a la duración de la batería.\nAdvertencia: Aún no se sincroniza con Gadgetbridge.</string>
     <string name="pref_enable_sms_quick_reply_title">Activar respuestas por SMS</string>
     <string name="pref_enable_sms_quick_reply_summary">Permite rechazar llamadas con una respuesta por SMS</string>
     <string name="info_no_devices_to_sync">Los dispositivos conectados no admiten la sincronización de datos</string>
@@ -3774,7 +3776,7 @@
     <string name="earfun_earbud_mode_left">Solo auricular izquierdo</string>
     <string name="earfun_earbud_mode_both">Ambos auriculares</string>
     <string name="earfun_find_headphones">Encontrar auriculares</string>
-    <string name="earfun_find_headphones_hint">Esta opción reproduce un sonido fuerte a través de los auriculares para ayudar a localizarlos. Evite llevarlos puestos para prevenir posibles daños auditivos.</string>
+    <string name="earfun_find_headphones_hint">Esta opción reproduce un sonido fuerte a través de los auriculares para ayudar a localizarlos. Evita llevarlos puestos para prevenir posibles daños auditivos.</string>
     <string name="earfun_in_ear_detection_hint">Cuando está activada, la detección en el oído reanuda automáticamente el audio al ponerse los auriculares y pausa la reproducción al quitárselos.</string>
     <string name="earfun_audio_codec_hint"><b>LDAC</b> es un códec de alta resolución que ofrece una calidad de sonido superior.\n<b>aptX</b> garantiza baja latencia y transmisión de audio de alta fidelidad.\n<b>aptX Adaptive</b> ajusta la tasa de bits dinámicamente según el contenido y la conexión.\n<b>aptX Adaptive Lossless</b> proporciona audio sin pérdidas para música en alta resolución.\n<b>Conexión estable</b> minimiza cortes o saltos en el sonido.</string>
     <string name="earfun_voice_prompt_volume">Volumen de las indicaciones de voz</string>
@@ -3798,7 +3800,7 @@
     <string name="record_data">Guardar</string>
     <string name="huawei_stress_test_enable">Prueba de estrés automática</string>
     <string name="huawei_stress_test_enable_summary">Activar o desactivar la prueba de estrés automática</string>
-    <string name="huawei_stress_no_calibration_data">Sin datos iniciales - calibre primero</string>
+    <string name="huawei_stress_no_calibration_data">Sin datos iniciales: calibra primero</string>
     <string name="huawei_stress_calibrate_summary">Calibrar la prueba de estrés automática</string>
     <string name="huawei_stress_calibrate_started">La calibración de estrés ha comenzado</string>
     <string name="huawei_stress_calibrate_in_progress">La calibración de estrés ya está en curso</string>
@@ -3822,9 +3824,9 @@
     <string name="pref_even_realities_g1_touch_double_right_title">Doble toque derecho</string>
     <string name="pref_even_realities_g1_touch_double_right_summary">Toca dos veces el panel táctil derecho para: %1$s</string>
     <string name="pref_even_realities_g1_touch_long_left_title">Pulsación larga izquierda</string>
-    <string name="pref_even_realities_g1_touch_long_left_summary">Cuando se mantenga pulsado el panel táctil izquierdo, realizar esta acción: %s</string>
+    <string name="pref_even_realities_g1_touch_long_left_summary">Mantén pulsado el panel táctil izquierdo para: %1$s</string>
     <string name="pref_even_realities_g1_touch_long_right_title">Pulsación larga derecha</string>
-    <string name="pref_even_realities_g1_touch_long_right_summary">Cuando se mantenga pulsado el panel táctil derecho, realizar esta acción: %s</string>
+    <string name="pref_even_realities_g1_touch_long_right_summary">Mantén pulsado el panel táctil derecho para: %1$s</string>
     <string name="even_realities_frame_shape_G1A">G1A/Redonda</string>
     <string name="even_realities_frame_shape_G1B">G1B/Cuadrada</string>
     <string name="even_realities_frame_description">%1$s %2$s (%3$s: %4$s)</string>
@@ -3833,8 +3835,8 @@
     <string name="switch_to_next_phone">Siguiente teléfono</string>
     <string name="toggle_standby_on_off">Modo de espera activado/desactivado</string>
     <string name="double_click">Doble clic</string>
-    <string name="long_press_10_seconds">Pulsación larga (10 seg)</string>
-    <string name="long_press_2_seconds">Pulsación larga (2 seg)</string>
+    <string name="long_press_10_seconds">Pulsación larga (10 seg.)</string>
+    <string name="long_press_2_seconds">Pulsación larga (2 seg.)</string>
     <string name="pref_aawireless_audio_stutter_fix_high">Alta</string>
     <string name="pref_aawireless_audio_stutter_fix_low">Baja</string>
     <string name="pref_aawireless_audio_stutter_fix_summary">Sobrescribir el búfer de audio para corregir los cortes de sonido</string>
@@ -3853,7 +3855,7 @@
     <string name="pref_aawireless_dongle_mode_title">Modo dongle</string>
     <string name="pref_aawireless_dpi_summary">Establece 0 para usar el valor predeterminado del vehículo</string>
     <string name="pref_aawireless_passthrough_summary">Enviar los datos directamente, sin ningún procesamiento</string>
-    <string name="pref_aawireless_passthrough_title">Passthrough</string>
+    <string name="pref_aawireless_passthrough_title">Paso directo</string>
     <string name="pref_aawireless_remove_tap_restriction_summary">Permitir más de 6 toques consecutivos. Puede afectar a la precisión del GPS.</string>
     <string name="pref_aawireless_remove_tap_restriction_title">Eliminar restricción de toques</string>
     <string name="pref_aawireless_start_fix_summary">Solución alternativa: activa esta opción si el LED está azul fijo, pero Android Auto no se inicia</string>
@@ -3864,7 +3866,7 @@
     <string name="switch_to_phone">Cambiar a %1$s</string>
     <string name="wifi_channel">Canal Wi‑Fi</string>
     <string name="wifi_frequency">Frecuencia Wi‑Fi</string>
-    <string name="pref_calendar_amount_events_to_sync_title">Cantidad de eventos del calendario a sincronizar</string>
+    <string name="pref_calendar_amount_events_to_sync_title">Número de eventos del calendario a sincronizar</string>
     <string name="pref_calendar_maximum_title_characters_title">Máximo de caracteres en el título del evento</string>
     <string name="pref_calendar_maximum_description_characters_title">Máximo de caracteres en la descripción del evento</string>
     <string name="pref_calendar_target_app_title">Aplicación de destino en el reloj para los eventos del calendario</string>
@@ -3903,8 +3905,8 @@
     <string name="media_source">Fuente multimedia</string>
     <string name="mp3">MP3</string>
     <string name="media_source_switching_bluetooth_mp3">Cambiar fuente multimedia (Bluetooth/MP3)</string>
-    <string name="shokz_controls_long_press_multi_function">Mantenga pulsado el botón multifunción</string>
-    <string name="shokz_controls_simultaneous_volume_up_down">Mantenga pulsados simultáneamente subir y bajar volumen</string>
+    <string name="shokz_controls_long_press_multi_function">Mantén pulsado el botón multifunción</string>
+    <string name="shokz_controls_simultaneous_volume_up_down">Mantén pulsados simultáneamente subir y bajar volumen</string>
     <string name="track_name_required">El nombre de la pista no puede estar vacío</string>
     <string name="error_deleting_file">no se pudo eliminar «%1$s»</string>
     <string name="error_deleting_file_exception">no se pudo eliminar «%1$s»: %2$s</string>
@@ -3982,9 +3984,9 @@
     <string name="pref_notifications_pictures_enable">Enviar imágenes de notificaciones</string>
     <string name="pref_notifications_pictures_enable_summary">Enviar imágenes de notificaciones para el dispositivo actual</string>
     <string name="activity_title_rebble_app_store">Tienda de aplicaciones Pebble</string>
-    <string name="prefs_internet_helper_title">Asistente de internet</string>
-    <string name="prefs_internet_helper_summary">Configurar las URL que pueden solicitarse a través de la aplicación complementaria del asistente de Internet</string>
-    <string name="internet_helper_pref_app_req_title">Se requiere aplicación complementaria</string>
+    <string name="prefs_internet_helper_title">Asistente de Internet</string>
+    <string name="prefs_internet_helper_summary">Configurar las URL que pueden solicitarse a través de la aplicación complementaria del Asistente de Internet</string>
+    <string name="internet_helper_pref_app_req_title">Se requiere una aplicación complementaria</string>
     <string name="internet_helper_pref_app_req_summary">Esta función requiere la instalación de una aplicación complementaria. Toca aquí para ir a la página de descarga.</string>
     <string name="internet_helper_pref_intercept_supported_title">Interceptar solicitudes compatibles</string>
     <string name="internet_helper_pref_intercept_supported_summary">Algunas solicitudes de Internet pueden interceptarse y responderse localmente sin enviar nada a la red.</string>
@@ -3995,9 +3997,9 @@
     <string name="internet_helper_pref_pebble_background_js_summary">Permitir que las aplicaciones y esferas de Pebble accedan a Internet</string>
     <string name="internet_helper_pref_pebble_app_config_title">Páginas de configuración de aplicaciones Pebble</string>
     <string name="internet_helper_pref_pebble_app_config_summary">Permitir el acceso a las páginas web necesarias para configurar aplicaciones y esferas</string>
-    <string name="internet_helper_pref_bangle_app_loader_title">Cargador de aplicaciones Bangle</string>
-    <string name="internet_helper_pref_bangle_app_loader_summary">Acceder al sitio web del cargador de aplicaciones Bangle</string>
-    <string name="internet_firewall_title">Firewall</string>
+    <string name="internet_helper_pref_bangle_app_loader_title">Cargador de aplicaciones de Bangle</string>
+    <string name="internet_helper_pref_bangle_app_loader_summary">Acceder al sitio web del cargador de aplicaciones de Bangle</string>
+    <string name="internet_firewall_title">Cortafuegos</string>
     <string name="internet_firewall_summary">Configurar qué dominios pueden accederse a través de Internet</string>
     <string name="internet_firewall_domain">Dominio</string>
     <string name="internet_firewall_action">Acción</string>
@@ -4010,8 +4012,8 @@
     <string name="rebble_appstore_download_failed">La descarga falló: %1$s</string>
     <string name="rebble_appstore_fetch_app_info_failed_content_type">Error al obtener la información de la aplicación, tipo de contenido incorrecto: %1$s</string>
     <string name="rebble_appstore_fetching_download_file_failed">Error al obtener el archivo de descarga: %1$s</string>
-    <string name="internet_helper_permission_title">Complemento del asistente de Internet</string>
-    <string name="internet_helper_permission_summary">Permitir acceso al complemento Internet Helper para la aplicación Gadgetbridge</string>
+    <string name="internet_helper_permission_title">Complemento del Asistente de Internet</string>
+    <string name="internet_helper_permission_summary">Permitir que la aplicación complementaria Asistente de Internet acceda a Gadgetbridge</string>
     <string name="notification_channel_pebble_js_runner">Motor de Pebble JS</string>
     <string name="notification_pebble_js_service_title">Servicio de JavaScript de Pebble</string>
     <string name="notification_pebble_js_service_text">Ejecutando JavaScript de aplicaciones y esferas de Pebble</string>
@@ -4034,7 +4036,7 @@
     <string name="export_success">Exportación completada</string>
     <string name="import_success">Importación completada</string>
     <string name="reset_fields">Restablecer campos</string>
-    <string name="are_you_sure">¿Está seguro?</string>
+    <string name="are_you_sure">¿Estás seguro?</string>
     <string name="dangerous_actions">Acciones peligrosas</string>
     <string name="debug_other_actions">Otras acciones</string>
     <string name="prefs_title_battery_allow_bypass_mode">Permitir bypass de batería</string>
@@ -4102,7 +4104,7 @@
     <string name="health_connect_syncing_device_datatype">Sincronizando %1$s %2$s: %3$s a %4$s</string>
     <string name="health_connect_sync_error_for_device">Error de sincronización para %1$s (%2$s): %3$s</string>
     <string name="health_connect_permission_denied">Permiso denegado: %1$s. Comprueba los permisos de Health Connect.</string>
-    <string name="health_connect_sleep_session_title">Sesión de sueño desde %1$s</string>
+    <string name="health_connect_sleep_session_title">Sesión de sueño de %1$s</string>
     <string name="health_connect_sleep_session_notes">Datos de sueño del dispositivo Gadgetbridge: %1$s.</string>
     <string name="infinitime_filesystem_access_disabled">El acceso al sistema de archivos está desactivado en InfiniTime</string>
     <string name="infinitime_resource_upload_progress_status">Realizando acción %1$d de %2$d\n%3$s %4$s</string>
@@ -4254,8 +4256,8 @@
     <string name="broadcast_heart_rate_summary">Cualquier dispositivo o aplicación cercana puede leer tu frecuencia cardíaca.</string>
     <string name="dual_connection_title">Conexión dual</string>
     <string name="dual_connection_summary">Permitir que dos aplicaciones o dispositivos se conecten simultáneamente.</string>
-    <string name="prefs_active_noise_cancelling_medium">Cancelación activa del ruido media</string>
-    <string name="prefs_active_noise_cancelling_adaptive">Cancelación activa del ruido adaptativa</string>
+    <string name="prefs_active_noise_cancelling_medium">Cancelación activa de ruido media</string>
+    <string name="prefs_active_noise_cancelling_adaptive">Cancelación activa de ruido adaptativa</string>
     <string name="phone_gps_not_available">El GPS del teléfono no está disponible</string>
     <string name="pref_title_third_party_app_device_alarms">Permitir que aplicaciones de terceros configuren alarmas</string>
     <string name="pref_summary_third_party_app_device_alarms">Permite que otras aplicaciones de terceros configuren alarmas del dispositivo mediante intents.</string>
@@ -4307,17 +4309,17 @@
     <string name="preference_force_disabled">Forzar desactivación</string>
     <string name="activity_send_waypoint_device">Dispositivo</string>
     <string name="activity_send_waypoint_elevation">Altitud</string>
-    <string name="activity_send_waypoint_elevation_label">Altitud (%s)</string>
-    <string name="activity_send_waypoint_elevation_number">la altitud debe estar vacía o ser un número</string>
-    <string name="activity_send_waypoint_elevation_range_imperial">la altitud debe estar entre -1.600 ft y +38.713 ft</string>
-    <string name="activity_send_waypoint_elevation_range_metric">la altitud debe estar entre -500m y +11.800m</string>
+    <string name="activity_send_waypoint_elevation_label">Altitud (%1$s)</string>
+    <string name="activity_send_waypoint_elevation_number">La altitud debe estar vacía o ser un número</string>
+    <string name="activity_send_waypoint_elevation_range_imperial">La altitud debe estar entre -1.600 ft y +38.713 ft</string>
+    <string name="activity_send_waypoint_elevation_range_metric">La altitud debe estar entre -500 m y +11.800 m</string>
     <string name="activity_send_waypoint_feet">pies</string>
-    <string name="activity_send_waypoint_latitude_missing">la latitud está vacía</string>
-    <string name="activity_send_waypoint_latitude_number">la latitud debe ser un número</string>
-    <string name="activity_send_waypoint_latitude_range">la latitud debe estar entre -90° y +90°</string>
-    <string name="activity_send_waypoint_longitude_missing">la longitud está vacía</string>
-    <string name="activity_send_waypoint_longitude_number">la longitud debe ser un número</string>
-    <string name="activity_send_waypoint_longitude_range">la longitud debe estar entre -180° y +180°</string>
+    <string name="activity_send_waypoint_latitude_missing">La latitud está vacía</string>
+    <string name="activity_send_waypoint_latitude_number">La latitud debe ser un número</string>
+    <string name="activity_send_waypoint_latitude_range">La latitud debe estar entre -90° y +90°</string>
+    <string name="activity_send_waypoint_longitude_missing">La longitud está vacía</string>
+    <string name="activity_send_waypoint_longitude_number">La longitud debe ser un número</string>
+    <string name="activity_send_waypoint_longitude_range">La longitud debe estar entre -180° y +180°</string>
     <string name="activity_send_waypoint_meter">metro</string>
     <string name="activity_send_waypoint_name">Nombre</string>
     <plurals name="activity_send_waypoint_name_length">
@@ -4325,7 +4327,7 @@
         <item quantity="many">El nombre tiene %d caracteres de más</item>
         <item quantity="other">El nombre tiene %d caracteres de más</item>
     </plurals>
-    <string name="activity_send_waypoint_name_missing">el nombre está vacío</string>
+    <string name="activity_send_waypoint_name_missing">El nombre está vacío</string>
     <string name="activity_send_waypoint_paste">Pegar</string>
     <string name="activity_send_waypoint_titel">Enviar punto de ruta</string>
     <string name="activity_send_waypoint_no_location">Sin ubicación</string>
@@ -4432,7 +4434,7 @@
     <string name="prefs_online_fitness_trackers_title">Rastreadores de actividad en línea</string>
     <string name="prefs_online_fitness_trackers_summary">Configura cómo acceder y usar los rastreadores de actividad en línea</string>
     <string name="warning_network_required_title">Se requiere conexión de red</string>
-    <string name="warning_network_required_summary">Estas integraciones requieren conectividad de red. Instala y activa la aplicación complementaria del asistente de Internet.</string>
+    <string name="warning_network_required_summary">Estas integraciones requieren conectividad de red. Instala y activa la aplicación complementaria del Asistente de Internet.</string>
     <string name="pref_info_endurain_status_title">Estado de Endurain</string>
     <string name="pref_endurain_log_in_title">Iniciar sesión en Endurain</string>
     <string name="pref_endurain_log_in_summary">Toca aquí para introducir el servidor de Endurain e iniciar sesión</string>
@@ -4449,18 +4451,20 @@
     <string name="service_setup_mfa_code">Código MFA</string>
     <string name="service_setup_next">Siguiente</string>
     <string name="activity_detail_upload_to_endurain">Subir a Endurain</string>
-    <string name="service_logged_in_to">Sesión iniciada en %s</string>
-    <string name="service_setup_missing_information">Rellena ambos campos</string>
+    <string name="service_logged_in_to">Sesión iniciada en %1$s</string>
+    <string name="service_setup_missing_information">Rellena ambos campos.</string>
     <string name="wanderer_toast_successfully_uploaded">Subido correctamente a Wanderer</string>
     <string name="wanderer_toast_upload_error">Error al subir a Wanderer: %1$s</string>
     <string name="wanderer_unable_to_upload_gpx_file_toast">No se pudo subir el archivo GPX a Wanderer: %1$s</string>
     <string name="pref_wanderer_status_title">Estado de Wanderer</string>
-    <string name="pref_wanderer_enter_api_token_title">Introducir token API de Wanderer</string>
+    <string name="pref_wanderer_enter_api_token_title">Introducir token de API de Wanderer</string>
     <string name="pref_wanderer_enter_api_token_summary">Toca aquí para introducir el servidor de Wanderer y el token de API</string>
     <string name="pref_wanderer_log_out_title">Cerrar sesión en Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Subir GPX a Wanderer</string>
     <plurals name="select_at_least_option">
-        <item quantity="other">Selecciona al menos %1$d opción</item>
+        <item quantity="one">Selecciona al menos %1$d opción</item>
+        <item quantity="many">Selecciona al menos %1$d opciones</item>
+        <item quantity="other">Selecciona al menos %1$d opciones</item>
     </plurals>
     <string name="workout_throws_count">Lanzamientos</string>
     <string name="workout_throws_low">Lanzamientos de baja intensidad</string>
@@ -4475,7 +4479,7 @@
     <string name="punches">Golpes</string>
     <string name="Throws">Lanzamientos</string>
     <string name="vitality_gain">Ganancia de vitalidad</string>
-    <string name="v02maxLevel">Nivel de VO₂max</string>
+    <string name="v02maxLevel">Nivel de VO₂ máx.</string>
     <string name="goalCount">Número de metas</string>
     <string name="groupCount">Número de grupos</string>
     <string name="configuredTimeGoal">Meta de tiempo</string>
@@ -4578,7 +4582,7 @@
     <string name="xiaomi_vibration_refresh">Actualizar desde el dispositivo</string>
     <string name="xiaomi_vibration_refresh_requested">Patrones solicitados al dispositivo</string>
     <string name="xiaomi_vibration_add_test">Añadir vibración</string>
-    <string name="xiaomi_vibration_add_requested">Solicitud de añadir enviada al dispositivo</string>
+    <string name="xiaomi_vibration_add_requested">Solicitud para añadir enviada al dispositivo</string>
     <string name="xiaomi_vibration_delete_title">Eliminar patrón de vibración</string>
     <string name="xiaomi_vibration_delete_message">¿Eliminar «%1$s» del dispositivo?</string>
     <string name="xiaomi_vibration_add_title">Añadir patrón de vibración</string>
@@ -4646,7 +4650,7 @@
     <string name="pref_summary_xiaomi_device_id">Identificador del teléfono registrado con el reloj cuando se emparejó con la aplicación del fabricante. Los relojes con Wear OS lo requieren además de la clave de autenticación.</string>
     <string name="create_watchface">Crear esfera</string>
     <string name="expiration_notifications_title">Expiración de notificación</string>
-    <string name="garmin_auth_expired_activity_description">El token de autenticación para «%1$s» ha expirado, por lo que algunas funciones (como el clima o las actualizaciones de AGPS) podrían dejar de funcionar hasta que vuelvas a autenticarte con la aplicación oficial Garmin Connect.\n\nComo alternativa, Gadgetbridge puede enviar respuestas de autenticación falsas al reloj. No actives esta opción si planeas usar la aplicación oficial Garmin Connect o conectar el reloj a Internet, ya que es posible que después tengas que restablecer el reloj de fábrica para volver a autenticarte.</string>
+    <string name="garmin_auth_expired_activity_description">El token de autenticación para «%1$s» ha expirado, por lo que algunas funciones (como el tiempo o las actualizaciones de AGPS) podrían dejar de funcionar hasta que vuelvas a autenticarte con la aplicación oficial Garmin Connect.\n\nComo alternativa, Gadgetbridge puede enviar respuestas de autenticación falsas al reloj. No actives esta opción si planeas usar la aplicación oficial Garmin Connect o conectar el reloj a Internet, ya que es posible que después tengas que restablecer el reloj de fábrica para volver a autenticarte.</string>
     <string name="range_integer">%1$d – %2$d</string>
     <string name="controlcenter_snackbar_discovering_services">Encontrando servicios…</string>
     <string name="duration_short_day">1d</string>
@@ -5371,7 +5375,7 @@
     <string name="pref_roidmi_f8_dust_reminder_summary">Cuando este ajuste está desactivado, el indicador y el sensor de polvo están desactivados.</string>
     <string name="pref_roidmi_f8_reset_filter_title">Restablecer el tiempo de uso del filtro</string>
     <string name="pref_roidmi_f8_reset_filter_confirm">¿Restablecer a cero el tiempo de uso del filtro?</string>
-    <string name="pref_roidmi_f8_filter_used_time_title">Tiempo de uso del filtro (estimado)</string>
+    <string name="pref_roidmi_f8_filter_used_time_title">Tiempo estimado de uso del filtro</string>
     <string name="pref_roidmi_f8_standard_cleaning_time_title">Tiempo de limpieza en modo estándar</string>
     <string name="pref_roidmi_f8_high_cleaning_time_title">Tiempo de limpieza en modo potente</string>
     <string name="pref_roidmi_f8_cleaning_time_title">Tiempo de limpieza acumulado</string>
@@ -5598,7 +5602,7 @@
     <string name="huawei_adaptive_volume_title">Volumen adaptativo</string>
     <string name="huawei_adaptive_volume_summary">Ajustar automáticamente el volumen según el entorno. (Aumenta el consumo de batería)</string>
     <string name="huawei_extra_media_volume_title">Volumen multimedia adicional</string>
-    <string name="huawei_extra_media_volume_summary">Aumentar el volumen multimedia máximo. Esto puede afectar a la calidad del audio y dañar la audición.</string>
+    <string name="huawei_extra_media_volume_summary">Aumentar el volumen multimedia máximo puede afectar a la calidad del audio y dañar la audición.</string>
     <string name="map">Mapa</string>
     <string name="charts">Gráficos</string>
     <string name="workout_tab_overview">Resumen</string>
@@ -5614,7 +5618,7 @@
     <string name="elevation_tiles_download_title">Dónde conseguir teselas</string>
     <string name="elevation_tiles_download_summary">Teselas SRTM .hgt de 1 o 3 segundos de arco, una por celda de un grado, con nombres como N45E007.hgt</string>
     <string name="elevation_tiles_import_title">Importar tesela de elevación</string>
-    <string name="elevation_tiles_import_summary">Un archivo .hgt o un archivo .zip con uno o varios</string>
+    <string name="elevation_tiles_import_summary">Selecciona un archivo .hgt o un archivo .zip que contenga uno o varios archivos .hgt.</string>
     <string name="elevation_tiles">Teselas de elevación</string>
     <string name="elevation_tiles_empty">Aún no hay teselas de elevación. Gadgetbridge no las descarga: consigue las teselas de tu zona e impórtalas aquí.</string>
     <string name="elevation_tile_details">%1$s • %2$s</string>
@@ -5680,9 +5684,9 @@
     <string name="toast_error_connection_timed_out">Tiempo de espera de conexión agotado. El servidor tardó demasiado en responder.</string>
     <string name="toast_error_tls">Error en la conexión segura. Comprueba el certificado del servidor.</string>
     <string name="toast_error_unexpected_response">Respuesta inesperada del servidor.</string>
-    <string name="internet_helper_error_no_internet_helper">Esta función requiere Internet Helper</string>
-    <string name="internet_helper_error_permission">Internet Helper no tiene permiso de acceso a Internet</string>
-    <string name="internet_helper_error_old_version">Esta función requiere una versión más reciente de Internet Helper</string>
+    <string name="internet_helper_error_no_internet_helper">Esta función requiere el Asistente de Internet</string>
+    <string name="internet_helper_error_permission">El Asistente de Internet no tiene permiso de acceso a Internet</string>
+    <string name="internet_helper_error_old_version">Esta función requiere una versión más reciente del Asistente de Internet</string>
     <string name="wifi_ftp_error_wifi_disabled">El Wi-Fi está desactivado. Activa el Wi-Fi en el teléfono.</string>
     <string name="wifi_ftp_error_hotspot">El dispositivo no inició el punto de acceso Wi-Fi</string>
     <string name="wifi_ftp_error_ftp_server">El dispositivo no inició el servidor FTP</string>
@@ -5703,7 +5707,7 @@
     <string name="wifi_ftp_turn_on_wifi">Activar Wi-Fi</string>
     <string name="wifi_ftp_progress_step">%1$s (%2$d/%3$d)</string>
     <string name="dji_wifi_state_opening_control_channel">Conectando con la cámara…</string>
-    <string name="dji_wifi_error_credentials">La cámara no envió el nombre ni la contraseña de su Wi-Fi</string>
+    <string name="dji_wifi_error_credentials">La cámara no envió el nombre ni la contraseña de su red Wi-Fi.</string>
     <string name="dji_wifi_error_control_channel">La cámara no respondió por Wi-Fi</string>
     <string name="photo_gallery">Galería</string>
     <string name="gallery_filter_all">Todo</string>
@@ -5739,7 +5743,7 @@
         <item quantity="many">%d archivos ya están descargados</item>
         <item quantity="other">%d archivos ya están descargados</item>
     </plurals>
-    <string name="toast_error_invalid_api_key">Clave API no válida</string>
+    <string name="toast_error_invalid_api_key">Clave de API no válida</string>
     <string name="all_categories">Todas las categorías</string>
     <string name="device_type_picker_empty">No coincide ningún dispositivo</string>
     <string name="invalid_mac_address">Dirección MAC no válida</string>
@@ -6103,6 +6107,8 @@
     <string name="vendor_data_import_scan_failed">No se pudo leer el archivo. Asegúrate de haber seleccionado el archivo ZIP del fabricante y de no haberlo descomprimido.</string>
     <string name="vendor_data_import_no_devices">El archivo no contiene datos que Gadgetbridge pueda importar.</string>
     <plurals name="vendor_data_import_select_device">
+        <item quantity="one">La exportación de datos del fabricante contiene %1$d dispositivo; selecciona el dispositivo cuyos datos quieres importar a %2$s.</item>
+        <item quantity="many">La exportación de datos del fabricante contiene %1$d dispositivos; selecciona el dispositivo cuyos datos quieres importar a %2$s.</item>
         <item quantity="other">La exportación de datos del fabricante contiene %1$d dispositivos; selecciona el dispositivo cuyos datos quieres importar a %2$s.</item>
     </plurals>
     <string name="vendor_data_import_running_other">Ya hay una importación en curso en %1$s.</string>
@@ -6211,4 +6217,12 @@
     <string name="pref_transparency_level">Nivel de transparencia</string>
     <string name="pref_accidental_touch_prevention">Prevención de toques accidentales</string>
     <string name="pref_talk_thru">TalkThru (conversación)</string>
+    <string name="service_sso_error_failed">El proveedor de identidad no pudo iniciar tu sesión</string>
+    <string name="service_sso_error_approval_pending">Tu cuenta está pendiente de aprobación por parte de un administrador</string>
+    <string name="service_sso_redirect_not_allowed_title">Inicio de sesión único no permitido</string>
+    <string name="service_password_change_required_title">Se requiere cambiar la contraseña</string>
+    <string name="service_password_change_required">Debes elegir una nueva contraseña para tu cuenta antes de iniciar sesión. Cámbiala en la interfaz web de Endurain y vuelve a iniciar sesión aquí.</string>
+    <string name="endurain_server_upgrading">El servidor de Endurain está terminando una actualización y aún no está disponible. Inténtalo de nuevo en unos minutos</string>
+    <string name="sennheiser_gaia_percent_format">%1$.0f %%</string>
+    <string name="sennheiser_gaia_db_format">%1$+.1f dB</string>
 </resources>
