@@ -526,7 +526,7 @@
     <string name="pref_title_rtl">Van rechts naar links</string>
     <string name="pref_summary_rtl">Schakel dit in als uw apparaat geen talen van rechts naar links kan weergeven</string>
     <string name="pref_rtl_max_line_length">Rechts naar links maximum regellengte</string>
-    <string name="pref_rtl_max_line_length_summary">Verlengt of verkort de regerls waarin tekst van rechts naar links verdeeld wordt</string>
+    <string name="pref_rtl_max_line_length_summary">Pas aan hoeveel karakters van rechts naar links worden weergegeven per regel</string>
     <string name="notif_battery_low">%1$s batterijniveau laag</string>
     <string name="notif_battery_low_extended">%1$s batterijniveau laag: %2$s</string>
     <string name="lack_of_sleep">Tekort aan slaap: %1$s</string>
@@ -4530,4 +4530,29 @@
     <string name="pref_summary_contrasting_surfaces">Geef balken en titels hun eigen tint, afwijkend van de achtergrond</string>
     <string name="pref_title_notification_calls_ignore_application_list">Gesprekken negeren applijst</string>
     <string name="pref_summary_notification_calls_ignore_application_list">Stuur telefoongesprekken door van apps die niet in de lijst van toegestande apps staan. Vereist \"Sta gesprekken van VoIP-apps toe\".</string>
+    <string name="when_connected">Wanneer verbonden</string>
+    <string name="pref_casio_location_indicator_title">Locatie-indicator</string>
+    <string name="casio_location_indicator_add">Routepunt toevoegen</string>
+    <string name="casio_location_indicator_active">Locatie actief</string>
+    <string name="casio_location_indicator_empty">Nog geen routepunten opgeslagen</string>
+    <string name="casio_location_indicator_default_label">Locatie %1$d</string>
+    <string name="casio_location_indicator_no_fix">Geen GPS-fix</string>
+    <string name="casio_location_indicator_invalid_coordinates">Ongeldige coördinaten</string>
+    <string name="casio_location_indicator_use_current">Gebruik huidige locatie</string>
+    <string name="casio_location_indicator_import_gpx">Importeer GPX</string>
+    <string name="casio_location_indicator_export_gpx">Exporteer GPX</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="one">%1$d routepunt geïmporteerd</item>
+        <item quantity="other">%1$d routepunten geïmporteerd</item>
+    </plurals>
+    <string name="casio_location_indicator_import_no_waypoints">Geen routepunten gevonden in het bestand</string>
+    <string name="casio_location_indicator_import_failed">Kon GPX-bestand niet importeren</string>
+    <string name="casio_location_indicator_exported">GPX geëxporteerd</string>
+    <string name="casio_location_indicator_empty_export">Geen routepunten om te exporteren</string>
+    <string name="casio_location_indicator_export_failed">Kon GPX-bestand niet exporteren</string>
+    <string name="pref_casio_countdown_timer_title">Aftelklok (HH:MM:SS)</string>
+    <string name="pref_casio_pressure_energy_calc_title">Gebruik drukgegevens voor energieberekening</string>
+    <string name="pref_casio_compass_auto_correction_title">Kompas automatisch corrigeren</string>
+    <string name="pref_casio_altitude_interval_title">Interval automatische hoogtemeting</string>
+    <string name="pref_casio_altimeter_display_title">Hoogtemeter weergeven</string>
 </resources>
