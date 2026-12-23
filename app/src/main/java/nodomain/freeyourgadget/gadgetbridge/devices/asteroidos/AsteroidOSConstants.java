@@ -32,8 +32,14 @@ public class AsteroidOSConstants {
         "dory", "firefish", "harmony", "inharmony",
         "narwhal", "ray", "sawfish", "sawshark",
         "skipjack", "tunny", "mooneye", "swift",
-        "minnow", "sprat", "tetra", "pike", "hoki",
-        "koi", "ayu"
+        "minnow", "sprat", "tetra", "pike",
+        "hoki", "koi", "ayu", "aurora",
+        "medaka", "nemo", "rinato", "rubyfish",
+        "triggerfish", "sparrow-mainline", "sol", "dace",
+        "lucky7", "fresh", "wise", "renaissance",
+        "seluna", "belugaxl", "bowfin", "kingyo",
+        "monaco", "orca", "rover", "solios",
+        "sportscarp"
     };
 
     /**
