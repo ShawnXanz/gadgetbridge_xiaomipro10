@@ -48,6 +48,8 @@ import nodomain.freeyourgadget.gadgetbridge.service.devices.qhybrid.QHybridSuppo
 import nodomain.freeyourgadget.gadgetbridge.service.devices.qhybrid.parser.HybridHRWorkoutSummaryParser
 import nodomain.freeyourgadget.gadgetbridge.util.FileUtils
 import nodomain.freeyourgadget.gadgetbridge.util.Version
+import org.json.JSONArray
+import org.json.JSONException
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.File
@@ -223,7 +225,19 @@ class QHybridCoordinator : AbstractBLEDeviceCoordinator() {
     }
 
     override fun getDeviceSettings(device: GBDevice): DeviceSettingsSpec =
-        qhybridDeviceSettings(isHybridHR(device), getFirmwareVersion(device))
+        qhybridDeviceSettings(isHybridHR(device), getFirmwareVersion(device)) { getInstalledApps(device) }
+
+    /** Names of the apps and watchfaces on the watch, empty if it has not connected yet. */
+    private fun getInstalledApps(device: GBDevice): List<String> {
+        val json = device.getDeviceInfo("INSTALLED_APPS")?.details ?: return emptyList()
+        return try {
+            val names = JSONArray(json)
+            List(names.length()) { names.getString(it) }
+        } catch (e: JSONException) {
+            LOG.warn("Couldn't read the installed apps", e)
+            emptyList()
+        }
+    }
 
     override fun getDeviceSpecificSettingsCustomizer(device: GBDevice): DeviceSpecificSettingsCustomizer {
         return QHybridSettingsCustomizer()

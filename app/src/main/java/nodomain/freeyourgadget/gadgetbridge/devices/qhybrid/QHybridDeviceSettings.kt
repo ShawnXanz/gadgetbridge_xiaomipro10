@@ -22,6 +22,7 @@ import android.text.InputType
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSpecificSettingsScreen
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.DeviceSettingsSpec
+import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.ListEntry
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.components.autoRemoveNotifications
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.components.rejectCallMethod
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.components.transliteration
@@ -29,12 +30,51 @@ import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.compon
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.deviceSettings
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.screens.inactivity
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.dsl.screens.syncCalendar
+import nodomain.freeyourgadget.gadgetbridge.util.Prefs
 import nodomain.freeyourgadget.gadgetbridge.util.Version
+
+private val HYBRID_HR_BUTTON_FUNCTIONS = listOf(
+    ListEntry.Res("", R.string.menuitem_nothing),
+    ListEntry.Res("notificationsPanelApp", R.string.menuitem_notifications),
+    ListEntry.Res("weatherApp", R.string.menuitem_weather),
+    ListEntry.Res("musicApp", R.string.menuitem_music),
+    ListEntry.Res("stopwatchApp", R.string.hr_appname_stopwatch),
+    ListEntry.Res("timerApp", R.string.menuitem_timer),
+    ListEntry.Res("commuteApp", R.string.hr_appname_commute),
+    ListEntry.Res("wellnessApp", R.string.hr_appname_wellness),
+    ListEntry.Res("workoutApp", R.string.hr_appname_workout),
+    ListEntry.Res("launcherApp", R.string.menuitem_menu),
+    ListEntry.Res("settingApp", R.string.menuitem_settings),
+    ListEntry.Res("ringPhoneApp", R.string.menuitem_findphone),
+)
+
+/** Not in the list of installed apps: "nothing" is not an app, and workoutApp is part of the firmware. */
+private val HYBRID_HR_BUILTIN_BUTTON_FUNCTIONS = setOf("", "workoutApp")
+
+/**
+ * The functions that can be assigned to a button: the stock apps, followed by any other apps installed on the watch.
+ * Stock apps that are not installed are left out, or all are listed if the installed apps are not known yet (the watch
+ * has not connected). The current value is always included.
+ */
+internal fun hybridHRButtonFunctions(installedApps: List<String>, currentValue: String): List<ListEntry> {
+    val available = HYBRID_HR_BUILTIN_BUTTON_FUNCTIONS + installedApps + currentValue
+    val stockApps = HYBRID_HR_BUTTON_FUNCTIONS.filter { installedApps.isEmpty() || it.value in available }
+    val otherApps = (installedApps.filter { it.endsWith("App") } + currentValue) // the others are watchfaces
+        .distinct()
+        .minus(HYBRID_HR_BUTTON_FUNCTIONS.map { it.value }.toSet())
+        .sorted()
+    return stockApps + otherApps.map { ListEntry.Text(it, it) }
+}
 
 fun qhybridDeviceSettings(
     isHybridHR: Boolean,
-    firmwareVersion: Version?
+    firmwareVersion: Version?,
+    installedApps: () -> List<String> = { emptyList() },
 ): DeviceSettingsSpec = deviceSettings {
+    fun buttonFunctions(key: String, defaultValue: String): (Prefs) -> List<ListEntry> = { prefs ->
+        hybridHRButtonFunctions(installedApps(), prefs.getString(key, defaultValue))
+    }
+
     /**
      * Generic settings
      */
@@ -103,22 +143,19 @@ fun qhybridDeviceSettings(
                     list(
                         key = "button_1_function_short",
                         title = R.string.pref_title_upper_button_function_short,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_1_function_short", "weatherApp"),
                         defaultValue = "weatherApp",
                     )
                     list(
                         key = "button_1_function_long",
                         title = R.string.pref_title_upper_button_function_long,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_1_function_long", "weatherApp"),
                         defaultValue = "weatherApp",
                     )
                     list(
                         key = "button_2_function_short",
                         title = R.string.pref_title_middle_button_function_short,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_2_function_short", "commuteApp"),
                         defaultValue = "commuteApp",
                     )
                     info(
@@ -129,15 +166,13 @@ fun qhybridDeviceSettings(
                     list(
                         key = "button_3_function_short",
                         title = R.string.pref_title_lower_button_function_short,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_3_function_short", "musicApp"),
                         defaultValue = "musicApp",
                     )
                     list(
                         key = "button_3_function_long",
                         title = R.string.pref_title_lower_button_function_long,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_3_function_long", "musicApp"),
                         defaultValue = "musicApp",
                     )
                     info(
@@ -163,43 +198,37 @@ fun qhybridDeviceSettings(
                     list(
                         key = "button_1_function_short",
                         title = R.string.pref_title_upper_button_function_short,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_1_function_short", "weatherApp"),
                         defaultValue = "weatherApp",
                     )
                     list(
                         key = "button_1_function_long",
                         title = R.string.pref_title_upper_button_function_long,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_1_function_long", "weatherApp"),
                         defaultValue = "weatherApp",
                     )
                     list(
                         key = "button_2_function_short",
                         title = R.string.pref_title_middle_button_function_short,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_2_function_short", "launcherApp"),
                         defaultValue = "launcherApp",
                     )
                     list(
                         key = "button_2_function_long",
                         title = R.string.pref_title_middle_button_function_long,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_2_function_long", "launcherApp"),
                         defaultValue = "launcherApp",
                     )
                     list(
                         key = "button_3_function_short",
                         title = R.string.pref_title_lower_button_function_short,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_3_function_short", "musicApp"),
                         defaultValue = "musicApp",
                     )
                     list(
                         key = "button_3_function_long",
                         title = R.string.pref_title_lower_button_function_long,
-                        entriesRes = R.array.pref_hybridhr_buttonfunctions,
-                        entryValuesRes = R.array.pref_hybridhr_buttonfunctions_values,
+                        entriesProvider = buttonFunctions("button_3_function_long", "musicApp"),
                         defaultValue = "musicApp",
                     )
                     info(

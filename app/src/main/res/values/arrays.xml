@@ -3939,35 +3939,6 @@
         <item>@string/pref_device_action_dnd_on_value</item>
     </string-array>
 
-    <string-array name="pref_hybridhr_buttonfunctions">
-        <item name="">@string/menuitem_nothing</item>
-        <item name="notificationsPanelApp">@string/menuitem_notifications</item>
-        <item name="weatherApp">@string/menuitem_weather</item>
-        <item name="musicApp">@string/menuitem_music</item>
-        <item name="stopwatchApp">@string/hr_appname_stopwatch</item>
-        <item name="timerApp">@string/menuitem_timer</item>
-        <item name="commuteApp">@string/hr_appname_commute</item>
-        <item name="wellnessApp">@string/hr_appname_wellness</item>
-        <item name="workoutApp">@string/hr_appname_workout</item>
-        <item name="launcherApp">@string/menuitem_menu</item>
-        <item name="settingApp">@string/menuitem_settings</item>
-        <item name="ringPhoneApp">@string/menuitem_findphone</item>
-    </string-array>
-    <string-array name="pref_hybridhr_buttonfunctions_values">
-        <item></item>
-        <item>notificationsPanelApp</item>
-        <item>weatherApp</item>
-        <item>musicApp</item>
-        <item>stopwatchApp</item>
-        <item>timerApp</item>
-        <item>commuteApp"</item>
-        <item>wellnessApp</item>
-        <item>workoutApp</item>
-        <item>launcherApp</item>
-        <item>settingApp</item>
-        <item>ringPhoneApp</item>
-    </string-array>
-
     <string-array name="pref_hybridhr_widgetbackgrounds_items">
         <item name="">@string/menuitem_nothing</item>
         <item name="widget_bg_thin_circle">@string/hybridhr_widget_bg_thin_circle</item>
