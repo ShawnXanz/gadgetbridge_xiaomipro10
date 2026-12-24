@@ -6225,4 +6225,5 @@
     <string name="endurain_server_upgrading">El servidor de Endurain está terminando una actualización y aún no está disponible. Inténtalo de nuevo en unos minutos</string>
     <string name="sennheiser_gaia_percent_format">%1$.0f %%</string>
     <string name="sennheiser_gaia_db_format">%1$+.1f dB</string>
+    <string name="withings_pairing_refused">El reloj rechazó el emparejamiento (código de error %1$d). Si está emparejado con otra aplicación, desemparéjalo o restablece de fábrica el reloj e inténtalo de nuevo.</string>
 </resources>
