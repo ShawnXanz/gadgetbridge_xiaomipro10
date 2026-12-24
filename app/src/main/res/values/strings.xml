@@ -5006,6 +5006,7 @@
         <item quantity="one">Syncing %1$d loyalty card to device</item>
         <item quantity="other">Syncing %1$d loyalty cards to device</item>
     </plurals>
+    <string name="withings_pairing_refused">The watch refused pairing (error code %1$d). If it is paired with another app, please unpair it, or factory reset the watch, and try again.</string>
     <string name="withings_calibration_text_hours">Please use the dial below to align the hour hand to 12 o\'clock.</string>
     <string name="withings_calibration_text_minutes">Now use the dial to align the minute hand to 12 o\'clock.</string>
     <string name="withings_calibration_text_activity_target">Finally, align the activity hand to 100%.</string>

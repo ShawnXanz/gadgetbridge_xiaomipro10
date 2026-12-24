@@ -88,6 +88,7 @@ import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.comm
 import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.datastructures.AlarmStatus;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.datastructures.AncsStatus;
 
+import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.datastructures.CommandError;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.datastructures.DataStructureFactory;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.datastructures.EndOfTransmission;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.datastructures.FeatureTagDeprecated;
@@ -523,6 +524,9 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
                 }
             } else {
                 logger.debug("received response message: type={} (0x{})", message.getType(), Integer.toHexString(message.getType() & 0xffff));
+                if (firstTimeConnect && handlePairingError(message)) {
+                    return true;
+                }
                 if (withingsEcgHandler == null &&
                         (message.getType() == WithingsMessageType.MEASURE_START || message.getType() == WithingsMessageType.MEASURE_STOP)) {
                     withingsEcgHandler = createEcgHandler();
@@ -1004,6 +1008,31 @@ public abstract class WithingsBaseDeviceSupport extends AbstractBTLESingleDevice
             disconnect();
             backgroundTasksHandler.postDelayed(this::connect, 1500);
         }
+    }
+
+    private boolean handlePairingError(final Message message) {
+        final CommandError error = message.getStructureByType(CommandError.class);
+        if (error == null) {
+            return false;
+        }
+
+        if (error.getCommand() != WithingsMessageType.INITIAL_CONNECT) {
+            return false;
+        }
+
+        if (error.getErrorCode() == 0) {
+            // TODO which error codes? Only seen -5 in #7266
+            return false;
+        }
+
+        logger.warn(
+            "Watch refused INITIAL_CONNECT during pairing, errorCode={}",
+            error.getErrorCode()
+        );
+        conversationQueue.clear();
+        reportPairingError(getContext().getString(R.string.withings_pairing_refused, error.getErrorCode()), false);
+        GBApplication.deviceService(getDevice()).disconnect();
+        return true;
     }
 
     void onAuthenticationFinished() {

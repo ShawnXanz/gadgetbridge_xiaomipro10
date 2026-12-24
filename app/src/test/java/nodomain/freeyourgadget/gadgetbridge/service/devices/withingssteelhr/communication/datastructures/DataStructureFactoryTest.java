@@ -5,12 +5,10 @@ import static org.junit.Assert.*;
 import org.bouncycastle.util.encoders.Hex;
 import org.junit.Before;
 import org.junit.Test;
-import org.mockito.Mock;
 
 import java.util.List;
 
-import nodomain.freeyourgadget.gadgetbridge.service.btle.BLETypeConversions;
-import nodomain.freeyourgadget.gadgetbridge.util.StringUtils;
+import nodomain.freeyourgadget.gadgetbridge.service.devices.withingssteelhr.communication.message.WithingsMessageType;
 
 public class DataStructureFactoryTest {
 
@@ -59,6 +57,18 @@ public class DataStructureFactoryTest {
         assertEquals(2, batteryValues.getStatus());
         assertEquals(71, batteryValues.getPercent());
         assertEquals(3841, batteryValues.getVolt());
+    }
+
+    @Test
+    public void testCommandError() {
+        final byte[] data = Hex.decode("011000060111fffffffb");
+
+        final List<WithingsStructure> result = factory2Test.createStructuresFromRawData(data);
+
+        assertEquals(1, result.size());
+        final CommandError error = (CommandError) result.get(0);
+        assertEquals(WithingsMessageType.INITIAL_CONNECT, error.getCommand());
+        assertEquals(-5, error.getErrorCode());
     }
 
     @Test

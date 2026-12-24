@@ -20,6 +20,7 @@ public class WithingsStructureType {
 
     public static final short END_OF_TRANSMISSION = 256;
     public static final short PROBE_REPLY = 257;
+    public static final short COMMAND_ERROR = 272;
     public static final short PROBE = 298;
     public static final short CHALLENGE = 290;
     public static final short CHALLENGE_RESPONSE = 291;

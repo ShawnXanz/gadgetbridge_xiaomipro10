@@ -92,6 +92,9 @@ public class DataStructureFactory {
                 case WithingsStructureType.PROBE_REPLY:
                     structure = new ProbeReply();
                     break;
+                case WithingsStructureType.COMMAND_ERROR:
+                    structure = new CommandError();
+                    break;
                 case WithingsStructureType.CHALLENGE:
                     structure = new Challenge();
                     break;
