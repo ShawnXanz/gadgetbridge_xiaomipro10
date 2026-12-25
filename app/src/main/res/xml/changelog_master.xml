@@ -104,6 +104,7 @@
         <change>Update minSdk to 24 (Android 7 / Nougat)</change>
         <change>Use sleep session midpoint for day assignment</change>
         <change>Withings Steel HR: Bug fixes and improvements</change>
+        <change>Withings: Handle and display pairing errors</change>
         <change>Xiaomi-protobuf: Fix altitude decoding for some devices</change>
         <change>Xiaomi-protobuf: Ignore invalid daily samples sent by the watch</change>
         <change>Xiaomi-protobuf: Improve activity and workout sync</change>
