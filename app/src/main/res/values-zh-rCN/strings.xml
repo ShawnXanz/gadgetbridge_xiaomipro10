@@ -624,7 +624,7 @@
     <string name="pref_title_support_voip_calls">启用 VoIP 应用呼叫</string>
     <string name="title_activity_device_specific_settings">设备特殊设置</string>
     <string name="pref_title_authkey">认证密钥</string>
-    <string name="pref_summary_authkey">在每台你想发起连接的安卓设备上设置相同的 common auth key。所有设备之前的默认 key 是 0123456789@ABCDE</string>
+    <string name="pref_summary_authkey">在每台你想发起连接的安卓设备上设置同一个共用的认证密钥。之前所有设备的默认密钥是 0123456789@ABCDE</string>
     <string name="fw_upgrade_notice_amazfitcor2">您即将在跃我手环2(Amazfit Cor 2)上安装 %s 版本的固件。 \n \n请确保先安装 .fw 文件，再安装 .res 文件。您的手环将会在安装了 .fw 文件后重启。 \n \n备注：如果您安装的 .res 文件和之前相同，则无需安装 .res 文件。 \n \n风险自担！ \n \n此功能完全未经测试，如果您的设备名为 Amazfit Band 2，可能需要刷入 BEATS_W 固件</string>
     <string name="dutch">荷兰语</string>
     <string name="turkish">土耳其语</string>
@@ -2717,7 +2717,7 @@
     <string name="min_val">最小值： %d</string>
     <string name="notif_battery_full_title">设备电量已满！</string>
     <string name="notif_battery_full">%1$s 电池已满</string>
-    <string name="authentication_failed_check_key">身份验证失败，请检查 auth key。</string>
+    <string name="authentication_failed_check_key">身份验证失败，请检查认证密钥。</string>
     <string name="notification_channel_full_battery_name">满电</string>
     <string name="battery_i">电量 %d</string>
     <string name="show_in_notification">在通知中显示</string>
@@ -2789,7 +2789,7 @@
     <string name="sleep_colored_stats_deep">深</string>
     <string name="hrv_status_day_avg_legend">日平均（毫秒）</string>
     <string name="hrv_status_unbalanced">失衡</string>
-    <string name="gps_glonass">GPS + 格洛纳斯</string>
+    <string name="gps_glonass">全球定位系统 + 格洛纳斯</string>
     <string name="minutes_20">20 分钟</string>
     <string name="minutes_60">60 分钟</string>
     <string name="soundcore_ldac_mode_summary">启用 LDAC 将缩短电池寿命并可能导致连接不稳定。</string>
@@ -4830,7 +4830,7 @@
     <string name="url_stable">稳定</string>
     <string name="url_development">开发</string>
     <string name="pref_title_xiaomi_device_id">设备 ID</string>
-    <string name="pref_summary_xiaomi_device_id">注册手表的手机和厂商应用配对时的标识符。运行 Wear OS 的手表除了 auth key 外还需要这个。</string>
+    <string name="pref_summary_xiaomi_device_id">注册手表的手机和厂商应用配对时的标识符。运行 Wear OS 的手表除了认证密钥外还需要这个。</string>
     <string name="pref_summary_opentracks_packagename_not_installed">安装 OpenTracks 从 Gadgetbridge 启动/停止 GPS 轨迹记录。</string>
     <string name="subtitle_list_custom_value_required">值不能为空</string>
     <string name="gpx_include_navigation">包含逐向导航</string>
@@ -6293,4 +6293,5 @@
     <string name="service_password_change_required">你的账户必须先选一个密码才能登录。在 Endurain web 界面上更改它，然后再次在这里登录。</string>
     <string name="endurain_server_upgrading">Endurain 服务器正在完成更新，尚不可用。请几分钟后再试</string>
     <string name="auto_upload_endurain_remote_merged">锻炼已更改，但 Endurain 上的活动也有来自其他源的数据，未进行改动</string>
+    <string name="withings_pairing_refused">手表拒绝配对（错误代码：%1$d）。如果是其已与其他软件配对，请先取消配对或将手表恢复为出厂设置后再尝试。</string>
 </resources>
