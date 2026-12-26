@@ -153,6 +153,14 @@ public class XiaomiAuthService extends AbstractXiaomiService {
                 if (cmd.getSubtype() == CMD_AUTH || cmd.getAuth().getStatus() == 1) {
                     encryptionInitialized = cmd.getSubtype() == CMD_AUTH;
 
+                    if (cmd.getAuth().hasAuthStep4()) {
+                        final var deviceConfirm = cmd.getAuth().getAuthStep4();
+                        LOG.debug("[capability] device={} v2={} v3={}",
+                                deviceConfirm.getDeviceCapability(),
+                                deviceConfirm.getDeviceCapability2(),
+                                deviceConfirm.getDeviceCapability3());
+                    }
+
                     LOG.info("Authenticated, further communications are {}", encryptionInitialized ? "encrypted" : "in plaintext");
 
                     getSupport().getDevice().setUpdateState(GBDevice.State.INITIALIZED, getSupport().getContext());
