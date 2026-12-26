@@ -1,19 +1,34 @@
 package nodomain.freeyourgadget.gadgetbridge.devices;
 
+import static org.robolectric.Shadows.shadowOf;
+
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
+import android.content.Context;
+import android.os.ParcelUuid;
+
+import androidx.annotation.Nullable;
+
 import org.junit.Assert;
 import org.junit.Test;
+import org.robolectric.shadows.ShadowBluetoothDevice;
+import org.robolectric.util.ReflectionHelpers;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
+import java.util.UUID;
 
+import nodomain.freeyourgadget.gadgetbridge.devices.asteroidos.AsteroidOSConstants;
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDeviceCandidate;
 import nodomain.freeyourgadget.gadgetbridge.model.DeviceType;
 import nodomain.freeyourgadget.gadgetbridge.test.TestBase;
+import nodomain.freeyourgadget.gadgetbridge.util.DeviceHelper;
 
 public class BluetoothNameTest extends TestBase {
+    private static final String ADDRESS = "00:11:22:33:44:55";
+
     @Test
     public void deviceMatchingByNameTest() {
         final Map<String, DeviceType> bluetoothNameToExpectedType = new HashMap<>() {{
@@ -220,7 +235,6 @@ public class BluetoothNameTest extends TestBase {
             put("LE_ULT WEAR", DeviceType.UNKNOWN); // #6399 - ignore LE variant
             put("Instinct Dual Power", DeviceType.GARMIN_INSTINCT_SOLAR); // #4380
             put("Redmi Buds 4 Active", DeviceType.REDMIBUDS4ACTIVE); // #4359
-            put("OPPO Enco Air2", DeviceType.OPPO_ENCO_AIR2);
             put("Forerunner 55", DeviceType.GARMIN_FORERUNNER_55);
             put("fenix 7", DeviceType.GARMIN_FENIX_7);
             put("Venu Sq", DeviceType.GARMIN_VENU_SQ);
@@ -285,13 +299,6 @@ public class BluetoothNameTest extends TestBase {
             put("Q11", DeviceType.LAXASFIT_Q11); // #5774
             put("Xiaomi Watch S1 Pro CF1B", DeviceType.XIAOMI_WATCH_S1_PRO); // #3450
             put("Ear (2)", DeviceType.NOTHING_EAR2); // #3450
-            put("realme Buds T100", DeviceType.REALME_BUDS_T100); // #6258
-            put("realme Buds T110", DeviceType.REALME_BUDS_T110);
-            put("realme Buds T200", DeviceType.REALME_BUDS_T200); // #6258
-            put("realme Buds T300", DeviceType.REALME_BUDS_T300); // #6258
-            put("realme Buds T500 Pro", DeviceType.REALME_BUDS_T500_PRO);
-            put("realme Buds Air6", DeviceType.REALME_BUDS_AIR_6);
-            put("realme Buds Air6 Pro", DeviceType.REALME_BUDS_AIR_6_PRO);
             put("Redmi Smart Band 2 604D", DeviceType.REDMISMARTBAND2); // #3274
             put("vívosmart 5", DeviceType.GARMIN_VIVOSMART_5); // #3269
             put("Instinct Crossover", DeviceType.GARMIN_INSTINCT_CROSSOVER); // #3252
@@ -423,32 +430,71 @@ public class BluetoothNameTest extends TestBase {
             put("Anko72495698", DeviceType.ANKO_43725717); // #6572 (unconfirmed)
         }};
 
-        for (Map.Entry<String, DeviceType> e : bluetoothNameToExpectedType.entrySet()) {
-            final String bluetoothName = e.getKey();
-            final DeviceType expectedType = e.getValue();
-            final List<DeviceType> matches = new ArrayList<>(1);
-            // Check the bluetooth name against all existing coordinators
-            for (DeviceType type : DeviceType.values()) {
-                final Pattern pattern = ((AbstractDeviceCoordinator) type.getDeviceCoordinator()).getSupportedDeviceName();
-                if (pattern != null) {
-                    if (pattern.matcher(bluetoothName).matches()) {
-                        matches.add(type);
-                    }
-                }
-            }
-
-            if (expectedType != null && expectedType != DeviceType.UNKNOWN) {
-                Assert.assertEquals(
-                        "Bluetooth name " + bluetoothName + " should only match the expected DeviceType",
-                        Collections.singletonList(expectedType),
-                        matches
-                );
-            } else {
-                Assert.assertTrue(
-                        "Bluetooth name " + bluetoothName + " should match no DeviceType",
-                        matches.isEmpty()
-                );
-            }
+        // All known AsteroidOS names
+        for (String asteroidOsName : AsteroidOSConstants.KNOWN_DEVICE_CODENAMES) {
+            Assert.assertFalse(bluetoothNameToExpectedType.containsKey(asteroidOsName));
+            bluetoothNameToExpectedType.put(asteroidOsName, DeviceType.ASTEROIDOS);
         }
+
+        for (final Map.Entry<String, DeviceType> e : bluetoothNameToExpectedType.entrySet()) {
+            assertResolves(e.getValue(), e.getKey(), null);
+        }
+    }
+
+    @Test
+    public void headphonesMatchingByNameTest() {
+        final BluetoothClass headphones = ReflectionHelpers.callConstructor(
+            BluetoothClass.class,
+            ReflectionHelpers.ClassParameter.from(int.class, BluetoothClass.Device.AUDIO_VIDEO_HEADPHONES)
+        );
+
+        final Map<String, DeviceType> bluetoothNameToExpectedType = new HashMap<>() {{
+            put("OPPO Enco Air2", DeviceType.OPPO_ENCO_AIR2);
+            put("realme Buds T100", DeviceType.REALME_BUDS_T100); // #6258
+            put("realme Buds T110", DeviceType.REALME_BUDS_T110);
+            put("realme Buds T200", DeviceType.REALME_BUDS_T200); // #6258
+            put("realme Buds T300", DeviceType.REALME_BUDS_T300); // #6258
+            put("realme Buds T500 Pro", DeviceType.REALME_BUDS_T500_PRO);
+            put("realme Buds Air6", DeviceType.REALME_BUDS_AIR_6);
+            put("realme Buds Air6 Pro", DeviceType.REALME_BUDS_AIR_6_PRO);
+            put("Some Headphones", DeviceType.GENERIC_HEADPHONES);
+        }};
+
+        for (final Map.Entry<String, DeviceType> e : bluetoothNameToExpectedType.entrySet()) {
+            assertResolves(e.getValue(), e.getKey(), headphones);
+            // The name without the device class must not match
+            assertResolves(null, e.getKey(), null);
+        }
+    }
+
+    @Test
+    public void deviceMatchingByServiceTest() {
+        assertResolves(DeviceType.ASTEROIDOS, "New AsteroidOS watch", null, AsteroidOSConstants.SERVICE_UUID);
+        assertResolves(DeviceType.UNKNOWN, "New AsteroidOS watch", null);
+    }
+
+    private void assertResolves(@Nullable final DeviceType expectedType,
+                                final String bluetoothName,
+                                @Nullable final BluetoothClass bluetoothClass,
+                                final UUID... services) {
+        final BluetoothManager bluetoothManager = (BluetoothManager) getContext().getSystemService(Context.BLUETOOTH_SERVICE);
+        final BluetoothDevice device = bluetoothManager.getAdapter().getRemoteDevice(ADDRESS);
+        final ShadowBluetoothDevice shadowDevice = shadowOf(device);
+        shadowDevice.setName(bluetoothName);
+        shadowDevice.setBluetoothClass(bluetoothClass);
+
+        final ParcelUuid[] serviceUuids = new ParcelUuid[services.length];
+        for (int i = 0; i < services.length; i++) {
+            serviceUuids[i] = new ParcelUuid(services[i]);
+        }
+
+        final GBDeviceCandidate candidate = new GBDeviceCandidate(device, (short) 0, serviceUuids, null);
+        candidate.refreshNameIfUnknown();
+
+        Assert.assertEquals(
+            "Bluetooth name " + bluetoothName + " should resolve to the expected DeviceType",
+            expectedType != null ? expectedType : DeviceType.UNKNOWN,
+            DeviceHelper.getInstance().resolveDeviceType(candidate, false)
+        );
     }
 }
