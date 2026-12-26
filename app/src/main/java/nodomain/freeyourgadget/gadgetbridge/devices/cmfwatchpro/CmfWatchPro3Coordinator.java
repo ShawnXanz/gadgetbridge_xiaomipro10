@@ -62,7 +62,21 @@ public class CmfWatchPro3Coordinator extends CmfWatchProCoordinator {
 
     @Override
     public int getContactsSlotCount(final GBDevice device) {
-        // FIXME: #5596 - Not working properly
-        return 0;
+        return 20;
+    }
+
+    @Override
+    public boolean useContactsV2() {
+        return true;
+    }
+
+    @Override
+    public boolean supportsDndSchedule() {
+        return true;
+    }
+
+    @Override
+    public boolean supportsSleepGoal() {
+        return true;
     }
 }

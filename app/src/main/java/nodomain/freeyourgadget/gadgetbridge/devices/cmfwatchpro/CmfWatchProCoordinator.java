@@ -316,6 +316,9 @@ public class CmfWatchProCoordinator extends AbstractBLEDeviceCoordinator {
         health.add(R.xml.devicesettings_hydration_reminder_dnd);
 
         final List<Integer> notifications = deviceSpecificSettings.addRootScreen(DeviceSpecificSettingsScreen.CALLS_AND_NOTIFICATIONS);
+        if (supportsDndSchedule()) {
+            notifications.add(R.xml.devicesettings_ak102_dnd);
+        }
         notifications.add(R.xml.devicesettings_send_app_notifications);
         notifications.add(R.xml.devicesettings_bluetooth_calls);
         notifications.add(R.xml.devicesettings_transliteration);
@@ -359,6 +362,29 @@ public class CmfWatchProCoordinator extends AbstractBLEDeviceCoordinator {
                 HeartRateCapability.MeasurementInterval.OFF,
                 HeartRateCapability.MeasurementInterval.SMART
         );
+    }
+
+    /**
+     * Whether the watch supports the scheduled / always-on do not disturb configuration
+     * (0xffff/0x90a2), on top of the plain on/off toggle (0x0099).
+     */
+    public boolean supportsDndSchedule() {
+        return false;
+    }
+
+    /**
+     * Whether the watch uses the v2 contacts protocol (0xffff/0x9088, 86 bytes per contact)
+     * instead of the legacy one (0x00d5, 57 bytes per contact).
+     */
+    public boolean useContactsV2() {
+        return false;
+    }
+
+    /**
+     * Whether the watch supports setting a sleep goal (0xffff/0x9074).
+     */
+    public boolean supportsSleepGoal() {
+        return false;
     }
 
     protected static Prefs getPrefs(final GBDevice device) {

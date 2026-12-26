@@ -399,6 +399,7 @@ public class CmfWatchProSupport extends AbstractBTLESingleDeviceSupport implemen
                 //sendCommand(phase2builder, CmfCommand.ALARMS_GET);
                 //sendCommand(phase2builder, CmfCommand.CALL_REMINDER_REQUEST, 0x00);
                 preferences.setGoals(phase2builder);
+                preferences.setSleepGoal(phase2builder);
                 preferences.setMeasurementSystem(phase2builder);
                 preferences.setLanguage(phase2builder);
                 preferences.setTimeFormat(phase2builder);
@@ -410,6 +411,8 @@ public class CmfWatchProSupport extends AbstractBTLESingleDeviceSupport implemen
                 preferences.setHydrationReminder(phase2builder);
                 preferences.setActivityTypes(phase2builder);
                 preferences.setCallReminders(phase2builder);
+                // Settings that can also be changed on the watch are read back from it
+                preferences.requestWatchSettings(phase2builder);
                 // TODO premature to mark as initialized?
                 phase2builder.setDeviceState(GBDevice.State.INITIALIZED);
                 phase2builder.queue();
@@ -463,6 +466,9 @@ public class CmfWatchProSupport extends AbstractBTLESingleDeviceSupport implemen
                 break;
             case MUSIC_INFO_ACK:
                 LOG.debug("Got music info ack");
+                break;
+            case CONTACTS_V2_RESPONSE:
+                LOG.debug("Got contacts v2 response: {}", GB.hexdump(payload));
                 break;
             case MUSIC_BUTTON:
                 final GBDeviceEventMusicControl deviceEventMusicControl = new GBDeviceEventMusicControl();
@@ -640,6 +646,11 @@ public class CmfWatchProSupport extends AbstractBTLESingleDeviceSupport implemen
 
     @Override
     public void onSetContacts(final ArrayList<? extends Contact> contacts) {
+        if (getCoordinator().useContactsV2()) {
+            setContactsV2(contacts);
+            return;
+        }
+
         final ByteBuffer buf = ByteBuffer.allocate(57 * contacts.size()).order(ByteOrder.BIG_ENDIAN);
 
         for (final Contact contact : contacts) {
@@ -653,6 +664,44 @@ public class CmfWatchProSupport extends AbstractBTLESingleDeviceSupport implemen
         }
 
         sendCommand("set contacts", CmfCommand.CONTACTS_SET, ArrayUtils.subarray(buf.array(), 0, buf.position()));
+    }
+
+    /**
+     * Contacts protocol used by newer watches (CMF Watch Pro 3).
+     * <p>
+     * Payload: 0x01, followed by 86 bytes per contact:
+     * <ul>
+     *     <li>name: 32 bytes, utf-8, at most 31 bytes, last byte is '.' if truncated</li>
+     *     <li>number: 25 bytes, utf-8, at most 24 bytes, last byte is '.' if truncated</li>
+     *     <li>0x00</li>
+     *     <li>avatar id: 12 bytes, ascii, "0000000000" when there is no avatar</li>
+     *     <li>avatar hash: 16 bytes, zeros when there is no avatar</li>
+     * </ul>
+     */
+    private void setContactsV2(final ArrayList<? extends Contact> contacts) {
+        final ByteBuffer buf = ByteBuffer.allocate(1 + 86 * contacts.size()).order(ByteOrder.BIG_ENDIAN);
+        buf.put((byte) 0x01);
+
+        for (final Contact contact : contacts) {
+            putTruncatedString(buf, contact.getName(), 32);
+            putTruncatedString(buf, contact.getNumber(), 25);
+            buf.put((byte) 0x00);
+            final byte[] avatarId = "0000000000".getBytes(StandardCharsets.US_ASCII);
+            buf.put(avatarId);
+            buf.put(new byte[12 - avatarId.length]);
+            buf.put(new byte[16]);
+        }
+
+        sendCommand("set contacts v2", CmfCommand.CONTACTS_V2_REQUEST, buf.array());
+    }
+
+    private static void putTruncatedString(final ByteBuffer buf, final String str, final int fieldLength) {
+        final String value = str != null ? str : "";
+        final byte[] fullBytes = value.getBytes(StandardCharsets.UTF_8);
+        final byte[] bytes = nodomain.freeyourgadget.gadgetbridge.util.StringUtils.truncateToBytes(value, fieldLength - 1);
+        buf.put(bytes);
+        buf.put(new byte[fieldLength - 1 - bytes.length]);
+        buf.put((byte) (fullBytes.length > bytes.length ? '.' : 0x00));
     }
 
     @Override
