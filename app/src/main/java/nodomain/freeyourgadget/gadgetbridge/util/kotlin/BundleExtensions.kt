@@ -3,7 +3,12 @@ package nodomain.freeyourgadget.gadgetbridge.util.kotlin
 import android.os.Bundle
 import android.os.Parcelable
 import androidx.core.os.BundleCompat
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import java.io.Serializable
+
+fun Bundle.getDevice(): GBDevice? {
+    return getParcelableCompat(GBDevice.EXTRA_DEVICE)
+}
 
 inline fun <reified T : Parcelable> Bundle.getParcelableCompat(key: String): T? {
     // https://issuetracker.google.com/issues/242048899

@@ -652,21 +652,21 @@ public class ProtocolBufferHandler implements MessageHandler {
 
         if (settingsService.hasCompositionResponse()) {
             processed = true;
-            final Intent intent = new Intent(GarminRealtimeSettingsFragment.ACTION_SCREEN_DEFINITION);
+            final Intent intent = new Intent(GarminRealtimeSettingsFragment.ACTION_COMPOSITION_DEFINITION);
             intent.putExtra(GarminRealtimeSettingsFragment.EXTRA_PROTOBUF, settingsService.getCompositionResponse().getCompositions().toByteArray());
             LocalBroadcastManager.getInstance(deviceSupport.getContext()).sendBroadcast(intent);
         }
 
         if (settingsService.hasSettingsResponse()) {
             processed = true;
-            final Intent intent = new Intent(GarminRealtimeSettingsFragment.ACTION_SCREEN_STATE);
+            final Intent intent = new Intent(GarminRealtimeSettingsFragment.ACTION_SETTINGS_RESPONSE);
             intent.putExtra(GarminRealtimeSettingsFragment.EXTRA_PROTOBUF, settingsService.getSettingsResponse().getSettings().toByteArray());
             LocalBroadcastManager.getInstance(deviceSupport.getContext()).sendBroadcast(intent);
         }
 
         if (settingsService.hasSettingsChangeResponse()) {
             processed = true;
-            final Intent intent = new Intent(GarminRealtimeSettingsFragment.ACTION_CHANGE);
+            final Intent intent = new Intent(GarminRealtimeSettingsFragment.ACTION_SETTINGS_CHANGE_RESPONSE);
             intent.putExtra(GarminRealtimeSettingsFragment.EXTRA_PROTOBUF, settingsService.getSettingsChangeResponse().toByteArray());
             LocalBroadcastManager.getInstance(deviceSupport.getContext()).sendBroadcast(intent);
         }

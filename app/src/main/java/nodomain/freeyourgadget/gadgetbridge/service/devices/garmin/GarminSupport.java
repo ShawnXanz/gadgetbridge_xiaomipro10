@@ -1848,32 +1848,32 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
 
     @Override
     public void onReadConfiguration(final String config) {
-        if (config.startsWith("screenId:")) {
-            final int screenId = Integer.parseInt(config.replaceFirst("screenId:", ""));
+        if (config.startsWith("compositionId:")) {
+            final int compositionId = Integer.parseInt(config.replaceFirst("compositionId:", ""));
 
-            LOG.debug("Requesting screen {}", screenId);
+            LOG.debug("Requesting composition {}", compositionId);
 
             final String language = Locale.getDefault().getLanguage();
             final String country = Locale.getDefault().getCountry();
             final String localeString = language + "_" + country.toUpperCase(Locale.ROOT);
 
-            sendProtobufRequest("get settings screen " + screenId,
+            sendProtobufRequest("get composition " + compositionId,
                     Smart.newBuilder()
                             .setRealtimeSettingsService(GdiRealtimeSettings.RealtimeSettingsService.newBuilder()
                                     .setCompositionRequest(
                                          GdiRealtimeSettings.CompositionRequest.newBuilder()
-                                                     .setCompositionId(screenId)
+                                                     .setCompositionId(compositionId)
                                                      .setDepth(0)
                                                      .setAppLocale(localeString.length() == 5 ? localeString : "en_US")
                                      )
                             ).build());
 
-            sendProtobufRequest("get settings state " + screenId,
+            sendProtobufRequest("get settings " + compositionId,
                     Smart.newBuilder()
                             .setRealtimeSettingsService(GdiRealtimeSettings.RealtimeSettingsService.newBuilder()
                                     .setSettingsRequest(
                                          GdiRealtimeSettings.SettingsRequest.newBuilder()
-                                                     .setCompositionId(screenId)
+                                                     .setCompositionId(compositionId)
                                      )
                             ).build());
         }
