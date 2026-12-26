@@ -36,11 +36,13 @@ import java.util.Map;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.activities.SettingsActivity;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst;
+import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventUpdatePreferences;
 import nodomain.freeyourgadget.gadgetbridge.devices.huami.HuamiConst;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityUser;
 import nodomain.freeyourgadget.gadgetbridge.model.DistanceUnit;
 import nodomain.freeyourgadget.gadgetbridge.model.TemperatureUnit;
 import nodomain.freeyourgadget.gadgetbridge.service.btle.TransactionBuilder;
+import nodomain.freeyourgadget.gadgetbridge.util.GB;
 import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
 
 public class CmfPreferences {
@@ -68,6 +70,9 @@ public class CmfPreferences {
             case ActivityUser.PREF_USER_DISTANCE_METERS:
             case ActivityUser.PREF_USER_CALORIES_BURNT:
                 setGoals(builder);
+                break;
+            case ActivityUser.PREF_USER_SLEEP_DURATION_MINUTES:
+                setSleepGoal(builder);
                 break;
             case SettingsActivity.PREF_UNIT_DISTANCE:
             case SettingsActivity.PREF_UNIT_TEMPERATURE:
@@ -115,6 +120,11 @@ public class CmfPreferences {
             case DeviceSettingsPreferenceConst.PREF_BLUETOOTH_CALLS_ENABLED:
                 setCallReminders(builder);
                 break;
+            case DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB:
+            case DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_START:
+            case DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_END:
+                setDoNotDisturb(builder);
+                break;
             default:
                 LOG.warn("Unknown config changed: {}", config);
         }
@@ -160,6 +170,25 @@ public class CmfPreferences {
         buf.putShort((short) activityUser.getCaloriesBurntGoal());
 
         mSupport.sendCommand(builder, CmfCommand.GOALS_SET, buf.array());
+    }
+
+    /**
+     * Sleep goal (0xffff/0x9074): 0x01, followed by the goal in minutes (uint16 little endian).
+     * The official app limits it to 770 minutes.
+     */
+    protected void setSleepGoal(final TransactionBuilder builder) {
+        if (!mSupport.getCoordinator().supportsSleepGoal()) {
+            return;
+        }
+
+        final int sleepGoalMinutes = Math.min(new ActivityUser().getSleepDurationGoal(), 770);
+        LOG.debug("Setting sleep goal to {} minutes", sleepGoalMinutes);
+
+        final ByteBuffer buf = ByteBuffer.allocate(3).order(ByteOrder.LITTLE_ENDIAN);
+        buf.put((byte) 0x01);
+        buf.putShort((short) sleepGoalMinutes);
+
+        mSupport.sendCommand(builder, CmfCommand.SLEEP_GOAL_REQUEST, buf.array());
     }
 
     protected void setMeasurementSystem(final TransactionBuilder builder) {
@@ -376,9 +405,143 @@ public class CmfPreferences {
         mSupport.sendCommand(builder, CmfCommand.SPORTS_SET, buf.array());
     }
 
+    /**
+     * Do not disturb, for watches with schedule support:
+     * <ul>
+     *     <li>0x0099/0x0001: master switch, 1 byte (0/1)</li>
+     *     <li>0xffff/0x90a2: 0x01, alwaysOn, scheduled, startHour, startMinute, endHour, endMinute (the 4 times are uint32 little endian)</li>
+     * </ul>
+     */
+    protected void setDoNotDisturb(final TransactionBuilder builder) {
+        if (!mSupport.getCoordinator().supportsDndSchedule()) {
+            return;
+        }
+
+        final Prefs prefs = mSupport.getDevicePrefs();
+        final String mode = prefs.getString(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB, DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_OFF);
+        final Date start = prefs.getTimePreference(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_START, "22:00");
+        final Date end = prefs.getTimePreference(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_END, "06:00");
+
+        final boolean enabled = !DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_OFF.equals(mode);
+        final boolean alwaysOn = DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_ALWAYS.equals(mode);
+        final boolean scheduled = DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_SCHEDULED.equals(mode);
+
+        LOG.debug("Setting do not disturb: mode={} start={} end={}", mode, start, end);
+
+        final Calendar calendar = GregorianCalendar.getInstance();
+        final ByteBuffer buf = ByteBuffer.allocate(19).order(ByteOrder.LITTLE_ENDIAN);
+        buf.put((byte) 0x01);
+        buf.put((byte) (alwaysOn ? 0x01 : 0x00));
+        buf.put((byte) (scheduled ? 0x01 : 0x00));
+        calendar.setTime(start);
+        buf.putInt(calendar.get(Calendar.HOUR_OF_DAY));
+        buf.putInt(calendar.get(Calendar.MINUTE));
+        calendar.setTime(end);
+        buf.putInt(calendar.get(Calendar.HOUR_OF_DAY));
+        buf.putInt(calendar.get(Calendar.MINUTE));
+
+        if (enabled) {
+            // Configure the mode first, then enable
+            mSupport.sendCommand(builder, CmfCommand.DO_NOT_DISTURB_SCHEDULE_REQUEST, buf.array());
+            mSupport.sendCommand(builder, CmfCommand.DO_NOT_DISTURB, (byte) 0x01);
+        } else {
+            mSupport.sendCommand(builder, CmfCommand.DO_NOT_DISTURB, (byte) 0x00);
+            mSupport.sendCommand(builder, CmfCommand.DO_NOT_DISTURB_SCHEDULE_REQUEST, buf.array());
+        }
+    }
+
+    /**
+     * Request the current state of settings that can be changed from the watch itself.
+     */
+    protected void requestWatchSettings(final TransactionBuilder builder) {
+        mSupport.sendCommand(builder, CmfCommand.WAKE_ON_WRIST_RAISE_GET, (byte) 0x00);
+        if (mSupport.getCoordinator().supportsDndSchedule()) {
+            mSupport.sendCommand(builder, CmfCommand.DO_NOT_DISTURB_GET, (byte) 0x00);
+            mSupport.sendCommand(builder, CmfCommand.DO_NOT_DISTURB_SCHEDULE_REQUEST, (byte) 0x00);
+        }
+    }
+
+    // Last known do not disturb state reported by the watch
+    private Boolean dndEnabled = null;
+    private Boolean dndAlwaysOn = null;
+    private Boolean dndScheduled = null;
+
     protected boolean onCommand(final CmfCommand cmd, final byte[] payload) {
-        // TODO handle preference replies from watch
+        switch (cmd) {
+            case SLEEP_GOAL_RESPONSE:
+                LOG.debug("Got sleep goal response: {}", GB.hexdump(payload));
+                return true;
+            case WAKE_ON_WRIST_RAISE:
+                if (payload.length < 1) {
+                    LOG.warn("Unexpected wake on wrist raise payload length {}", payload.length);
+                    return true;
+                }
+                final boolean liftWrist = payload[0] == 0x01;
+                LOG.debug("Got wake on wrist raise from watch: {}", liftWrist);
+                mSupport.evaluateGBDeviceEvent(new GBDeviceEventUpdatePreferences(
+                        DeviceSettingsPreferenceConst.PREF_LIFTWRIST_NOSHED, liftWrist
+                ));
+                return true;
+            case DO_NOT_DISTURB:
+                if (payload.length < 1) {
+                    LOG.warn("Unexpected do not disturb payload length {}", payload.length);
+                    return true;
+                }
+                dndEnabled = payload[0] == 0x01;
+                LOG.debug("Got do not disturb from watch: enabled={}", dndEnabled);
+                updateDndPreference(null, null);
+                return true;
+            case DO_NOT_DISTURB_SCHEDULE_RESPONSE:
+                if (payload.length < 19) {
+                    // Most likely an ack for a set
+                    LOG.debug("Got do not disturb schedule ack: {}", GB.hexdump(payload));
+                    return true;
+                }
+                final ByteBuffer buf = ByteBuffer.wrap(payload).order(ByteOrder.LITTLE_ENDIAN);
+                buf.get(); // ?
+                dndAlwaysOn = buf.get() == 0x01;
+                dndScheduled = buf.get() == 0x01;
+                final int startHour = buf.getInt();
+                final int startMinute = buf.getInt();
+                final int endHour = buf.getInt();
+                final int endMinute = buf.getInt();
+                LOG.debug(
+                        "Got do not disturb schedule from watch: alwaysOn={} scheduled={} start={}:{} end={}:{}",
+                        dndAlwaysOn, dndScheduled, startHour, startMinute, endHour, endMinute
+                );
+                updateDndPreference(
+                        String.format(Locale.ROOT, "%02d:%02d", startHour, startMinute),
+                        String.format(Locale.ROOT, "%02d:%02d", endHour, endMinute)
+                );
+                return true;
+        }
+
         return false;
+    }
+
+    private void updateDndPreference(final String start, final String end) {
+        final GBDeviceEventUpdatePreferences event = new GBDeviceEventUpdatePreferences();
+
+        if (dndEnabled != null) {
+            final String mode;
+            if (!dndEnabled) {
+                mode = DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_OFF;
+            } else if (Boolean.TRUE.equals(dndScheduled) && !Boolean.TRUE.equals(dndAlwaysOn)) {
+                mode = DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_SCHEDULED;
+            } else {
+                mode = DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_ALWAYS;
+            }
+            event.withPreference(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB, mode);
+        }
+
+        if (start != null && end != null) {
+            event.withPreference(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_START, start);
+            event.withPreference(DeviceSettingsPreferenceConst.PREF_DO_NOT_DISTURB_END, end);
+        }
+
+        if (!event.preferences.isEmpty()) {
+            mSupport.evaluateGBDeviceEvent(event);
+        }
     }
 
     private static final Map<String, String> LANGUAGES = new HashMap<>() {{

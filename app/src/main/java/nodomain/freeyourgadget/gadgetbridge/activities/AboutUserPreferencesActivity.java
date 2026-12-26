@@ -71,7 +71,7 @@ public class AboutUserPreferencesActivity extends AbstractSettingsActivityV2 {
             addPreferenceHandlerFor(PREF_USER_GOAL_STANDING_TIME_HOURS, true, true);
             addPreferenceHandlerFor(PREF_USER_GOAL_FAT_BURN_TIME_MINUTES, true, true);
             addPreferenceHandlerFor(PREF_USER_GOAL_HYDRATION_ML, true, true);
-            addPreferenceHandlerFor(PREF_USER_SLEEP_DURATION_MINUTES, false, true);
+            addPreferenceHandlerFor(PREF_USER_SLEEP_DURATION_MINUTES, true, true);
             addPreferenceHandlerFor(PREF_USER_STEP_LENGTH_CM, false, true);
             addPreferenceHandlerFor(PREF_USER_DISTANCE_METERS, false, true);
 
