@@ -213,18 +213,25 @@ public class ZeppOsCalendarService extends AbstractZeppOsService {
     }
 
     private void addEventV4(final CalendarEventSpec calendarEventSpec) {
-        int startTime = calendarEventSpec.getTimestamp();
-        if (calendarEventSpec.getAllDay()) {
-            startTime -= TimeZone.getDefault().getOffset(startTime * 1000L) / 1000;
-        }
-        int endTime = startTime + calendarEventSpec.getDurationInSeconds();
-        int reminder = -1;
+        final int start = calendarEventSpec.getTimestamp();
+        final int end = start + calendarEventSpec.getDurationInSeconds();
+        final int startTime = calendarEventSpec.getAllDay() ? allDayToLocalV4(start, TimeZone.getDefault()) : start;
+        final int endTime = calendarEventSpec.getAllDay() ? allDayToLocalV4(end, TimeZone.getDefault()) : end;
         final boolean syncReminders = getDevicePrefs().getBoolean(DeviceSettingsPreferenceConst.PREF_CALENDAR_SYNC_EVENT_REMINDERS, false);
-        if (syncReminders && calendarEventSpec.getReminders() != null && !calendarEventSpec.getReminders().isEmpty()) {
-            reminder = startTime - (int) (calendarEventSpec.getReminders().get(0) / 1000L);
-        }
+        final int reminder = syncReminders ? reminderV4(start, calendarEventSpec.getReminders()) : -1;
         int lastModified = (int) (System.currentTimeMillis() / 1000L);
         write("add calendar event", encodeEventV4((int) calendarEventSpec.getId(), calendarEventSpec.getTitle(), calendarEventSpec.getDescription(), startTime, endTime, reminder, calendarEventSpec.getAllDay(), lastModified, calendarEventSpec.getLocation()));
+    }
+
+    static int allDayToLocalV4(final int timestamp, final TimeZone timeZone) {
+        return timestamp - timeZone.getOffset(timestamp * 1000L) / 1000;
+    }
+
+    static int reminderV4(final int start, final List<Long> reminders) {
+        if (reminders == null || reminders.isEmpty()) {
+            return -1;
+        }
+        return Math.max(-1, start - (int) (reminders.get(0) / 1000L));
     }
 
     private static byte[] formatDateV4(final int timestamp) {
