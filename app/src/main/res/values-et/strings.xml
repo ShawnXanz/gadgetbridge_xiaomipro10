@@ -1432,4 +1432,5 @@
     <string name="media_source_aux">Helikaabel</string>
     <string name="media_source_tf">TF-kaart</string>
     <string name="pref_hydration_container_volume">Helivaljus</string>
+    <string name="menuitem_volume">Helivaljus</string>
 </resources>
