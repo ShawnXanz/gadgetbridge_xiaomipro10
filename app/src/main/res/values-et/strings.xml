@@ -138,7 +138,7 @@
     <string name="pref_title_location_latitude">Laiuskraad</string>
     <string name="pref_title_location_longitude">Pikkuskraad</string>
     <string name="pref_title_location_keep_uptodate">Hoia asukoht ajakohasena</string>
-    <string name="pref_summary_location_keep_uptodate">Proovi küsida ajakohast asukohta jooksvalt, kasuta eelnevalt salvestatut kui eelnev ei õnnestu</string>
+    <string name="pref_summary_location_keep_uptodate">Proovi küsida ajakohast asukohta jooksvalt, kui asukoha tuvastamine ei õnnestu, kasuta eelnevalt salvestatut.</string>
     <string name="toast_enable_networklocationprovider">Palun lülita sisse võrgu järgi seatud asukoht</string>
     <string name="toast_aqurired_networklocation">asukoht leitud</string>
     <string name="pref_title_pebble_forceprotocol">Sunniviisiliselt kasuta teatiste protokolli</string>
@@ -154,7 +154,7 @@
     <string name="pref_summary_pebble_mtu_limit">Kui Pebble 2/Pebble LE ei taha ootuspäraselt töötada proovi seada MTUle piirang vahemikus 20-512</string>
     <string name="pref_title_pebble_enable_applogs">Lülita sisse kellarakenduste logimine</string>
     <string name="pref_title_pebble_gatt_clientonly">Ainult GATT klient</string>
-    <string name="pref_summary_pebble_gatt_clientonly">See on ainult Pebble 2le ja eksperimentaalne, katseta kui on ilmnenud ühenduvusprobleeme</string>
+    <string name="pref_summary_pebble_gatt_clientonly">See on katseline funktsionaalsus ainult Pebble 2 jaoks. Proovis seda, kui on ilmnenud ühenduvusprobleeme.</string>
     <string name="controlcenter_change_led_color">Muuda LED-i värvi</string>
     <string name="controlcenter_change_fm_frequency">Muuda FM-sagedust</string>
     <string name="debugactivity_really_factoryreset_title">Kas taastada algseaded\?</string>
@@ -440,7 +440,7 @@
     <string name="pref_chart_heartrate_color_red">Punane</string>
     <string name="pref_chart_heartrate_color_orange">Oraanž</string>
     <string name="pref_title_chart_heartrate_color">Pulsi värv</string>
-    <string name="controlcenter_set_alias">Sea kuvatav nimi</string>
+    <string name="controlcenter_set_alias">Seadista kuvatav nimi</string>
     <string name="fw_upgrade_notice_amazfitgts">Olete installimas %s püsivara enda Amazfit Bip\'ile. 
 \n 
 \nPaigalda .fw fail ja seejärel .res fail ning lõpuks .gps fail. Teie kell taaskäivitub pärast .fw faili paigaldust. 
@@ -1400,4 +1400,36 @@
     <string name="appmanager_app_store">Rakendustepood</string>
     <string name="open_fw_installer_getting_files_title">Laadin püsivara/rakenduse faili</string>
     <string name="refresh">Laadi uuesti</string>
+    <string name="pref_title_developer_settings">Seadistused arendajatele</string>
+    <string name="pref_summary_developer_settings">Seadistused ja funktsionaalsused, mida kasutavad arendajad</string>
+    <string name="developer_settings_warning_message">Need seadistused on mõeldud arendajatele. Ära neid muuda, kui arendaja ei ole sulle seda soovitanud või kui sa ei tea täpselt, mida teed. Vale väärtus võib põhjustada vigu seadme töös.</string>
+    <string name="developer_settings_warning_understand">Ma saan sellest aru</string>
+    <string name="pref_speak_notifications_aloud_title">Loe teavitused valjult ette</string>
+    <string name="pref_speak_notifications_aloud_summary">Teavitused loetakse kõrvaklappides valjult ette</string>
+    <string name="pref_speak_notifications_focus_exclusive_title">Peata muude rakenduste heli</string>
+    <string name="show_in_notification">Näita teavituses</string>
+    <string name="battery_low_notify_enabled">Teavita aku madalast laetusest</string>
+    <string name="battery_low_threshold">Aku madala laetuse lävend</string>
+    <string name="withings_scanwatch_pref_hr_alert_low_title">Pulsi madal lävend</string>
+    <string name="glucose_level_threshold_low">Glükoosi madal lävend</string>
+    <string name="battery_full_notify_enabled">Teata täislaetud akust</string>
+    <string name="updatefirmwareoperation_updateproblem_low_battery">Seadme aku laetus on madalavõitu</string>
+    <string name="notification_channel_full_battery_name">Täis aku</string>
+    <string name="battery_full_threshold">Aku täislaetuse lävend</string>
+    <string name="controlcenter_toggle_details">Näita või peida lisateave</string>
+    <string name="controlcenter_set_parent_folder">Seadista ülemkaust</string>
+    <string name="error_setting_parent_folder">Viga ülemkausta seadistamisel: %s</string>
+    <string name="controlcenter_add_new_folder">Lisa uus kaust</string>
+    <string name="controlcenter_folder_name">Kausta nimi:</string>
+    <string name="teufel_mynd_sound_icons">Heliikoonid</string>
+    <string name="teufel_mynd_battery_friendly_charging">Akut säästev laadimine</string>
+    <string name="teufel_mynd_led_brightness">LED-tulede eredus</string>
+    <string name="teufel_mynd_eco_mode">Energiasäästurežiim</string>
+    <string name="media_source">Meediumi allikas</string>
+    <string name="media_source_switching_bluetooth_mp3">Vaheta meediumi allikat (Bluetooth/MP3)</string>
+    <string name="media_source_usb">USB</string>
+    <string name="media_source_audio_card">Helikaart</string>
+    <string name="media_source_aux">Helikaabel</string>
+    <string name="media_source_tf">TF-kaart</string>
+    <string name="pref_hydration_container_volume">Helivaljus</string>
 </resources>
