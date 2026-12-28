@@ -255,7 +255,7 @@
         <item quantity="other">Fetches every %1$d minutes</item>
     </plurals>
     <string name="pref_auto_fetch_limit_fetches">Minimum time between fetches</string>
-    <string name="pref_auto_fetch_summary">Fetch happens upon screen unlock. Only works if a lock mechanism is set!</string>
+    <string name="pref_auto_fetch_summary">Fetch activity data when you unlock the screen. Requires a screen lock.</string>
     <string name="pref_auto_fetch">Auto fetch activity data</string>
     <string name="whitelist_all_for_notifications">Whitelist all for notifications</string>
     <string name="blacklist_all_for_notifications">Blacklist all for notifications</string>
@@ -269,7 +269,7 @@
 \nNote: You do not have to install .res if it is exactly the same as the one previously installed.
 \n
 \nPROCEED AT YOUR OWN RISK!</string>
-    <string name="pref_summary_pebble_gatt_clientonly">This is for Pebble 2 only and experimental, try this if you have connectivity problems</string>
+    <string name="pref_summary_pebble_gatt_clientonly">This feature is experimental and for Pebble 2 only. Try it if you have connectivity problems.</string>
     <string name="pref_title_pebble_gatt_clientonly">GATT client only</string>
     <string name="menuitem_alipay">Alipay</string>
     <string name="menuitem_settings">Settings</string>
@@ -303,7 +303,8 @@
     <string name="choose_auto_export_location">Choose export location</string>
     <string name="notif_export_failed_title">Export database failed! Please check your settings.</string>
     <plurals name="pref_summary_auto_export_interval">
-        <item quantity="other">Export every %1$d hour</item>
+        <item quantity="one">Export every %1$d hour</item>
+        <item quantity="other">Export every %1$d hours</item>
     </plurals>
     <string name="pref_title_auto_export_interval">Export interval</string>
     <string name="pref_title_auto_export_location">Export location</string>
@@ -634,7 +635,7 @@
     <string name="pref_title_pebble_forceprotocol">Force notification protocol</string>
     <string name="toast_aqurired_networklocation">location acquired</string>
     <string name="toast_enable_networklocationprovider">Please enable network location</string>
-    <string name="pref_summary_location_keep_uptodate">Try to get the current location at runtime, use the stored location as fallback</string>
+    <string name="pref_summary_location_keep_uptodate">Try to get the current location at runtime; use the stored location as a fallback.</string>
     <string name="pref_title_location_keep_uptodate">Keep location updated</string>
     <string name="pref_title_location_longitude">Longitude</string>
     <string name="pref_title_location_latitude">Latitude</string>
