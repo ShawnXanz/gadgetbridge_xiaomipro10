@@ -37,12 +37,16 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 import nodomain.freeyourgadget.gadgetbridge.R;
@@ -76,6 +80,7 @@ public class QHybridAppChooserActivity extends AbstractGBActivity {
         final ListView appList = findViewById(R.id.qhybrid_appChooserList);
         final PackageManager manager = getPackageManager();
         final List<PackageInfo> packages = manager.getInstalledPackages(0);
+        final SearchView searchView = findViewById(R.id.qhybrid_appChooserSearch);
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -98,7 +103,24 @@ public class QHybridAppChooserActivity extends AbstractGBActivity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        appList.setAdapter(new ConfigArrayAdapter(QHybridAppChooserActivity.this, R.layout.qhybrid_app_view, packages, manager));
+                        final ConfigArrayAdapter adapter = new ConfigArrayAdapter(QHybridAppChooserActivity.this, R.layout.qhybrid_app_view, new ArrayList<>(packages), manager);
+                        appList.setAdapter(adapter);
+                        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                            @Override
+                            public boolean onQueryTextSubmit(String query) {
+                                searchView.clearFocus();
+                                return true;
+                            }
+
+                            @Override
+                            public boolean onQueryTextChange(String query) {
+                                adapter.clear();
+                                adapter.addAll(filterPackages(packages, nameMap, query));
+                                appList.setSelection(0);
+                                return true;
+                            }
+                        });
+                        searchView.setVisibility(View.VISIBLE);
                         findViewById(R.id.qhybrid_packageChooserLoading).setVisibility(GONE);
                     }
                 });
@@ -107,9 +129,20 @@ public class QHybridAppChooserActivity extends AbstractGBActivity {
         appList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                showPackageDialog(packages.get(i));
+                showPackageDialog((PackageInfo) adapterView.getItemAtPosition(i));
             }
         });
+    }
+
+    private static List<PackageInfo> filterPackages(List<PackageInfo> packages, Map<PackageInfo, String> names, String query) {
+        final String search = query.trim().toLowerCase(Locale.getDefault());
+        final List<PackageInfo> matches = new ArrayList<>();
+        for (PackageInfo info : packages) {
+            if (names.get(info).toLowerCase(Locale.getDefault()).contains(search) || info.packageName.contains(search)) {
+                matches.add(info);
+            }
+        }
+        return matches;
     }
 
     @Override
