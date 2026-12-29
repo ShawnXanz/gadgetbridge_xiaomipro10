@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -25,32 +26,36 @@
         android:orientation="horizontal"
         android:padding="8dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/workout_template_add_step"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/workout_template_add_step" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/workout_template_add_repeat"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/workout_template_add_repeat" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/workout_template_add_leg"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/workout_template_multisport_leg_add"
-            android:visibility="gone" />
-
-        <View
+        <com.google.android.flexbox.FlexboxLayout
             android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:alignItems="center"
+            app:flexWrap="wrap">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/workout_template_add_step"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/workout_template_add_step" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/workout_template_add_repeat"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/workout_template_add_repeat" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/workout_template_add_leg"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/workout_template_multisport_leg_add"
+                android:visibility="gone" />
+        </com.google.android.flexbox.FlexboxLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/workout_template_save"
