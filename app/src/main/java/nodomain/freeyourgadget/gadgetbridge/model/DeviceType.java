@@ -478,6 +478,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchfit3.Huawe
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchfit4pro.HuaweiWatchFit4ProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchfit5.HuaweiWatchFit5Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchfit5pro.HuaweiWatchFit5ProCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchair.HuaweiWatchAirCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchgt.HuaweiWatchGTCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchgt2.HuaweiWatchGT2Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.huaweiwatchgt2e.HuaweiWatchGT2eCoordinator;
@@ -1338,6 +1339,7 @@ public enum DeviceType {
     HUAWEIWATCHFIT4PRO(HuaweiWatchFit4ProCoordinator::new),
     HUAWEIWATCHFIT5(HuaweiWatchFit5Coordinator::new),
     HUAWEIWATCHFIT5PRO(HuaweiWatchFit5ProCoordinator::new),
+    HUAWEIWATCHAIR(HuaweiWatchAirCoordinator::new),
     HUAWEIWATCHULTIMATE(HuaweiWatchUltimateCoordinator::new),
     HUAWEIWATCHULTIMATE2(HuaweiWatchUltimate2Coordinator::new),
     HUAWEIWATCH3(HuaweiWatch3Coordinator::new),
