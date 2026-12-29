@@ -148,6 +148,9 @@ open class SoundcoreDeviceSupport : AbstractHeadphoneSerialDeviceSupportV2<Sound
         if (bytes == null) return
         val builder = createTransactionBuilder("multipoint")
         builder.write(*bytes)
+        // Requests sent back to back can be merged into one transmission, and some devices (seen on
+        // the Liberty 4 NC) then ignore all of them
+        builder.sleep(MULTIPOINT_COMMAND_INTERVAL_MILLIS)
         builder.queue()
     }
 
@@ -202,6 +205,7 @@ open class SoundcoreDeviceSupport : AbstractHeadphoneSerialDeviceSupportV2<Sound
     }
 
     private companion object {
+        const val MULTIPOINT_COMMAND_INTERVAL_MILLIS = 300
         const val UUID_DEVICE_CTRL_PREFIX = "0cf12d31-fac3-4553-bd80-d6832e7"
         val MODEL_ID_PATTERN = Regex("[0-9A-Fa-f]{5}")
     }

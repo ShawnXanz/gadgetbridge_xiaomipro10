@@ -429,28 +429,33 @@ public class SoundcoreProtocolImplV1 extends AbstractSoundcoreProtocol {
      *
      * Payload layout:
      * <pre>
-     * [0..1]   = unknown header (01 01 even with two connected devices)
+     * [0]      = total number of packets the list is split into
+     * [1]      = index of this packet, starting from 1
      * then, per paired device:
      *   [0]      = entry length (including this byte), e.g. 0x28 = 40
      *   [1]      = connection flag (0x01 = connected, 0x00 = not connected)
      *   [2..7]   = 6-byte Bluetooth address, little-endian
      *   [8..]    = device name, UTF-8, zero-padded, (entry length - 8) bytes
      * </pre>
+     *
+     * The list can be split across several packets, so entries are accumulated until a packet with
+     * index 1 starts a new list. The padding of the last entry can be shorter than declared.
      */
     protected GBDeviceEvent[] decodePairedDevices(final byte[] payload) {
         if (payload.length < 2) {
             return new GBDeviceEvent[0];
         }
         final List<MultipointDevice> devices = new ArrayList<>();
-        int offset = 2; // skip the 2-byte header
+        final int packetIndex = Byte.toUnsignedInt(payload[1]);
+        int offset = 2;
         while (offset + 8 <= payload.length) {
             final int entrySize = Byte.toUnsignedInt(payload[offset]);
-            if (entrySize < 8 || offset + entrySize > payload.length) {
+            if (entrySize < 8) {
                 break;
             }
             final boolean connected = payload[offset + 1] != 0;
             final String address = formatMacAddress(payload, offset + 2);
-            final int nameLen = entrySize - 8;
+            final int nameLen = Math.min(entrySize, payload.length - offset) - 8;
             int nameEnd = 0;
             while (nameEnd < nameLen && payload[offset + 8 + nameEnd] != 0) {
                 nameEnd++;
@@ -461,8 +466,13 @@ public class SoundcoreProtocolImplV1 extends AbstractSoundcoreProtocol {
                     .getSupportedMultipointActions().contains(MultipointPairingActivity.ACTION_MULTIPOINT_FORGET_DEVICE)));
             offset += entrySize;
         }
-        pairedDevices.clear();
-        pairedDevices.addAll(devices);
+        if (packetIndex <= 1) {
+            pairedDevices.clear();
+        }
+        for (final MultipointDevice device : devices) {
+            pairedDevices.removeIf(known -> known.getAddress().equals(device.getAddress()));
+            pairedDevices.add(device);
+        }
         broadcastPairedDevices(pairedDevices, activeSourceAddress);
         return new GBDeviceEvent[0];
     }
@@ -645,6 +655,15 @@ public class SoundcoreProtocolImplV1 extends AbstractSoundcoreProtocol {
             mac[5 - i] = (byte) Integer.parseInt(parts[i], 16);
         }
         return mac;
+    }
+
+    /** Persists the dual connection state reported by the device and notifies the multipoint UI. */
+    protected void onDualConnectionState(final boolean enabled) {
+        LOG.debug("Dual connection from device info: {}", enabled);
+        getDevicePrefs().getPreferences().edit()
+                .putBoolean(DeviceSettingsPreferenceConst.PREF_SOUNDCORE_DUAL_CONNECTION, enabled)
+                .apply();
+        broadcastMultipointStatus(enabled);
     }
 
     public void broadcastMultipointStatus(final boolean enabled) {

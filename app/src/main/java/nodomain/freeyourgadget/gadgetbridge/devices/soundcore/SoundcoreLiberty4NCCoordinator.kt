@@ -17,6 +17,7 @@
 package nodomain.freeyourgadget.gadgetbridge.devices.soundcore
 
 import nodomain.freeyourgadget.gadgetbridge.R
+import nodomain.freeyourgadget.gadgetbridge.activities.multipoint.MultipointPairingActivity
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.devices.SoundcoreLiberty4NCProtocol
 import java.util.regex.Pattern
@@ -35,7 +36,13 @@ class SoundcoreLiberty4NCCoordinator : SoundcoreEarbudsCoordinator() {
 
     override fun supportsSessionInitRequest(): Boolean = false
 
+    // The device answers the forget command but does not remove the device, and the official app
+    // does not offer it either
+    override fun getSupportedMultipointActions(): Set<String> =
+        super.getSupportedMultipointActions() - MultipointPairingActivity.ACTION_MULTIPOINT_FORGET_DEVICE
+
     override fun getDefaultCapabilities(): Set<Capability> = setOf(
+        Capability.Multipoint,
         Capability.NoiseControl,
         Capability.AmbientSound,
         Capability.AdaptiveNoiseCancellation,
