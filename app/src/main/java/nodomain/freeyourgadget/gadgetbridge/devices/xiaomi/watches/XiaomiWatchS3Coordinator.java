@@ -49,6 +49,16 @@ public class XiaomiWatchS3Coordinator extends XiaomiCoordinator {
         return Pattern.compile("^Xiaomi Watch S3( eSIM)? [0-9A-F]{4}$");
     }
 
+    /**
+     * Watch tends to buzz every time a "start" command is sent for the current
+     * keepalive functionality, it doesn't require the keep-alive so fine to
+     * disable it and reduce the headache
+     */
+    @Override
+    public boolean requiresSleepAsAndroidWorkoutKeepalive(@NonNull final GBDevice device) {
+        return false;
+    }
+
     @Override
     public boolean isExperimental() {
         return true;

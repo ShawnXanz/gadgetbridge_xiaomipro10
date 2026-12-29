@@ -26,8 +26,11 @@ import java.util.TimeZone;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
+import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericDurationSampleProvider;
+import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.XiaomiCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.XiaomiSampleProvider;
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.entities.GenericDurationSample;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.AxisSensor;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.Health;
@@ -175,6 +178,11 @@ public final class XiaomiSleepAsAndroidManager {
      *                      the realtime stream is started at all
      */
     public void start(final boolean withHeartRate) {
+        // If a workout is running (rawSensorActive), do not reopen it.
+        if (!requiresKeepalive() && rawSensorActive && (heartRateRequested || !withHeartRate)) {
+            return;
+        }
+
         sessionRequested = true;
         rememberSession();
         restartAttempts = 0;
@@ -240,10 +248,20 @@ public final class XiaomiSleepAsAndroidManager {
                     return;
                 }
 
-                sendWorkoutStatus(XiaomiHealthService.WORKOUT_STARTED);
+                // Don't resend the "start" command if the watch doesn't need it
+                if (requiresKeepalive()) {
+                    sendWorkoutStatus(XiaomiHealthService.WORKOUT_STARTED);
+                }
                 keepaliveHandler.postDelayed(this, KEEPALIVE_INTERVAL_MS);
             }
         }, KEEPALIVE_INTERVAL_MS);
+    }
+
+    private boolean requiresKeepalive() {
+        final GBDevice device = health.getSupport().getDevice();
+        final DeviceCoordinator coordinator = device.getDeviceCoordinator();
+        return !(coordinator instanceof XiaomiCoordinator)
+                || ((XiaomiCoordinator) coordinator).requiresSleepAsAndroidWorkoutKeepalive(device);
     }
 
     private void stopKeepalive() {

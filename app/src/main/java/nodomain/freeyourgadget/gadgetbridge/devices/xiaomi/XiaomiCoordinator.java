@@ -482,6 +482,14 @@ public abstract class XiaomiCoordinator extends AbstractBLEDeviceCoordinator {
         return true;
     }
 
+    /**
+     * Whether the status of the Sleep as Android workout has to be repeated to keep it open.
+     * Some watches buzz on each "start" command from the keepalive functionality (Xiaomi Watch S3)
+     */
+    public boolean requiresSleepAsAndroidWorkoutKeepalive(@NonNull final GBDevice device) {
+        return true;
+    }
+
     @Override
     public boolean supportsSleepAsAndroid(@NonNull GBDevice device) {
         return true;

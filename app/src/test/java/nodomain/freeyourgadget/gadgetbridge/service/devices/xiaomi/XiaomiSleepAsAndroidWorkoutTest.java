@@ -30,6 +30,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+import nodomain.freeyourgadget.gadgetbridge.model.DeviceType;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericDurationSampleProvider;
@@ -259,6 +260,30 @@ public class XiaomiSleepAsAndroidWorkoutTest extends TestBase {
         idle(KEEPALIVE_MS);
 
         Assert.assertEquals(List.of(WORKOUT_STARTED), workoutStatuses());
+    }
+
+    @Test
+    public void watchS3IsNotSentRepeatedStarts() {
+        final GBDevice watch = new GBDevice("00:11:22:33:44:66", "Xiaomi Watch S3 0000", null, null, DeviceType.XIAOMI_WATCH_S3);
+        Mockito.when(support.getDevice()).thenReturn(watch);
+        openSessionAndClearHistory(true);
+
+        idleWhileStreaming(3 * KEEPALIVE_MS);
+        health.getSleepAsAndroidManager().start(true);
+        idle(OPEN_DELAY_MS);
+
+        Assert.assertTrue(workoutStatuses().isEmpty());
+    }
+
+    @Test
+    public void watchS3StillRebuildsAStalledWorkout() {
+        final GBDevice watch = new GBDevice("00:11:22:33:44:66", "Xiaomi Watch S3 0000", null, null, DeviceType.XIAOMI_WATCH_S3);
+        Mockito.when(support.getDevice()).thenReturn(watch);
+        openSessionAndClearHistory(true);
+
+        idle(50_000);
+
+        Assert.assertTrue(restarted());
     }
 
     @Test
