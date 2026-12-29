@@ -116,7 +116,6 @@ public class FossilWatchAdapter extends WatchAdapter {
 
     private final String ITEM_MTU = "MTU: ";
 
-    private final String CONFIG_ITEM_VIBRATION_STRENGTH = "vibration_strength";
     private final String CONFIG_ITEM_TIMEZONE_OFFSET = "timezone_offset";
 
     private int lastButtonIndex = -1;
@@ -279,7 +278,7 @@ public class FossilWatchAdapter extends WatchAdapter {
             stepGoal = 1000000;
         }
 
-        byte vibrationStrength = (byte) preferences.getInt(CONFIG_ITEM_VIBRATION_STRENGTH, 100);
+        byte vibrationStrength = (byte) getVibrationStrengthFromConfig();
         int timezoneOffset = preferences.getInt(CONFIG_ITEM_TIMEZONE_OFFSET, 0);
 
         GBDevice device = getDeviceSupport().getDevice();
@@ -473,13 +472,20 @@ public class FossilWatchAdapter extends WatchAdapter {
         }, false);
     }
 
-    protected void setVibrationStrengthFromConfig() {
+    /**
+     * Converts the level from the settings (0 to 3) to the percentage that the watch expects.
+     */
+    private short getVibrationStrengthFromConfig() {
         Prefs prefs = new Prefs(getDeviceSpecificPreferences());
         int vibrationStrengh = prefs.getInt(DeviceSettingsPreferenceConst.PREF_VIBRATION_STRENGH_PERCENTAGE, 2);
         if (vibrationStrengh > 0) {
             vibrationStrengh = (vibrationStrengh + 1) * 25; // Seems 0,50,75,100 are working...
         }
-        setVibrationStrength((short) (vibrationStrengh));
+        return (short) vibrationStrengh;
+    }
+
+    protected void setVibrationStrengthFromConfig() {
+        setVibrationStrength(getVibrationStrengthFromConfig());
     }
 
     @Override
