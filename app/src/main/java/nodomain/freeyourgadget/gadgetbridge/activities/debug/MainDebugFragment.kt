@@ -145,7 +145,7 @@ class MainDebugFragment : AbstractDebugFragment() {
             .setMessage(R.string.share_log_warning)
             .setPositiveButton(R.string.share) { _, _ -> shareLog() }
             .setNeutralButton(R.string.save) { _, _ ->
-                val date = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+                val date = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date())
                 saveLogFile.launch("gadgetbridge-$date.log")
             }
             .setNegativeButton(R.string.cancel) { _, _ -> }
