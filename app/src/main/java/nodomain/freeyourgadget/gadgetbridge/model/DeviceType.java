@@ -113,6 +113,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.earfun.EarFunFreePro3Coordin
 import nodomain.freeyourgadget.gadgetbridge.devices.eightbitdo.EightBitDoMicroCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.evenrealities.G1DeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.femometer.FemometerVinca2DeviceCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.onestep.OneStepDmt4735bDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.ak102.Ak102Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.ak75.Ak75ProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.fitcloud.ak86.Ak86Coordinator;
@@ -1395,6 +1396,7 @@ public enum DeviceType {
     WITHINGS_SCANWATCH_LIGHT(WithingsScanwatchLightDeviceCoordinator::new),
     SONY_WENA_3(SonyWena3Coordinator::new),
     FEMOMETER_VINCA2(FemometerVinca2DeviceCoordinator::new),
+    ONE_STEP_DMT_4735B(OneStepDmt4735bDeviceCoordinator::new),
     PIXOO(PixooCoordinator::new),
     WEARFIT_HK8_PRO(WearFitCoordinator::new),
     WEARFIT_X9_ULTRA(WearfitX9UltraCoordinator::new),
