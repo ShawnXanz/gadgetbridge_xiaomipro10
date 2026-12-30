@@ -54,8 +54,12 @@ abstract class AbstractApiTokenSetupBottomSheet(
 
     private var serverInput: EditText? = null
 
-    /** Address the user typed, empty for a service hosted at one address. */
-    protected val serverName: String get() = serverInput?.text?.toString()?.trim().orEmpty()
+    /**
+     * Address of the user's instance, completed by [serverAddressOf] when they save. Empty when
+     * they typed none, and for a service hosted at one address.
+     */
+    protected var serverName: String = ""
+        private set
 
     /** Looks up and fills in whatever fields the service owns beyond the token and the server. */
     protected open fun onViewsBound(view: View) {}
@@ -98,6 +102,13 @@ abstract class AbstractApiTokenSetupBottomSheet(
 
         saveButton.setOnClickListener {
             val apiToken = apiTokenInput.text.toString().trim()
+            val typedServer = serverInput?.text?.toString()?.trim().orEmpty()
+            val server = if (typedServer.isEmpty()) "" else serverAddressOf(typedServer)
+            if (server == null) {
+                GB.toast(getString(R.string.service_invalid_server_url), Toast.LENGTH_SHORT, GB.WARN)
+                return@setOnClickListener
+            }
+            serverName = server
 
             val validationError = validate(apiToken)
             if (validationError != null) {
@@ -105,28 +116,33 @@ abstract class AbstractApiTokenSetupBottomSheet(
                 return@setOnClickListener
             }
 
-            saveButton.isEnabled = false
-            viewLifecycleOwner.lifecycleScope.launch {
-                val (accepted, reason) = withContext(Dispatchers.IO) { checkToken(apiToken) }
-                saveButton.isEnabled = true
-                if (!accepted) {
-                    GB.toast(
-                        reason ?: getString(R.string.unknown_error),
-                        Toast.LENGTH_LONG,
-                        GB.ERROR
-                    )
-                    return@launch
-                }
-                service.serverPrefKey?.let { key ->
-                    GBApplication.getPrefs().preferences.edit { putString(key, serverName) }
-                }
-                onTokenAccepted(apiToken)
-                parentFragmentManager.setFragmentResult(
-                    externalServiceLoginResultKey(service.id),
-                    Bundle().apply { putBoolean("success", true) }
+            confirmServer(server) { checkAndSave(apiToken, saveButton) }
+        }
+    }
+
+    /** Checks [apiToken] against the server and, once it is accepted, stores it and closes the sheet. */
+    private fun checkAndSave(apiToken: String, saveButton: Button) {
+        saveButton.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            val (accepted, reason) = withContext(Dispatchers.IO) { checkToken(apiToken) }
+            saveButton.isEnabled = true
+            if (!accepted) {
+                GB.toast(
+                    reason ?: getString(R.string.unknown_error),
+                    Toast.LENGTH_LONG,
+                    GB.ERROR
                 )
-                dismiss()
+                return@launch
             }
+            service.serverPrefKey?.let { key ->
+                GBApplication.getPrefs().preferences.edit { putString(key, serverName) }
+            }
+            onTokenAccepted(apiToken)
+            parentFragmentManager.setFragmentResult(
+                externalServiceLoginResultKey(service.id),
+                Bundle().apply { putBoolean("success", true) }
+            )
+            dismiss()
         }
     }
 }

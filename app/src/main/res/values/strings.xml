@@ -6532,6 +6532,7 @@ The result is the average of all the measurements.</string>
     <string name="service_failed_to_open_browser">Failed to open browser: %1$s</string>
     <string name="service_sso_login_successful">SSO login successful</string>
     <string name="service_invalid_server_url">Invalid server URL</string>
+    <string name="service_setup_unencrypted_warning">This connection is not encrypted. Anyone on the network can read your credentials.</string>
     <string name="service_verify_mfa">Verify MFA</string>
     <string name="service_enter_your_mfa_code">Enter your MFA code</string>
     <string name="service_login_successful">Login successful</string>

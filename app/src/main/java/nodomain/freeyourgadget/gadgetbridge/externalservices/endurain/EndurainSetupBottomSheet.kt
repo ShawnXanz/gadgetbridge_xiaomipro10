@@ -40,6 +40,7 @@ import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.externalservices.ExternalServiceSetupBottomSheet
 import nodomain.freeyourgadget.gadgetbridge.externalservices.externalServiceLoginResultKey
+import nodomain.freeyourgadget.gadgetbridge.externalservices.serverAddressOf
 import nodomain.freeyourgadget.gadgetbridge.util.GB
 import nodomain.freeyourgadget.gadgetbridge.util.InternetUtils
 import org.slf4j.LoggerFactory
@@ -308,13 +309,19 @@ class EndurainSetupBottomSheet : ExternalServiceSetupBottomSheet() {
     }
 
     private fun handleServerStep() {
-        val uri = serverInput.text.toString().toUri()
-        if (uri.scheme == null || uri.host == null) {
+        val uri = serverAddressOf(serverInput.text.toString())?.toUri()
+        if (uri == null) {
             serverLayout.error = getString(R.string.service_invalid_server_url)
             return
         }
         serverLayout.error = null
         val server = "${uri.scheme}://${uri.host}${if (uri.port > 0) ":${uri.port}" else ""}"
+        confirmServer(server) { connectTo(server) }
+    }
+
+    /** Asks [server] which ways to sign in it offers, and shows them. */
+    private fun connectTo(server: String) {
+        serverInput.setText(server)
         vm.server = server
         prefs.edit { putString(EndurainService.serverPrefKey, server) }
 
