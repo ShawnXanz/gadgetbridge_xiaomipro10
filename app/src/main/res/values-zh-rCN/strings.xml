@@ -6294,4 +6294,12 @@
     <string name="endurain_server_upgrading">Endurain 服务器正在完成更新，尚不可用。请几分钟后再试</string>
     <string name="auto_upload_endurain_remote_merged">锻炼已更改，但 Endurain 上的活动也有来自其他源的数据，未进行改动</string>
     <string name="withings_pairing_refused">手表拒绝配对（错误代码：%1$d）。如果是其已与其他软件配对，请先取消配对或将手表恢复为出厂设置后再尝试。</string>
+    <string name="activity_detail_upload_to">上传到…</string>
+    <string name="activity_detail_upload_to_all">所有服务</string>
+    <string name="workout_upload_status_track_change_declined">路线已更改，但替换 %1$s 上的活动被关闭</string>
+    <string name="activity_detail_upload_to_service">上传到 %1$s</string>
+    <string name="service_upload_succeeded">已成功上传到 %1$s</string>
+    <string name="service_upload_failed_generic">上传到 %1$s 时出错</string>
+    <string name="service_upload_failed">%1$s 上传错误：%2$s</string>
+    <string name="service_remote_edited">锻炼已更改，但 %1$s 的活动在那里编辑，没有动过</string>
 </resources>
