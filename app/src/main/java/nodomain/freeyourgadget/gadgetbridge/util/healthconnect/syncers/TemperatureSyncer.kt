@@ -106,6 +106,8 @@ internal object TemperatureSyncer : HealthConnectSyncer {
                             zoneOffset = offset.rules.getOffset(timestamp),
                             temperature = Temperature.celsius(sampleTemp),
                             measurementLocation = sample.temperatureLocation,
+                            // Timestamp-keyed IDs make overlapping or repeated sync slices upsert
+                            // one body-temperature record instead of inserting duplicates.
                             metadata = clientRecordMetadata(metadata, "temperature", sample.timestamp, System.currentTimeMillis())
                         )
                     )

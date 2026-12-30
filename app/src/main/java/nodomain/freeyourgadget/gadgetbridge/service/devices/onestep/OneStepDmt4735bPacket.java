@@ -18,6 +18,8 @@ package nodomain.freeyourgadget.gadgetbridge.service.devices.onestep;
 
 /** Parser for the observed One Step DMT-4735B FFF1 measurement notification. */
 public final class OneStepDmt4735bPacket {
+    // Observed FFF1 payloads have the fixed FA AA AA AF prefix.
+    // The unsigned big-endian value at bytes 7-8 is centi-degrees Celsius.
     private static final byte[] HEADER = {
             (byte) 0xFA,
             (byte) 0xAA,

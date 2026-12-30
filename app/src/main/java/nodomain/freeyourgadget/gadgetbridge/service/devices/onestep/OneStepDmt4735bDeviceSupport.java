@@ -89,6 +89,9 @@ public class OneStepDmt4735bDeviceSupport extends AbstractBTLESingleDeviceSuppor
             return true;
         }
 
+        // The device was observed sending the same FFF1 packet three times in quick succession.
+        // Treat identical packets within this window as one measurement; different packets
+        // (or the next valid measurement) remain eligible to be stored.
         final long now = System.currentTimeMillis();
         if (java.util.Arrays.equals(lastMeasurementPacket, value)
                 && now - lastMeasurementTimestampMillis < 10_000L) {
