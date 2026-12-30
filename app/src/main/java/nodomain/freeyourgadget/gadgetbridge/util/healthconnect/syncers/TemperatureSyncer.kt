@@ -106,7 +106,7 @@ internal object TemperatureSyncer : HealthConnectSyncer {
                             zoneOffset = offset.rules.getOffset(timestamp),
                             temperature = Temperature.celsius(sampleTemp),
                             measurementLocation = sample.temperatureLocation,
-                            metadata = Metadata.activelyRecorded(metadata.device!!)
+                            metadata = clientRecordMetadata(metadata, "temperature", sample.timestamp, System.currentTimeMillis())
                         )
                     )
                 } else {
