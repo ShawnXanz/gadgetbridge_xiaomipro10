@@ -5964,7 +5964,8 @@
     <string name="vendor_data_import_scan_failed">Échec de lecture du fichier. Assurez-vous que vous avez sélectionné le fichier zip d\'origine, et que vous ne l\'avez pas extrait.</string>
     <string name="vendor_data_import_no_devices">Le fichier ne contient aucune donnée que Gadgetbridge peut importer.</string>
     <plurals name="vendor_data_import_select_device">
-        <item quantity="one">L\'export de données de fournisseur contient %1$d appareils, sélectionnez l\'appareil dont vous souhaitez importer les données dans %2$s.</item>
+        <item quantity="one">L\'export de données de fournisseur contient %1$d appareil, sélectionnez l\'appareil dont vous souhaitez importer les données dans %2$s.</item>
+        <item quantity="other">L\'export de données de fournisseur contient %1$d appareils, sélectionnez l\'appareil dont vous souhaitez importer les données dans %2$s.</item>
     </plurals>
     <string name="vendor_data_import_running_other">Une importation dans %1$s est déjà en cours.</string>
     <string name="vendor_data_import_category_count">%1$s (%2$d)</string>
