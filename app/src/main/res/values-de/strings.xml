@@ -6184,4 +6184,6 @@
     <string name="sennheiser_gaia_percent_format">%1$.0f %%</string>
     <string name="sennheiser_gaia_db_format">%1$+.1f dB</string>
     <string name="sennheiser_gaia_auto_answer_summary">Eingehenden Anruf annehmen, wenn du die Ohrhörer aus dem Etui nimmst</string>
+    <string name="activity_detail_upload_to">Hochladen zu…</string>
+    <string name="activity_detail_upload_to_all">Alle Services</string>
 </resources>
