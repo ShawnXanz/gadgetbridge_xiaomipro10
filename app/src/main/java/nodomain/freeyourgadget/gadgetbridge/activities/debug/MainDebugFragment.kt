@@ -1,14 +1,20 @@
 package nodomain.freeyourgadget.gadgetbridge.activities.debug
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.Logging
 import nodomain.freeyourgadget.gadgetbridge.R
@@ -27,6 +33,9 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.File
 import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
@@ -37,6 +46,13 @@ import kotlin.let
 class MainDebugFragment : AbstractDebugFragment() {
     private val addTestDevice = registerForActivityResult(PickDeviceType()) { selection ->
         selection?.let { createTestDevice(it.address, it.deviceType) }
+    }
+
+    // With text/plain, some devices would append .txt to the name of the file
+    private val saveLogFile = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/octet-stream")
+    ) { uri ->
+        uri?.let { saveLog(it) }
     }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -127,15 +143,20 @@ class MainDebugFragment : AbstractDebugFragment() {
             .setCancelable(true)
             .setTitle(R.string.warning)
             .setMessage(R.string.share_log_warning)
-            .setPositiveButton(R.string.ok) { _, _ -> shareLog() }
+            .setPositiveButton(R.string.share) { _, _ -> shareLog() }
+            .setNeutralButton(R.string.save) { _, _ ->
+                val date = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date())
+                saveLogFile.launch("gadgetbridge-$date.log")
+            }
             .setNegativeButton(R.string.cancel) { _, _ -> }
             .show()
     }
 
-    private fun shareLog() {
+    /** The current log file with all lines written to it, or null if there is none. */
+    private fun getFlushedLogFile(): File? {
         val fileName = Logging.getInstance().logPath
         if (fileName == null || fileName.isEmpty()) {
-            return
+            return null
         }
 
         // Flush the logs, so that we ensure latest lines are also there
@@ -144,8 +165,41 @@ class MainDebugFragment : AbstractDebugFragment() {
         val logFile = File(fileName)
         if (!logFile.exists()) {
             GB.toast("File does not exist", Toast.LENGTH_LONG, GB.INFO)
-            return
+            return null
         }
+        return logFile
+    }
+
+    /** Not every device has an app that accepts a shared file and stores it. */
+    private fun saveLog(uri: Uri) {
+        val logFile = getFlushedLogFile() ?: return
+        val context = requireContext().applicationContext
+
+        lifecycleScope.launch {
+            // The log can have many MB, and the target can be a cloud storage
+            val saved = withContext(Dispatchers.IO) {
+                try {
+                    // Truncate, since an existing file can be selected too
+                    val output = context.contentResolver.openOutputStream(uri, "wt")
+                        ?: throw IOException("Unable to open output stream for $uri")
+                    output.use { FileUtils.copyFileToStream(logFile, it) }
+                    true
+                } catch (e: Exception) {
+                    LOG.error("Failed to save the log file", e)
+                    false
+                }
+            }
+
+            if (saved) {
+                GB.toast(context, context.getString(R.string.log_saved), Toast.LENGTH_LONG, GB.INFO)
+            } else {
+                GB.toast(context, context.getString(R.string.log_save_failed), Toast.LENGTH_LONG, GB.ERROR)
+            }
+        }
+    }
+
+    private fun shareLog() {
+        val logFile = getFlushedLogFile() ?: return
 
         val providerUri = FileProvider.getUriForFile(
             requireContext(),
