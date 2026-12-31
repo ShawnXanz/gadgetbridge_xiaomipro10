@@ -670,15 +670,15 @@
     <string name="pref_summary_general_prefs_key_sort_by_last_connected_ts">Ordear os dispositivos desconectados pola data da última vez que se conectaron, no lugar da orde alfabética</string>
     <plurals name="widget_alarm_target_hours">
         <item quantity="one">%1$d:%2$02d hora</item>
-        <item quantity="many">%1$d:%2$02d horas</item>
+        <item quantity="other">%1$d:%2$02d horas</item>
     </plurals>
     <plurals name="amount_of_days">
         <item quantity="one">%d día</item>
-        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
     </plurals>
     <plurals name="activity_send_waypoint_name_length">
         <item quantity="one">ten %d un caracter de máis</item>
-        <item quantity="many">ten %d caracteres de máis</item>
+        <item quantity="other">ten %d caracteres de máis</item>
     </plurals>
     <string name="first_start_overview_title">Seccións</string>
     <string name="first_start_overview_desc">Gadgetbridge ten dúas pantallas principais, cadansúa co seu propósito.</string>
@@ -977,7 +977,7 @@
     <string name="maximumCaloriesGoal">Máx. obxectivo de calorías</string>
     <plurals name="workout_template_step_count">
         <item quantity="one">%d paso</item>
-        <item quantity="many">%d pasos</item>
+        <item quantity="other">%d pasos</item>
     </plurals>
     <string name="workout_hr_zone_5">Zona 5 - Máximo</string>
     <string name="pref_vitality_score_title">Puntuación da vitalidade</string>
@@ -1114,7 +1114,7 @@
     <string name="workout_list_meta">%1$s - %2$s • %3$s</string>
     <plurals name="workout_list_activity_count">
         <item quantity="one">%d actividade</item>
-        <item quantity="many">%d actividades</item>
+        <item quantity="other">%d actividades</item>
     </plurals>
     <string name="statistics_sport_title">Estatísticas %1$s</string>
     <string name="sports">Deportes</string>
@@ -1163,7 +1163,7 @@
     <string name="workout_export_nothing">Non hai nada que exportar coa selección actual</string>
     <plurals name="workout_export_skipped">
         <item quantity="one">Non se puido exportar %d ficheiro, mira o rexistro</item>
-        <item quantity="many">Non se puideron exportar %d ficheiros, mira o rexistro</item>
+        <item quantity="other">Non se puideron exportar %d ficheiros, mira o rexistro</item>
     </plurals>
     <string name="activity_summaries_all_devices">Todos os dispositivos</string>
     <string name="activity_filter_from_placeholder">pasado distante</string>
@@ -1683,7 +1683,7 @@
     <string name="gallery_unfavorite">Desmarca favorito</string>
     <plurals name="gallery_delete_confirm">
         <item quantity="one">Eliminar %d ficheiro da cámara?</item>
-        <item quantity="many">Eliminar %d ficheiros da cámara?</item>
+        <item quantity="other">Eliminar %d ficheiros da cámara?</item>
     </plurals>
     <string name="gallery_deleting">Eliminando…</string>
     <string name="gallery_updating_favorites">Actualizando favoritos…</string>
@@ -1880,15 +1880,15 @@
     <string name="workout_value_rm">%1$sMR</string>
     <plurals name="workout_value_repetitions">
         <item quantity="one">%1$s rep</item>
-        <item quantity="many">%1$s reps</item>
+        <item quantity="other">%1$s reps</item>
     </plurals>
     <plurals name="workout_value_laps">
         <item quantity="one">%1$s volta</item>
-        <item quantity="many">%1$s voltas</item>
+        <item quantity="other">%1$s voltas</item>
     </plurals>
     <plurals name="workout_value_strokes">
         <item quantity="one">%1$s brazada</item>
-        <item quantity="many">%1$s brazadas</item>
+        <item quantity="other">%1$s brazadas</item>
     </plurals>
     <string name="workout_swim_stroke_choice">Opción</string>
     <string name="activity_prefs_target_weight_kg">Obxectivo de peso en kg</string>
@@ -1907,7 +1907,7 @@
     <string name="zetime_activity_tracking_summary">Activar o seguimento de actividades, vai contar os pasos e o resto.</string>
     <plurals name="activity_list_steps_count">
         <item quantity="one">%d paso</item>
-        <item quantity="many">%d pasos</item>
+        <item quantity="other">%d pasos</item>
     </plurals>
     <string name="help">Axuda</string>
     <string name="cannot_open_help_url">Non se puido abrir o URL</string>
@@ -1930,11 +1930,11 @@
     <string name="gallery_downloaded">Descargado</string>
     <plurals name="gallery_download_added">
         <item quantity="one">%d ficheiro engadido ás descargas</item>
-        <item quantity="many">%d ficheiros engadidos ás descargas</item>
+        <item quantity="other">%d ficheiros engadidos ás descargas</item>
     </plurals>
     <plurals name="gallery_download_already_downloaded">
         <item quantity="one">%d ficheiro xa descargado</item>
-        <item quantity="many">%d ficheiros xa descargados</item>
+        <item quantity="other">%d ficheiros xa descargados</item>
     </plurals>
     <string name="prefs_title_battery_allow_bypass_mode">Permitir obviar o modo de batería</string>
     <string name="busy_task_fetch_hrv_data">Obtendo datos da VFC</string>
@@ -2030,7 +2030,7 @@
     <string name="elevation_tile_imported">Importouse %1$s (%2$s)</string>
     <plurals name="elevation_tiles_imported">
         <item quantity="one">Importouse %d tesela con altitude</item>
-        <item quantity="many">Importáronse %d teselas con altitude</item>
+        <item quantity="other">Importáronse %d teselas con altitude</item>
     </plurals>
     <string name="elevation_tile_import_failed">Fallou a importación das teselas: %1$s</string>
     <string name="elevation_tile_delete_title">Eliminar %1$s?</string>
