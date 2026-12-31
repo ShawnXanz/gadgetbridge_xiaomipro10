@@ -127,6 +127,15 @@ public class NotificationListener extends NotificationListenerService {
         add("mikado.bizcalpro");
     }};
 
+    private static final Set<String> MOZILLA_BROWSER_APPS = Set.of(
+            "org.mozilla.firefox",
+            "org.mozilla.firefox_beta",
+            "org.mozilla.fenix",
+            "org.mozilla.fennec_aurora",
+            "org.mozilla.focus",
+            "org.mozilla.fennec_fdroid"
+    );
+
     private static final Set<String> PHONE_CALL_APPS = new HashSet<>() {{
         add("com.android.dialer");
         add("com.android.incallui");
@@ -688,18 +697,13 @@ public class NotificationListener extends NotificationListenerService {
             return;
         }
 
-        // #5113 - Firefox incorrectly categorizes recording notifications as calls - ignore them
-        if (app.equals("org.mozilla.firefox") ||
-                app.equals("org.mozilla.firefox_beta") ||
-                app.equals("org.mozilla.fenix") ||
-                app.equals("org.mozilla.fennec_aurora") ||
-                app.equals("org.mozilla.focus") ||
-                app.equals("org.mozilla.fennec_fdroid")) {
-            LOG.debug("Ignoring firefox call");
+        Notification noti = sbn.getNotification();
+        final String channelId = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? noti.getChannelId() : null;
+        if (isMozillaRecordingNotification(app, channelId)) {
+            LOG.debug("Ignoring camera/microphone notification from Firefox-based browser {}", app);
             return;
         }
 
-        Notification noti = sbn.getNotification();
         dumpExtras(noti.extras);
         boolean callStarted = false;
         if (noti.actions != null && noti.actions.length > 0) {
@@ -1252,6 +1256,19 @@ public class NotificationListener extends NotificationListenerService {
         return NotificationCompat.CATEGORY_CALL.equals(sbn.getNotification().category)
                 && prefs.getBoolean("notification_support_voip_calls", false)
                 && (sbn.isOngoing() || shouldDisplayNonOngoingCallNotification(sbn));
+    }
+
+    /**
+     * #5113 - Firefox and browsers built on Mozilla Android Components (IronFox, Mull, Iceraven, ...)
+     * categorize their "camera/microphone in use" notifications as calls - they must not be
+     * forwarded as incoming VoIP calls. The Android Components media channel id identifies them
+     * across all forks, the package names cover Mozilla's own builds.
+     */
+    static boolean isMozillaRecordingNotification(final String app, @Nullable final String channelId) {
+        if (channelId != null && channelId.startsWith("mozac.feature.media.")) {
+            return true;
+        }
+        return MOZILLA_BROWSER_APPS.contains(app);
     }
 
     private boolean shouldDisplayNonOngoingCallNotification(StatusBarNotification sbn) {

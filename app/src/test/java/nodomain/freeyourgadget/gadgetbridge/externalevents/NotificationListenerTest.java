@@ -227,6 +227,26 @@ public class NotificationListenerTest extends TestBase {
         }
     }
 
+    @Test
+    public void isMozillaRecordingNotification_firefoxForkByChannel_MustReturnTrue() {
+        // IronFox "Camera is active" notification, posted with category=call
+        assertTrue(NotificationListener.isMozillaRecordingNotification(
+                "org.ironfoxoss.ironfox", "mozac.feature.media.generic"));
+    }
+
+    @Test
+    public void isMozillaRecordingNotification_mozillaPackageWithoutChannel_MustReturnTrue() {
+        assertTrue(NotificationListener.isMozillaRecordingNotification("org.mozilla.firefox", null));
+    }
+
+    @Test
+    public void isMozillaRecordingNotification_voipApp_MustReturnFalse() {
+        assertFalse(NotificationListener.isMozillaRecordingNotification(
+                "org.thoughtcrime.securesms", "calls_v3"));
+        assertFalse(NotificationListener.isMozillaRecordingNotification(
+                "org.ironfoxoss.ironfox", null));
+    }
+
     private static Handler recordingHandler(final List<Runnable> posted) {
         return new Handler(Looper.getMainLooper()) {
             @Override
