@@ -24,4 +24,6 @@ http://developer.android.com/guide/topics/appwidgets/index.html#CreatingLayout
     <dimen name="device_icon_tile_size">48dp</dimen>
     <dimen name="device_icon_tile_inset">2dp</dimen>
     <dimen name="dashboard_grid_spacing">6dp</dimen>
+    <!-- Previews smaller than this are enlarged -->
+    <dimen name="install_preview_min_size">160dp</dimen>
 </resources>

@@ -86,6 +86,9 @@ public abstract class AbstractItemAdapter<T> extends ArrayAdapter<T> {
         iconView.setBackgroundColor(backgroundColor);
         final Bitmap preview = getPreview(item);
         if (preview != null) {
+            final int minSize = context.getResources().getDimensionPixelSize(R.dimen.install_preview_min_size);
+            previewView.setMinimumWidth(minSize);
+            previewView.setMinimumHeight(minSize);
             previewView.setImageBitmap(preview);
         }
 

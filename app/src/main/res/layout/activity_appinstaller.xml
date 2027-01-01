@@ -21,6 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:contentDescription="@string/preview_image"
+            android:minHeight="@dimen/install_preview_min_size"
             android:visibility="gone" />
 
         <ListView
