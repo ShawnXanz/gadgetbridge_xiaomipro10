@@ -52,6 +52,11 @@ import nodomain.freeyourgadget.gadgetbridge.util.ZipFileException;
 
 public class XiaomiFWHelper {
     private static final Logger LOG = LoggerFactory.getLogger(XiaomiFWHelper.class);
+    // "FaceFile", used by the first generation (Mi Watch / Mi Watch Color Sport)
+    private static final byte[] WATCHFACE_V1_HEADER = new byte[]{0x46, 0x61, 0x63, 0x65, 0x46, 0x69, 0x6c, 0x65};
+    private static final int WATCHFACE_V1_BLOCK_TABLE_OFFSET = 0x14a;
+    private static final int WATCHFACE_V1_BLOCK_TYPE_IMAGES = 3;
+    private static final int WATCHFACE_V1_IMAGE_HEADER_SIZE = 21;
     private static final byte[] WATCHFACE_V3_HEADER = new byte[]{0x00, 0x00, 0x06, 0x07, 0x00, 0x02, 0x00, 0x01};
     // TODO use to determine translatable face name displayed in UI
     private static final String[] FACE_LOCALE_BITMAP_LIST = new String[]{
@@ -183,6 +188,10 @@ public class XiaomiFWHelper {
             assert id != null;
             valid = true;
             typeWatchface = true;
+        } else if (parseAsWatchfaceV1()) {
+            assert id != null;
+            valid = true;
+            typeWatchface = true;
         } else if (parseAsWatchfaceV3()) {
             valid = true;
             typeWatchface = true;
@@ -299,6 +308,10 @@ public class XiaomiFWHelper {
     public Bitmap getWatchfacePreview() {
         if (!isWatchface() || fw == null) {
             return null;
+        }
+
+        if (ArrayUtils.equals(fw, WATCHFACE_V1_HEADER, 0)) {
+            return getWatchfacePreviewV1();
         }
 
         final int previewOffset = findPreviewOffset();
@@ -437,6 +450,149 @@ public class XiaomiFWHelper {
         LOG.debug("Parsed watchface: id={}, name={}, previewSize={}", id, name, previewSize);
 
         return true;
+    }
+
+    private boolean parseAsWatchfaceV1() {
+        if (fw.length < WATCHFACE_V1_BLOCK_TABLE_OFFSET + 4 || !ArrayUtils.equals(fw, WATCHFACE_V1_HEADER, 0)) {
+            LOG.warn("File header not a v1 watchface");
+            return false;
+        }
+
+        final long numericId = BLETypeConversions.toUint32(fw, 0x0a) & 0xffffffffL;
+        if (numericId == 0) {
+            LOG.warn("id not found in {}", uri);
+            return false;
+        }
+
+        id = String.valueOf(numericId);
+        // 22 UTF-16 characters, padded with zeros
+        name = new String(fw, 0x1a, 44, StandardCharsets.UTF_16LE);
+        final int nameEnd = name.indexOf('\0');
+        if (nameEnd != -1) {
+            name = name.substring(0, nameEnd);
+        }
+
+        final int previewOffset = findPreviewOffsetV1();
+        if (previewOffset != -1) {
+            previewSize = new Size(
+                BLETypeConversions.toUint16(fw, previewOffset + 9),
+                BLETypeConversions.toUint16(fw, previewOffset + 11)
+            );
+        }
+
+        LOG.debug("Parsed v1 watchface: id={}, name={}, previewSize={}", id, name, previewSize);
+
+        return true;
+    }
+
+    /**
+     * The preview of a v1 watchface is one of the images in the image table, referenced by its id.
+     */
+    private int findPreviewOffsetV1() {
+        final int previewId = BLETypeConversions.toUint32(fw, 0x46);
+        final int blockCount = BLETypeConversions.toUint32(fw, WATCHFACE_V1_BLOCK_TABLE_OFFSET);
+
+        for (int i = 0; i < blockCount; i++) {
+            // type, unknown, size, offset
+            final long blockEntry = WATCHFACE_V1_BLOCK_TABLE_OFFSET + 4 + i * 16L;
+            if (blockEntry + 16 > fw.length) {
+                break;
+            }
+
+            if (BLETypeConversions.toUint32(fw, (int) blockEntry) != WATCHFACE_V1_BLOCK_TYPE_IMAGES) {
+                continue;
+            }
+
+            final int tableOffset = BLETypeConversions.toUint32(fw, (int) blockEntry + 12);
+            if (tableOffset < 0 || tableOffset + 4L > fw.length) {
+                break;
+            }
+
+            final int imageCount = BLETypeConversions.toUint32(fw, tableOffset);
+            for (int j = 0; j < imageCount; j++) {
+                // id, unknown, size, offset relative to the table
+                final long imageEntry = tableOffset + 4 + j * 16L;
+                if (imageEntry + 16 > fw.length) {
+                    break;
+                }
+
+                if (BLETypeConversions.toUint32(fw, (int) imageEntry) != previewId) {
+                    continue;
+                }
+
+                final long imageOffset = tableOffset + (BLETypeConversions.toUint32(fw, (int) imageEntry + 12) & 0xffffffffL);
+                if (imageOffset + WATCHFACE_V1_IMAGE_HEADER_SIZE > fw.length) {
+                    LOG.debug("No preview available (header out-of-bounds)");
+                    return -1;
+                }
+
+                return (int) imageOffset;
+            }
+        }
+
+        LOG.debug("No preview available (image {} not found)", previewId);
+        return -1;
+    }
+
+    private Bitmap getWatchfacePreviewV1() {
+        final int previewOffset = findPreviewOffsetV1();
+        if (previewOffset == -1) {
+            return null;
+        }
+
+        // id (4), format (1), stride (4), width (2), height (2), unknown (8), pixels
+        final int format = fw[previewOffset + 4] & 0xff;
+        final int width = BLETypeConversions.toUint16(fw, previewOffset + 9);
+        final int height = BLETypeConversions.toUint16(fw, previewOffset + 11);
+        final int pixelsOffset = previewOffset + WATCHFACE_V1_IMAGE_HEADER_SIZE;
+
+        if (width == 0 || height == 0) {
+            LOG.warn("Invalid preview size {}x{}", width, height);
+            return null;
+        }
+
+        final ByteBuffer pixels = ByteBuffer.wrap(fw, pixelsOffset, fw.length - pixelsOffset).slice().order(ByteOrder.LITTLE_ENDIAN);
+        final byte[] bitmapData;
+        final int bitmapFormat;
+
+        switch (format) {
+            case 0: // RGB565
+                bitmapData = new byte[(int) Math.min(pixels.remaining(), width * height * 2L)];
+                pixels.get(bitmapData);
+                bitmapFormat = 4;
+                break;
+            case 2: // ARGB8888
+                bitmapData = new byte[(int) Math.min(pixels.remaining(), width * height * 4L)];
+                pixels.get(bitmapData);
+                bitmapFormat = 0;
+                break;
+            case 11: // 8-bit indexed, followed by the palette at the next multiple of 4 bytes
+                final long pixelCount = (long) width * height;
+                final long paletteOffset = (pixelCount + 3) / 4 * 4;
+                if (paletteOffset + 4 > pixels.remaining()) {
+                    LOG.warn("Preview palette is out-of-bounds");
+                    return null;
+                }
+
+                final int paletteSize = pixels.getShort((int) paletteOffset + 2) & 0xffff;
+                if (paletteSize > 256 || paletteOffset + 4 + paletteSize * 4L > pixels.remaining()) {
+                    LOG.warn("Invalid preview palette size {}", paletteSize);
+                    return null;
+                }
+
+                // the decoder expects a full palette, before the pixels
+                bitmapData = new byte[256 * 4 + (int) pixelCount];
+                pixels.get(bitmapData, 256 * 4, (int) pixelCount);
+                pixels.position((int) paletteOffset + 4);
+                pixels.get(bitmapData, 0, paletteSize * 4);
+                bitmapFormat = 16;
+                break;
+            default:
+                LOG.error("unknown v1 preview format {}", format);
+                return null;
+        }
+
+        return XiaomiBitmapUtils.decodeWatchfaceImage(bitmapData, bitmapFormat, false, width, height);
     }
 
     private boolean parseAsWatchfaceV3() {

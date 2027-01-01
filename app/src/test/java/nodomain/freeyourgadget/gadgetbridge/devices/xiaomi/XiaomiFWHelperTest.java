@@ -1,8 +1,12 @@
 package nodomain.freeyourgadget.gadgetbridge.devices.xiaomi;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.util.Size;
 
@@ -16,6 +20,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.Arrays;
 
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiBand10Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiBand7ProCoordinator;
@@ -23,6 +28,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiBand8Coordi
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiBand8ProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiBand9Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiBand9ProCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.MiWatchColorSportCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.RedmiSmartBandProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.RedmiWatch2LiteCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.RedmiWatch3Coordinator;
@@ -280,6 +286,84 @@ public class XiaomiFWHelperTest extends TestBase {
         );
     }
 
+    @Test
+    public void testMiWatchColorSport() throws IOException {
+        final byte[] pixels = new byte[234 * 234 * 2];
+        // red (RGB565), little endian
+        pixels[0] = 0x00;
+        pixels[1] = (byte) 0xf8;
+
+        final XiaomiFWHelper helper = parse(buildWatchfaceV1("Fenêtre", 0, 234, 234, pixels));
+
+        assertTrue(helper.isValid());
+        assertTrue(helper.isWatchface());
+        assertEquals("700001383", helper.getId());
+        assertEquals("Fenêtre", helper.getName());
+        assertEquals(new Size(234, 234), helper.getPreviewSize());
+        assertTrue(new MiWatchColorSportCoordinator().getWatchfacePreviewSizes().contains(helper.getPreviewSize()));
+
+        final Bitmap preview = helper.getWatchfacePreview();
+        assertNotNull(preview);
+        assertEquals(234, preview.getWidth());
+        assertEquals(234, preview.getHeight());
+        assertEquals(0xfff80000, preview.getPixel(0, 0) & 0xfff80000);
+        assertEquals(0xff000000, preview.getPixel(1, 0));
+    }
+
+    @Test
+    public void testWatchfaceV1PreviewArgb() throws IOException {
+        final byte[] pixels = GB.hexStringToByteArray("112233ff44556680");
+        final Bitmap preview = parse(buildWatchfaceV1("argb", 2, 2, 1, pixels)).getWatchfacePreview();
+
+        assertNotNull(preview);
+        assertEquals(0xff332211, preview.getPixel(0, 0));
+        assertEquals(0x80, preview.getPixel(1, 0) >>> 24);
+    }
+
+    @Test
+    public void testWatchfaceV1PreviewIndexed() throws IOException {
+        // 3 pixels, 1 byte of padding, 2 unknown bytes, palette with 2 colors
+        final byte[] pixels = GB.hexStringToByteArray("010001" + "00" + "0000" + "0200" + "112233ff" + "445566ff");
+        final Bitmap preview = parse(buildWatchfaceV1("indexed", 11, 3, 1, pixels)).getWatchfacePreview();
+
+        assertNotNull(preview);
+        assertEquals(0xff665544, preview.getPixel(0, 0));
+        assertEquals(0xff332211, preview.getPixel(1, 0));
+        assertEquals(0xff665544, preview.getPixel(2, 0));
+    }
+
+    @Test
+    public void testWatchfaceV1TruncatedPreview() throws IOException {
+        for (final int format : new int[]{0, 2, 11, 99}) {
+            final XiaomiFWHelper helper = parse(buildWatchfaceV1("truncated", format, 234, 234, new byte[16]));
+
+            assertTrue(helper.isValid());
+            assertEquals(new Size(234, 234), helper.getPreviewSize());
+            assertNull(helper.getWatchfacePreview());
+        }
+    }
+
+    @Test
+    public void testWatchfaceV1CorruptedTables() throws IOException {
+        final byte[] bytes = buildWatchfaceV1("corrupted", 0, 2, 1, new byte[4]);
+        final ByteBuffer bb = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
+
+        for (final int offset : new int[]{0x46, 0x14a, 0x15e + 12, 0x16e, 0x172 + 12}) {
+            for (final int value : new int[]{-1, Integer.MAX_VALUE, Integer.MIN_VALUE}) {
+                final int original = bb.getInt(offset);
+                bb.putInt(offset, value);
+                final XiaomiFWHelper helper = parse(bytes);
+                assertTrue(helper.isValid());
+                helper.getWatchfacePreview(); // must not throw
+                bb.putInt(offset, original);
+            }
+        }
+
+        bb.putInt(0x0a, 0);
+        assertFalse(parse(bytes).isValid());
+        assertFalse(parse(Arrays.copyOf(bytes, 0x100)).isValid());
+    }
+
     private void assertWatchface(final XiaomiCoordinator coordinator,
                                  final String headerHex,
                                  final int previewOffset,
@@ -303,6 +387,41 @@ public class XiaomiFWHelperTest extends TestBase {
 
         assertTrue(coordinator.getWatchfacePreviewSizes().contains(previewSize) ||
             previewSize.equals(coordinator.getScreenSize()));
+    }
+
+    static byte[] buildWatchfaceV1(final String name,
+                                   final int format,
+                                   final int width,
+                                   final int height,
+                                   final byte[] pixels) {
+        final int previewId = 5;
+        final int tableOffset = 0x16e;
+        final int imageOffset = 4 + 16; // relative to the table
+        final ByteBuffer bb = ByteBuffer.allocate(tableOffset + imageOffset + 21 + pixels.length).order(ByteOrder.LITTLE_ENDIAN);
+        bb.put("FaceFile".getBytes(StandardCharsets.US_ASCII));
+        bb.putInt(0x0a, 700001383);
+        bb.put(0x1a, name.getBytes(StandardCharsets.UTF_16LE));
+        bb.putInt(0x46, previewId);
+        // blocks: widgets (empty), images
+        bb.putInt(0x14a, 2);
+        bb.putInt(0x15e, 3);
+        bb.putInt(0x15e + 8, bb.capacity() - tableOffset);
+        bb.putInt(0x15e + 12, tableOffset);
+        // image table
+        bb.putInt(tableOffset, 1);
+        bb.putInt(tableOffset + 4, previewId);
+        bb.putInt(tableOffset + 4 + 8, 21 + pixels.length);
+        bb.putInt(tableOffset + 4 + 12, imageOffset);
+        // image
+        bb.position(tableOffset + imageOffset);
+        bb.putInt(previewId);
+        bb.put((byte) format);
+        bb.putInt(width * (format == 0 ? 2 : format == 2 ? 4 : 1));
+        bb.putShort((short) width);
+        bb.putShort((short) height);
+        bb.putLong(0);
+        bb.put(pixels);
+        return bb.array();
     }
 
     static byte[] buildWatchfaceV2(final int format,
