@@ -106,7 +106,16 @@ internal object TemperatureSyncer : HealthConnectSyncer {
                             zoneOffset = offset.rules.getOffset(timestamp),
                             temperature = Temperature.celsius(sampleTemp),
                             measurementLocation = sample.temperatureLocation,
-                            metadata = Metadata.activelyRecorded(metadata.device!!)
+                            // Timestamp-keyed IDs make overlapping or repeated sync slices upsert
+                            // one body-temperature record instead of inserting duplicates.
+                            // Body temperature is a deliberate reading, so it must stay actively
+                            // recorded; the sync engine passes an autoRecorded base for temperature.
+                            metadata = clientRecordMetadata(
+                                metadata.device?.let { Metadata.activelyRecorded(it) } ?: metadata,
+                                "temperature",
+                                sample.timestamp,
+                                System.currentTimeMillis()
+                            )
                         )
                     )
                 } else {
