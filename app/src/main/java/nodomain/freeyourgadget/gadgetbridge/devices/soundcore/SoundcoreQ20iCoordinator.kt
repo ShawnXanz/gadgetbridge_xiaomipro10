@@ -47,5 +47,6 @@ class SoundcoreQ20iCoordinator : SoundcoreEarbudsCoordinator() {
         setOf(
             Capability.NoiseControl,
             Capability.AmbientSound,
+            Capability.AudioEqualizer,
         )
 }

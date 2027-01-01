@@ -6,13 +6,19 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import java.util.Arrays;
 
+import kotlin.ranges.IntRange;
+
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEvent;
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceManager;
+import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreEarbudsCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreEarbudsCoordinator.AmbientSoundMode;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.SoundcoreEqualizer;
+import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.SoundcoreEqualizerPresets;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.protocol.impl.v1.SoundcoreProtocolImplV1;
+import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,10 +26,19 @@ import org.slf4j.LoggerFactory;
 public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
     private static final Logger LOG = LoggerFactory.getLogger(SoundcoreQ20iProtocol.class);
 
+    // The official app sets the equalizer with the compact 0x8302 payload.
+    private static final short CMD_SET_EQUALIZER = (short) 0x8302;
+    // Preset ids the Q20i uses instead of the plain preset index.
+    private static final int PRESET_ID_BASS_BOOST = 0x7e7e;
+    private static final int PRESET_ID_CUSTOM = 0xffff;
+
     // CMD_GET_DEVICE_INFO (0x0101) layout: [0] battery level (raw x 20 %), [1] charging,
-    // [2..6] firmware "dd.dd", [7..22] serial, [23..34] equalizer,
+    // [2..6] firmware "dd.dd", [7..22] serial, [23..24] equalizer preset LE u16,
+    // [25..34] 10 band bytes (0x78 + 10 * dB),
     // [35..38] sound modes: ambient, noise canceling, transparency, custom noise canceling.
     private static final int MIN_DEVICE_INFO_LENGTH = 39;
+    private static final int DEVICE_INFO_PRESET_OFFSET = 23;
+    private static final int DEVICE_INFO_BANDS_OFFSET = 25;
     private static final int DEVICE_INFO_SOUND_MODES_OFFSET = 35;
     private static final int DEVICE_INFO_SOUND_MODES_LENGTH = 4;
 
@@ -39,6 +54,7 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
             return new GBDeviceEvent[0];
         }
 
+        decodeEqualizer(payload);
         decodeAudioMode(Arrays.copyOfRange(payload,
                 DEVICE_INFO_SOUND_MODES_OFFSET,
                 DEVICE_INFO_SOUND_MODES_OFFSET + DEVICE_INFO_SOUND_MODES_LENGTH));
@@ -78,6 +94,17 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
         switch (config) {
             case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_AMBIENT_SOUND_CONTROL:
                 return encodeAudioMode();
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_PRESET:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND1_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND2_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND3_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND4_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND5_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND6_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND7_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND8_VALUE:
+            case DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_BAND9_VALUE:
+                return encodeEqualizer();
             default:
                 return super.encodeSendConfiguration(config);
         }
@@ -99,9 +126,84 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
         return encodeCommand(CMD_SET_AUDIO_MODE, new byte[]{ambient, 0x00, 0x01, 0x00});
     }
 
+    private byte[] encodeEqualizer() {
+        final Prefs prefs = getDevicePrefs();
+        final int preset = Integer.parseInt(
+                prefs.getString(DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_PRESET, "0"));
+
+        final SoundcoreEqualizer named = SoundcoreEqualizerPresets.fromIndex(preset);
+        if (named != null && named.getBands() != null && named.getTails() != null) {
+            return encodeCommand(CMD_SET_EQUALIZER, withPresetId(
+                    SoundcoreEqualizer.buildPayloadCompact(preset, named.getBands(), named.getTails()),
+                    preset));
+        }
+
+        final SoundcoreEarbudsCoordinator coordinator =
+                (SoundcoreEarbudsCoordinator) getDevice().getDeviceCoordinator();
+        final IntRange volumeRange = coordinator.getEqualizerVolumeRange();
+        final int[] bands = new int[8];
+        for (int i = 0; i < bands.length; i++) {
+            final int value = prefs.getInt(SoundcoreEqualizer.EQUALIZER_PREFS_VALUE[i], 0);
+            bands[i] = Math.max(volumeRange.getFirst(), Math.min(volumeRange.getLast(), value));
+        }
+        return encodeCommand(CMD_SET_EQUALIZER, withPresetId(
+                SoundcoreEqualizer.buildCustomPayload(bands, true),
+                SoundcoreEqualizerPresets.CUSTOM.getIndex()));
+    }
+
+    private void decodeEqualizer(final byte[] payload) {
+        final SoundcoreEqualizer decoded = SoundcoreEqualizer.fromPayload(
+                payload, DEVICE_INFO_PRESET_OFFSET, DEVICE_INFO_BANDS_OFFSET);
+        if (decoded == null) {
+            return;
+        }
+        final int preset = presetIndex(presetId(payload, DEVICE_INFO_PRESET_OFFSET));
+        storeEqualizer(new SoundcoreEqualizer(preset, presetLabel(preset), decoded.getBands(), null));
+    }
+
     // Device-initiated changes bypass the settings screen, so tell open pages to reread the prefs.
     private static void refreshDevicePage() {
         LocalBroadcastManager.getInstance(GBApplication.getContext())
                 .sendBroadcast(new Intent(DeviceManager.ACTION_DEVICES_CHANGED));
+    }
+
+    private static int presetLabel(final int preset) {
+        final SoundcoreEqualizer known = SoundcoreEqualizerPresets.fromIndex(preset);
+        return known != null ? known.getLabel() : SoundcoreEqualizerPresets.CUSTOM.getLabel();
+    }
+
+    private static int presetId(final byte[] payload, final int offset) {
+        return (payload[offset] & 0xff) | ((payload[offset + 1] & 0xff) << 8);
+    }
+
+    /**
+     * The Q20i reports the preset as a 16-bit id: 0x0000..0x0015 for the 22 named presets,
+     * 0x7e7e for Bass Booster and 0xffff for a custom curve.
+     */
+    private static int presetIndex(final int deviceId) {
+        if (deviceId == PRESET_ID_BASS_BOOST) {
+            return SoundcoreEqualizerPresets.BASS_BOOST.getIndex();
+        }
+        if (deviceId <= 0x15) {
+            return deviceId;
+        }
+        return SoundcoreEqualizerPresets.CUSTOM.getIndex();
+    }
+
+    private static int devicePresetId(final int preset) {
+        if (preset == SoundcoreEqualizerPresets.BASS_BOOST.getIndex()) {
+            return PRESET_ID_BASS_BOOST;
+        }
+        if (preset == SoundcoreEqualizerPresets.CUSTOM.getIndex()) {
+            return PRESET_ID_CUSTOM;
+        }
+        return preset;
+    }
+
+    private static byte[] withPresetId(final byte[] payload, final int preset) {
+        final int id = devicePresetId(preset);
+        payload[0] = (byte) id;
+        payload[1] = (byte) (id >> 8);
+        return payload;
     }
 }
