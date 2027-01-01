@@ -28,6 +28,9 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
 
     // The official app sets the equalizer with the compact 0x8302 payload.
     private static final short CMD_SET_EQUALIZER = (short) 0x8302;
+    // Carries the preset id the device switched to by itself (double press of the headphone button).
+    private static final short CMD_NOTIFY_EQUALIZER = (short) 0x0102;
+
     // Preset ids the Q20i uses instead of the plain preset index.
     private static final int PRESET_ID_BASS_BOOST = 0x7e7e;
     private static final int PRESET_ID_CUSTOM = 0xffff;
@@ -72,6 +75,15 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
             return new GBDeviceEvent[0];
         }
         return handleBatteryInfo(payload[0], 0);
+    }
+
+    @Override
+    protected GBDeviceEvent[] decodeCommand(final short command, final byte[] payload) {
+        if (command == CMD_NOTIFY_EQUALIZER) {
+            decodeEqualizerPreset(payload);
+            return new GBDeviceEvent[0];
+        }
+        return super.decodeCommand(command, payload);
     }
 
     /** The Q20i uses the 4-byte sound-mode layout; only the ambient mode byte is meaningful here. */
@@ -159,6 +171,18 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
         }
         final int preset = presetIndex(presetId(payload, DEVICE_INFO_PRESET_OFFSET));
         storeEqualizer(new SoundcoreEqualizer(preset, presetLabel(preset), decoded.getBands(), null));
+    }
+
+    private void decodeEqualizerPreset(final byte[] payload) {
+        if (payload.length < 2) {
+            return;
+        }
+        final int preset = presetIndex(presetId(payload, 0));
+        LOG.debug("Device switched equalizer preset to {}", preset);
+        getDevicePrefs().getPreferences().edit()
+                .putString(DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_PRESET, String.valueOf(preset))
+                .apply();
+        refreshDevicePage();
     }
 
     // Device-initiated changes bypass the settings screen, so tell open pages to reread the prefs.
