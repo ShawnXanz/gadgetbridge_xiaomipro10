@@ -16,65 +16,112 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.util;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.DatePicker;
+import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
 import androidx.preference.DialogPreference;
-import androidx.preference.Preference;
 
-import nodomain.freeyourgadget.gadgetbridge.util.dialogs.MaterialPreferenceDialogFragment;
+import com.google.android.material.datepicker.CalendarConstraints;
+import com.google.android.material.datepicker.CompositeDateValidator;
+import com.google.android.material.datepicker.DateValidatorPointBackward;
+import com.google.android.material.datepicker.DateValidatorPointForward;
+import com.google.android.material.datepicker.MaterialDatePicker;
 
-public class XDatePreferenceFragment extends MaterialPreferenceDialogFragment implements DialogPreference.TargetFragment {
-    private DatePicker picker = null;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+
+public class XDatePreferenceFragment extends DialogFragment {
+    private static final Logger LOG = LoggerFactory.getLogger(XDatePreferenceFragment.class);
+
+    private static final String ARG_KEY = "key";
+    private static final String PICKER_TAG = "date_picker";
 
     @Override
-    protected View onCreateDialogView(final Context context) {
-        picker = new DatePicker(context);
-        picker.setPadding(0, 50, 0, 50);
+    public void onCreate(@Nullable final Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setShowsDialog(false);
 
-        return picker;
-    }
+        //noinspection unchecked
+        MaterialDatePicker<Long> picker = (MaterialDatePicker<Long>) getChildFragmentManager()
+            .findFragmentByTag(PICKER_TAG);
 
-    @Override
-    protected void onBindDialogView(final View v) {
-        super.onBindDialogView(v);
-        final XDatePreference pref = (XDatePreference) getPreference();
-
-        picker.init(pref.getYear(), pref.getMonth() - 1, pref.getDay(), null);
-
-        if (pref.getMinDate() != 0) {
-            picker.setMinDate(pref.getMinDate());
+        if (picker == null) {
+            final XDatePreference preference = findDatePreference();
+            if (preference == null) {
+                dismiss();
+                return;
+            }
+            picker = createPicker(preference);
+            picker.show(getChildFragmentManager(), PICKER_TAG);
         }
 
-        if (pref.getMaxDate() != 0) {
-            picker.setMaxDate(pref.getMaxDate());
-        }
+        // A restored picker does not have the listeners
+        picker.addOnPositiveButtonClickListener(this::onDateSelected);
+        picker.addOnDismissListener(dialog -> {
+            // When the activity is recreated, the picker is also dismissed. Keep the fragment.
+            if (!isStateSaved()) {
+                dismiss();
+            }
+        });
     }
 
-    @Override
-    public void onDialogClosed(final boolean positiveResult) {
-        if (!positiveResult) {
+    @Nullable
+    private XDatePreference findDatePreference() {
+        final String key = requireArguments().getString(ARG_KEY);
+        final XDatePreference preference = getTargetFragment() instanceof DialogPreference.TargetFragment target
+            ? target.findPreference(key)
+            : null;
+        if (preference == null) {
+            LOG.warn("Date preference {} not found", key);
+        }
+        return preference;
+    }
+
+    private void onDateSelected(final long selection) {
+        final XDatePreference preference = findDatePreference();
+        if (preference == null) {
             return;
         }
 
-        final XDatePreference pref = (XDatePreference) getPreference();
-        pref.setValue(
-                picker.getYear(),
-                picker.getMonth() + 1,
-                picker.getDayOfMonth()
-        );
-
-        final String date = pref.getPrefValue();
-        if (pref.callChangeListener(date)) {
-            pref.persistStringValue(date);
-            pref.updateSummary();
-        }
+        final LocalDate date = DateTimeUtils.utcMillisToLocalDate(selection);
+        preference.setValue(date.getYear(), date.getMonthValue(), date.getDayOfMonth());
+        preference.callChangeListener(preference.getPrefValue());
     }
 
-    @Override
-    public Preference findPreference(@NonNull final CharSequence key) {
-        return getPreference();
+    @NonNull
+    private static MaterialDatePicker<Long> createPicker(final XDatePreference preference) {
+        long selection = LocalDate.of(preference.getYear(), preference.getMonth(), preference.getDay())
+            .atStartOfDay(ZoneOffset.UTC)
+            .toInstant()
+            .toEpochMilli();
+
+        final CalendarConstraints.Builder constraints = new CalendarConstraints.Builder();
+        final List<CalendarConstraints.DateValidator> validators = new ArrayList<>();
+        if (preference.getMinDate() != 0) {
+            final long minDate = DateTimeUtils.toUtcDayStartMillis(preference.getMinDate());
+            constraints.setStart(minDate);
+            validators.add(DateValidatorPointForward.from(minDate));
+            selection = Math.max(selection, minDate);
+        }
+        if (preference.getMaxDate() != 0 && preference.getMaxDate() != Long.MAX_VALUE) {
+            final long maxDate = DateTimeUtils.toUtcDayStartMillis(preference.getMaxDate());
+            constraints.setEnd(maxDate);
+            validators.add(DateValidatorPointBackward.before(maxDate));
+            selection = Math.min(selection, maxDate);
+        }
+        constraints.setValidator(CompositeDateValidator.allOf(validators));
+
+        return MaterialDatePicker.Builder.datePicker()
+            .setTitleText(preference.getTitle())
+            .setSelection(selection)
+            .setCalendarConstraints(constraints.build())
+            .build();
     }
 }
