@@ -53,6 +53,12 @@ public class MiWatchColorSportCoordinator extends XiaomiCoordinator {
         return DeviceKind.WATCH;
     }
 
+    // This watch has no apps, only watchfaces
+    @Override
+    public boolean supportsInstalledAppManagement(@NonNull final GBDevice device) {
+        return false;
+    }
+
     @Override
     public Size getScreenSize() {
         return new Size(454, 454);
