@@ -392,8 +392,6 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
         bindCompanionHint(holder, device);
         bindPermissionsHint(holder, device);
 
-        DeviceDetailsBinder.bind(holder.deviceInfoBox, device, context);
-
         if (DeviceCardLayout.isShown(device)) {
             holder.infoIcons.setVisibility(View.VISIBLE);
             holder.deviceImageView.setOnClickListener(null);
@@ -422,6 +420,11 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
         boolean showInfoIcon = device.hasDeviceInfos() && !device.isBusy();
         holder.deviceInfoBox.setActivated(detailsShown);
         holder.deviceInfoBox.setVisibility(detailsShown ? View.VISIBLE : View.GONE);
+        if (detailsShown) {
+            DeviceDetailsBinder.bind(holder.deviceInfoBox, device, context);
+        } else {
+            holder.deviceInfoBox.removeAllViews();
+        }
         holder.deviceInfoView.setVisibility(View.VISIBLE);
         holder.deviceInfoView.setOnClickListener(new View.OnClickListener() {
             @Override
