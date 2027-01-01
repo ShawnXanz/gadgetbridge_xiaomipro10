@@ -44,7 +44,6 @@ public abstract class AbstractItemAdapter<T> extends ArrayAdapter<T> {
     public static final int SIZE_LARGE = 3;
     private final Context context;
     private final List<T> items;
-    private boolean horizontalAlignment;
     private int size = SIZE_MEDIUM;
     private int backgroundColor=0;
 
@@ -59,12 +58,6 @@ public abstract class AbstractItemAdapter<T> extends ArrayAdapter<T> {
         this.items = items;
     }
 
-    public void setHorizontalAlignment(boolean horizontalAlignment) {
-        this.horizontalAlignment = horizontalAlignment;
-    }
-
-
-
     @Override
     public View getView(int position, View view, ViewGroup parent) {
         T item = getItem(position);
@@ -73,17 +66,13 @@ public abstract class AbstractItemAdapter<T> extends ArrayAdapter<T> {
             LayoutInflater inflater = (LayoutInflater) context
                     .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
-            if (horizontalAlignment) {
-                view = inflater.inflate(R.layout.item_with_details_horizontal, parent, false);
-            } else {
-                switch (size) {
-                    case SIZE_SMALL:
-                        view = inflater.inflate(R.layout.item_with_details_small, parent, false);
-                        break;
-                    default:
-                        view = inflater.inflate(R.layout.item_with_details, parent, false);
-                        break;
-                }
+            switch (size) {
+                case SIZE_SMALL:
+                    view = inflater.inflate(R.layout.item_with_details_small, parent, false);
+                    break;
+                default:
+                    view = inflater.inflate(R.layout.item_with_details, parent, false);
+                    break;
             }
         }
         ImageView iconView = (ImageView) view.findViewById(R.id.item_image);

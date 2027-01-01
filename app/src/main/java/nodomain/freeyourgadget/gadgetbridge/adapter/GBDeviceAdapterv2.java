@@ -46,14 +46,11 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
-import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -395,11 +392,7 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
         bindCompanionHint(holder, device);
         bindPermissionsHint(holder, device);
 
-        ItemWithDetailsAdapter infoAdapter = new ItemWithDetailsAdapter(context, device.getDeviceInfos());
-        infoAdapter.setHorizontalAlignment(true);
-        holder.deviceInfoList.setAdapter(infoAdapter);
-        justifyListViewHeightBasedOnChildren(holder.deviceInfoList);
-        holder.deviceInfoList.setFocusable(false);
+        DeviceDetailsBinder.bind(holder.deviceInfoBox, device, context);
 
         if (DeviceCardLayout.isShown(device)) {
             holder.infoIcons.setVisibility(View.VISIBLE);
@@ -867,8 +860,7 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
 
         ImageView deviceInfoView;
         //overflow
-        final RelativeLayout deviceInfoBox;
-        ListView deviceInfoList;
+        final LinearLayout deviceInfoBox;
 
         //activity card
         LinearLayout cardViewActivityCardLayout;
@@ -892,8 +884,6 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
             deviceInfoView = view.findViewById(R.id.device_info_image);
 
             deviceInfoBox = view.findViewById(R.id.device_item_infos_box);
-            //overflow
-            deviceInfoList = view.findViewById(R.id.device_item_infos);
             infoIcons = view.findViewById(R.id.device_info_icons);
             quickControls = view.findViewById(R.id.device_quick_controls);
 
@@ -911,25 +901,6 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
             TotalDistanceChart = new ActivityGauge(view.findViewById(R.id.device_card_gauge_distance));
             SleepTimeChart = new ActivityGauge(view.findViewById(R.id.device_card_gauge_sleep));
         }
-    }
-
-    private void justifyListViewHeightBasedOnChildren(ListView listView) {
-        ArrayAdapter adapter = (ArrayAdapter) listView.getAdapter();
-
-        if (adapter == null) {
-            return;
-        }
-        int totalHeight = 0;
-        for (int i = 0; i < adapter.getCount(); i++) {
-            View listItem = adapter.getView(i, null, listView);
-            listItem.measure(0, 0);
-            totalHeight += listItem.getMeasuredHeight();
-        }
-
-        ViewGroup.LayoutParams par = listView.getLayoutParams();
-        par.height = totalHeight + (listView.getDividerHeight() * (adapter.getCount() - 1));
-        listView.setLayoutParams(par);
-        listView.requestLayout();
     }
 
     private String getUniqueDeviceName(GBDevice device) {

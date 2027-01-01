@@ -4744,6 +4744,10 @@
     <string name="controlcenter_set_parent_folder">Set parent folder</string>
     <string name="controlcenter_set_preferences">Set preferences</string>
     <string name="controlcenter_toggle_details">Toggle details</string>
+    <string name="device_card_detail_firmware_2">Firmware 2</string>
+    <string name="device_card_detail_hardware">Hardware</string>
+    <string name="device_card_detail_serial">Serial number</string>
+    <string name="device_card_detail_address_2">Address 2</string>
     <string name="controlcenter_connected_fraction">Connected: %1$d/%2$d</string>
     <string name="error_setting_parent_folder">Error setting parent folder: %s</string>
     <string name="error_deleting_device">Error deleting device: %s</string>
