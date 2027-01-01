@@ -4,9 +4,11 @@
     <release version="2026.12.0" versioncode="258">
         <change>Initial support for Anko 43721177 and 43725717</change>
         <change>Initial support for Baseus Bowie MC1</change>
+        <change>Initial support for BSW037 (MoYoung / Da Fit)</change>
         <change>Initial support for Coospo H808S</change>
         <change>Initial support for Garmin Montana 700</change>
         <change>Initial support for Huawei Band A2, TalkBand B7</change>
+        <change>Initial support for ID208 Plus (VeryFit)</change>
         <change>Initial support for iGPSPORT BSC300T</change>
         <change>Initial support for JBL Tune Buds 2 / Tune Flex 2</change>
         <change>Initial support for Liu Jo Energy (MoYoung / Da Fit)</change>

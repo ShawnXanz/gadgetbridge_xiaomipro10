@@ -6,9 +6,11 @@
 
 * Initial support for Anko 43721177 and 43725717
 * Initial support for Baseus Bowie MC1
+* Initial support for BSW037 (MoYoung / Da Fit)
 * Initial support for Coospo H808S
 * Initial support for Garmin Montana 700
 * Initial support for Huawei Band A2, TalkBand B7
+* Initial support for ID208 Plus (VeryFit)
 * Initial support for iGPSPORT BSC300T
 * Initial support for JBL Tune Buds 2 / Tune Flex 2
 * Initial support for Liu Jo Energy (MoYoung / Da Fit)
