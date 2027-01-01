@@ -37,6 +37,12 @@ public class HuaweiBand11ProCoordinator extends HuaweiLECoordinator {
     }
 
     @Override
+    public boolean supportsUnicodeEmojis(@NonNull final GBDevice device) {
+        // HarmonyOS watch
+        return true;
+    }
+
+    @Override
     public DeviceKind getDeviceKind(@NonNull GBDevice device) {
         return DeviceKind.FITNESS_BAND;
     }
