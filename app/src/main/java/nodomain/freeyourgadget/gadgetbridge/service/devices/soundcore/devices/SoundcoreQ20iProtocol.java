@@ -1,22 +1,18 @@
 package nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.devices;
 
-import android.content.Intent;
-
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-
 import java.util.Arrays;
 
 import kotlin.ranges.IntRange;
 
-import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEvent;
-import nodomain.freeyourgadget.gadgetbridge.devices.DeviceManager;
+import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventUpdatePreferences;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreEarbudsCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreEarbudsCoordinator.AmbientSoundMode;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.SoundcoreEqualizer;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.SoundcoreEqualizerPresets;
+import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.SoundcorePacket;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.soundcore.protocol.impl.v1.SoundcoreProtocolImplV1;
 import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
 
@@ -58,14 +54,14 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
         }
 
         decodeEqualizer(payload);
-        decodeAudioMode(Arrays.copyOfRange(payload,
+        final GBDeviceEvent[] audioModeEvents = decodeAudioModeEvents(Arrays.copyOfRange(payload,
                 DEVICE_INFO_SOUND_MODES_OFFSET,
                 DEVICE_INFO_SOUND_MODES_OFFSET + DEVICE_INFO_SOUND_MODES_LENGTH));
 
-        return new GBDeviceEvent[]{
+        return concat(new GBDeviceEvent[]{
                 handleBatteryInfo(payload[0], 0)[0],
                 buildVersionInfo(payload, 2)
-        };
+        }, audioModeEvents);
     }
 
     /** Q20i reports one battery level in CMD_NOTIFY_BATTERY_INFO, not the earbud/case layout. */
@@ -80,25 +76,47 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
     @Override
     protected GBDeviceEvent[] decodeCommand(final short command, final byte[] payload) {
         if (command == CMD_NOTIFY_EQUALIZER) {
-            decodeEqualizerPreset(payload);
-            return new GBDeviceEvent[0];
+            if (payload.length < 2) {
+                return new GBDeviceEvent[0];
+            }
+            final int preset = presetIndex(presetId(payload, 0));
+            LOG.debug("Device switched equalizer preset to {}", preset);
+            return new GBDeviceEvent[]{
+                    new GBDeviceEventUpdatePreferences(
+                            DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_PRESET,
+                            String.valueOf(preset))
+            };
         }
         return super.decodeCommand(command, payload);
     }
 
-    /** The Q20i uses the 4-byte sound-mode layout; only the ambient mode byte is meaningful here. */
+    /** The base dispatches CMD_NOTIFY_AUDIO_MODE straight to decodeAudioMode, so intercept it here. */
     @Override
-    protected void decodeAudioMode(final byte[] payload) {
-        if (payload.length < 1) {
-            return;
+    public GBDeviceEvent[] decodeResponse(final byte[] responseData) {
+        final SoundcorePacket packet = decodePacket(responseData);
+        if (packet != null && packet.getCommand() == CMD_NOTIFY_AUDIO_MODE) {
+            return decodeAudioModeEvents(packet.getPayload());
         }
-        getDevicePrefs().getPreferences().edit()
-                .putString(
+        return super.decodeResponse(responseData);
+    }
+
+    /** The Q20i uses the 4-byte sound-mode layout; only the ambient mode byte is meaningful here. */
+    private GBDeviceEvent[] decodeAudioModeEvents(final byte[] payload) {
+        if (payload.length < 1) {
+            return new GBDeviceEvent[0];
+        }
+        return new GBDeviceEvent[]{
+                new GBDeviceEventUpdatePreferences(
                         DeviceSettingsPreferenceConst.PREF_SOUNDCORE_AMBIENT_SOUND_CONTROL,
                         AmbientSoundMode.fromByte(payload[0]).toString()
                 )
-                .apply();
-        refreshDevicePage();
+        };
+    }
+
+    private static GBDeviceEvent[] concat(final GBDeviceEvent[] first, final GBDeviceEvent[] second) {
+        final GBDeviceEvent[] result = Arrays.copyOf(first, first.length + second.length);
+        System.arraycopy(second, 0, result, first.length, second.length);
+        return result;
     }
 
     @Override
@@ -171,24 +189,6 @@ public class SoundcoreQ20iProtocol extends SoundcoreProtocolImplV1 {
         }
         final int preset = presetIndex(presetId(payload, DEVICE_INFO_PRESET_OFFSET));
         storeEqualizer(new SoundcoreEqualizer(preset, presetLabel(preset), decoded.getBands(), null));
-    }
-
-    private void decodeEqualizerPreset(final byte[] payload) {
-        if (payload.length < 2) {
-            return;
-        }
-        final int preset = presetIndex(presetId(payload, 0));
-        LOG.debug("Device switched equalizer preset to {}", preset);
-        getDevicePrefs().getPreferences().edit()
-                .putString(DeviceSettingsPreferenceConst.PREF_SOUNDCORE_EQUALIZER_PRESET, String.valueOf(preset))
-                .apply();
-        refreshDevicePage();
-    }
-
-    // Device-initiated changes bypass the settings screen, so tell open pages to reread the prefs.
-    private static void refreshDevicePage() {
-        LocalBroadcastManager.getInstance(GBApplication.getContext())
-                .sendBroadcast(new Intent(DeviceManager.ACTION_DEVICES_CHANGED));
     }
 
     private static int presetLabel(final int preset) {
