@@ -676,6 +676,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreLifeTuneC
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreLifeTuneXRCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreMotion300Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreMotionPlusCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreQ20iCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreQ30Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreR50iNCCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreSpaceOneCoordinator;
@@ -1253,6 +1254,7 @@ public enum DeviceType {
     SOUNDCORE_MOTION300(SoundcoreMotion300Coordinator::new),
     SOUNDCORE_MOTION_PLUS(SoundcoreMotionPlusCoordinator::new),
     SOUNDCORE_Q30(SoundcoreQ30Coordinator::new),
+    SOUNDCORE_Q20I(SoundcoreQ20iCoordinator::new),
     SOUNDCORE_SPACE_ONE(SoundcoreSpaceOneCoordinator::new),
     SOUNDCORE_LIFE_TUNE(SoundcoreLifeTuneCoordinator::new),
     SOUNDCORE_LIFE_TUNE_XR(SoundcoreLifeTuneXRCoordinator::new),
